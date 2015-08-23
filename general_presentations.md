@@ -1,4 +1,4 @@
 ## Weekly Presentations/Lectures
 
-[Week_1.pptx](Week_1.pptx)
+[Week 1 Lecture.pptx](https://github.gatech.edu/llerner3/vip/doc/presentations/week_1_lecture.pptx)
 
