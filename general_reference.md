@@ -1,8 +1,8 @@
 ## General Reference
 
-* [Getting Started - Installing Linux and OpenCV HelloWorld](https://gitlab.com/llerner3/vip/blob/master/reference/general/gettingstarted.pdf)
-* [Getting Started - Embedded Linux Hands-On Tutorial](https://gitlab.com/llerner3/vip/blob/master/reference/general/ZYBO-Embedded_Linux_Hands-on_Tutorial.pdf)
-* [Embedded Linux Hands-On Tutorial Tips and FAQ](https://gitlab.com/llerner3/vip/blob/master/reference/general/zybo-faq.pdf)
+* [Getting Started - Installing Linux and OpenCV HelloWorld](https://github.gatech.edu/llerner3/vip/blob/master/doc/general/gettingstarted.pdf)
+* [Getting Started - Embedded Linux Hands-On Tutorial](https://github.gatech.edu/llerner3/vip/blob/master/doc/general/ZYBO-Embedded_Linux_Hands-on_Tutorial.pdf)
+* [Embedded Linux Hands-On Tutorial Tips and FAQ](https://github.gatech.edu/llerner3/vip/blob/master/doc/general/zybo-faq.pdf)
 
 ## Previous Work
 
