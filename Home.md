@@ -6,9 +6,9 @@
 
 ### Sub-team pages:
 
-  * [General Design](general_design)
-
   * [Embedded Vision](embedded_vision)
+
+  * [General Design](general_design)
 
   * [Security and Trust](security_and_trust)
 
@@ -16,4 +16,3 @@
 
   * [Michael Capone](notes_michael_capone)
 
-  * [Miheer Bavare](notes_miheer_bavare)
