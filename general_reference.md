@@ -3,6 +3,9 @@
 * [Getting Started - Installing Linux and OpenCV HelloWorld](doc/general/gettingstarted.pdf)
 * [Getting Started - Embedded Linux Hands-On Tutorial](doc/general/ZYBO-Embedded_Linux_Hands-on_Tutorial.pdf)
 * [Embedded Linux Hands-On Tutorial Tips and FAQ](doc/general/zybo-faq.pdf)
+* [The Zynq Book](doc/general/The_Zynq_Book_ebook.pdf)
+* [The Zynq Book Tutorials](doc/general/The_Zynq_Book_Tutorials_Aug_15.pdf)
+* [The Zynq Book Tutorials Sources](doc/general/The_Zynq_Book_Tutorial_Sources_Aug15.zip)
 
 ## Previous Work
 
