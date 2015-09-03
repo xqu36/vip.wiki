@@ -14,3 +14,5 @@
 ### Security and Trust
 [Week 3](doc/presentations/weekly_pres/week_3_securityPres.pptx)
 
+### General Design
+[Week 3](doc/presentations/weekly_pres/General Design Sub-Group.pptx)
