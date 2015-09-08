@@ -2,9 +2,8 @@
 
 ### Embedded Design
 ---
-* [Accelerating OpenCV Applications with Zynq-7000 All Programmable SoC using Vivado HLS Video Libraries](doc/embedded_vision/xapp1167.pdf)
-
-* [xapp1167.zip - Google Drive Share](https://drive.google.com/folderview?id=0B-g9oUCINo5kfnBLLXo4V2JOLUM2cy1iTmpUcXY5SzlJUkljNFdUSDgxMHRuTWxVUnVRbVU&usp=sharing)
+* [xapp1167 - Accelerating OpenCV Applications with Zynq-7000 All Programmable SoC using Vivado HLS Video Libraries](doc/embedded_vision/xapp1167.pdf)
+* [xapp890 - Sobel Filter Implementation Using the Vivado HLS Tool](doc/embedded_vision/xapp890.pdf)
 
 ### Computer Vision
 ---
