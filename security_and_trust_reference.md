@@ -10,3 +10,6 @@ Hardware security class that teaches a variety of hardware security related topi
 
 Mainly focused on software aspects which includes reverse engineering as well as safe network communication. Most of the courses are in a class presentation format, and they are all free!
 * [Open Security Training](http://opensecuritytraining.info/Training.html)
+
+Free introductory VHDL book that covers the basics of VHDL design and implementation. It covers all the basics of the language; however, It does expect you to have some prior digital logic and coding knowledge.
+* [Free Range VHDL (PDF)](http://freerangefactory.org/pdf/free_range_vhdl.pdf)  
