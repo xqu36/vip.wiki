@@ -9,7 +9,8 @@
 ## Weekly Subteam Presentations
 
 ### Embedded Vision
-[Week 3](doc/presentations/weekly_pres/week_3_embVisPres.pptx)
+[Week 3](doc/presentations/weekly_pres/embedded_vision_presentations/week_3_embVisPres.pptx)
+[Week 4](doc/presentations/weekly_pres/embedded_vision_presentations/week_4_embVisPres.pdf)
 
 ### Security and Trust
 [Week 3](doc/presentations/weekly_pres/security_and_trust_presentations/week_3_securityPres.pptx)
