@@ -6,6 +6,8 @@
 
 [Week 3 Lecture.pptx](doc/presentations/week_3_lecture.pptx)
 
+[Week 4 Lecture.pptx](doc/presentations/week_4_lecture.pptx)
+
 ## Weekly Subteam Presentations
 
 ### Embedded Vision
