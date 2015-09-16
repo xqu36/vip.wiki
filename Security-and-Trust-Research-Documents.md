@@ -7,5 +7,5 @@ Research paper that documents a firmware attack against HP printers:
 Research paper that documents a secure protocol for implementing remote firmware updates:
 - [A Protocol for Secure Remote Updates of FPGA Configurations](http://www.cl.cam.ac.uk/~mgk25/arc2009-remoteupdates.pdf)
 
-Generic conference paper that discusses secure remote firmware updates from a high level. Additionally, it points out specific questions to ask when attempting to implement remote firmware updates.
+Generic conference paper that discusses secure remote firmware updates from a high level. Additionally, it points out specific questions to ask when attempting to implement remote firmware updates:
 - [Implementing Secure Remote Firmware Updates](https://www.allegrosoft.com/wp-content/uploads/Secure-Firmware-Updates-Paper.pdf)
