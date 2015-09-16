@@ -1,5 +1,5 @@
 ##Security and Trust Sub-Team
 
-[Research]
+[Research Papers](Security-and-Trust-Research-Documents)
 
 [Reference](security_and_trust_reference)
