@@ -19,6 +19,9 @@
 [Week 3](doc/presentations/weekly_pres/security_and_trust_presentations/week_3_securityPres.pptx)
 
 [Week 4](doc/presentations/weekly_pres/security_and_trust_presentations/week_4_securityPres.pptx)
+
+[Week 5](doc/presentations/weekly_pres/security_and_trust_presentations/week_5_securityPres.pptx)
+
 ### General Design
 [Week 3](doc/presentations/weekly_pres/week_3_generalDesign.pptx)
 
