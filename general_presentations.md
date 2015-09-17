@@ -30,3 +30,5 @@
 [Week 3](doc/presentations/weekly_pres/week_3_generalDesign.pptx)
 
 [Week 4](https://drive.google.com/open?id=0B8-ojEJA-EUTb01KQ05IVG1IN1k)
+
+[Week 5](doc/presentations/weekly_pres/week_5_general_design.pptx)
