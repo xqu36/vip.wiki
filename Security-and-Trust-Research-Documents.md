@@ -9,3 +9,6 @@ Research paper that documents a secure protocol for implementing remote firmware
 
 Generic conference paper that discusses secure remote firmware updates from a high level. Additionally, it points out specific questions to ask when attempting to implement remote firmware updates:
 - [Implementing Secure Remote Firmware Updates](https://www.allegrosoft.com/wp-content/uploads/Secure-Firmware-Updates-Paper.pdf)
+
+Xilinx-published paper giving a general overview of FPGA security:
+- [FPGA Security: Motivations,Features, and Applications](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6849432)
