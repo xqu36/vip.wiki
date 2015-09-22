@@ -15,3 +15,7 @@ Xilinx-published paper giving a general overview of FPGA security:
 
 Xilinx- Design Security Concerns and Solutions
 - [Solving Today's Design Security Concerns](http://www.xilinx.com/support/documentation/white_papers/wp365_Solving_Security_Concerns.pdf)
+
+Dr. Lerner's TAIGA Paper
+- [http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096]
+(http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
