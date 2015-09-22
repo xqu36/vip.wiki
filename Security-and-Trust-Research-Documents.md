@@ -11,4 +11,7 @@ Generic conference paper that discusses secure remote firmware updates from a hi
 - [Implementing Secure Remote Firmware Updates](https://www.allegrosoft.com/wp-content/uploads/Secure-Firmware-Updates-Paper.pdf)
 
 Xilinx-published paper giving a general overview of FPGA security:
-- [FPGA Security: Motivations,Features, and Applications](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6849432)
+- [FPGA Security: Motivations,Features, and Applications](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=684943)
+
+Xilinx- Design Security Concerns and Solutions
+- [Solving Today's Design Security Concerns](http://www.xilinx.com/support/documentation/white_papers/wp365_Solving_Security_Concerns.pdf)
