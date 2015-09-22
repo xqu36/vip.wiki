@@ -17,5 +17,5 @@ Xilinx- Design Security Concerns and Solutions
 - [Solving Today's Design Security Concerns](http://www.xilinx.com/support/documentation/white_papers/wp365_Solving_Security_Concerns.pdf)
 
 Dr. Lerner's TAIGA Paper
-- [http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096]
+- [Isolating Trust in an Industrial Control SoC Architecture]
 (http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
