@@ -11,8 +11,8 @@
 ### General Xilinx Reference Guides
 Please add links to interesting and helpful Xilinx Documentation as you come across it. 
 
-*[Xilinx Free FPGA and Embedded Design Training Videos](http://www.xilinx.com/training/free-video-courses.htm)
-*[Main Xilinx Support Page](http://www.xilinx.com/support.html)
+* [Xilinx Free FPGA and Embedded Design Training Videos](http://www.xilinx.com/training/free-video-courses.htm)
+* [Main Xilinx Support Page](http://www.xilinx.com/support.html)
 * [Vivado Design Suite - Getting Started](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug910-vivado-getting-started.pdf)
 * [Using the Vivado IDE](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug893-vivado-ide.pdf)
 * [Vivado TCL Scripting Reference Manual](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug894-vivado-tcl-scripting.pdf)
