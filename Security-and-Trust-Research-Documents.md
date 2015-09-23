@@ -21,5 +21,4 @@ Dr. Lerner's TAIGA Paper
 (http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
 
 Research paper that discusses about host-base defense mechanism called Symbiotic Embedded Machines
-
--[Defending Embedded Systems with Software Symbiotes](http://ids.cs.columbia.edu/sites/default/files/paper_2.pdf)
+- [Defending Embedded Systems with Software Symbiotes](http://ids.cs.columbia.edu/sites/default/files/paper_2.pdf)
