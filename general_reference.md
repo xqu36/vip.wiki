@@ -6,6 +6,7 @@
 * [The Zynq Book](doc/general/The_Zynq_Book_ebook.pdf)
 * [The Zynq Book Tutorials](doc/general/The_Zynq_Book_Tutorials_Aug_15.pdf)
 * [The Zynq Book Tutorials Sources](doc/general/The_Zynq_Book_Tutorial_Sources_Aug15.zip)
+* [Adding the Zybo to the Vivado Boards List](https://reference.digilentinc.com/vivado:boardfilesold)
 
 ## Previous Work
 

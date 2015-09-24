@@ -11,8 +11,8 @@
 ### General Xilinx Reference Guides
 Please add links to interesting and helpful Xilinx Documentation as you come across it. 
 
-[Main Xilinx Support Page](http://www.xilinx.com/support.html)
-
+* [Xilinx Free FPGA and Embedded Design Training Videos](http://www.xilinx.com/training/free-video-courses.htm)
+* [Main Xilinx Support Page](http://www.xilinx.com/support.html)
 * [Vivado Design Suite - Getting Started](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug910-vivado-getting-started.pdf)
 * [Using the Vivado IDE](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug893-vivado-ide.pdf)
 * [Vivado TCL Scripting Reference Manual](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_2/ug894-vivado-tcl-scripting.pdf)
@@ -36,5 +36,6 @@ Please add links to interesting and helpful Xilinx Documentation as you come acr
 * [Mohammad Sadri's Online Zynq Training](http://www.googoolia.com/wp/category/zynq-training/)
 * I also highly suggest searching for and reading Adam Taylor's Microzed Chronicles series. While it is specifically for the Microzed module, everything he discusses is relevant for any Zynq-based module.
 * [Version Control for Vivado Projects](http://www.fpgadeveloper.com/2014/08/version-control-for-vivado-projects.html)
+
 
 Feel free to add any additional links: 

@@ -11,4 +11,14 @@ Generic conference paper that discusses secure remote firmware updates from a hi
 - [Implementing Secure Remote Firmware Updates](https://www.allegrosoft.com/wp-content/uploads/Secure-Firmware-Updates-Paper.pdf)
 
 Xilinx-published paper giving a general overview of FPGA security:
-- [FPGA Security: Motivations,Features, and Applications](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6849432)
+- [FPGA Security: Motivations,Features, and Applications](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=684943)
+
+Xilinx- Design Security Concerns and Solutions
+- [Solving Today's Design Security Concerns](http://www.xilinx.com/support/documentation/white_papers/wp365_Solving_Security_Concerns.pdf)
+
+Dr. Lerner's TAIGA Paper
+- [Isolating Trust in an Industrial Control SoC Architecture]
+(http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
+
+Research paper that discusses about host-base defense mechanism called Symbiotic Embedded Machines
+- [Defending Embedded Systems with Software Symbiotes](http://ids.cs.columbia.edu/sites/default/files/paper_2.pdf)
