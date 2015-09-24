@@ -19,6 +19,8 @@
 
 [Week 5](doc/presentations/weekly_pres/embedded_vision_presentations/week_5_embVisPres.pptx)
 
+[Week 6](doc/presentations/weekly_pres/embedded_vision_presentations/week_6_embVisPres.pptx)
+
 ### Security and Trust
 [Week 3](doc/presentations/weekly_pres/security_and_trust_presentations/week_3_securityPres.pptx)
 
