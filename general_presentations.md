@@ -45,4 +45,4 @@
 
 [Week 6](doc/presentations/weekly_pres/week_6_general_design.pptx)
 
-[Week 8](doc/presentations/weekly_pres/week_7_generalDesign.pptx)
+[Week 8](doc/presentations/weekly_pres/general_design_presentations/week_7_generalDesign.pptx)
