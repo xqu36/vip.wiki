@@ -1,14 +1,14 @@
 ## Weekly Lectures
 
-[Week 1 Lecture.pptx](doc/presentations/week_1_lecture.pptx)
+[Week 1 Lecture.pptx](doc/presentations/weekly_pres/week_1_lecture.pptx)
 
-[Week 2 Lecture.pptx](doc/presentations/week_2_lecture.pptx)
+[Week 2 Lecture.pptx](doc/presentations/weekly_pres/week_2_lecture.pptx)
 
-[Week 3 Lecture.pptx](doc/presentations/week_3_lecture.pptx)
+[Week 3 Lecture.pptx](doc/presentations/weekly_pres/week_3_lecture.pptx)
 
-[Week 4 Lecture.pptx](doc/presentations/week_4_lecture.pptx)
+[Week 4 Lecture.pptx](doc/presentations/weekly_pres/week_4_lecture.pptx)
 
-[Week 5 Lecture.pptx](doc/presentations/week_5_lecture.pptx)
+[Week 5 Lecture.pptx](doc/presentations/weekly_pres/week_5_lecture.pptx)
 
 ## Weekly Subteam Presentations
 
@@ -39,13 +39,13 @@
 [Week 8](doc/presentations/weekly_pres/security_and_trust_presentations/week_8_securityPres.pptx)
 
 ### General Design
-[Week 3](doc/presentations/weekly_pres/week_3_generalDesign.pptx)
+[Week 3](doc/presentations/weekly_pres/general_design_presentations/week_3_generalDesign.pptx)
 
 [Week 4](https://drive.google.com/open?id=0B8-ojEJA-EUTb01KQ05IVG1IN1k)
 
-[Week 5](doc/presentations/weekly_pres/week_5_general_design.pptx)
+[Week 5](doc/presentations/weekly_pres/general_design_presentations/week_5_general_design.pptx)
 
-[Week 6](doc/presentations/weekly_pres/week_6_general_design.pptx)
+[Week 6](doc/presentations/weekly_pres/general_design_presentations/week_6_general_design.pptx)
 
 [Week 7](doc/presentations/weekly_pres/general_design_presentations/week_7_generalDesign.pptx)
 
