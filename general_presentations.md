@@ -1,14 +1,14 @@
 ## Weekly Lectures
 
-[Week 1 Lecture.pptx](doc/presentations/weekly_pres/week_1_lecture.pptx)
+[Week 1](doc/presentations/weekly_pres/week_1_lecture.pptx)
 
-[Week 2 Lecture.pptx](doc/presentations/weekly_pres/week_2_lecture.pptx)
+[Week 2](doc/presentations/weekly_pres/week_2_lecture.pptx)
 
-[Week 3 Lecture.pptx](doc/presentations/weekly_pres/week_3_lecture.pptx)
+[Week 3](doc/presentations/weekly_pres/week_3_lecture.pptx)
 
-[Week 4 Lecture.pptx](doc/presentations/weekly_pres/week_4_lecture.pptx)
+[Week 4](doc/presentations/weekly_pres/week_4_lecture.pptx)
 
-[Week 5 Lecture.pptx](doc/presentations/weekly_pres/week_5_lecture.pptx)
+[Week 5](doc/presentations/weekly_pres/week_5_lecture.pptx)
 
 ## Weekly Subteam Presentations
 
