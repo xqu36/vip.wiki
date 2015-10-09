@@ -39,9 +39,9 @@
 [Week 8](doc/presentations/weekly_pres/security_and_trust/week_8_securityPres.pptx)
 
 ### General Design
-[Week 3](doc/presentations/weekly_pres/general_design/week_3_generalDesign.pptx)
+[Week 3](doc/presentations/weekly_pres/general_design/week_3_general_design.pptx)
 
-[Week 4](https://drive.google.com/open?id=0B8-ojEJA-EUTb01KQ05IVG1IN1k)
+[Week 4](doc/presentations/weekly_pres/general_design/week_4_general_design.pptx)
 
 [Week 5](doc/presentations/weekly_pres/general_design/week_5_general_design.pptx)
 
