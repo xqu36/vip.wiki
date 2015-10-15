@@ -1,48 +1,56 @@
 ## Weekly Lectures
 
-[Week 1 Lecture.pptx](doc/presentations/week_1_lecture.pptx)
+[Week 1](doc/presentations/weekly_status/lecture/week_1_lecture.pptx)
 
-[Week 2 Lecture.pptx](doc/presentations/week_2_lecture.pptx)
+[Week 2](doc/presentations/weekly_status/lecture/week_2_lecture.pptx)
 
-[Week 3 Lecture.pptx](doc/presentations/week_3_lecture.pptx)
+[Week 3](doc/presentations/weekly_status/lecture/week_3_lecture.pptx)
 
-[Week 4 Lecture.pptx](doc/presentations/week_4_lecture.pptx)
+[Week 4](doc/presentations/weekly_status/lecture/week_4_lecture.pptx)
 
-[Week 5 Lecture.pptx](doc/presentations/week_5_lecture.pptx)
+[Week 5](doc/presentations/weekly_status/lecture/week_5_lecture.pptx)
+
+[Week 8](doc/presentations/weekly_status/lecture/week_8_lecture.pptx)
 
 ## Weekly Subteam Presentations
 
 ### Embedded Vision
-[Week 3](doc/presentations/weekly_pres/embedded_vision_presentations/week_3_embVisPres.pptx)
+[Week 3](doc/presentations/weekly_status/embedded_vision/week_3_embVisPres.pptx)
 
-[Week 4](doc/presentations/weekly_pres/embedded_vision_presentations/week_4_embVisPres.pdf)
+[Week 4](doc/presentations/weekly_status/embedded_vision/week_4_embVisPres.pdf)
 
-[Week 5](doc/presentations/weekly_pres/embedded_vision_presentations/week_5_embVisPres.pptx)
+[Week 5](doc/presentations/weekly_status/embedded_vision/week_5_embVisPres.pptx)
 
-[Week 6](doc/presentations/weekly_pres/embedded_vision_presentations/week_6_embVisPres.pptx)
+[Week 6](doc/presentations/weekly_status/embedded_vision/week_6_embVisPres.pptx)
 
-[Week 7](doc/presentations/weekly_pres/embedded_vision_presentations/week_7_embVisPres.pptx)
+[Week 7](doc/presentations/weekly_status/embedded_vision/week_7_embVisPres.pptx)
 
-[Week 8](doc/presentations/weekly_pres/embedded_vision_presentations/week_8_embVisPres.pptx)
+[Week 8](doc/presentations/weekly_status/embedded_vision/week_8_embVisPres.pptx)
 
 ### Security and Trust
-[Week 3](doc/presentations/weekly_pres/security_and_trust_presentations/week_3_securityPres.pptx)
+[Week 3](doc/presentations/weekly_status/security_and_trust/week_3_securityPres.pptx)
 
-[Week 4](doc/presentations/weekly_pres/security_and_trust_presentations/week_4_securityPres.pptx)
+[Week 4](doc/presentations/weekly_status/security_and_trust/week_4_securityPres.pptx)
 
-[Week 5](doc/presentations/weekly_pres/security_and_trust_presentations/week_5_securityPres.pptx)
+[Week 5](doc/presentations/weekly_status/security_and_trust/week_5_securityPres.pptx)
 
-[Week 6](doc/presentations/weekly_pres/security_and_trust_presentations/week_6_securityPres.pdf)
+[Week 6](doc/presentations/weekly_status/security_and_trust/week_6_securityPres.pdf)
 
-[Week 7](doc/presentations/weekly_pres/security_and_trust_presentations/week_7_securityPres.pptx)
+[Week 7](doc/presentations/weekly_status/security_and_trust/week_7_securityPres.pptx)
+
+[Week 8](doc/presentations/weekly_status/security_and_trust/week_8_securityPres.pptx)
+
+[Week 9](doc/presentations/weekly_status/security_and_trust/week_9_securityPres.pptx)
 
 ### General Design
-[Week 3](doc/presentations/weekly_pres/week_3_generalDesign.pptx)
+[Week 3](doc/presentations/weekly_status/general_design/week_3_general_design.pptx)
 
-[Week 4](https://drive.google.com/open?id=0B8-ojEJA-EUTb01KQ05IVG1IN1k)
+[Week 4](doc/presentations/weekly_status/general_design/week_4_general_design.pptx)
 
-[Week 5](doc/presentations/weekly_pres/week_5_general_design.pptx)
+[Week 5](doc/presentations/weekly_status/general_design/week_5_general_design.pptx)
 
-[Week 6](doc/presentations/weekly_pres/week_6_general_design.pptx)
+[Week 6](doc/presentations/weekly_status/general_design/week_6_general_design.pptx)
 
-[Week 8](doc/presentations/weekly_pres/week_7_generalDesign.pptx)
+[Week 7](doc/presentations/weekly_status/general_design/week_7_general_design.pptx)
+
+[Week 8](doc/presentations/weekly_status/general_design/week_8_general_design.pptx)
