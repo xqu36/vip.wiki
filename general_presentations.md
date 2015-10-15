@@ -27,6 +27,8 @@
 
 [Week 8](doc/presentations/weekly_status/embedded_vision/week_8_embVisPres.pptx)
 
+[Week 9](doc/presentations/weekly_status/embedded_vision/week_9_embVisPres.odp)
+
 ### Security and Trust
 [Week 3](doc/presentations/weekly_status/security_and_trust/week_3_securityPres.pptx)
 
