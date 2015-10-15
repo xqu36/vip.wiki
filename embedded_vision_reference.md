@@ -11,6 +11,7 @@
 * [xapp792 - Designing High Performance Video Systems (2012)](doc/embedded_vision/xapp792-high-performance-video-zynq.pdf)
 * [xapp793 - Memory Structures For Video Processing in Vivado HLS](doc/embedded_vision/xapp793-memory-structures-video-vivado-hls.pdf)
 * [xapp1205 - Designing High Performance Video Systems (2014)](doc/embedded_vision/xapp1205-high-performance-video-zynq.pdf)
+
 ### Computer Vision
 ---
 ##### **Background Modeling (Foreground Extraction)**
