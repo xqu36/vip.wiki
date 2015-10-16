@@ -12,6 +12,8 @@
 
 [Week 8](doc/presentations/weekly_status/lecture/week_8_lecture.pptx)
 
+[Week 9](doc/presentations/weekly_status/lecture/week_9_lecture.pptx)
+
 ## Weekly Subteam Presentations
 
 ### Embedded Vision
