@@ -1,7 +1,7 @@
 # Remote Firmware Update Process
 ## Table of Content
 [Abstract][Abstract]
-[Visual Diagram](vip/wiki/Remote-Firmware-Update-Process#Abstract)
+[Visual Diagram](Remote-Firmware-Update-Process-%5BIn-progress%5D#abstract)
 [Manufacturing][Manufacturing]
 [Update Server][Update Server]
 [Session Authentication][Session Authentication]
