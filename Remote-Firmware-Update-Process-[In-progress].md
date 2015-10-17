@@ -28,7 +28,7 @@ The remaining portion of this document will outline the fine technical details, 
 ####Attack Vectors
 ####Reasoning
 
-##Session 
+##Session Authentication
 ####Assumptions
 ####Attack Vectors
 ####Reasoning
