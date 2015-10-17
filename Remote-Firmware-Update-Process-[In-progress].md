@@ -1,4 +1,11 @@
 # Remote Firmware Update Process
+## Table of Content
+[Abstract][Abstract]
+[Visual Diagram][https://github.gatech.edu/llerner3/vip/wiki/Remote-Firmware-Update-Process#Abstract]
+[Manufacturing][Manufacturing]
+[Update Server][Update Server]
+[Session Authentication][Session Authentication]
+[Hardware Configuration][Hardware Configuration]
 ## Abstract
 The purpose of this document is to outline the entire process of the remote firmware update as well as explain the security concerns and limitations of the implementation. In the context of this document, a remote firmware update will be defined as the process of an embedded device in the field downloading, verifying, and configuring a new version of firmware that is stored on an Internet accessible remote server. 
 
@@ -20,12 +27,12 @@ The remaining portion of this document will outline the fine technical details, 
 ####Attack Vectors
 ####Reasoning
 
-##Session Authentication
+##Session 
 ####Assumptions
 ####Attack Vectors
 ####Reasoning
 
-##Hardware Update
+##Hardware Configuration
 #####BBRAM
 #####Anti-tamper
 ####Assumptions
