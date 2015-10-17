@@ -1,11 +1,11 @@
 # Remote Firmware Update Process
 ## Table of Content
-[Abstract][Abstract]
-[Visual Diagram](Remote-Firmware-Update-Process-%5BIn-progress%5D#abstract)
-[Manufacturing][Manufacturing]
-[Update Server][Update Server]
-[Session Authentication][Session Authentication]
-[Hardware Configuration][Hardware Configuration]
+[Abstract](Remote-Firmware-Update-Process-%5BIn-progress%5D#abstract)
+[Visual Diagram](Remote-Firmware-Update-Process-%5BIn-progress%5D#visual)
+[Manufacturing](Remote-Firmware-Update-Process-%5BIn-progress%5D#manufacturing)
+[Update Server](Remote-Firmware-Update-Process-%5BIn-progress%5D#update)
+[Session Authentication](Remote-Firmware-Update-Process-%5BIn-progress%5D#session)
+[Hardware Configuration](Remote-Firmware-Update-Process-%5BIn-progress%5D#hardware)
 ## Abstract
 The purpose of this document is to outline the entire process of the remote firmware update as well as explain the security concerns and limitations of the implementation. In the context of this document, a remote firmware update will be defined as the process of an embedded device in the field downloading, verifying, and configuring a new version of firmware that is stored on an Internet accessible remote server. 
 
