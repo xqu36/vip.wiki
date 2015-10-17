@@ -1,7 +1,7 @@
 # Remote Firmware Update Process
 ## Table of Content
 [Abstract][Abstract]
-[Visual Diagram][https://github.gatech.edu/llerner3/vip/wiki/Remote-Firmware-Update-Process#Abstract]
+[Visual Diagram](vip/wiki/Remote-Firmware-Update-Process#Abstract)
 [Manufacturing][Manufacturing]
 [Update Server][Update Server]
 [Session Authentication][Session Authentication]
