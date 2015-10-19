@@ -15,6 +15,7 @@ The process starts at the manufacturing center where the AOT device will generat
 The remaining portion of this document will outline the fine technical details, the team’s stated assumptions, the possible attack vectors, and the logic that led the security team to make this selection in each step of the firmware update process. Ideally, the openness of this policy will allow for any individual to scrutinize the policy, which will result in the team to refine and develop the "best" solution for the Array of Things project. 
 
 ##Visual Diagram
+![alt text](images/Security_and_trust/Remote-Firmware-Update.PNG "Remote Firmware Update Figure")
 
 ##Manufacturing Center
 #####Key Generation
