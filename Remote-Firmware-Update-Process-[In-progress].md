@@ -36,6 +36,7 @@ The remaining portion of this document will outline the fine technical details, 
 
 ##Hardware Configuration
 #####BBRAM
+Keys will primarily be stored in the onboard Battery-Backup RAM. This secure key-storage location was chosen over the eFUSE array because power to the BBRAM can be shorted in the event of tampering, clearing the stored key and effectively locking down the sensor node.
 #####Anti-tamper
 ####Assumptions
 ####Attack Vectors
