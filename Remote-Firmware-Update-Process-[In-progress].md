@@ -19,6 +19,7 @@ The remaining portion of this document will outline the fine technical details, 
 
 ##Manufacturing Center
 #####Key Generation
+Xilinx's encryption features describe specifically what types of keys are to be generated and in what format they should be stored. In brief, a generated key useful for secure boot consists of an AES key to decrypt the bistream and an HMAC key to authenticate the decrypted bitstream stored in a ".nky" file.
 ####Assumptions
 ####Attack Vectors
 ####Reasoning
