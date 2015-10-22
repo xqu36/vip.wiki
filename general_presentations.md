@@ -62,3 +62,5 @@
 [Week 8](doc/presentations/weekly_status/general_design/week_8_general_design.pptx)
 
 [Week 9](doc/presentations/weekly_status/general_design/gendeswk9.pptx)
+
+[Week 10](doc/presentations/weekly_status/general_design/week_10_general_design.pptx)
