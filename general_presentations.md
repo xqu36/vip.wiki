@@ -48,6 +48,8 @@
 
 [Week 9](doc/presentations/weekly_status/security_and_trust/week_9_securityPres.pptx)
 
+[Week 10](doc/presentations/weekly_status/security_and_trust/week_10_securityPres.pptx)
+
 ### General Design
 [Week 3](doc/presentations/weekly_status/general_design/week_3_general_design.pptx)
 
