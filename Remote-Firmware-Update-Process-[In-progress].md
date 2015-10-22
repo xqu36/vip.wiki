@@ -25,15 +25,28 @@ Xilinx's encryption features describe specifically what types of keys are to be 
 ####Reasoning
 
 ##Update Server
-#####Key Storage
+The update server will store the public keys generated from the boards during the manufacturing process. To handle the key management, an LDAP system would be implemented on the server to verify the authenticity of the board before sending data to the board. These keys will be used to authenticate the client as well as establish an SSH tunnel. With the ssh tunnel established, the client will download the new image over an SFTP session.  
 ####Assumptions
+* It is always assumed that the Update Server will be compromised
+
 ####Attack Vectors
+* With the public facing website, the server could be easily compromised with common attack strategies such as injection flaws, cross-site scripting, etc.
+* DOS/DDOS could take down the server.
+
 ####Reasoning
+* This approach ensures that the entire communication session is secure and prevent attacks from eavesdropping as well as man in the middle attacks. It ensures data integrity and confidentiality while maintaining accessibility of the firmware update.   
+
+####Issues
+* Key management and ensuring that no one is able to forge and put public keys onto the server.
 
 ##Session Authentication
+To establish a new connection, the client will contact the Update server and go through the typical ssh session initiation process of exchanging their public keys and encrypting a test message to ensure the authenticity of the client.
 ####Assumptions
+* The SSH session protects against sniffing and well as man in the middle attacks
 ####Attack Vectors
+* Denial of service the board to prevent authentication
 ####Reasoning
+* SSH is an established protocol for initiating standard communication.
 
 ##Hardware Configuration
 #####BBRAM
