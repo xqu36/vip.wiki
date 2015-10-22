@@ -41,10 +41,13 @@ The update server will store the public keys generated from the boards during th
 
 ##Session Authentication
 To establish a new connection, the client will contact the Update server and go through the typical ssh session initiation process of exchanging their public keys and encrypting a test message to ensure the authenticity of the client.
+
 ####Assumptions
 * The SSH session protects against sniffing and well as man in the middle attacks
+
 ####Attack Vectors
 * Denial of service the board to prevent authentication
+
 ####Reasoning
 * SSH is an established protocol for initiating standard communication.
 
