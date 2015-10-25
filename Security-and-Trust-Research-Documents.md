@@ -22,3 +22,7 @@ Dr. Lerner's TAIGA Paper
 
 Research paper that discusses about host-base defense mechanism called Symbiotic Embedded Machines
 - [Defending Embedded Systems with Software Symbiotes](http://ids.cs.columbia.edu/sites/default/files/paper_2.pdf)
+
+Tutorial taken from Cal Berkeley's lab for accessing DRAM using coprocessors and MicroBlaze 
+- [Sharing DRAM between Modules Using MPMC]
+(http://www-inst.eecs.berkeley.edu/~cs150/sp13/tutorials/tut1.pdf)
