@@ -1,5 +1,6 @@
-| ISSUES       | Are           | Cool  |
-| ------------------------------------------- |:-------------:| -----:|
-| Encryption Key Generation/Management        | right-aligned | $1600 |
-| Report System Status      | centered      |   $12 |
-|  | are neat      |    $1 |
+| ISSUES       | Difficulty           | Progress  |
+| ------------------------------------------- |:-------------:| ----------:|
+| Encryption Key Generation/Management        | Moderate  | Looked into |
+| Report System Status      | Moderate      | Not Started |
+| System Attestation | Difficult    |    Not Started |
+| Secure Boot | are neat      |    $1 |
