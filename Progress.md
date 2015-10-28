@@ -1,4 +1,4 @@
-{|
+|
 |Orange
 |Apple
 |-
@@ -7,4 +7,4 @@
 |-
 |Butter
 |Ice cream 
-|}
+|
