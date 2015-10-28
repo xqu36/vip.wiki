@@ -1,5 +1,5 @@
 | ISSUES       | Are           | Cool  |
 | ------------------------------------------- |:-------------:| -----:|
-| Encryption key generation/management        | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Encryption Key Generation/Management        | right-aligned | $1600 |
+| Report System Status      | centered      |   $12 |
+|  | are neat      |    $1 |
