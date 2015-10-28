@@ -12,3 +12,8 @@
 | Secure communication with server | Moderate     |    Not Started |
 | S&T: Firmware upgrade process | Moderate      |    In Progress |
 | Memory integrity checking | Difficult      |    Looking into |
+
+| ISSUES       | Difficulty           | Progress  |
+| ------------------------------------------- |:-------------:| ----------:|
+| Store/retrieve firmware (server) | Moderate      | In Progress |
+| Verify new firmware | Easy    |    In Progress |
