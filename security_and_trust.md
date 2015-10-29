@@ -4,6 +4,13 @@
 
 [Reference](security_and_trust_reference)
 
-[Threat/Risk Modeling](Threat-Modeling)
+[How To: Threat/Risk Modeling](Threat-Modeling)
 
 [Xilinx Documentation](Xilinx-Documentation)
+
+### Security Documentation and Outlines
+[Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
+
+[Progress on the Milestones](Progress on the Milestones)
+
+
