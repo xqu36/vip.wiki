@@ -1,8 +1,8 @@
 ## Table of Content
-1. [Purpose](Remote-Firmware-Update-Process-%5BIn-progress%5D#abstract)
-2. [SD Card Setup](Remote-Firmware-Update-Process-%5BIn-progress%5D#visual-diagram)
-3. [Board Setup](Remote-Firmware-Update-Process-%5BIn-progress%5D#manufacturing-center)
-4. [Serial Communication Setup (Linux)](Remote-Firmware-Update-Process-%5BIn-progress%5D#update-server)
+1. [Purpose](Basic-Board-SD-Boot-Setup#purpose)
+2. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
+3. [Board Setup](Basic-Board-SD-Boot-Setup#board_setup)
+4. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup:-linux)
 
 ## Purpose ##
 The purpose of this page is to demonstrate how to setup the Zedboard. It entails how to initially setup the SD card with the appropriate files as well as how to establish the serial connection to the board.
@@ -35,7 +35,7 @@ For more information regarding what these pins do: [Board Layout](https://www.di
 
 Lastly, ensure that the power connector is plugged in, the power switch is enabled, and that the USB is cable is connected to the micro-USB UART connector. If connected correctly, you should see the power LED lit green as well as the blue DONE LED lit.
  
-## Serial Communication Setup (Linux) ##
+## Serial Communication Setup: Linux ##
 
 After setting up the board and connecting your computer to the UART connector, power on the device and look for available serial connection by the command:
    
@@ -45,20 +45,24 @@ This will display all the available serial connection and display the appropriat
 
 ![alt text](images/general_design/Basic_Board_SD_Boot_imgs/dmesg.png "MI0 Pins")
 
-Next, connect to the device by running the follow command:
+To connect to the board, Screen is used to communicate with the serial connection. Screen is a serial terminal emulator, and if you don't have it on your machine, it can be installed with the following command:
 
-    sudo screen /dev/ttyACM0 115200
+    sudo apt-get install screen
 
-Screen is a serial terminal emulator and we pass in the serial device that was discovered from the previous command. By default, the serial connection runs at 115200 baud. Press enter and then press enter one more time to initialize the connection. You should now be prompted by the U-Boot-PetaLinux prompt:
+For the screen command, pass in the serial device that was discovered from the previous command. By default, the serial connection runs at 115200 baud. Connect to the device by running the follow command:
+
+    sudo screen /dev/<Your Device> 115200
+
+Press enter and then press enter one more time to initialize the connection. You should now be prompted by the U-Boot-PetaLinux prompt:
     
 ![alt text](images/general_design/Basic_Board_SD_Boot_imgs/uboot.png "U-Boot")
 
-Start the boot process by typing in 
+Start the boot process by typing in: 
 
     boot
 
 and the boot up process will start. Once completed, you will be directed to a login screen:
 
-![alt text](images/general_design/Basic_Board_SD_Boot_imgs/successful.png "Successful Login")
+![alt text](images/general_design/Basic_Board_SD_Boot_imgs/successfulboot.png "Successful Login")
 
-The default login for the user is "_root_" and the password is also "_root_". If you followed the steps correctly, you will have successfully logged into the machine as root.
+The default login for the user is "_root_" and the password is also "_root_". If you followed the previous steps correctly, you will have successfully logged into the machine as root!
