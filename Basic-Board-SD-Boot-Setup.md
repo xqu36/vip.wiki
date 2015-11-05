@@ -43,7 +43,7 @@ After setting up the board and connecting your computer to the UART connector, p
 
 This will display all the available serial connection and display the appropriate connections. In my case, the Zedboard was listed as ttyACM0:
 
-![alt text](images/general_design/Basic_Board_SD_Boot_imgs/MI0pins.jpg "MI0 Pins")
+![alt text](images/general_design/Basic_Board_SD_Boot_imgs/dmesg.png "MI0 Pins")
 
 Next, connect to the device by running the follow command:
 
@@ -51,7 +51,7 @@ Next, connect to the device by running the follow command:
 
 Screen is a serial terminal emulator and we pass in the serial device that was discovered from the previous command. By default, the serial connection runs at 115200 baud. Press enter and then press enter one more time to initialize the connection. You should now be prompted by the U-Boot-PetaLinux prompt:
     
-![alt text](images/general_design/Basic_Board_SD_Boot_imgs/MI0pins.jpg "MI0 Pins")
+![alt text](images/general_design/Basic_Board_SD_Boot_imgs/uboot.png "U-Boot")
 
 Start the boot process by typing in 
 
@@ -59,8 +59,6 @@ Start the boot process by typing in
 
 and the boot up process will start. Once completed, you will be directed to a login screen:
 
-![alt text](images/general_design/Basic_Board_SD_Boot_imgs/MI0pins.jpg "MI0 Pins")
+![alt text](images/general_design/Basic_Board_SD_Boot_imgs/successful.png "Successful Login")
 
 The default login for the user is "_root_" and the password is also "_root_". If you followed the steps correctly, you will have successfully logged into the machine as root.
-
-![alt text](images/general_design/Basic_Board_SD_Boot_imgs/MI0pins.jpg "MI0 Pins")
