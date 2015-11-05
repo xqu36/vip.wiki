@@ -1,8 +1,8 @@
 ## Table of Content
 1. [Purpose](Basic-Board-SD-Boot-Setup#purpose)
 2. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-3. [Board Setup](Basic-Board-SD-Boot-Setup#board_setup)
-4. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup:-linux)
+3. [Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
+4. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux)
 
 ## Purpose ##
 The purpose of this page is to demonstrate how to setup the Zedboard. It entails how to initially setup the SD card with the appropriate files as well as how to establish the serial connection to the board.
