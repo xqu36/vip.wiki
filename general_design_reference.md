@@ -39,3 +39,7 @@ Please add links to interesting and helpful Xilinx Documentation as you come acr
 
 
 Feel free to add any additional links: 
+
+### Sensor Data Sheets
+* [SI1145 UV Sensor](https://www.adafruit.com/datasheets/Si1145-46-47.pdf)
+* [BMP180 Pressure Sensor](https://www.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf)
