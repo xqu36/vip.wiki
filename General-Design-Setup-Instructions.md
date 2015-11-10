@@ -2,7 +2,7 @@
 
 ## SD Card Setup
 
-
+1. [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup)
 
 ## Ethernet Setup
 
