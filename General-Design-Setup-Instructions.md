@@ -1,4 +1,3 @@
-# General Design Setup Instructions
 
 ## SD Card Setup
 
