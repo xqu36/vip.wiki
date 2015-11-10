@@ -8,7 +8,31 @@
 The purpose of this page is to demonstrate how to setup the Zedboard. It entails how to initially setup the SD card with the appropriate files as well as how to establish the serial connection to the board.
 
 ## SD Card Setup ##
-The first step in setting up the Zedboard is to place the correct files onto a removable FAT32 formatted SD card. To boot, the system requires a BOOT.BIN file which contains a First Stage Boot Loader, the Xilinx open source boot loader, U-boot, and other files. Additionally, the Image.ub file which contains the Peta Linux kernel, the device tree blob, and the minimal rootfs. For this project, these two files can be found at [Code Base](https://github.gatech.edu/llerner3/vip/tree/master/GDproject_1/linux). 
+The first step in setting up the Zedboard is to place the correct files onto a removable FAT32 formatted SD card. To boot, the system requires a BOOT.BIN file which contains a First Stage Boot Loader, the Xilinx open source boot loader, U-boot, and other files. Additionally, the Image.ub file which contains the Peta Linux kernel, the device tree blob, and the minimal rootfs. For this project, these two files can be found at [Code Base](https://github.gatech.edu/llerner3/vip/tree/master/GDproject_1/linux).
+
+### Boot Including rootfs ###
+To be able to include a non-petalinux standard rootfs system, the SD card must be partitioned to include three partitions. A leading 4mb partition, 100mb fat32 partition named BOOT, and the remaining space in the rootfs partition. **It is possible to boot without the leading 4mb partition but is not recommended as it can possibly lead to boot issues.** 
+
+In order to setup the leading partition gparted can be used, which is accessible through the apt package manager.
+
+    sudo apt-get install gparted #install gparted
+    sudo gparted #open gparted
+
+Some common steps when using the VM and gparted:
+
+    Change location to sd card, (/dev/sdb on my machine.)
+    right click -> unmount
+    right click -> delete 
+
+    Once the SD card has been partitioned you should see four entries:
+    unallocated
+    fat32
+    ext4
+    unallocated
+
+    Hit check mark to make changes. Hit yes.
+
+Any other formatting tool which allows for a leading empty partition should work fine as long as the listed partitions are found. Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto the BOOT partition, and the rootfs files onto the rootfs partition.
 
 ## Board Setup ##
 
