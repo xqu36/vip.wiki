@@ -65,7 +65,7 @@ If you are working with Ubuntu Core you will need to add a user
 
 [Follow this link to add user](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
 
-    ## Board Setup ##
+## Board Setup ##
 
 To boot from the SD card, the board needs to be initialized with the appropriate switch settings as well as the appropriate shorted connection as shown in the image below:
 
