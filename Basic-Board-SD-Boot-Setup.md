@@ -32,9 +32,40 @@ Some common steps when using the VM and gparted:
 
     Hit check mark to make changes. Hit yes.
 
-Any other formatting tool which allows for a leading empty partition should work fine as long as the listed partitions are found. Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto the BOOT partition, and the rootfs files onto the rootfs partition.
+Any other formatting tool which allows for a leading empty partition should work fine as long as the listed partitions are found. Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto the BOOT partition, and extract the the rootfs tar files onto the rootfs partition.
 
-## Board Setup ##
+    sudo tar -C /media/<your name>/rootfs -xzpf <external-rootfs>.tar.gz
+ 
+Now modify /etc/security/access.conf to add the Zynq's UARTs to the allowed list. Copy and paste the following:
+
+    # Zynq's UARTs
+    ttyPS0
+    ttyPS1
+
+Create the file /etc/init/ttyPS0.conf add following text:
+
+    # ttyPS0 - getty
+    #
+    # This service maintains a getty on ttyPS0 from the point the system is
+    # started until it is shut down again.
+    	 
+    start on stopped rc RUNLEVEL=[2345] and (
+    not-container or
+    container CONTAINER=lxc or
+    container CONTAINER=lxc-libvirt)
+    
+    stop on runlevel [!2345]
+     
+    respawn
+    exec /sbin/getty -L -8 115200 ttyPS0
+
+Add your kernel specific modules to the rootfs. If you do not know the exact name of your kernel, you must boot into an initramfs (the normal image.ub filesystem) and tar up the /lib/modules/<kernel> directory and save it to your system. Alternately, you can search the Petalinux project directory for your modules and install them into the new rootfs at /lib/modules/…
+
+If you are working with Ubuntu Core you will need to add a user
+
+[Follow this](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
+
+    ## Board Setup ##
 
 To boot from the SD card, the board needs to be initialized with the appropriate switch settings as well as the appropriate shorted connection as shown in the image below:
 
