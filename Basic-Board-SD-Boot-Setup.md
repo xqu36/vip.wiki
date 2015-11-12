@@ -32,6 +32,8 @@ Some common steps when using the VM and gparted:
 
     Hit check mark to make changes. Hit yes.
 
+[Ubuntu Core Releases](http://cdimage.ubuntu.com/ubuntu-core/releases/)
+
 Any other formatting tool which allows for a leading empty partition should work fine as long as the listed partitions are found. Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto the BOOT partition, and extract the the rootfs tar files onto the rootfs partition.
 
     sudo tar -C /media/<your name>/rootfs -xzpf <external-rootfs>.tar.gz
