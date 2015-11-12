@@ -63,7 +63,9 @@ Add your kernel specific modules to the rootfs. If you do not know the exact nam
 
 If you are working with Ubuntu Core you will need to add a user
 
-[Follow this link to add user](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
+[Follow this link to chroot](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
+
+    adduser <name>
 
 ## Board Setup ##
 
