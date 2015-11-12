@@ -26,3 +26,8 @@ Research paper that discusses about host-base defense mechanism called Symbiotic
 Tutorial taken from Cal Berkeley's lab for accessing DRAM using coprocessors and MicroBlaze 
 - [Sharing DRAM between Modules Using MPMC]
 (http://www-inst.eecs.berkeley.edu/~cs150/sp13/tutorials/tut1.pdf)
+
+Tutorial on Run time integrity checker (RTIC) for the Zynq®-7000 All
+Programmable SoC
+- [Run Time Integrity and Authentication Check of Zynq-7000 AP SoC System Memory]
+(http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
