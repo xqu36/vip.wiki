@@ -6,7 +6,7 @@ Shell scripts to speed up various tasks.
     #chroot into your arm device
     #change first line as per your machine
     
-    sudo cd /media/chris/rootfs
+    sudo cd /media/<add your username>/rootfs
     sudo cp /usr/bin/qemu-arm-static usr/bin/
     sudo mv etc/resolv.conf etc/resolv.conf.saved
     sudo cp /etc/resolv.conf etc/resolv.conf
