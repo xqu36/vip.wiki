@@ -14,6 +14,8 @@ To edit file  in order to change file parameters do the following.
     #If this is your first time chrooting install the following
     sudo apt-get install qemu-user-static
 
+Then run the following:
+
     #!/bin/bash
     #chroot into your arm device
     #change first line as per your machine
