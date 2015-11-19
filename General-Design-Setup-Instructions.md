@@ -1,5 +1,9 @@
 ## Installing Petalinux 
 
+Get Tar file for petalinux 2014.4 here:
+
+http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
+
 Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu these will be the commands:
 
     sudo apt-get install tofrodos
