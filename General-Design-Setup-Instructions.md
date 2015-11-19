@@ -1,3 +1,32 @@
+## Installing Petalinux 
+
+Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu these will be the commands:
+
+    sudo apt-get install tofrodos
+    sudo apt-get install iproute
+    sudo apt-get install gawk
+    sudo apt-get install gcc
+    sudo apt-get install git-core
+    sudo apt-get install make
+    sudo apt-get install net-tools
+    sudo apt-get install ncurses-dev
+    sudo apt-get install libncurses5-dev
+    sudo apt-get install tftpd
+    sudo apt-get install zlib1g-dev
+    sudo apt-get install flex
+    sudo apt-get install bison
+    sudo apt-get install setup 32but libs
+    sudo apt-get install support in ubuntu
+    sudo apt-get install lib32z1
+    sudo apt-get install lib32ncurses5
+    sudo apt-get install lib32bz2-1.0
+    sudo apt-get install ia32gcc1
+    sudo apt-get install lib32stdc++6
+    sudo apt-get install libselinux1
+    
+To standardize file paths across team member computers and to make writing shell scripts easier, make this path and extract the petalinux installer there.
+    mkdir /opt/pkg
+    ./petalinux-v2014.4-final-installer.run /opt/pkg
 
 ## SD Card Setup
 
