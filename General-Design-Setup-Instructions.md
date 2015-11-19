@@ -25,6 +25,7 @@ Installing petalinux requires copious amounts of libraries. If you are working i
     sudo apt-get install libselinux1
     
 To standardize file paths across team member computers and to make writing shell scripts easier, make this path and extract the petalinux installer there.
+
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
 
