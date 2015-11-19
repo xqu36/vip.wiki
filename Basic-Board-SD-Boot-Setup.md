@@ -1,7 +1,7 @@
 ## Table of Content
 1. [Purpose](Basic-Board-SD-Boot-Setup#purpose)
 2. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-3. [Adding Modules - FTP](Basic-SD-Boot-Setup#Adding-Modules--FTP)
+3. [Adding Modules via FTP](Basic-SD-Boot-Setup#Adding-Modules-via-FTP)
 4. [Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
 5. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux)
 
@@ -74,7 +74,7 @@ Once you are chrooted use the following command.
 
     adduser <name>
 
-## Adding Modules - FTP ##
+## Adding Modules via FTP ##
 
 You want to bind port 21 to some random port, e.g.
 
