@@ -1,8 +1,9 @@
 ## Table of Content
 1. [Purpose](Basic-Board-SD-Boot-Setup#purpose)
 2. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-3. [Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
-4. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux)
+3. [Adding Modules - FTP](Basic-SD-Boot-Setup#Adding-Modules--FTP)
+4. [Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
+5. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux)
 
 ## Purpose ##
 The purpose of this page is to demonstrate how to setup the Zedboard. It entails how to initially setup the SD card with the appropriate files as well as how to establish the serial connection to the board.
@@ -63,6 +64,8 @@ Create the file /etc/init/ttyPS0.conf add following text:
 
 Add your kernel specific modules to the rootfs. If you do not know the exact name of your kernel, you must boot into an initramfs (the normal image.ub filesystem) and tar up the /lib/modules/<kernel> directory and save it to your system. Alternately, you can search the Petalinux project directory for your modules and install them into the new rootfs at /lib/modules/…
 
+If this process does not work you will need to follow the Adding Modules sub section.
+
 If you are working with Ubuntu Core you will need to add a user
 
 [Follow this link to chroot](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
@@ -70,6 +73,48 @@ If you are working with Ubuntu Core you will need to add a user
 Once you are chrooted use the following command.
 
     adduser <name>
+
+## Adding Modules - FTP ##
+
+You want to bind port 21 to some random port, e.g.
+
+    $ petalinux-boot --qemu --kernel --qemu-args "-redir tcp:5555::21"
+
+Once booted in the qemu image, you will want to tar up your modules and place them in a location that an ftp user can access (/var/ftp)
+
+    root@example_microzed:/var/ftp# cd /lib/modules/
+    root@example_microzed:/lib/modules# tar czvf modules.tar.gz 3.17.0-xilinx/
+    ....
+    ....
+    root@example_microzed:/lib/modules# mv modules.tar.gz /var/ftp/
+
+Next, on your host pc, connect to this ftp server (log in as 'root'), and pull down the binary. Here is an example of me doing this:
+
+    ctisl@ubuntu:~$ ftp localhost 5555
+    Connected to localhost.
+    220 Operation successful
+    Name (localhost:ctisl): root
+    230 Operation successful
+    Remote system type is UNIX.
+    Using binary mode to transfer files.
+    ftp> get modules.tar.gz
+    local: modules.tar.gz remote: modules.tar.gz
+    200 Operation successful
+    150 Opening BINARY connection for modules.tar.gz (285483 bytes)
+    226 Operation successful
+    285483 bytes received in 0.06 secs (4762.3 kB/s)
+    ftp> quit
+    221 Operation successful
+    ctisl@ubuntu:~$ 
+
+You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
+
+    # tar xzvf modules.tar.gz
+
+You should now have a new directory /lib/modules/3.17.0-xilinx/.
+
+Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
+
 
 ## Board Setup ##
 
