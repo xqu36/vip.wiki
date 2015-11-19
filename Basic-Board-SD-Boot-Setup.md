@@ -68,7 +68,9 @@ If this process does not work you will need to follow the Adding Modules sub sec
 
 If you are working with Ubuntu Core you will need to add a user
 
-[Follow this link to chroot](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
+[Follow this link to chroot](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot)
+
+[Chroot Source](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
 
 Once you are chrooted use the following command.
 
