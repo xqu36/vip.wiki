@@ -1,7 +1,7 @@
 ## Table of Content
 1. [Purpose](Basic-Board-SD-Boot-Setup#purpose)
 2. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-3. [Adding Modules via FTP](Basic-SD-Boot-Setup#adding-modules-via-ftp)
+3. [Adding Modules via FTP](Basic-Board-SD-Boot-Setup#adding-modules-via-ftp)
 4. [Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
 5. [Serial Communication Setup (Linux)](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux)
 
