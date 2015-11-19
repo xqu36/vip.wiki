@@ -5,8 +5,8 @@ To edit file  in order to change file parameters do the following.
     sudo gedit <filename>
 
 ## Table of Content
-1. [Chroot](Shell-Scripts#Chroot)
-2. [Installing Petalinux](Shell-Scripts#Installing-Petalinux)
+1. [Chroot](Shell-Scripts#chroot)
+2. [Installing Petalinux](Shell-Scripts#installing-petalinux)
 
 
 ## Chroot ##
