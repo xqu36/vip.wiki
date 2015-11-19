@@ -74,6 +74,11 @@ Once you are chrooted use the following command.
 
     adduser <name>
 
+If this is the first time you have chrooted into the system run the following commands"
+
+    apt-get dist-upgrade
+    apt-get update
+
 ## Adding Modules via FTP ##
 
 You want to bind port 21 to some random port, e.g.
