@@ -18,3 +18,39 @@ To edit file to change file parameters.
     sudo LC_ALL=C chroot . /bin/bash
 
 Type exit when done
+
+# Installing Petalinux
+
+Download Petalinux 2014.4 .run file:
+
+http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
+
+
+    #!/bin/bash
+    #Install libraries
+    #Make new directory and install
+    
+    sudo apt-get install tofrodos
+    sudo apt-get install iproute
+    sudo apt-get install gawk
+    sudo apt-get install gcc
+    sudo apt-get install git-core
+    sudo apt-get install make
+    sudo apt-get install net-tools
+    sudo apt-get install ncurses-dev
+    sudo apt-get install libncurses5-dev
+    sudo apt-get install tftpd
+    sudo apt-get install zlib1g-dev
+    sudo apt-get install flex
+    sudo apt-get install bison
+    sudo apt-get install setup 32but libs
+    sudo apt-get install support in ubuntu
+    sudo apt-get install lib32z1
+    sudo apt-get install lib32ncurses5
+    sudo apt-get install lib32bz2-1.0
+    sudo apt-get install ia32gcc1
+    sudo apt-get install lib32stdc++6
+    sudo apt-get install libselinux1
+    
+    mkdir /opt/pkg
+    ./petalinux-v2014.4-final-installer.run /opt/pkg
