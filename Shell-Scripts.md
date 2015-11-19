@@ -4,7 +4,12 @@ To edit file  in order to change file parameters do the following.
 
     sudo gedit <filename>
 
-# Chroot
+## Table of Content
+1. [Chroot](Shell-Scripts#Chroot)
+2. [Installing Petalinux](Shell-Scripts#Installing-Petalinux)
+
+
+## Chroot ##
 
     #!/bin/bash
     #chroot into your arm device
@@ -19,7 +24,7 @@ To edit file  in order to change file parameters do the following.
 
 Type exit when done
 
-# Installing Petalinux
+## Installing Petalinux ##
 
 Download Petalinux 2014.4 .run file:
 
