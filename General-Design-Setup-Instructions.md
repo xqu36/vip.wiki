@@ -33,6 +33,12 @@ To standardize file paths across team member computers and to make writing shell
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
 
+## Working with Petalinux
+
+The first step is to source petalinux
+
+     source /opt/pkg/settings.sh
+
 ## SD Card Setup
 
 [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
