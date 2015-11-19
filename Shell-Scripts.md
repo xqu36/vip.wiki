@@ -22,7 +22,10 @@ To edit file  in order to change file parameters do the following.
     for m in `echo 'sys dev proc'`; do sudo mount /$m ./$m -o bind; done
     sudo LC_ALL=C chroot . /bin/bash
 
-Type exit when done
+To get out of chroot:
+
+    for m in `echo 'sys dev proc'`; do sudo umount ./$m; done
+    mv etc/resolv.conf.saved etc/resolv.conf
 
 ## Installing Petalinux ##
 
