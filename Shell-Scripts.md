@@ -1,5 +1,9 @@
 Shell scripts to speed up various tasks. 
 
+To edit file to change file parameters.
+
+    sudo gedit <filename>
+
 # Chroot
 
     #!/bin/bash
