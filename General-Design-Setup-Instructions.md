@@ -11,6 +11,7 @@
 2. [Hardware Setup](General-Design-Setup-Instructions#device-tree)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
   4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
+   5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs)
 
 
 
