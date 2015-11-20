@@ -118,48 +118,9 @@ If you add pip you will need to install these components
     sudo pip install Adafruit_Libraries
     sudo pip install python-smbus
 
-
 ## Adding Modules via FTP ##
 
-You want to bind port 21 to some random port, e.g.
-
-    $ petalinux-boot --qemu --kernel --qemu-args "-redir tcp:5555::21"
-
-Once booted in the qemu image, you will want to tar up your modules and place them in a location that an ftp user can access (/var/ftp)
-
-    root@example_microzed:/var/ftp# cd /lib/modules/
-    root@example_microzed:/lib/modules# tar czvf modules.tar.gz 3.17.0-xilinx/
-    ....
-    ....
-    root@example_microzed:/lib/modules# mv modules.tar.gz /var/ftp/
-
-Next, on your host pc, connect to this ftp server (log in as 'root'), and pull down the binary. Here is an example of me doing this:
-
-    ctisl@ubuntu:~$ ftp localhost 5555
-    Connected to localhost.
-    220 Operation successful
-    Name (localhost:ctisl): root
-    230 Operation successful
-    Remote system type is UNIX.
-    Using binary mode to transfer files.
-    ftp> get modules.tar.gz
-    local: modules.tar.gz remote: modules.tar.gz
-    200 Operation successful
-    150 Opening BINARY connection for modules.tar.gz (285483 bytes)
-    226 Operation successful
-    285483 bytes received in 0.06 secs (4762.3 kB/s)
-    ftp> quit
-    221 Operation successful
-    ctisl@ubuntu:~$ 
-
-You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
-
-    # tar xzvf modules.tar.gz
-
-You should now have a new directory /lib/modules/3.17.0-xilinx/.
-
-Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
-
+[Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
 
 ## Board Setup ##
 
