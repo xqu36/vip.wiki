@@ -1,4 +1,20 @@
-## Installing Petalinux 
+## Table of Contents ##
+
+1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
+ 2. [Installing Petalinux](General-Design-Setup-Instructions#installing-petalinux)
+ 3. [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation)
+   4. [Custom Kernel](General-Design-Setup-Instructions#custom-kernel)
+    5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs)
+     6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
+      7. [Device Tree](General-Design-Setup-Instructions#device-tree)
+
+2. [Hardware Setup](General-Design-Setup-Instructions#device-tree)
+ 3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
+  4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
+
+
+
+## Installing Petalinux ##
 
 Get Tar file for petalinux 2014.4 here:
 
@@ -33,15 +49,56 @@ To standardize file paths across team member computers and to make writing shell
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
 
-## Working with Petalinux
+## Petalinux Project Creation ##
 
 The first step is to source petalinux
 
      source /opt/pkg/settings.sh
 
-## SD Card Setup
+## SD Card Setup ##
 
 [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
+
+## Adding Modules via FTP ##
+
+You want to bind port 21 to some random port, e.g.
+
+    $ petalinux-boot --qemu --kernel --qemu-args "-redir tcp:5555::21"
+
+Once booted in the qemu image, you will want to tar up your modules and place them in a location that an ftp user can access (/var/ftp)
+
+    root@example_microzed:/var/ftp# cd /lib/modules/
+    root@example_microzed:/lib/modules# tar czvf modules.tar.gz 3.17.0-xilinx/
+    ....
+    ....
+    root@example_microzed:/lib/modules# mv modules.tar.gz /var/ftp/
+
+Next, on your host pc, connect to this ftp server (log in as 'root'), and pull down the binary. Here is an example of me doing this:
+
+    ctisl@ubuntu:~$ ftp localhost 5555
+    Connected to localhost.
+    220 Operation successful
+    Name (localhost:ctisl): root
+    230 Operation successful
+    Remote system type is UNIX.
+    Using binary mode to transfer files.
+    ftp> get modules.tar.gz
+    local: modules.tar.gz remote: modules.tar.gz
+    200 Operation successful
+    150 Opening BINARY connection for modules.tar.gz (285483 bytes)
+    226 Operation successful
+    285483 bytes received in 0.06 secs (4762.3 kB/s)
+    ftp> quit
+    221 Operation successful
+    ctisl@ubuntu:~$ 
+
+You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
+
+    # tar xzvf modules.tar.gz
+
+You should now have a new directory /lib/modules/3.17.0-xilinx/.
+
+Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
 
 ##Building a Kernel using Petalinux Tools
 
@@ -63,4 +120,3 @@ Before the ethernet port can be used on the ZedBoard the default device tree mus
     };
 
 Once the device tree is up-to-date, rebuild the kernel using the petalinux-build command, and repackage the BOOT.bin and Image.ub files if necessary.
-
