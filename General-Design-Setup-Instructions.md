@@ -1,3 +1,5 @@
+Current working standard OS: [gen-des-ubuntu-v1.0](gen-des-ubuntu-v1.0) details
+
 ## Table of Contents ##
 
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
