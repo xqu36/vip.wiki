@@ -77,7 +77,7 @@ Add your kernel specific modules to the rootfs. If you do not know the exact nam
 
 If this process does not work you will need to follow the Adding Modules sub section.
 
-If you are working with Ubuntu Core you will need to add a user among other commands
+If you are working with Ubuntu Core you will need to add a user among other commands. To chroot do the following:
 
 [Follow this link to chroot](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot)
 
@@ -86,6 +86,8 @@ If you are working with Ubuntu Core you will need to add a user among other comm
 Once you are chrooted use the following command.
 
     adduser <name>
+    addgroup <name> adm
+    addgroup <name> sudo
 
 If this is the first time you have chrooted into the system run the following commands:
 
