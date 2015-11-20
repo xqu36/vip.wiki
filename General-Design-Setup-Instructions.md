@@ -1,4 +1,4 @@
-Current working standard OS: [gen-des-ubuntu-v1.0](gen-des-ubuntu-v1.0) details
+Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/llerner3/vip/tree/master/gen-des-ubuntu-v1.0) details
 
 ## Table of Contents ##
 
