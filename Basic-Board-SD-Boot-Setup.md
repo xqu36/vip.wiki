@@ -39,13 +39,24 @@ Any other formatting tool which allows for a leading empty partition should work
 
     sudo tar -C /media/<your name>/rootfs -xzpf <external-rootfs>.tar.gz
  
-Now modify /etc/security/access.conf to add the Zynq's UARTs to the allowed list. Copy and paste the following:
+Now modify /etc/security/access.conf to add the Zynq's UARTs to the allowed list. 
+
+    cd etc/security/
+    sudo gedit access.conf
+
+Copy and paste the following at the very bottom of the page:
 
     # Zynq's UARTs
     ttyPS0
     ttyPS1
 
-Create the file /etc/init/ttyPS0.conf add following text:
+Create the file /etc/init/ttyPS0.conf 
+
+    cd ..
+    cd init/
+    sudo gedit ttyPS0.conf 
+
+add following text to the file:
 
     # ttyPS0 - getty
     #
@@ -66,7 +77,7 @@ Add your kernel specific modules to the rootfs. If you do not know the exact nam
 
 If this process does not work you will need to follow the Adding Modules sub section.
 
-If you are working with Ubuntu Core you will need to add a user
+If you are working with Ubuntu Core you will need to add a user among other commands
 
 [Follow this link to chroot](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot)
 
@@ -76,10 +87,37 @@ Once you are chrooted use the following command.
 
     adduser <name>
 
-If this is the first time you have chrooted into the system run the following commands"
+If this is the first time you have chrooted into the system run the following commands:
 
     apt-get dist-upgrade
     apt-get update
+
+Now is also helpful to add some utility to your rootfs, but the following steps are optional based on your needs
+
+Add additional repositories for apt to use:
+
+    echo "deb http://ports.ubuntu.com/ trusty main restricted universe multiverse" > /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list
+
+
+Some things you might consider adding if you want to use the scripts for the sensors for the raspberry pi:
+
+    sudo apt-get install i2c-tools
+    sudo apt-get install python
+    sudo apt-get install python-dev
+    sudo apt-get install python-pip
+    sudo apt-get install ntp
+    sudo apt-get install ntp-simple
+    sudo apt-get install ssh
+    sudo apt-get install etc
+
+If you add pip you will need to install these components
+
+    sudo pip install Adafruit_Libraries
+    sudo pip install python-smbus
+
 
 ## Adding Modules via FTP ##
 
