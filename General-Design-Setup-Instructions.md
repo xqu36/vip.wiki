@@ -13,7 +13,7 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 2. [Hardware Setup](General-Design-Setup-Instructions#device-tree)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
   4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
-   5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs)
+   5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs-from-scratch)
 
 
 
@@ -102,6 +102,101 @@ You now have a tarball of your modules. take that modules.tar.gz file and place 
 You should now have a new directory /lib/modules/3.17.0-xilinx/.
 
 Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
+
+## Custom rootfs from Scratch ##
+
+The current working build is posted at the top of this page. However if you are starting a rootfs from scratch here are the steps that you will need to follow. This example is written for the ubuntu core, but there are other options such as linaro.
+
+[Ubuntu Core Releases](http://cdimage.ubuntu.com/ubuntu-core/releases/)
+
+[Linaro Downloads](http://www.linaro.org/downloads/)
+
+To begin follow the proper steps for formatting your SD card outlined [here](Basic-Board-SD-Boot-Setup#sd-card-setup)
+
+Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto the BOOT partition, and extract the the rootfs tar files onto the rootfs partition.
+
+    sudo tar -C /media/<your name>/rootfs -xzpf <external-rootfs>.tar.gz
+ 
+Now modify /etc/security/access.conf to add the Zynq's UARTs to the allowed list. 
+
+    cd etc/security/
+    sudo gedit access.conf
+
+Copy and paste the following at the very bottom of the page:
+
+    # Zynq's UARTs
+    ttyPS0
+    ttyPS1
+
+Create the file /etc/init/ttyPS0.conf 
+
+    cd ..
+    cd init/
+    sudo gedit ttyPS0.conf 
+
+add following text to the file:
+
+    # ttyPS0 - getty
+    #
+    # This service maintains a getty on ttyPS0 from the point the system is
+    # started until it is shut down again.
+    	 
+    start on stopped rc RUNLEVEL=[2345] and (
+    not-container or
+    container CONTAINER=lxc or
+    container CONTAINER=lxc-libvirt)
+    
+    stop on runlevel [!2345]
+     
+    respawn
+    exec /sbin/getty -L -8 115200 ttyPS0
+
+Add your kernel specific modules to the rootfs. If you do not know the exact name of your kernel, you must boot into an initramfs (the normal image.ub filesystem) and tar up the /lib/modules/<kernel> directory and save it to your system. Alternately, you can search the Petalinux project directory for your modules and install them into the new rootfs at /lib/modules/…
+
+If this process does not work you will need to follow the Adding Modules sub section.
+
+If you are working with Ubuntu Core you will need to add a user among other commands. To chroot do the following:
+
+[Follow this link to chroot](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot)
+
+[Chroot Source](https://askubuntu.com/questions/216621/how-to-add-user-to-separate-filesystem-armel)
+
+Once you are chrooted use the following command.
+
+    adduser <name>
+    addgroup <name> adm
+    addgroup <name> sudo
+
+If this is the first time you have chrooted into the system run the following commands:
+
+    apt-get dist-upgrade
+    apt-get update
+
+Now is also helpful to add some utility to your rootfs, but the following steps are optional based on your needs
+
+Add additional repositories for apt to use:
+
+    echo "deb http://ports.ubuntu.com/ trusty main restricted universe multiverse" > /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-security main restricted universe multiverse" >> /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list
+    echo "deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list
+
+
+Some things you might consider adding if you want to use the scripts for the sensors for the raspberry pi:
+
+    sudo apt-get install i2c-tools
+    sudo apt-get install python
+    sudo apt-get install python-dev
+    sudo apt-get install python-pip
+    sudo apt-get install ntp
+    sudo apt-get install ntp-simple
+    sudo apt-get install ssh
+    sudo apt-get install etc
+
+If you add pip you will need to install these components
+
+    sudo pip install Adafruit_Libraries
+    sudo pip install python-smbus
 
 ##Building a Kernel using Petalinux Tools
 
