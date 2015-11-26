@@ -58,6 +58,16 @@ The first step is to source petalinux
 
      source /opt/pkg/settings.sh
 
+After sourcing the settings file, the petalinux commands can be used to create a project.
+
+     petalinux-create --type project --template zynq --name <project.name>
+
+This will create the folder structure for the petalinux project under the name given. The template option can be used to setup a project based on the zynq family of boards. Once the project has been established, change to the project directory and import the hardware description file to begin configuring the system.
+
+     petalinux-config --get-hw-descrioption=/path/location/
+
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself.
+
 ## SD Card Setup ##
 
 [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
