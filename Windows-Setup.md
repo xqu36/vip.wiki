@@ -3,6 +3,7 @@
   * Select "xinit" package during installation
   * Select "xterm" during installation
   * Start Cygwin-X/Xwin Server
+
   * Open Xterm
   * SSH with X11 forwarding (must be connected to "anyc.vpn.gatech.edu" VPN)
     * Example: ssh -XY llerner3@configlab2.vip.gatech.edu
