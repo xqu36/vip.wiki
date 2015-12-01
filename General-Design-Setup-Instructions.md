@@ -20,6 +20,8 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
  
 ## Getting Started ##
 
+[Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/)
+
 ![flowchart](images/general_design/projectcreationchart.png "Flowchart")
 ## Installing Petalinux ##
 
