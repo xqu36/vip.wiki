@@ -86,7 +86,7 @@ Other Possible Options:
 
 ### Configuring Device Tree ###
 
-### Ethernet Setup ####
+Adding Ethernet Port as an Example Device Tree Edit:
 Before the ethernet port can be used on the ZedBoard the default device tree must be edited to add the phy0 device. When working in a petalinux project, the .dts file can be found under the directory '/subsystems/linux/configs/device-tree/'. **You must add the new entry into the system-top.dts file. All other .dts files will revert back to their default state when building the linux kernel.** Add the following to the system-top.dts file:
 
 
