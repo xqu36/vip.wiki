@@ -8,7 +8,7 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
    4. [Non Xilinx Kernel](General-Design-Setup-Instructions#non-xilinx-kernel)
     5. [Non Xilinx Rootfs](General-Design-Setup-Instructions#non-xilinx-rootfs)
      6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
-      7. [Device Tree](General-Design-Setup-Instructions#device-tree)
+      7. [Configuring Device Tree](General-Design-Setup-Instructions#configuring-device-tree)
 
 2. [Hardware Setup](General-Design-Setup-Instructions#device-tree)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
@@ -70,7 +70,7 @@ The location should be to the folder in which the .hdf file is stored and not to
      
      petalinux-build
 
-The folders build, and images will now be available in the project folder. At this point if there are changes that need to be made to the device tree, follow the [Device Tree](General-Design-Setup-Instructions#device-tree) steps. To boot from an SD card, bootable files will need to be created using the package command. Change directory into the <petalinux project>/images/linux/ directory and run the package command.
+The folders build, and images will now be available in the project folder. At this point if there are changes that need to be made to the device tree, follow the [Configuring Device Tree](General-Design-Setup-Instructions#configuring-device-tree) steps. To boot from an SD card, bootable files will need to be created using the package command. Change directory into the <petalinux project>/images/linux/ directory and run the package command.
 
     petalinux-package --boot --fpga <bitstream file> --fsbl <fsbl file> --u-boot
 
@@ -81,6 +81,10 @@ Once the package is complete, the BOOT.BIN and Image.ub files will  be placed in
 ### Non Xilinx Kernel ###
 
 ### Non Xilinx rootfs ###
+
+### Configuring Projects ###
+
+### Configuring Device Tree ###
 
 ## SD Card Setup ##
 
