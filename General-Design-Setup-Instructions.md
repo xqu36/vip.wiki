@@ -78,9 +78,9 @@ Four options, and two files are needed for the package command. --boot and --u-b
 
 Once the package is complete, the BOOT.BIN and Image.ub files will  be placed into the <project>/images/linux/ directory, and can be copied to the SD card to boot.
 
-## Non Xilinx Kernel ##
+### Non Xilinx Kernel ###
 
-## Non Xilinx rootfs ##
+### Non Xilinx rootfs ###
 
 ## SD Card Setup ##
 
