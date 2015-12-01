@@ -4,10 +4,29 @@ To edit file  in order to change file parameters do the following.
 
     sudo gedit <filename>
 
-## Table of Content
-1. [Chroot](Shell-Scripts#chroot)
-2. [Installing Petalinux](Shell-Scripts#installing-petalinux)
+## Table of Contents
+1. [Github](Shell-Scripts#github)
+2. [Chroot](Shell-Scripts#chroot)
+3. [Installing Petalinux](Shell-Scripts#installing-petalinux)
 
+## Github ##
+
+Here are the typical commands you need to add a file to the git repository
+
+If it is your first time:
+
+    sudo git config http.sslVerify false
+    git clone https://github.gatech.edu/llerner3/vip.wiki
+
+To add a weekly presentation navigate to vip.wiki folder
+
+    git pull
+
+Manually add the file you want to change into the correct folder and then:
+
+    git add .
+    git commit -m "<your message>"
+    git push
 
 ## Chroot ##
 
