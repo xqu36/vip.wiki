@@ -323,6 +323,13 @@ There is a current bug for the Ubuntu core version that we are using that causes
 
 The rest of the information on this page will assume that you have a serial connection with the Zynq board working, the newest version of the general design teams kernel and rootfs setup on a formatted SD card, and have been successful at getting the device to boot. 
 
+## Download and Unpackage ##
+## Using DHCP ##
+
+## I2C Tools and Sensor Scripts ##
+
+Currently being resolved.
+
 
 ## ISSUES AND FAQ ##
 
