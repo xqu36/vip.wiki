@@ -266,11 +266,11 @@ Once you have installed minicom, and plugged the USB cable from your computer in
 
     sudo dmesg | grep "tty"
 
-A list of recent activity of your USB ports will appear. Look for the most recent change which should be listed as "ttyUSB0" or "ttyACM0"
+A list of recent activity of your USB ports will appear. Look for the most recent change which should be listed as "ttyUSB0" or "ttyACM0". Now that you know the port that you are working with, run minicom with the -s argument to access the settings.
 
-sudo minicom
+    sudo minicom -s
 
-If this is your first time you may need to change where minicom looks for the device. To do so enter:
+If this is your first time you may need to change where minicom looks for the device. Choose the third option, "Serial Port Setup" to access the port settings. Hit 'A' to alter the serial device line, and change the entry to match the port which you are using. Use the 'Enter' key to confirm your changes. Under 'E', the BPS/PAR/BITS values should be set to 115200 8N1.
 
     
 
