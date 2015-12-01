@@ -18,7 +18,9 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 
 3. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
  
+## Getting Started ##
 
+![flowchart](images/general_design/projectcreationchart.png "Flowchart")
 ## Installing Petalinux ##
 
 Get .tar file for petalinux 2014.4 here:
@@ -260,13 +262,17 @@ First you will need a program that can talk to the board. Minicom is what we hav
 
     sudo apt-get install minicom
 
-Once you have installed minicom:
+Once you have installed minicom, and plugged the USB cable from your computer into the UART port of the Zynq board, you will need to determine which port you are using.
 
-    sudo minicom
+    sudo dmesg | grep "tty"
+
+A list of recent activity of your USB ports will appear. Look for the most recent change which should be listed as "ttyUSB0" or "ttyACM0"
+
+sudo minicom
 
 If this is your first time you may need to change where minicom looks for the device. To do so enter:
 
-    sudo dmesg | grep "tty"
+    
 
 Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
 
