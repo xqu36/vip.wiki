@@ -17,7 +17,9 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
     6. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
 
 3. [Interacting With the Board](General-Design-Setup-Instructions#interacting-with-the-board)
- 4. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
+ 4. [Using Latest General Design Build](General-Design-Setup-Instructions#running-gen-des-ubuntu-rootfs)
+
+4. [Issues and FAQ](General-Design-Setup-Instructions#issues-and-faq)
  
 ## GETTING STARTED ##
 
