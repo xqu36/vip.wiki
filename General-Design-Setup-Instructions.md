@@ -282,7 +282,7 @@ You should now have a new directory /lib/modules/3.17.0-xilinx/.
 You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
 
 
-## Interacting With the Board ##
+## INTERACTING WITH THE BOARD ##
 
 For the physical Setup of the board go to this link:
 
@@ -316,3 +316,11 @@ There is a current bug for the Ubuntu core version that we are using that causes
 
     sudo update-rc.d ondemand disable
 
+### Running Gen Des Ubuntu rootfs ###
+
+The rest of the information on this page will assume that you have a serial connection with the Zynq board working, the newest version of the general design teams kernel and rootfs setup on a formatted SD card, and have been successful at getting the device to boot. 
+
+
+## ISSUES AND FAQ ##
+
+### CPU Freq Error Using Ubuntu ###
