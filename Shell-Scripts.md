@@ -64,6 +64,7 @@ http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/
     sudo apt-get install ia32gcc1
     sudo apt-get install lib32stdc++6
     sudo apt-get install libselinux1
+    sudo apt-get install minicom
     
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
