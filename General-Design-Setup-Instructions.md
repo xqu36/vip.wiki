@@ -24,7 +24,7 @@ Get .tar file for petalinux 2014.4 here:
 
 http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
 
-Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu [these](Shell-Scripts#installing-petalinux) will be the commands:
+Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu **[these]**(Shell-Scripts#installing-petalinux) will be the commands.
     
 To standardize file paths across team member computers and to make writing shell scripts easier, make this path and extract the petalinux installer there.
 
