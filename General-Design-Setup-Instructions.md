@@ -19,12 +19,13 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 3. [Interacting With the Board](General-Design-Setup-Instructions#interacting-with-the-board)
  4. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
  
-## Getting Started ##
+## GETTING STARTED ##
 
 [Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/)
 
 ![flowchart](images/general_design/projectcreationchart.png "Flowchart")
-## Installing Petalinux ##
+
+## INSTALLING PETALINUX ##
 
 Get .tar file for petalinux 2014.4 here:
 
@@ -37,7 +38,7 @@ To standardize file paths across team member computers and to make writing shell
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
 
-## Petalinux Project Creation ##
+## PETALINUX PROJECT CREATION ##
 
 The first step is to source petalinux
 
@@ -139,7 +140,7 @@ Before the ethernet port can be used on the ZedBoard the default device tree mus
 
 Once the device tree is up-to-date, rebuild the kernel using the petalinux-build command, and repackage the BOOT.bin and Image.ub files if necessary.
 
-## SD Card Setup ##
+## SD CARD SETUP ##
 
 [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
 
