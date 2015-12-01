@@ -73,6 +73,7 @@ Xilinx: The Xilinx kernel is used by default when building packages using petali
 
 [Xillybus](http://xillybus.com/download): This is the first thing we tried after the version that ships with the board. It describes itself as "A full Linux distribution, including the Xillybus IP core and drivers, for running a complete graphical desktop in the platform". The issue is the high licensing cost at $10,000 a node.
 
+
 To use a non-xilinx kernel, or to use an updated version, first download the desired kernel. Create a new directory, <petalinux project>/components/linux-kernel/<kernel version>, and unpackage the downloaded kernel into that directory. If the downloaded file was a .tar file, use some version of:
 
     tar -xzvf modules.tar.gz <project path>
@@ -91,6 +92,8 @@ We have tried several non-xilinx rootfs. These are some of the pros and cons of 
 
 [Ubuntu](https://developer.ubuntu.com/en/snappy/start/): This is the distribution that we are currently working with due to ease of use and many people's familiarity with it. Offers almost full support through package management suite apt, and has good documentation for use on the Zynq products.
 
+[Xillybus](http://xillybus.com/download): This is the first thing we tried after the version that ships with the board. It describes itself as "A full Linux distribution, including the Xillybus IP core and drivers, for running a complete graphical desktop in the platform". The issue is the high licensing cost at $10,000 a node.
+
 Other Possible Options (none of these have been tested):
 
 [Arch Linux](http://archlinuxarm.org/)
@@ -101,6 +104,15 @@ Other Possible Options (none of these have been tested):
 
 
 ### Configuring Projects ###
+
+The petalinux-config tools has many additional options which can be used to alter the base kernel, or rootfs of the xilinx system. In general when using a non-xilinx rootfs, the default rootfs changes will not effect the bootable software, however if needed the rootfs can be configured using the command:
+
+    petalinux-config -c rootfs
+
+It is helpful to open the rootfs config interface to be able to see what modules are available on the base design, or if the base system is ever needed with additional functionality. Additional kernel settings can be accessed using a similar command:
+
+    petalinux-config -c kernel
+
 
 ### Configuring Device Tree ###
 
