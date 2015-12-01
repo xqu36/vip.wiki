@@ -24,7 +24,7 @@ Get .tar file for petalinux 2014.4 here:
 
 http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
 
-Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu **[these]**(Shell-Scripts#installing-petalinux) will be the commands.
+Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu [**these**](Shell-Scripts#installing-petalinux) will be the commands.
     
 To standardize file paths across team member computers and to make writing shell scripts easier, make this path and extract the petalinux installer there.
 
@@ -43,7 +43,7 @@ After sourcing the settings file, the petalinux commands can be used to create a
 
 This will create the folder structure for the petalinux project under the name given. The template option can be used to setup a project based on the zynq family of boards. Once the project has been established, change to the project directory and import the hardware description file to begin configuring the system.
 
-     petalinux-config --get-hw-descrioption=/path/location/
+     petalinux-config --get-hw-descrioption=</path/location/>
 
 The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guid, for more details regarding the configuration options, including how to setup to boot from an SD card, see [Configuring Projects](General-Design-Setup-Instructions#configuring-projects). To build the kernel after the configuration is complete use the petalinux-build command.
      
@@ -59,7 +59,28 @@ Once the package is complete, the BOOT.BIN and Image.ub files will  be placed in
 
 ### Non Xilinx Kernel ###
 
+Changing the kernel away from Xilinux has limited appeal, as it will most likely take a lot of work to get it working correctly with the board. However, we did attempt to change the kernel once or twice. The two systems we used that worked:
+
+[Linaro](https://www.linaro.org/downloads/): Worked when attempted, but there is little appeal in changing as it does not have the same level of support that the base Xilinx kernel does.
+
+[Xillybus](http://xillybus.com/download): This is the first thing we tried after the version that ships with the board. It describes itself as "A full Linux distribution, including the Xillybus IP core and drivers, for running a complete graphical desktop in the platform". The issue is the high licensing cost at $10,000 a node.
+
 ### Non Xilinx rootfs ###
+
+We have tried several non-xilinx rootfs. These are some of the pros and cons of each of the ones we have tried:
+
+[Linaro](http://www.linaro.org/): This is a well respected rootfs that is already made to work on our device. It is open source and free, but came with a few issues. The main reason the general design team decided against it, is because most are familiar with a ubuntu linux distribution. There were no tangible benefits for the added confusion.
+
+[Ubuntu](https://developer.ubuntu.com/en/snappy/start/): This is the distribution that we are currently working with due to ease of use and many people's familiarity with it.
+
+Other Possible Options:
+
+[Arch Linux](http://archlinuxarm.org/)
+
+[Debian](https://wiki.debian.org/ArmHardFloatPort)
+
+[Fedora](http://fedoraproject.org/wiki/Architectures/ARM)
+
 
 ### Configuring Projects ###
 
@@ -246,7 +267,7 @@ Once you have installed minicom:
 
 If this is your first time you may need to change where minicom looks for the device. To do so enter:
 
-    sudo grep |
+    sudo dmesg | grep "tty"
 
 Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
 
