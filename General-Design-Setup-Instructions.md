@@ -66,7 +66,11 @@ This will create the folder structure for the petalinux project under the name g
 
      petalinux-config --get-hw-descrioption=/path/location/
 
-The location should be to the folder in which the .hdf file is stored and not to the .hdf itself.
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. For more details regarding the configuration options see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete, use the petalinux-build command.
+     
+     petalinux-build
+
+The folders build, and images will now be available in the project folder.
 
 ## SD Card Setup ##
 
