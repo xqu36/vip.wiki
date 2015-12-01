@@ -67,9 +67,21 @@ Once the package is complete, the BOOT.BIN and Image.ub files will  be placed in
 
 Changing the kernel away from Xilinx has limited appeal, as it will most likely take a lot of work to get it working correctly with the board. However, we did attempt to change the kernel once or twice. The two systems we used that worked:
 
+Xilinx: The Xilinx kernel is used by default when building packages using petalinux. The base design is from kernel.org, but has been altered specifically on the Zynq boards with the available template. The Xilinx comes with a more in depth BSP and Device Tree generated for the Zynq products, and includes an extensive list of drivers pre-installed in the system. (wiki.xilinx.com/Linux+Drivers). No additional setup after installing petalinux is required to begin using the Xilinx kernel, however the same procedures can be followed in order to use a newer version.
+
 [Linaro](https://www.linaro.org/downloads/): Worked when attempted, but there is little appeal in changing as it does not have the same level of support that the base Xilinx kernel does.
 
 [Xillybus](http://xillybus.com/download): This is the first thing we tried after the version that ships with the board. It describes itself as "A full Linux distribution, including the Xillybus IP core and drivers, for running a complete graphical desktop in the platform". The issue is the high licensing cost at $10,000 a node.
+
+To use a non-xilinx kernel, or to use an updated version, first download the desired kernel. Create a new directory, <petalinux project>/components/linux-kernel/<kernel version>, and unpackage the downloaded kernel into that directory. If the downloaded file was a .tar file, use some version of:
+
+    tar -xzvf modules.tar.gz <project path>
+
+After creating the directory and loading your kernel files, open the configuration window.
+
+    petalinux-config
+
+Navigate to 'Linux Components Selection -> Kernel ->' and select the kernel version that you want to use. Exit and save from the configuration tool. In order to use the new kernel, the project will have to be rebuilt and packaged following [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation) steps.
 
 ### Non Xilinx rootfs ###
 
@@ -246,7 +258,7 @@ Next, on your host pc, connect to this ftp server (log in as 'root'), and pull d
 
 You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
 
-    # tar xzvf modules.tar.gz
+    # tar -xzvf modules.tar.gz
 
 You should now have a new directory /lib/modules/3.17.0-xilinx/.
 
