@@ -22,7 +22,7 @@ To add a weekly presentation navigate to vip.wiki folder
 
     git pull
 
-Manually add the file you want to change into the correct folder and then:
+Manually add the file you want to change into the correct folder (format is week_<#>_general_design.ppt) and then:
 
     git add .
     git commit -m "<your message>"
