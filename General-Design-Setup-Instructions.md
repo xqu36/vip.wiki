@@ -161,7 +161,7 @@ Add your kernel specific modules to the rootfs. If you do not know the exact nam
 
 If this process does not work you will need to follow the Adding Modules sub section.
 
-## Chrooting ##
+### Chrooting ###
 
 If you are working with Ubuntu Core you will need to add a user among other commands. To chroot do the following:
 
@@ -206,37 +206,7 @@ If you add pip you will need to install these components
     sudo pip install Adafruit_Libraries
     sudo pip install python-smbus
 
-## Interacting With Board ##
-
-For the physical Setup of the board go to this link:
-
-[Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
-
-Once you setup the jumpers on the board and connect it to your computer, you are ready to see if everything is working. 
-
-First you will need a program that can talk to the board. Minicom is what we have used, alternately you can use [Screen](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux).
-
-    sudo apt-get install minicom
-
-Once you have installed minicom:
-
-    sudo minicom
-
-If this is your first time you may need to change where minicom looks for the device. To do so enter:
-
-    sudo dmesg | grep "tty"
-
-Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
-
-    boot
-
-This should now make the board boot from the SD card. It will then prompt you to enter in your credentials. 
-
-There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
-
-    sudo update-rc.d ondemand disable
-
-## Adding Modules via FTP ##
+### Adding Modules via FTP ###
 
 You want to bind port 21 to some random port, e.g.
 
@@ -276,3 +246,35 @@ You now have a tarball of your modules. take that modules.tar.gz file and place 
 You should now have a new directory /lib/modules/3.17.0-xilinx/.
 
 Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
+
+
+## Interacting With Board ##
+
+For the physical Setup of the board go to this link:
+
+[Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
+
+Once you setup the jumpers on the board and connect it to your computer, you are ready to see if everything is working. 
+
+First you will need a program that can talk to the board. Minicom is what we have used, alternately you can use [Screen](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux).
+
+    sudo apt-get install minicom
+
+Once you have installed minicom:
+
+    sudo minicom
+
+If this is your first time you may need to change where minicom looks for the device. To do so enter:
+
+    sudo dmesg | grep "tty"
+
+Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
+
+    boot
+
+This should now make the board boot from the SD card. It will then prompt you to enter in your credentials. 
+
+There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
+
+    sudo update-rc.d ondemand disable
+
