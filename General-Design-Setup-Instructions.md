@@ -51,7 +51,7 @@ This will create the folder structure for the petalinux project under the name g
 
      petalinux-config --get-hw-descrioption=</path/location/>
 
-The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guid, for more details regarding the configuration options, including how to setup to boot from an SD card, see [Configuring Projects](General-Design-Setup-Instructions#configuring-projects). To build the kernel after the configuration is complete use the petalinux-build command.
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guide, for more details regarding the configuration options, including how to setup to boot from an SD card, see [Configuring Projects](General-Design-Setup-Instructions#configuring-projects). To build the kernel after the configuration is complete use the petalinux-build command.
      
      petalinux-build
 
@@ -113,6 +113,11 @@ It is helpful to open the rootfs config interface to be able to see what modules
 
     petalinux-config -c kernel
 
+To change the boot type from Initramfs to a SD card or other boot type, navigate to the petalinux project folder and enter the general config setup:
+  
+    petalinux-config
+
+Now choose navigate to 'Image Packaging Configuration -> Root Filesystem Type ->' and choose SD Card. Exit and save the configuration changes, then complete the setup following the steps at [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation). **While initramfs will not save any changes made to the rootfs, and will default back to the original build once powered off, the SD card boot will save all changes made.**
 
 ### Configuring Device Tree ###
 
