@@ -246,10 +246,6 @@ If you add pip you will need to install these components
     sudo pip install Adafruit_Libraries
     sudo pip install python-smbus
 
-##Building a Kernel using Petalinux Tools
-
-
-
 ## Interacting With Board ##
 
 For the physical Setup of the board go to this link:
