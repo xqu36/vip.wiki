@@ -12,9 +12,9 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 
 2. [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-  4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
-   5. [Booting with a Non Xilinx Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
-    6. [Chrooting](General-Design-Setup-Instructions#chrooting)
+ 4. [Booting with a Non Xilinx Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
+   5. [Chrooting](General-Design-Setup-Instructions#chrooting)
+    6. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
 
 3. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
 
@@ -59,7 +59,7 @@ Once the package is complete, the BOOT.BIN and Image.ub files will  be placed in
 
 ### Non Xilinx Kernel ###
 
-Changing the kernel away from Xilinux has limited appeal, as it will most likely take a lot of work to get it working correctly with the board. However, we did attempt to change the kernel once or twice. The two systems we used that worked:
+Changing the kernel away from Xilinx has limited appeal, as it will most likely take a lot of work to get it working correctly with the board. However, we did attempt to change the kernel once or twice. The two systems we used that worked:
 
 [Linaro](https://www.linaro.org/downloads/): Worked when attempted, but there is little appeal in changing as it does not have the same level of support that the base Xilinx kernel does.
 
@@ -69,11 +69,11 @@ Changing the kernel away from Xilinux has limited appeal, as it will most likely
 
 We have tried several non-xilinx rootfs. These are some of the pros and cons of each of the ones we have tried:
 
-[Linaro](http://www.linaro.org/): This is a well respected rootfs that is already made to work on our device. It is open source and free, but came with a few issues. The main reason the general design team decided against it, is because most are familiar with a ubuntu linux distribution. There were no tangible benefits for the added confusion.
+[Linaro](http://www.linaro.org/): This is a well respected rootfs that is already made to work on our device and built to run on mobile android devices. It is open source and free, but came with a few issues, including difficulty using the opkg management suite. The main reason the general design team decided against it, is because most are familiar with a ubuntu linux distribution. There were no tangible benefits for the added confusion.
 
-[Ubuntu](https://developer.ubuntu.com/en/snappy/start/): This is the distribution that we are currently working with due to ease of use and many people's familiarity with it.
+[Ubuntu](https://developer.ubuntu.com/en/snappy/start/): This is the distribution that we are currently working with due to ease of use and many people's familiarity with it. Offers almost full support through package management suite apt, and has good documentation for use on the Zynq products.
 
-Other Possible Options:
+Other Possible Options (none of these have been tested):
 
 [Arch Linux](http://archlinuxarm.org/)
 
@@ -107,47 +107,6 @@ Once the device tree is up-to-date, rebuild the kernel using the petalinux-build
 ## SD Card Setup ##
 
 [See Basic Board Boot Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
-
-## Adding Modules via FTP ##
-
-You want to bind port 21 to some random port, e.g.
-
-    $ petalinux-boot --qemu --kernel --qemu-args "-redir tcp:5555::21"
-
-Once booted in the qemu image, you will want to tar up your modules and place them in a location that an ftp user can access (/var/ftp)
-
-    root@example_microzed:/var/ftp# cd /lib/modules/
-    root@example_microzed:/lib/modules# tar czvf modules.tar.gz 3.17.0-xilinx/
-    ....
-    ....
-    root@example_microzed:/lib/modules# mv modules.tar.gz /var/ftp/
-
-Next, on your host pc, connect to this ftp server (log in as 'root'), and pull down the binary. Here is an example of me doing this:
-
-    ctisl@ubuntu:~$ ftp localhost 5555
-    Connected to localhost.
-    220 Operation successful
-    Name (localhost:ctisl): root
-    230 Operation successful
-    Remote system type is UNIX.
-    Using binary mode to transfer files.
-    ftp> get modules.tar.gz
-    local: modules.tar.gz remote: modules.tar.gz
-    200 Operation successful
-    150 Opening BINARY connection for modules.tar.gz (285483 bytes)
-    226 Operation successful
-    285483 bytes received in 0.06 secs (4762.3 kB/s)
-    ftp> quit
-    221 Operation successful
-    ctisl@ubuntu:~$ 
-
-You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
-
-    # tar xzvf modules.tar.gz
-
-You should now have a new directory /lib/modules/3.17.0-xilinx/.
-
-Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
 
 ## Booting With Non-Xilinx rootfs ##
 
@@ -275,3 +234,44 @@ This should now make the board boot from the SD card. It will then prompt you to
 There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
 
     sudo update-rc.d ondemand disable
+
+## Adding Modules via FTP ##
+
+You want to bind port 21 to some random port, e.g.
+
+    $ petalinux-boot --qemu --kernel --qemu-args "-redir tcp:5555::21"
+
+Once booted in the qemu image, you will want to tar up your modules and place them in a location that an ftp user can access (/var/ftp)
+
+    root@example_microzed:/var/ftp# cd /lib/modules/
+    root@example_microzed:/lib/modules# tar czvf modules.tar.gz 3.17.0-xilinx/
+    ....
+    ....
+    root@example_microzed:/lib/modules# mv modules.tar.gz /var/ftp/
+
+Next, on your host pc, connect to this ftp server (log in as 'root'), and pull down the binary. Here is an example of me doing this:
+
+    ctisl@ubuntu:~$ ftp localhost 5555
+    Connected to localhost.
+    220 Operation successful
+    Name (localhost:ctisl): root
+    230 Operation successful
+    Remote system type is UNIX.
+    Using binary mode to transfer files.
+    ftp> get modules.tar.gz
+    local: modules.tar.gz remote: modules.tar.gz
+    200 Operation successful
+    150 Opening BINARY connection for modules.tar.gz (285483 bytes)
+    226 Operation successful
+    285483 bytes received in 0.06 secs (4762.3 kB/s)
+    ftp> quit
+    221 Operation successful
+    ctisl@ubuntu:~$ 
+
+You now have a tarball of your modules. take that modules.tar.gz file and place it in your SD card rootfs under /lib/modules, and untar it with:
+
+    # tar xzvf modules.tar.gz
+
+You should now have a new directory /lib/modules/3.17.0-xilinx/.
+
+Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
