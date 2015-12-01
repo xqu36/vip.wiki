@@ -5,8 +5,8 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
  2. [Installing Petalinux](General-Design-Setup-Instructions#installing-petalinux)
  3. [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation)
-   4. [Custom Kernel](General-Design-Setup-Instructions#custom-kernel)
-    5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs)
+   4. [Custom Kernel](General-Design-Setup-Instructions#non-xilinx-kernel)
+    5. [Custom Rootfs](General-Design-Setup-Instructions#non-xilinx-rootfs)
      6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
       7. [Device Tree](General-Design-Setup-Instructions#device-tree)
 
@@ -77,6 +77,10 @@ The folders build, and images will now be available in the project folder. At th
 Four options, and two files are needed for the package command. --boot and --u-boot are petalinux arguments which will not need a file attached, but tell the program to to crate bootable files using the u-boot system. The --fpga requires the path to the bitstream file(.bit) exported from the Vivado software package. A first stage boot loader(.elf) is also required to complete the package command. The petalinux-build command should have created a default zynq_fsbl.elf file in the images directory which can be used to finalize the package. However, for more advanced builds which have a custom fsbl, the path should be addressed here. 
 
 Once the package is complete, the BOOT.BIN and Image.ub files will  be placed into the <project>/images/linux/ directory, and can be copied to the SD card to boot.
+
+## Non Xilinx Kernel ##
+
+## Non Xilinx rootfs ##
 
 ## SD Card Setup ##
 
