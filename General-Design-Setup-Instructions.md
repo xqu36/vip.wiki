@@ -13,7 +13,7 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 2. [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
   4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
-   5. [Custom Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
+   5. [Booting with a Non Xilinx Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
     6. [Chrooting](General-Design-Setup-Instructions#chrooting)
 
 3. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
