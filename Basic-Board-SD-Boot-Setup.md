@@ -37,7 +37,7 @@ Once the card is formatted correctly, place the BOOT.bin and Image.ub files onto
 
 The Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/llerner3/vip/tree/master/gen-des-ubuntu-v1.0) details
 
-If you want to know how to create a custom rootfs from scratch, that can be found [here](General-Design-Setup-Instructions#custom-rootfs-from-scratch).
+If you want to know how to create a custom rootfs, that can be found [here]((General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs).
 
 ## Adding Modules via FTP ##
 
