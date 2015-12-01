@@ -19,7 +19,7 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 
 ## Installing Petalinux ##
 
-Get Tar file for petalinux 2014.4 here:
+Get .tar file for petalinux 2014.4 here:
 
 http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
 
@@ -66,7 +66,7 @@ This will create the folder structure for the petalinux project under the name g
 
      petalinux-config --get-hw-descrioption=/path/location/
 
-The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. For more details regarding the configuration options see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete use the petalinux-build command.
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guid, for more details regarding the configuration options, including how to setup to boot from an SD card, see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete use the petalinux-build command.
      
      petalinux-build
 
@@ -74,7 +74,9 @@ The folders build, and images will now be available in the project folder. At th
 
     petalinux-package --boot --fpga <bitstream file> --fsbl <fsbl file> --u-boot
 
-Four options, and two files are needed for the package command. --boot and --u-boot are petalinux arguments which will not need a file attached, but tell the program to to crate bootable files using the u-boot system. The --fpga requires the path to the bitstream file(.bit) exported from the Vivado software package. A first stage boot loader(.elf) is also required to complete the package command. The petalinux-build command should have created a default zynq_fsbl.elf file in the images directory which can be used to finalize the package. However, for more advanced builds which have a custom fsbl, the path should be addressed here.
+Four options, and two files are needed for the package command. --boot and --u-boot are petalinux arguments which will not need a file attached, but tell the program to to crate bootable files using the u-boot system. The --fpga requires the path to the bitstream file(.bit) exported from the Vivado software package. A first stage boot loader(.elf) is also required to complete the package command. The petalinux-build command should have created a default zynq_fsbl.elf file in the images directory which can be used to finalize the package. However, for more advanced builds which have a custom fsbl, the path should be addressed here. 
+
+Once the package is complete, the BOOT.BIN and Image.ub files will  be placed into the <project>/images/linux/ directory, and can be copied to the SD card to boot.
 
 ## SD Card Setup ##
 
