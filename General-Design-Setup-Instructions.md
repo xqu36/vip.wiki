@@ -262,4 +262,20 @@ First you will need a program that can talk to the board. Minicom is what we hav
 
     sudo apt-get install minicom
 
-Once you have installed
+Once you have installed minicom:
+
+    sudo minicom
+
+If this is your first time you may need to change where minicom looks for the device. To do so enter:
+
+    sudo grep |
+
+Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
+
+    boot
+
+This should now make the board boot from the SD card. It will then prompt you to enter in your credentials. 
+
+There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
+
+    sudo update-rc.d ondemand disable
