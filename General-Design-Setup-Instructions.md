@@ -5,8 +5,8 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
  2. [Installing Petalinux](General-Design-Setup-Instructions#installing-petalinux)
  3. [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation)
-   4. [Custom Kernel](General-Design-Setup-Instructions#non-xilinx-kernel)
-    5. [Custom Rootfs](General-Design-Setup-Instructions#non-xilinx-rootfs)
+   4. [Non Xilinx Kernel](General-Design-Setup-Instructions#non-xilinx-kernel)
+    5. [Non Xilinx Rootfs](General-Design-Setup-Instructions#non-xilinx-rootfs)
      6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
       7. [Device Tree](General-Design-Setup-Instructions#device-tree)
 
