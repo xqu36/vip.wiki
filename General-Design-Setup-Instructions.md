@@ -18,6 +18,8 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
 
 3. [Interacting With the Board](General-Design-Setup-Instructions#interacting-with-the-board)
  4. [Using Latest General Design Build](General-Design-Setup-Instructions#running-gen-des-ubuntu-rootfs)
+   5. [Download and Unpackage](General-Design-Setup-Instructions#download-and-unpackage)
+   5. [Connecting to a Network](General-Design-Setup-Instructions#using-DHCP)
 
 4. [Issues and FAQ](General-Design-Setup-Instructions#issues-and-faq)
  
