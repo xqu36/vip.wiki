@@ -66,11 +66,11 @@ This will create the folder structure for the petalinux project under the name g
 
      petalinux-config --get-hw-descrioption=/path/location/
 
-The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guid, for more details regarding the configuration options, including how to setup to boot from an SD card, see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete use the petalinux-build command.
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guid, for more details regarding the configuration options, including how to setup to boot from an SD card, see [Configuring Projects](General-Design-Setup-Instructions#configuring-projects). To build the kernel after the configuration is complete use the petalinux-build command.
      
      petalinux-build
 
-The folders build, and images will now be available in the project folder. At this point if there are changes that need to be made to the device tree, follow the !!Configure Device Tree!! steps. To boot from an SD card, bootable files will need to be created using the package command. Change directory into the <petalinux project>/images/linux/ directory and run the package command.
+The folders build, and images will now be available in the project folder. At this point if there are changes that need to be made to the device tree, follow the [Device Tree](General-Design-Setup-Instructions#device-tree) steps. To boot from an SD card, bootable files will need to be created using the package command. Change directory into the <petalinux project>/images/linux/ directory and run the package command.
 
     petalinux-package --boot --fpga <bitstream file> --fsbl <fsbl file> --u-boot
 
