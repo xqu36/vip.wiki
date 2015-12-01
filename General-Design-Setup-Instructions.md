@@ -123,7 +123,7 @@ You should now have a new directory /lib/modules/3.17.0-xilinx/.
 
 Try booting your SD card image with these modules and see if that helps. You may need to run the command depmod -a the very first time you boot with the modules installed, and then reboot. After that, your modules should be integrated into your rootfs.
 
-## Custom rootfs from Scratch ##
+## Booting With Non-Xilinx rootfs ##
 
 The current working build is posted at the top of this page. However if you are starting a rootfs from scratch here are the steps that you will need to follow. This example is written for the ubuntu core, but there are other options such as linaro.
 
