@@ -66,11 +66,15 @@ This will create the folder structure for the petalinux project under the name g
 
      petalinux-config --get-hw-descrioption=/path/location/
 
-The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. For more details regarding the configuration options see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete, use the petalinux-build command.
+The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. For more details regarding the configuration options see !!Configuring Petalinux Projects!!. To build the kernel after the configuration is complete use the petalinux-build command.
      
      petalinux-build
 
-The folders build, and images will now be available in the project folder.
+The folders build, and images will now be available in the project folder. At this point if there are changes that need to be made to the device tree, follow the !!Configure Device Tree!! steps. To boot from an SD card, bootable files will need to be created using the package command. Change directory into the <petalinux project>/images/linux/ directory and run the package command.
+
+    petalinux-package --boot --fpga <bitstream file> --fsbl <fsbl file> --u-boot
+
+Four options, and two files are needed for the package command. --boot and --u-boot are petalinux arguments which will not need a file attached, but tell the program to to crate bootable files using the u-boot system. The --fpga requires the path to the bitstream file(.bit) exported from the Vivado software package. A first stage boot loader(.elf) is also required to complete the package command. The petalinux-build command should have created a default zynq_fsbl.elf file in the images directory which can be used to finalize the package. However, for more advanced builds which have a custom fsbl, the path should be addressed here.
 
 ## SD Card Setup ##
 
