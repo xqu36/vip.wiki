@@ -272,15 +272,15 @@ A list of recent activity of your USB ports will appear. Look for the most recen
 
     sudo minicom -s
 
-If this is your first time you may need to change where minicom looks for the device. Choose the third option, "Serial Port Setup" to access the port settings. Hit 'A' to alter the serial device line, and change the entry to match the port which you are using. Use the 'Enter' key to confirm your changes. Under 'E', the BPS/PAR/BITS values should be set to 115200 8N1.
+If this is your first time you may need to change where minicom looks for the device. Choose the third option, "Serial Port Setup" to access the port settings. Hit 'A' to alter the serial device line, and change the entry to match the port which you are using. Use the 'Enter' key to confirm your changes. All of the other settings should match the following:
 
     
 
-Once you have minicom looking in the right place it should automatically find the device and attempt to u-boot. Wait until you can find a clear line and type
+Now that you have minicom setup correctly. Chose 'Exit', which should exit you into minicom accessing the Zynq board through the serial device. If you don't see activity in the terminal indicating a booting device, reset the Zynq board and allow the power to cycle off and on again. Once the device displays a command line, enter the boot command to start booting the device.
 
     boot
 
-This should now make the board boot from the SD card. It will then prompt you to enter in your credentials. 
+This should now make the board boot from the SD card. It will then prompt you to enter in your credentials. If you are using the base Xilinx build, the username and password should both be 'root'. If you are using a non-Xilinx rootfs, you should have already established login credentials.  
 
 There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
 
