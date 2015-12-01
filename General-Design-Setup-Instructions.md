@@ -10,12 +10,13 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
      6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
       7. [Configuring Device Tree](General-Design-Setup-Instructions#configuring-device-tree)
 
-2. [Hardware Setup](General-Design-Setup-Instructions#device-tree)
+2. [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup)
  3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
   4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
-   5. [Custom Rootfs](General-Design-Setup-Instructions#custom-rootfs-from-scratch)
+   5. [Custom Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
+    6. [Chrooting](General-Design-Setup-Instructions#chrooting)
 
-
+3. [Interacting With Board](General-Design-Setup-Instructions#interacting-with-board)
 
 ## Installing Petalinux ##
 
@@ -183,6 +184,8 @@ Add your kernel specific modules to the rootfs. If you do not know the exact nam
 
 If this process does not work you will need to follow the Adding Modules sub section.
 
+## Chrooting ##
+
 If you are working with Ubuntu Core you will need to add a user among other commands. To chroot do the following:
 
 [Follow this link to chroot](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot)
@@ -246,3 +249,17 @@ Before the ethernet port can be used on the ZedBoard the default device tree mus
     };
 
 Once the device tree is up-to-date, rebuild the kernel using the petalinux-build command, and repackage the BOOT.bin and Image.ub files if necessary.
+
+## Interacting With Board ##
+
+For the physical Setup of the board go to this link:
+
+[Board Setup](Basic-Board-SD-Boot-Setup#board-setup)
+
+Once you setup the jumpers on the board and connect it to your computer, you are ready to see if everything is working. 
+
+First you will need a program that can talk to the board. Minicom is what we have used, alternately you can use [Screen](Basic-Board-SD-Boot-Setup#serial-communication-setup-linux).
+
+    sudo apt-get install minicom
+
+Once you have installed
