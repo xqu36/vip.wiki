@@ -1,8 +1,8 @@
 # SSH Key Generation [Software]
 ## Table of Contents
-1. [Purpose](Remote-Firmware-Update-Process-%5BIn-progress%5D#abstract)
-2. [Visual Diagram](Remote-Firmware-Update-Process-%5BIn-progress%5D#visual-diagram)
-3. [Manufacturing](Remote-Firmware-Update-Process-%5BIn-progress%5D#manufacturing-center)
+1. [Purpose](SSH-Key-Generation-%5BSoftware%5D#purpose)
+2. [Visual Diagram](SSH-Key-Generation-%5BSoftware%5D#prerequisites)
+3. [Manufacturing](SSH-Key-Generation-%5BSoftware%5D#generating-public/private-key-pairs)
 
 ## Purpose
 The purpose of this page is to demonstrate how to generate an asymmetric key (RSA) using Linux. This method of key generation will be used for the initial deployments of the Array of Things device in the field; however, there are plans to shift this mechanism into the FPGA fabric. Regardless, the underlying principal of using asymmetric keys to initialize communication is still relevant. Additionally, you can generate your own keys to supplant traditional password login mechanism on remote servers--no more typing!
@@ -23,4 +23,8 @@ This will generate the local storage location for the keys as well as set the co
 
 ```ssh-keygen -t rsa -b 4096``` 
 
-By default, it will add the key to the default location in the ~/.ssh folder. After generating the key, login to the machine t
+By default, it will add the key to the default location in the ~/.ssh folder. After generating the key, login to the machine and add transfer your public key to the server you are attempting to connect to using the following command:
+
+```ssh-copy-id <username>@<host>```
+
+Next time you attempt to login, you will not be asked for a password!
