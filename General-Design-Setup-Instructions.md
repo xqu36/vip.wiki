@@ -25,7 +25,13 @@ Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/lle
  
 ## GETTING STARTED ##
 
-[Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/)
+To get started working on this project you will neeed to have a version of linux running on your machine. You can either have a linux partition or install a VM. They both have their advantages, but it seems that having a linux partition is the better solution.
+
+Here is where you can [Download Ubuntu](http://www.ubuntu.com/download).
+
+[This](https://help.ubuntu.com/community/WindowsDualBoot) is a guide to getting a dual boot going.
+
+This is a guide to get you going on [Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/).
 
 ![flowchart](images/general_design/projectcreationchart.png "Flowchart")
 
@@ -219,7 +225,7 @@ If this is the first time you have chrooted into the system run the following co
     apt-get dist-upgrade
     apt-get update
 
-IT is also helpful to add some utility to your rootfs before booting on the board, but the following steps are optional based on your needs.
+It is also helpful to add some utility to your rootfs before booting on the board, but the following steps are optional based on your needs.
 
 Add additional repositories for apt to use:
 
@@ -336,3 +342,7 @@ Currently being resolved.
 ## ISSUES AND FAQ ##
 
 ### CPU Freq Error Using Ubuntu ###
+
+There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
+
+    sudo update-rc.d ondemand disable
