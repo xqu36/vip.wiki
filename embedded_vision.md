@@ -4,7 +4,7 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 
 # Tools
 ## Hardware
-
+The target hardware system is composed of the ZedBoard and USB Camera. Hardware acceleration is possible through the programming of the FPGA.
 ### ZedBoard
 
 ### USB Camera
@@ -52,11 +52,16 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 ## Software
 
 ### OpenCV
+* Camera Calibration
+* Threshold
+* Moments
+* Dilate/erode
+* opticalFlowLK
+
 
 ### HLS
 
-Embedded Vision Sub-Team
-
+# Reference
 [Reference](embedded_vision_reference)
 
 
