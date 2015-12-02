@@ -330,7 +330,24 @@ There is a current bug for the Ubuntu core version that we are using that causes
 The rest of the information on this page will assume that you have a serial connection with the Zynq board working, the newest version of the general design teams kernel and rootfs setup on a formatted SD card, and have been successful at getting the device to boot. 
 
 ## Download and Unpackage ##
+
+Download the most recent distribution of the Gen Des build from the code base at the top of the screen. The latest kernel BOOT.bin and Image.ub should be listed in the linux kernel folder, and the rootfs should be under the rootfs directory as a multu-part tar.gz.0X file. Download all of the split tar files into a directory, and use the following command to recombine the files.
+
+    sudo bash -c 'file1.tar.gz0X file2.tar.gz0X .... >> combined-file.tar.gz'
+
+The first half of the command must include all of the tar.gz0X files listed out one by one to complete the combination. When done, unpackage the recombined tar file using the standard tar commands. Use the x argument to unpackage, and the z argument to decompress.
+
+    tar -xzvf combined-file.tar.gz
+
+The file can be unpackaged into the rootfs directory of the SD card that will be used to boot, or the files will need to be moved after being decompressed. Once the boot files and rootfs files are in place, connect to the UART port of the board, place the SD card into the SD port, and turn the Zynq board on. When prompted with a command line enter the command boot to load the kernel.
+
+Once started, there will be a prompt for login information which should be provided in the readme file of the latest build. Most commonly used is ubuntu:root. 
+
 ## Using DHCP ##
+
+Once successfully booted and the cable connected to the ethernet port, the dhclient can be run to grab a DHCP ip address. First the network device will need to be set to down. To do this use the command:
+
+    
 
 ## I2C Tools and Sensor Scripts ##
 
