@@ -60,6 +60,12 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 
 
 ### HLS
+From [Xapp890](embedded_vision_reference#general-reference)
+> The Vivado HLS tool provides a methodology for migrating algorithms from a processor onto the FPGA
+> logic. In the context of Zynq devices, this means moving code from the ARM dual-core Cortex-A9 
+> processor to the FPGA logic for acceleration. The code implemented with the HLS tool in hardware
+> represents the computational bottleneck of the algorithm. This bottleneck can be discovered through
+> code profiling.
 
 # Reference
 [Reference](embedded_vision_reference)
