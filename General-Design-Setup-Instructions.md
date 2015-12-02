@@ -37,9 +37,7 @@ This is a guide to get you going on [Installing a VM](http://www.gtrirobolab.gtr
 
 ## INSTALLING PETALINUX ##
 
-Get .tar file for petalinux 2014.4 here:
-
-http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
+Get .run file for petalinux 2014.4 [here](http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html).
 
 Installing petalinux requires copious amounts of libraries. If you are working in Ubuntu [**these**](Shell-Scripts#installing-petalinux) will be the commands.
     
