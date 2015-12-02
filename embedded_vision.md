@@ -1,4 +1,62 @@
+# Goal
+To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
+# Vision Algorithms
+
+# Tools
+## Hardware
+
+### ZedBoard
+
+### USB Camera
+| parameter | value |
+| --------- | ----- |
+| Module No.                     | ELP-USB500W02M-L21 |
+| Sensor                         | OV5640 (1/4inch ) |
+| Max. Resolution                | 2592 (H) *1944 (V) |
+| Sensitivity                    | 600mV/ Lux-sec |
+| Pixel Size                     | 1.4µm x1.4µm |
+| Image Area                     | 3673.6µmx2738.4µm |
+| Max. Image Transfer Rate       | 2592x1944@ 15fps MJPEG / 2048x1536@ 15fps MJPEG |
+|                                | 1600x1200@ 15fps MJPEG / 1920x1080@ 15fps MJPEG |
+|                                | 1280x1024@15fps MJPEG/ 1280x720@ 30fps MJPEG    |
+|                                | 1024 x 768@ 30fps MJPEG/ 800 x 600@ 30fps MJPEG |
+|                                | 640x480@ 30fps MJPEG /  320x240@ 30fps MJPEG    |
+| Camera Board Assembly Technique| SMT (ROSH)|
+| Object Distance                | 5CM-100M |
+| Resolution                     | 600LW/PH (Center)
+| Interface                      | USB 2.0 High Speed |
+| Protocol                       | USB Video Class ( UVC ) |
+| S/N Ratio                      | 36dB |
+| Dynamic Range                  | 68dB |
+| Shutter                        | Rolling shutter / frame exposure |
+| Package                        | CSP, Bare Die |
+| AGC/AEC/AWB/ABF                | Auto |
+| Output Formats                 | YUYV/MJPEG |
+| Adjustable parameter           | Brightness Contrast Hue Saturation Sharpness |
+|                                | Gamma White Balance  Exposure Focus |
+| Package                        | LQFN-40pin |
+| Lens Parameter                 | Standard 2.1mm, optional 2.5/2.8/3.6/6mm/ FOV(D)170 Degree |
+| LED board power connector      | Support  2P-2.0mm socket |
+| Power supply                   | USB BUS POWER  4P-2.0mm socket |
+| Operating Voltage              | DC5V |
+| Power Consumption              | 150mW （VGA）; 200mW （QSXGA) |
+| Module Size                    | 38mm × 38mm （compatible 32X32mm）|
+| Temperature (Operation)        | -20°C to 70°C |
+| Temperature (Stable Image)     | 0°C to 60°C |
+| USB Cable                      | 1M(2M/3M/5M Optional) |
+| Operating system request       | Win XP/Vista/Win7/Win8 / Linux with UVC（above linux-2.6.26）|
+|                                | MAC-OS X 10.4.8 or later/Android 4.0 or above with UVC |
+| Certifications                 | FCC and CE |
+
+
+## Software
+
+### OpenCV
+
+### HLS
+
 Embedded Vision Sub-Team
 
 [Reference](embedded_vision_reference)
+
 
