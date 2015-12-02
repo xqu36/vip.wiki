@@ -1,8 +1,8 @@
 # SSH Key Generation [Software]
 ## Table of Contents
 1. [Purpose](SSH-Key-Generation-%5BSoftware%5D#purpose)
-2. [Visual Diagram](SSH-Key-Generation-%5BSoftware%5D#prerequisites)
-3. [Manufacturing](SSH-Key-Generation-%5BSoftware%5D#generating-public/private-key-pairs)
+2. [Prerequisites](SSH-Key-Generation-%5BSoftware%5D#prerequisites)
+3. [Generating Key Pairs](SSH-Key-Generation-%5BSoftware%5D#generating-key-pairs)
 
 ## Purpose
 The purpose of this page is to demonstrate how to generate an asymmetric key (RSA) using Linux. This method of key generation will be used for the initial deployments of the Array of Things device in the field; however, there are plans to shift this mechanism into the FPGA fabric. Regardless, the underlying principal of using asymmetric keys to initialize communication is still relevant. Additionally, you can generate your own keys to supplant traditional password login mechanism on remote servers--no more typing!
@@ -12,7 +12,7 @@ Most *nix versions have ssh bundled with the OS; however, there are a few versio
 ``` ssh -h ```
 to pull up the basic help window. Also, the default Ubuntu core running on the Zedboard/Zybo should have ssh naively. If not, you can see this page (soon to come) of how to install new packages. 
 
-## Generating Public/Private Key Pairs
+## Generating Key Pairs
 The first step in establishing the passwordless session is to generate the key pair. To do this, execute the following commands:
 
 ``` mkdir ~/.ssh ```
