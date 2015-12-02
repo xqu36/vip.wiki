@@ -6,6 +6,7 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 ## Hardware
 The target hardware system is composed of the ZedBoard and USB Camera. Hardware acceleration is possible through the programming of the FPGA.
 ### ZedBoard
+(add serial connection info pg. 011)
 
 ### USB Camera
 | parameter | value |
@@ -53,6 +54,7 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 
 ### OpenCV
 * Camera Calibration
+ - (add info from weekly slides and pg. 029)
 * Threshold
 * Moments
 * Dilate/erode
@@ -66,6 +68,11 @@ From [Xapp890](embedded_vision_reference#general-reference)
 > processor to the FPGA logic for acceleration. The code implemented with the HLS tool in hardware
 > represents the computational bottleneck of the algorithm. This bottleneck can be discovered through
 > code profiling.
+
+### Doxygen
+(add doxygen info pg. 030)
+
+(add info about hls_video.h and hls_openCv.h pg.013)
 
 # Reference
 [Reference](embedded_vision_reference)
