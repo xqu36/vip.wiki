@@ -2,11 +2,18 @@
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
 # Vision Algorithms
 * Absolute Difference
-  - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision. 
+  - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision.
+* Frame Averaging
+  - starting with a base frame averages frames together so that moving objects are easily detectable
+* Background Subtraction with Gaussian Modeling
+  - deals with issue of slightly moving background images
+    - leaves on a tree
+    - ripples in water
+  - most frequently used method of background subtraction
 * Color Detection
   - Detects objects by colors. A sample program can be found in the programs section of Embedded Vision. 
 * Optical Flow
-  - Optical flow is the pattern of apparent motion of image objects between two consecutive frames caused by the movemement of object or camera. 
+  - Optical flow is the pattern of apparent motion of image objects between two consecutive frames caused by the movement of object or camera. 
   - It is useful for tracking moving objects.
   - You can use the OpenCV function calcOpticalFlowPyrLK() to calculate Optical Flow
   - The Gaussian Mixture-based Background/Foreground Segmentation Algorithm uses Optical Flow
