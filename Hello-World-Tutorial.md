@@ -15,9 +15,11 @@ The Hello World tutorial provided in the link above is intended to teach users h
 - Zedboard
 
 #### Part 1: Building a Zynq-7000 Processor Hardware
-Part 1 of this tutorial steps through the process of creating a Zynq-7000 processor base design and export the hardware to SDK.
+Part 1 of this tutorial steps through the process of creating a Zynq-7000 processor base design and export the hardware to SDK. After creating an IP integrator design, customizing instantiated IP, and running connection automation, the IP integrator subsystem should look like: 
 
+Zynq Processor System
 ![Zynq base design](https://i.imgur.com/MOi3KsD.png)
+
 
 ![J17 Port](https://i.imgur.com/NmEbOBe.jpg)
 
