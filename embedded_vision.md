@@ -3,13 +3,13 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 # Vision Algorithms
 * Absolute Difference
   - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision.
-*Frame Averaging
-  -starting with a base frame averages frames together so that moving objects are easily detectable
-*Background Subtraction with Gaussian Modeling
-  -deals with issue of slightly moving background images
-    -leaves on a tree
-    -ripples in water
-  -most frequently used method of background subtraction
+* Frame Averaging
+  - starting with a base frame averages frames together so that moving objects are easily detectable
+* Background Subtraction with Gaussian Modeling
+  - deals with issue of slightly moving background images
+    - leaves on a tree
+    - ripples in water
+  - most frequently used method of background subtraction
 * Color Detection
   - Detects objects by colors. A sample program can be found in the programs section of Embedded Vision. 
 * Optical Flow
