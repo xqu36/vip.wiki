@@ -14,7 +14,7 @@ The purpose of this document is to outline the process and address issues that h
 
 The Hello World tutorial provided in the link above is intended to teach users how to create a simple application using the application templates provided in the SDK. The tutorial walks through the process of creating a Zynq-7000 processor base design, editing source code, running the Xilinx System Debugger, and generating "Hello World!".
 
-## Hello world Tutorial
+## Hello World Tutorial
 #### Requirements
 - Vivado with Xilinx SDK
 - Zedboard
@@ -45,6 +45,8 @@ After creating a new application project from the Hello World template provided 
 Instead of selecting Configure JTAG Settings, select Local in Target Connection to specify connection and properties. The Target Connection window should be located at the bottom left corner. 
 
 ![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
+
+Once configured the JTAG port, proceed to program FPGA.
 
 ##Issue
 ####Program FPGA
