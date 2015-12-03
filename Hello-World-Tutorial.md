@@ -10,11 +10,16 @@ The purpose of this document is to outline the process and address issues that h
 The Hello World tutorial provided in the link above is intended to teach users how to create a simple application using the application templates provided in the SDK. The tutorial walks through the process of creating a Zynq-7000 processor base design, editing source code, running the Xilinx System Debugger, and generating "Hello World!".
 
 ## Hello world Tutorial
-#### Part 1
+#### Requirements
+
+
+#### Part 1: Building a Zynq-7000 Processor Hardware
+
+#### Part 2: Building Zynq-7000 Processor Software [In Progress...]
 
 
 
-####Boot Configuration
+
 
 
 
