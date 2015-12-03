@@ -19,7 +19,9 @@ set_property BITSTREAM.ENCRYPTION.ENCRYPT Yes [current_design]
 set_property BITSTREAM.ENCRYPTION.ENCRYPTKEYSELECT bbram [current_design]
 set_property BITSTREAM.ENCRYPTION.KEYFILE $PATH_TO_KEYFILE$ [current_design]```
 
-Save the changes and regenerate the bitstream, ensuring that no errors occur. Common errors could include an incorrect reference to the keyfile, so ensure that the path used to set the property is correct. The bitstream can now be exported to working directory where the boot image will be built by the Xilinx SDK by navigating to File -> Export -> Export Bitstream.
+Save the changes and regenerate the bitstream, ensuring that no errors occur. Common errors could include an incorrect reference to the keyfile, so ensure that the path used to set the property is correct. The bitstream can now be exported to working directory where the boot image will be built by the Xilinx SDK by navigating to File -> Export -> Export Bitstream. The bitstream encryption can be verified by running the following line from your terminal:
+```hexdump -C system_bitstream.bit```
+The encrypted bitstream will appear completely random when printed out.
 
 ## Programming the Key
 The keyfile must be programmed to the board in order to boot securely. From Vivado, launch the Hardware Manager, located at the bottom of the flow navigator in the panel on the left. Connect the Zedboard to the computer running Vivado via USB port J17. Power on the Zedboard and it should appear in the Hardware Manger listing. It is possible you will need to right click the hardware server and refresh the listing. When the device (xcz7020 for Zedboard) appears, right click it and then click "Program BBR Key..." Choose the previously generated keyfile and the AES key should appear in the window. Click "Ok" and the key will be programmed to the board.
@@ -32,3 +34,5 @@ The secure boot image is built using the Xilinx SDK. Launch the SDK and then nav
 When adding the files, choose the appropriate encryption settings for the current design. As of December 2015, this means using AES encryption for the FSBL and U-Boot. The bitstream encryption settings should be set to none as it was encrypted when generated. The image below shows the proper configuration:
 
 ![Create the bootloader](images/security_images/create_bootloader.png)
+
+The result will be a BOOT.bin file output in the chosen directory. This file can now be used to boot a board with the BBRAM programmed with the same key used to generate BOOT.bin. See the [guide](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup) from General Design for instructions on the rest of the boot process. Keep in mind that if the board loses power, the BBRAM keys will be reprogrammed and the board will not boot with the generated BOOT.bin

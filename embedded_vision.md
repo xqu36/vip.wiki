@@ -15,7 +15,7 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 * Optical Flow
   - Optical flow is the pattern of apparent motion of image objects between two consecutive frames caused by the movement of object or camera. 
   - It is useful for tracking moving objects.
-  - You can use the OpenCV function calcOpticalFlowPyrLK() to calculate Optical Flow
+  - You can use the OpenCV function `calcOpticalFlowPyrLK()` to calculate Optical Flow
   - The Gaussian Mixture-based Background/Foreground Segmentation Algorithm uses Optical Flow
 * Blob Detection
   - What is a Blob?
@@ -82,12 +82,28 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
  - Cheap cameras have distortion. The factors that quantify the level of distortion are _constants_.
    Camera calibration is the process of identifying and subsequently rectifying these factors.
  - There are _two_ types of distortion to attempt to correct:
-   - **Radial distortion**: Radial distortions are _symmetric_ distortions that are frequently encountered      due to the inherent radial symmetry and profile of lenses.
+   - **Radial distortion**: Radial distortions are _symmetric_ distortions that are frequently
+encountered due to the inherent radial symmetry and profile of lenses.
      - Barrel distortion
+
+       ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Barrel_distortion.svg/500px-Barrel_distortion.svg.png)
+
+
       - Pincushion distortion
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Pincushion_distortion.svg/480px-Pincushion_distortion.svg.png)
+
       - Mustache distortion
 
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mustache_distortion.svg/600px-Mustache_distortion.svg.png)
+
+
     - **Tangential distortion**: Tangential distortions are distortions that arise from the misalignment of the lens and sensing element
+
+ - OpenCv functions of Interest:
+   - `undistort`
+   - `calibrateCamera`
 
 * Thresholding
  - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
@@ -95,7 +111,7 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
  - Moments can be used  to calculate the position of the center of the object by taking the 1st order spatial movements around x-axis and y-axis and 0th order central moments of a binary image (white parts (in terms of area)  of an image)
    -X coordinate of the position of the center of the object  =  1st order spatial moment around x-axis /  0th order central moment
    -Y coordinate of the position of the center of the object  =  1st order spatial moment around y-axis / 0th order central moment
-   - Moments moments( InputArray array, bool binaryImage=false )
+   - Moments `moments( InputArray array, bool binaryImage=false )`
        -This OpenCV function calculates all of the spatial moments up to the third order and returns a Moments object with the results.
        - InputArray array - Single channel image
 bool binaryImage - If this is true, all non zero pixels are considered as ones when calculating moments.
@@ -109,7 +125,7 @@ bool binaryImage - If this is true, all non zero pixels are considered as ones w
 * Lucas-Kanade
  - Algorithm used to calculate optical flow. Idea is to get 9 neighboring pixels and compute the Least Square to find the optical flow
  - From the user's perspective, we give some points to track, we receive the optical flow vectors of those points
- - calcOpticalFlowPyrLK is the OpenCV function that calculates the optical flow
+ - `calcOpticalFlowPyrLK` is the OpenCV function that calculates the optical flow
 
 
 
