@@ -1,7 +1,5 @@
 ## Objective
-Utilize Xilinx SDK to 
-provide integrity check and authentication system memory
-to authenticate system memory
+Utilize Xilinx SDK to provide integrity check and authentication of system memory.
 
 ## Progress
 #### In Progress
