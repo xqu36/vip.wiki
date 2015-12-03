@@ -376,3 +376,9 @@ Currently being resolved.
 There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
 
     sudo update-rc.d ondemand disable
+
+### INVALID MAGIC ###
+
+![themagiczarerealz](images/general_design/invalidmagic.png "Linux Runs on Magic.")
+
+Your flux capacitor has drained to a recent electrical storm, and your laptop must be placed in the magnetron on Van Leer 6th floor.
