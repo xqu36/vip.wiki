@@ -1,4 +1,146 @@
-Embedded Vision Sub-Team
+# Goal
+To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
+# Vision Algorithms
+* Absolute Difference
+  - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision.
+* Frame Averaging
+  - starting with a base frame averages frames together so that moving objects are easily detectable
+* Background Subtraction with Gaussian Modeling
+  - deals with issue of slightly moving background images
+    - leaves on a tree
+    - ripples in water
+  - most frequently used method of background subtraction
+* Color Detection
+  - Detects objects by colors. A sample program can be found in the programs section of Embedded Vision. 
+* Optical Flow
+  - Optical flow is the pattern of apparent motion of image objects between two consecutive frames caused by the movement of object or camera. 
+  - It is useful for tracking moving objects.
+  - You can use the OpenCV function `calcOpticalFlowPyrLK()` to calculate Optical Flow
+  - The Gaussian Mixture-based Background/Foreground Segmentation Algorithm uses Optical Flow
+* Blob Detection
+  - What is a Blob?
+    - A Blob is a group of connected pixels in an image that share some common property ( E.g grayscale value ). In the image above, the dark connected regions are blobs, and the goal of blob detection is to identify and mark these regions.
+  - Steps for executing blob detection:
+    - Thresholding : Convert the source images to several binary images by thresholding the source image with thresholds starting at minThreshold. These thresholds are incremented  by thresholdStep until maxThreshold. So the first threshold is minThreshold, the second is minThreshold + thresholdStep, the third is minThreshold + 2 x thresholdStep, and so on.
+     - Grouping : In each binary image,  connected white pixels are grouped together.  Let’s call these binary blobs.
+     - Merging  : The centers of the binary blobs in the binary images are computed, and  blobs located closer than minDistBetweenBlobs are merged.
+     - Center & Radius Calculation :  The centers and radii of the new merged blobs are computed and returned.
+     - More Information on : http://www.learnopencv.com/blob-detection-using-opencv-python-c/
 
+# Tools
+## Hardware
+The target hardware system is composed of the ZedBoard and USB Camera. Hardware acceleration is possible through the programming of the FPGA.
+### ZedBoard
+(add serial connection info pg. 011)
+
+### USB Camera
+| parameter | value |
+| --------- | ----- |
+| Module No.                     | ELP-USB500W02M-L21 |
+| Sensor                         | OV5640 (1/4inch ) |
+| Max. Resolution                | 2592 (H) *1944 (V) |
+| Sensitivity                    | 600mV/ Lux-sec |
+| Pixel Size                     | 1.4µm x1.4µm |
+| Image Area                     | 3673.6µmx2738.4µm |
+| Max. Image Transfer Rate       | 2592x1944@ 15fps MJPEG / 2048x1536@ 15fps MJPEG |
+|                                | 1600x1200@ 15fps MJPEG / 1920x1080@ 15fps MJPEG |
+|                                | 1280x1024@15fps MJPEG/ 1280x720@ 30fps MJPEG    |
+|                                | 1024 x 768@ 30fps MJPEG/ 800 x 600@ 30fps MJPEG |
+|                                | 640x480@ 30fps MJPEG /  320x240@ 30fps MJPEG    |
+| Camera Board Assembly Technique| SMT (ROSH)|
+| Object Distance                | 5CM-100M |
+| Resolution                     | 600LW/PH (Center)
+| Interface                      | USB 2.0 High Speed |
+| Protocol                       | USB Video Class ( UVC ) |
+| S/N Ratio                      | 36dB |
+| Dynamic Range                  | 68dB |
+| Shutter                        | Rolling shutter / frame exposure |
+| Package                        | CSP, Bare Die |
+| AGC/AEC/AWB/ABF                | Auto |
+| Output Formats                 | YUYV/MJPEG |
+| Adjustable parameter           | Brightness Contrast Hue Saturation Sharpness |
+|                                | Gamma White Balance  Exposure Focus |
+| Package                        | LQFN-40pin |
+| Lens Parameter                 | Standard 2.1mm, optional 2.5/2.8/3.6/6mm/ FOV(D)170 Degree |
+| LED board power connector      | Support  2P-2.0mm socket |
+| Power supply                   | USB BUS POWER  4P-2.0mm socket |
+| Operating Voltage              | DC5V |
+| Power Consumption              | 150mW （VGA）; 200mW （QSXGA) |
+| Module Size                    | 38mm × 38mm （compatible 32X32mm）|
+| Temperature (Operation)        | -20°C to 70°C |
+| Temperature (Stable Image)     | 0°C to 60°C |
+| USB Cable                      | 1M(2M/3M/5M Optional) |
+| Operating system request       | Win XP/Vista/Win7/Win8 / Linux with UVC（above linux-2.6.26）|
+|                                | MAC-OS X 10.4.8 or later/Android 4.0 or above with UVC |
+| Certifications                 | FCC and CE |
+
+
+## Software
+
+### OpenCV
+* Camera Calibration
+ - Cheap cameras have distortion. The factors that quantify the level of distortion are _constants_.
+   Camera calibration is the process of identifying and subsequently rectifying these factors.
+ - There are _two_ types of distortion to attempt to correct:
+   - **Radial distortion**: Radial distortions are _symmetric_ distortions that are frequently
+encountered due to the inherent radial symmetry and profile of lenses.
+     - Barrel distortion
+
+       ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Barrel_distortion.svg/500px-Barrel_distortion.svg.png)
+
+
+      - Pincushion distortion
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Pincushion_distortion.svg/480px-Pincushion_distortion.svg.png)
+
+      - Mustache distortion
+
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mustache_distortion.svg/600px-Mustache_distortion.svg.png)
+
+
+    - **Tangential distortion**: Tangential distortions are distortions that arise from the misalignment of the lens and sensing element
+
+ - OpenCv functions of Interest:
+   - `undistort`
+   - `calibrateCamera`
+
+* Thresholding
+ - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
+* Moments
+ - Moments can be used  to calculate the position of the center of the object by taking the 1st order spatial movements around x-axis and y-axis and 0th order central moments of a binary image (white parts (in terms of area)  of an image)
+   -X coordinate of the position of the center of the object  =  1st order spatial moment around x-axis /  0th order central moment
+   -Y coordinate of the position of the center of the object  =  1st order spatial moment around y-axis / 0th order central moment
+   - Moments `moments( InputArray array, bool binaryImage=false )`
+       -This OpenCV function calculates all of the spatial moments up to the third order and returns a Moments object with the results.
+       - InputArray array - Single channel image
+bool binaryImage - If this is true, all non zero pixels are considered as ones when calculating moments.
+* Morphological transformations 
+  - Morphological transformations are some simple operations based on the image shape on binary images. 
+  - Erosion
+     - The basic idea of erosion is just like soil erosion only, it erodes away the boundaries of foreground object.A pixel in the original image (either 1 or 0) will be considered 1 only if all the pixels under the kernel is 1, otherwise it is eroded (made to zero). It is useful for removing small white noises. 
+  - Dilation
+    - It is just opposite of erosion. Here, a pixel element is ‘1’ if atleast one pixel under the kernel is ‘1’. So it increases the white region in the image or size of foreground object increases. Normally, in cases like noise removal, erosion is followed by dilation. Because, erosion removes white noises, but it also shrinks our object. So we dilate it. Since noise is gone, they won’t come back, but our object area increases. It is also useful in joining broken parts of an object.
+   - More Information on : http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html
+* Lucas-Kanade
+ - Algorithm used to calculate optical flow. Idea is to get 9 neighboring pixels and compute the Least Square to find the optical flow
+ - From the user's perspective, we give some points to track, we receive the optical flow vectors of those points
+ - `calcOpticalFlowPyrLK` is the OpenCV function that calculates the optical flow
+
+
+
+### HLS
+From [Xapp890](embedded_vision_reference#general-reference)
+> The Vivado HLS tool provides a methodology for migrating algorithms from a processor onto the FPGA
+> logic. In the context of Zynq devices, this means moving code from the ARM dual-core Cortex-A9 
+> processor to the FPGA logic for acceleration. The code implemented with the HLS tool in hardware
+> represents the computational bottleneck of the algorithm. This bottleneck can be discovered through
+> code profiling.
+
+### Doxygen
+(add doxygen info pg. 030)
+
+(add info about hls_video.h and hls_openCv.h pg.013)
+
+# Reference
 [Reference](embedded_vision_reference)
-

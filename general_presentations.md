@@ -37,6 +37,11 @@
 
 [Week 11](doc/presentations/weekly_status/embedded_vision/week_11_embVisPres.pptx)
 
+[Week 12](doc/presentations/weekly_status/embedded_vision/week_12_embVisPres.pptx)
+
+[Week 13](doc/presentations/weekly_status/embedded_vision/week_013_embVisPres.pptx)
+
+
 ### Security and Trust
 [Week 3](doc/presentations/weekly_status/security_and_trust/week_3_securityPres.pptx)
 
@@ -56,6 +61,14 @@
 
 [Week 11](doc/presentations/weekly_status/security_and_trust/week_11_securityPres.pptx)
 
+[Week 12](doc/presentations/weekly_status/security_and_trust/week_12_securityPres.pptx)
+
+[Week 13](doc/presentations/weekly_status/security_and_trust/week_13_securityPres.pptx)
+
+[Week 14](doc/presentations/weekly_status/security_and_trust/week_14_securityPres.pptx)
+
+[Week 15](doc/presentations/weekly_status/security_and_trust/week_15_securityPres.pptx)
+
 ### General Design
 [Week 3](doc/presentations/weekly_status/general_design/week_3_general_design.pptx)
 
@@ -72,3 +85,11 @@
 [Week 9](doc/presentations/weekly_status/general_design/gendeswk9.pptx)
 
 [Week 10](doc/presentations/weekly_status/general_design/week_10_general_design.pptx)
+
+[Week 11](doc/presentations/weekly_pres/general_design_presentations/week_11_general_design.pptx)
+
+[Week 12](doc/presentations/weekly_status/general_design/week_12_general_design.pptx)
+
+[Week 13](doc/presentations/weekly_status/general_design/week_13_general_design.pptx)
+
+[Week 14](doc/presentations/weekly_status/general_design/week_14_general_design.pptx)
