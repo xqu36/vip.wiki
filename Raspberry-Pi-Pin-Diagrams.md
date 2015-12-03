@@ -1,1 +1,1 @@
-![Name](Raspberry-Pi-Pin-Diagrams#20151203_122459.jpg "Name")
+![Name](images/general_design/20151203_122459.jpg "Name")
