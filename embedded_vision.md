@@ -2,7 +2,7 @@
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
 # Vision Algorithms
 * Absolute Difference
-> Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision. 
+  - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision. 
 * Color Detection
 * Optical Flow
 * Blob Detection
