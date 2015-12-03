@@ -14,10 +14,10 @@ A [script](doc/scripts/key_generation_zedboard.sh) is provided that can be run f
 ## Encrypting the Bitstream
 To encrypt the bitstream, a number of properties must be set in the constraints file. Open the project's .xdc file and ensure the following properties are set:
 
-'''#Encryption Settings
+```#Encryption Settings
 set_property BITSTREAM.ENCRYPTION.ENCRYPT Yes [current_design]
 set_property BITSTREAM.ENCRYPTION.ENCRYPTKEYSELECT bbram [current_design]
-set_property BITSTREAM.ENCRYPTION.KEYFILE $PATH_TO_KEYFILE$ [current_design]'''
+set_property BITSTREAM.ENCRYPTION.KEYFILE $PATH_TO_KEYFILE$ [current_design]```
 
 Save the changes and regenerate the bitstream, ensuring that no errors occur. Common errors could include an incorrect reference to the keyfile, so ensure that the path used to set the property is correct. The bitstream can now be exported to working directory where the boot image will be built by the Xilinx SDK by navigating to File -> Export -> Export Bitstream.
 
