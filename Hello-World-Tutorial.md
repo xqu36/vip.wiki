@@ -38,6 +38,7 @@ After creating a new application project from the Hello World template provided 
 ![Configure JTAG Settings](https://i.imgur.com/1Aq3bQ1.png)
 
 Instead of selecting Configure JTAG Settings, select Local in Target Connection to specify connection and properties. The Target Connection window should be located at the bottom left corner. 
+
 ![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
 
 ##Issue
