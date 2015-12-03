@@ -345,8 +345,19 @@ Once started, there will be a prompt for login information which should be provi
 
 ## Using DHCP ##
 
-Once successfully booted and the cable connected to the ethernet port, the dhclient can be run to grab a DHCP ip address. First the network device will need to be set to down. To do this use the command:
+Once successfully booted and the cable connected to the ethernet port, the dhclient can be run to grab a DHCP ip address. First the ethernet device being used will need to be determined. By default, it should be eth0 but it is possible that the device will show up as something else. Run a list command on the network devices directory to see which ports are active.
 
+    ls /sys/class/net
+
+This should produce a list of devices on the board. Take note of the eth device, as it will need to be set to down status using the ip commands.
+
+    sudo ip link set dev eth0 down
+
+Using the dhclient command, the device will be reverted back to an up status after grabbing an ip address for the DHCP compatible network.
+
+    sudo dhclient eth0
+
+Network access should now be available using the ubuntu v1.0 build.
     
 
 ## I2C Tools and Sensor Scripts ##
