@@ -4,9 +4,9 @@ To securely boot the Zedboard, a number of steps must be completed. It is assume
 ## Creating the Key
 Xilinx device keys are programmed using files of the .nky format. The general layout of such a file is  
 
-'''Device xc7z020;
-Key 0 12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA;
-Key StartCBC 7115e9aa80085ea3ed65d26d3a8ab608;
+'''Device xc7z020;  
+Key 0 12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA;  
+Key StartCBC 7115e9aa80085ea3ed65d26d3a8ab608;  
 Key HMAC d293d51c6058430262b05521f8f67279c9abce27d5fcafcf839bbe1af46713cc;'''  
 
 A [script](doc/scripts/key_generation_zedboard.sh) is provided that can be run from any Unix machine with OpenSSL installed. The script creates a .nky file in the directory from which it is run. This file can then be used by Vivado to encrypt the bitstream and program the battery-backed RAM on the Zedboard.
