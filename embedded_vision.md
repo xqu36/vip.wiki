@@ -58,6 +58,13 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 * Thresholding
  - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
 * Moments
+   -Moments can be used  to calculate the position of the center of the object by taking the 1st order spatial movements around x-axis and y-axis and 0th order central moments of a binary image (white parts (in terms of area)  of an image)
+   -X coordinate of the position of the center of the object  =  1st order spatial moment around x-axis /  0th order central moment
+   -Y coordinate of the position of the center of the object  =  1st order spatial moment around y-axis / 0th order central moment
+   - Moments moments( InputArray array, bool binaryImage=false )
+       -This OpenCV function calculates all of the spatial moments up to the third order and returns a Moments object with the results.
+       - InputArray array - Single channel image
+bool binaryImage - If this is true, all non zero pixels are considered as ones when calculating moments.
 * Morphological transformations 
   - Morphological transformations are some simple operations based on the image shape on binary images. 
   - Erosion
