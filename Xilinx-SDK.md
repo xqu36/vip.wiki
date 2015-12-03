@@ -6,9 +6,12 @@ to authenticate system memory
 ## Progress
 #### In Progress
 
+The Hello World tutorial provided is intended to teach users how to create a simple application using the application templates provided in the SDK. The link to the page below, walks through the process of creating the Hello World application as well as addresses some of the issues have surfaced.
+
 [Hello World (In Progress)](Hello World Tutorial)
 
 #### Future
+
 Once the Hello World Tutorial is completed, the next step should be to run through the Run Time Integrity and Authentication Check Tutorial. The link to the tutorial is provided below.
 
 [System Memory Run Time Integrity and Authentication Check(Not Started)](http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
