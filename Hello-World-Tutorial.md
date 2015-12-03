@@ -19,9 +19,11 @@ Part 1 of this tutorial steps through the process of creating a Zynq-7000 proces
 
 ![Zynq base design](https://i.imgur.com/MOi3KsD.png)
 
-Once completed creating the base design, generating HDL files for the design, implementing the design, and generating the bitstream,  connect the board to the local machine via USB cable. Make sure that you are plugging into the appropriate Micro USB port. The correct Micro USB port is labeled J17 on the borad shown below.
+Once completed creating the base design, generating HDL files for the design, implementing the design, and generating the bitstream,  connect the board to the local machine via USB cable to program the board. You will need to have JTAG access to your board in order to interact with it in SDK. There is an Micro USB port for the onboard USB-JTAG interface since the Zedboard provides a built-in USB/JTAG interface from Diligent.  Make sure that you are plugging into the appropriate Micro USB port. The correct Micro USB port is labeled J17 on the board shown below.
 
 ![J17 Port](https://i.imgur.com/NmEbOBe.jpg)
+
+
 
 ![Zedboard Configuration Modes](https://i.imgur.com/O8dojHg.png)
 
