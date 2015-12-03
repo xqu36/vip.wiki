@@ -59,12 +59,12 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
  - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
 * Moments
 * Morphological transformations 
-Morphological transformations are some simple operations based on the image shape on binary images. 
+- Morphological transformations are some simple operations based on the image shape on binary images. 
   - Erosion
      - The basic idea of erosion is just like soil erosion only, it erodes away the boundaries of foreground object.A pixel in the original image (either 1 or 0) will be considered 1 only if all the pixels under the kernel is 1, otherwise it is eroded (made to zero). It is useful for removing small white noises. 
   - Dilation
     - It is just opposite of erosion. Here, a pixel element is ‘1’ if atleast one pixel under the kernel is ‘1’. So it increases the white region in the image or size of foreground object increases. Normally, in cases like noise removal, erosion is followed by dilation. Because, erosion removes white noises, but it also shrinks our object. So we dilate it. Since noise is gone, they won’t come back, but our object area increases. It is also useful in joining broken parts of an object.
-More Information on : http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html
+- More Information on : http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html
 * calcOpticalFlowPyrLK
 
 
