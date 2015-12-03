@@ -1,6 +1,11 @@
+## Objective
+Utilize Xilinx SDK to 
+provide integrity check and authentication system memory
+to authenticate system memory
+
 ## Progress
 #### In Progress
-4
+
 [Hello World (In Progress)](Hello World Tutorial)
 
 #### Future
