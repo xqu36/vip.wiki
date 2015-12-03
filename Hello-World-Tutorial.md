@@ -17,6 +17,8 @@ The Hello World tutorial provided in the link above is intended to teach users h
 #### Part 1: Building a Zynq-7000 Processor Hardware
 Part 1 of this tutorial steps through the process of creating a Zynq-7000 processor base design and export the hardware to SDK.
 
+![Zynq base design](https://i.imgur.com/MOi3KsD.png)
+
 ![J17 Port](https://i.imgur.com/NmEbOBe.jpg)
 
 ![Zedboard Configuration Modes](https://i.imgur.com/O8dojHg.png)
@@ -28,3 +30,4 @@ Part 1 of this tutorial steps through the process of creating a Zynq-7000 proces
 #### Part 2: Building Zynq-7000 Processor Software [In Progress...]
 
 ![Configure JTAG Settings](https://i.imgur.com/1Aq3bQ1.png)
+![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
