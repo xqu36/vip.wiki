@@ -16,6 +16,13 @@ Here are the typical commands you need to add a file to the git repository
 If it is your first time:
 
     sudo git config http.sslVerify false
+
+Or
+
+    export GIT_SSL_NO_VERIFY=1
+
+then
+
     git clone https://github.gatech.edu/llerner3/vip.wiki
 
 To add a weekly presentation navigate to vip.wiki folder
