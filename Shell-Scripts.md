@@ -102,5 +102,7 @@ http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/
 
 ## Sourcing Petalinux ##
 
+This is the command you will have to type every time you want to work in petalinux in the current terminal.
+
     cd /opt/pkg
     source settings.sh
