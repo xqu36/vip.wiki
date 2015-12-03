@@ -20,16 +20,3 @@ Part 1 of this tutorial steps through the process of creating a Zynq-7000 proces
 
 #### Part 2: Building Zynq-7000 Processor Software [In Progress...]
 
-
-
-
-
-
-
-
-
-
-
-
-
-![](file:///home/megan/Pictures/ZynqProcessorSystem.png)
