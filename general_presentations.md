@@ -67,6 +67,8 @@
 
 [Week 14](doc/presentations/weekly_status/security_and_trust/week_14_securityPres.pptx)
 
+[Week 15](doc/presentations/weekly_status/security_and_trust/week_15_securityPres.pptx)
+
 ### General Design
 [Week 3](doc/presentations/weekly_status/general_design/week_3_general_design.pptx)
 
