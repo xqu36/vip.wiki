@@ -4,8 +4,17 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 * Absolute Difference
   - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision. 
 * Color Detection
+  - Detects objects by colors. A sample program can be found in the programs section of Embedded Vision. 
 * Optical Flow
 * Blob Detection
+  - What is a Blob?
+    - A Blob is a group of connected pixels in an image that share some common property ( E.g grayscale value ). In the image above, the dark connected regions are blobs, and the goal of blob detection is to identify and mark these regions.
+  - Steps for executing blob detection:
+    - Thresholding : Convert the source images to several binary images by thresholding the source image with thresholds starting at minThreshold. These thresholds are incremented  by thresholdStep until maxThreshold. So the first threshold is minThreshold, the second is minThreshold + thresholdStep, the third is minThreshold + 2 x thresholdStep, and so on.
+     - Grouping : In each binary image,  connected white pixels are grouped together.  Let’s call these binary blobs.
+     - Merging  : The centers of the binary blobs in the binary images are computed, and  blobs located closer than minDistBetweenBlobs are merged.
+     - Center & Radius Calculation :  The centers and radii of the new merged blobs are computed and returned.
+     - More Information on : http://www.learnopencv.com/blob-detection-using-opencv-python-c/
 
 # Tools
 ## Hardware
