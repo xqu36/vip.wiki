@@ -33,7 +33,14 @@ Before exporting to SDK, check the connectivity of the board. The connectivity c
 #### Part 2: Building Zynq-7000 Processor Software [In Progress...]
 Part 2 of this tutorial steps through the process of building an embedded software project that outputs "Hello World!".
 
-After creating a new application project from the Hello World template provided by the SDK,configure the JTAG port in order to run the Hello World application. Make sure that in this step that the USB cable is connect to the UART port of the Zedboard. Note that when 
+After creating a new application project from the Hello World template provided by the SDK,configure the JTAG port in order to run the Hello World application. Make sure that in this step that a USB cable is connect to the UART port of the Zedboard. Note that when selecting Xilinx Tools -> Configure JTAG Settings, the following window will appear.
 
 ![Configure JTAG Settings](https://i.imgur.com/1Aq3bQ1.png)
+
+Instead of selecting Configure JTAG Settings, select Local in Target Connection to specify connection and properties. The Target Connection window should be located at the bottom left corner. 
 ![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
+
+##Issue
+####Program FPGA
+After completing steps up to program FPGA, Program FPGA fails. Reasons: blank.
+![Program FPGA Failed](https://i.imgur.com/CNL9aiS.png)
