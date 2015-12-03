@@ -4,10 +4,17 @@ To edit file  in order to change file parameters do the following.
 
     sudo gedit <filename>
 
+You will have to add this to the top of any file that you want to turn into a script:
+
+    #!/bin/bash
+
+Otherwise, you can just copy and paste the entire command list into your terminal and it should run sequentially.
+
 ## Table of Contents
 1. [Github](Shell-Scripts#github)
 2. [Chroot](Shell-Scripts#chroot)
 3. [Installing Petalinux](Shell-Scripts#installing-petalinux)
+4. [Sourcing Petalinux](Shell-Scripts#sourcing-petalinux)
 
 ## Github ##
 
@@ -42,10 +49,9 @@ Manually add the file you want to change into the correct folder (format is week
 
 Then run the following:
 
-    #!/bin/bash
     #chroot into your arm device
     #change first line as per your machine
-    
+
     cd /media/<add your username>/rootfs
     sudo cp /usr/bin/qemu-arm-static usr/bin/
     sudo mv etc/resolv.conf etc/resolv.conf.saved
@@ -63,12 +69,9 @@ To get out of chroot:
 Download Petalinux 2014.4 .run file:
 
 http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2014-4.html
-
-
-    #!/bin/bash
-    #Install libraries
-    #Make new directory and install
     
+    #Install libraries needed by Petalinux
+
     sudo apt-get install tofrodos
     sudo apt-get install iproute
     sudo apt-get install gawk
@@ -91,6 +94,13 @@ http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/
     sudo apt-get install lib32stdc++6
     sudo apt-get install libselinux1
     sudo apt-get install minicom
+
+    #This makes standard file path for everyone in the group to use.
     
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
+
+## Sourcing Petalinux ##
+
+    cd /opt/pkg
+    source settings.sh
