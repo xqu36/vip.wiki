@@ -81,6 +81,10 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 * Camera Calibration
  - Cheap cameras have distortion. The factors that quantify the level of distortion are _constants_.
    Camera calibration is the process of identifying and subsequently rectifying these factors.
+ - There are _two_ types of distortion to attempt to correct:
+   - **Radial distortion**: Radial distortions are _symmetric_ distortions that are frequently encountered      due to the inherent radial symmetry and profile of lenses.
+
+    - **Tangential distortion**: Tangential distortions are distortions that arise from the misalignment of the lens and sensing element
 
 * Thresholding
  - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
@@ -121,4 +125,3 @@ From [Xapp890](embedded_vision_reference#general-reference)
 
 # Reference
 [Reference](embedded_vision_reference)
-
