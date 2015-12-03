@@ -6,6 +6,10 @@ To implement program on ZedBoard utilizing hardware acceleration and USB camera 
 * Color Detection
   - Detects objects by colors. A sample program can be found in the programs section of Embedded Vision. 
 * Optical Flow
+  - Optical flow is the pattern of apparent motion of image objects between two consecutive frames caused by the movemement of object or camera. 
+  - It is useful for tracking moving objects.
+  - You can use the OpenCV function calcOpticalFlowPyrLK() to calculate Optical Flow
+  - The Gaussian Mixture-based Background/Foreground Segmentation Algorithm uses Optical Flow
 * Blob Detection
   - What is a Blob?
     - A Blob is a group of connected pixels in an image that share some common property ( E.g grayscale value ). In the image above, the dark connected regions are blobs, and the goal of blob detection is to identify and mark these regions.
