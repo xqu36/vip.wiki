@@ -27,8 +27,7 @@ In addition to connecting to the correct Micro USB port, make sure that the Zedb
 
 ![Zedboard Configuration Modes](https://i.imgur.com/O8dojHg.png)
 
-
-Once your board is connected to the machine, you can verify the connectivity through Vivado's "Hardware Manager" or through the SDK.
+Before exporting to SDK, check the connectivity of the board. The connectivity can be verfied through Vivado's "Hardware Manager" or through the SDK. Export SDK to hardware and launch SDK from inside Vivado.
 
 
 #### Part 2: Building Zynq-7000 Processor Software [In Progress...]
