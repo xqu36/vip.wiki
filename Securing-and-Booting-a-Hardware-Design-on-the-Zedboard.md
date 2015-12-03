@@ -25,4 +25,9 @@ Save the changes and regenerate the bitstream, ensuring that no errors occur. Co
 The keyfile must be programmed to the board in order to boot securely. From Vivado, launch the Hardware Manager, located at the bottom of the flow navigator in the panel on the left. Connect the Zedboard to the computer running Vivado via USB port J17. Power on the Zedboard and it should appear in the Hardware Manger listing. It is possible you will need to right click the hardware server and refresh the listing. When the device (xcz7020 for Zedboard) appears, right click it and then click "Program BBR Key..." Choose the previously generated keyfile and the AES key should appear in the window. Click "Ok" and the key will be programmed to the board.
 
 ## Building the Secure Boot Image
-The secure boot image is built using the Xilinx SDK. Launch the SDK and then navigate to Xilinx Tools -> Create Zynq Boot Image.
+The secure boot image is built using the Xilinx SDK. Launch the SDK and then navigate to Xilinx Tools -> Create Zynq Boot Image. Add the boot files to the build in the following order:
+* First Stage Bootloader (fsbl.elf)
+* Bitstream (system_bitstream.bit)
+* U-Boot (uboot.elf)
+When adding the files, choose the appropriate encryption settings for the current design. As of December 2015, this means using AES encryption for the FSBL and U-Boot. The bitstream encryption settings should be set to none as it was encrypted when generated. The image below shows the proper configuration:
+![Create the bootloader](images/security_images/create_bootloader.png)
