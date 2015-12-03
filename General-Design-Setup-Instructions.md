@@ -91,6 +91,8 @@ After creating the directory and loading your kernel files, open the configurati
 
     petalinux-config
 
+![petalinux-config](images/general_design/petalinux-config-screen.png "Configuration Screen")
+
 Navigate to 'Linux Components Selection -> Kernel ->' and select the kernel version that you want to use. Exit and save from the configuration tool. In order to use the new kernel, the project will have to be rebuilt and packaged following [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation) steps.
 
 ### Non Xilinx rootfs ###
