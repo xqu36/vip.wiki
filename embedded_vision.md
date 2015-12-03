@@ -55,7 +55,8 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 ### OpenCV
 * Camera Calibration
  - (add info from weekly slides and pg. 029)
-* Threshold
+* Thresholding
+ - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
 * Moments
 * Dilate/erode
 * opticalFlowLK
