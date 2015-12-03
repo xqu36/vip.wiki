@@ -17,9 +17,9 @@ The Hello World tutorial provided in the link above is intended to teach users h
 #### Part 1: Building a Zynq-7000 Processor Hardware
 Part 1 of this tutorial steps through the process of creating a Zynq-7000 processor base design and export the hardware to SDK. After creating an IP integrator design, customizing instantiated IP, and running connection automation, the IP integrator subsystem should look like: 
 
-Zynq Processor System
 ![Zynq base design](https://i.imgur.com/MOi3KsD.png)
 
+Once completed creating the base design, generating HDL files for the design, implementing the design, and generating the bitstream,  connect the board to the local machine via USB cable. Make sure that you are plugging into the appropriate Micro USB port. The correct Micro USB port is labeled J17 on the borad shown below.
 
 ![J17 Port](https://i.imgur.com/NmEbOBe.jpg)
 
