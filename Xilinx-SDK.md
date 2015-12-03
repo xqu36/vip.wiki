@@ -1,6 +1,8 @@
 ## Progress
 #### In Progress
-The 
+4
+[Hello World (In Progress)](Hello World Tutorial)
+
 #### Future
 Once the Hello World Tutorial is completed, the next step should be to run through the Run Time Integrity and Authentication Check Tutorial. The link to the tutorial is provided below.
 
@@ -9,5 +11,3 @@ Once the Hello World Tutorial is completed, the next step should be to run throu
 The tutorial provides a run time integrity checker(RITC) for the Zynq-7000 All programmable SoC. The RITC checker detects if there are any changes to external memory by ensuring that nonvolatile or DDR memory have not been modified.
 The  xapp1225-rtic reference design files and references can be found on page 12 of the application note.
 
-## Tutorials
-[Hello World Tutorial(In Progress)](Hello World Tutorial)
