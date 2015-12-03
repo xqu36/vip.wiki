@@ -80,6 +80,8 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
 ### OpenCV
 * Camera Calibration
  - (add info from weekly slides and pg. 029)
+Cheap cameras have distortion. The factors that quantify the level of distortion are _constants_. Camera calibration is the process of identifying and subsequently rectifying these factors.
+
 * Thresholding
  - Thresholding is the simplest segmentation method. If pixel value is greater than a threshold value, it is assigned one value (may be white), else it is assigned another value (may be black). 
 * Moments
@@ -119,5 +121,4 @@ From [Xapp890](embedded_vision_reference#general-reference)
 
 # Reference
 [Reference](embedded_vision_reference)
-
 
