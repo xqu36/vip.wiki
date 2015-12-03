@@ -1,5 +1,8 @@
 # Xilinx SDK: Hello World Tutorial [In Progress]
 
+## Links to Tutorial
+- [Vivado Hello World Tutorial](http://ece-research.unm.edu/jimp/codesign/Vivado/VivadoHelloWorldTutorial.pdf)
+- [Hello World in 5 Minutes](http://www.xilinx.com/training/zynq/hello-world-in-5-minutes-using-xilinx-sdk.htm)
 
 ## Abstract
 The purpose of this document is to outline the process and address issues that have surfaced while working through the Xilinx SDK Hello World Tutorial.
