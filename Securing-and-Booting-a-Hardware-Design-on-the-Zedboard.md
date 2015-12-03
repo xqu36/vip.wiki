@@ -30,4 +30,5 @@ The secure boot image is built using the Xilinx SDK. Launch the SDK and then nav
 * Bitstream (system_bitstream.bit)
 * U-Boot (uboot.elf)
 When adding the files, choose the appropriate encryption settings for the current design. As of December 2015, this means using AES encryption for the FSBL and U-Boot. The bitstream encryption settings should be set to none as it was encrypted when generated. The image below shows the proper configuration:
+
 ![Create the bootloader](images/security_images/create_bootloader.png)
