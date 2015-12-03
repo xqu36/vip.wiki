@@ -84,8 +84,19 @@ The target hardware system is composed of the ZedBoard and USB Camera. Hardware 
  - There are _two_ types of distortion to attempt to correct:
    - **Radial distortion**: Radial distortions are _symmetric_ distortions that are frequently encountered      due to the inherent radial symmetry and profile of lenses.
      - Barrel distortion
+
+       ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Barrel_distortion.svg/500px-Barrel_distortion.svg.png)
+
+
       - Pincushion distortion
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Pincushion_distortion.svg/480px-Pincushion_distortion.svg.png)
+
       - Mustache distortion
+
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mustache_distortion.svg/600px-Mustache_distortion.svg.png)
+
 
     - **Tangential distortion**: Tangential distortions are distortions that arise from the misalignment of the lens and sensing element
 
