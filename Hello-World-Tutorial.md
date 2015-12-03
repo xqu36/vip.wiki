@@ -7,6 +7,7 @@
 ####References
 - [Zynq Design from Scratch: Part 11](http://svenand.blogdrive.com/archive/170.html#.Vl_u9WwVhBc)
 - [Zynq Design from Scratch: Part 10](http://svenand.blogdrive.com/archive/169.html#.Vl_vWWwVhBc)
+- [Zedboard ](http://zedboard.org/sites/default/files/ZedBoard_HW_UG_v1_1.pdf)
 
 ## Abstract
 The purpose of this document is to outline the process and address issues that have surfaced while working through the Xilinx SDK Hello World Tutorial.
