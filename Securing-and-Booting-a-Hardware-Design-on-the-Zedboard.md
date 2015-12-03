@@ -32,3 +32,5 @@ The secure boot image is built using the Xilinx SDK. Launch the SDK and then nav
 When adding the files, choose the appropriate encryption settings for the current design. As of December 2015, this means using AES encryption for the FSBL and U-Boot. The bitstream encryption settings should be set to none as it was encrypted when generated. The image below shows the proper configuration:
 
 ![Create the bootloader](images/security_images/create_bootloader.png)
+
+The result will be a BOOT.bin file output in the chosen directory. This file can now be used to boot a board with the BBRAM programmed with the same key used to generate BOOT.bin. See the [guide](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup) from General Design for instructions on the rest of the boot process. Keep in mind that if the board loses power, the BBRAM keys will be reprogrammed and the board will not boot with the generated BOOT.bin
