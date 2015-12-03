@@ -11,9 +11,12 @@ The Hello World tutorial provided in the link above is intended to teach users h
 
 ## Hello world Tutorial
 #### Requirements
-
+- [Vivado with Xilinx SDK]
+- [Zedboard]
 
 #### Part 1: Building a Zynq-7000 Processor Hardware
+Part 1 of this tutorial steps through the process of creating a Zynq-7000 processor base design and export the hardware to SDK.
+
 
 #### Part 2: Building Zynq-7000 Processor Software [In Progress...]
 
