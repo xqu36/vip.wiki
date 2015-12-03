@@ -73,6 +73,10 @@ bool binaryImage - If this is true, all non zero pixels are considered as ones w
     - It is just opposite of erosion. Here, a pixel element is ‘1’ if atleast one pixel under the kernel is ‘1’. So it increases the white region in the image or size of foreground object increases. Normally, in cases like noise removal, erosion is followed by dilation. Because, erosion removes white noises, but it also shrinks our object. So we dilate it. Since noise is gone, they won’t come back, but our object area increases. It is also useful in joining broken parts of an object.
    - More Information on : http://docs.opencv.org/3.0-beta/doc/py_tutorials/py_imgproc/py_morphological_ops/py_morphological_ops.html
 * calcOpticalFlowPyrLK
+ - Algorithm used to calculate optical flow. Idea is to get 9 neighboring pixels and compute the Least Square to find the optical flow
+ - From the user's perspective, we give some points to track, we receive the optical flow vectors of those points
+ - calcOpticalFlowPyrLK is the OpenCV function that calculates the optical flow
+
 
 
 ### HLS
