@@ -6,7 +6,7 @@ Utilize Xilinx SDK to provide integrity check and authentication of system memor
 
 The Hello World tutorial provided is intended to teach users how to create a simple application using the application templates provided in the SDK. The link to the page below, walks through the process of creating the Hello World application as well as addresses some of the issues have surfaced.
 
-[Hello World (In Progress)](Hello World Tutorial)
+[Hello World (Completed)](Hello World Tutorial)
 
 #### Future
 
