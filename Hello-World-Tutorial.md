@@ -44,9 +44,9 @@ After creating a new application project from the Hello World template provided 
 
 Instead of selecting Configure JTAG Settings, select Local in Target Connection to specify connection and properties. The Target Connection window should be located at the bottom left corner. 
 
-![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
+![target connection](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0764/221b4026-9a8a-11e5-851e-356cdb4e8e21.png)
 
-Once the JTAG port is configured, proceed to program FPGA.
+Once the JTAG port is configured, notice that under **Console** "Process STDIO not connected to console".
 ![hello_world](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0763/ddedbd9e-9a88-11e5-8d33-889a43e1fe1e.png)
 
 ##Issue
