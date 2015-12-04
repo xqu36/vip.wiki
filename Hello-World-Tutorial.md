@@ -47,6 +47,7 @@ Instead of selecting Configure JTAG Settings, select Local in Target Connection 
 ![Target Connection Window](https://i.imgur.com/5W1ULDO.png)
 
 Once the JTAG port is configured, proceed to program FPGA.
+![hello_world](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0763/ddedbd9e-9a88-11e5-8d33-889a43e1fe1e.png)
 
 ##Issue
 ####Program FPGA
