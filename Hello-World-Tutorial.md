@@ -1,4 +1,4 @@
-# Xilinx SDK: Hello World Tutorial [In Progress]
+# Xilinx SDK: Hello World Tutorial [Completed]
 
 ####Tutorial
 - [Vivado Hello World Tutorial](http://ece-research.unm.edu/jimp/codesign/Vivado/VivadoHelloWorldTutorial.pdf)
@@ -35,7 +35,7 @@ In addition to connecting to the correct Micro USB port, make sure that the Zedb
 Before exporting to SDK, check the connectivity of the board. The connectivity can be verfied through Vivado's "Hardware Manager" or through the SDK. Export SDK to hardware and launch SDK from inside Vivado.
 
 
-#### Part 2: Building Zynq-7000 Processor Software [In Progress...]
+#### Part 2: Building Zynq-7000 Processor Software 
 Part 2 of this tutorial steps through the process of building an embedded software project that outputs "Hello World!".
 
 After creating a new application project from the Hello World template provided by the SDK,configure the JTAG port in order to run the Hello World application. Make sure that in this step that a USB cable is connect to the UART port of the Zedboard. Note that when selecting Xilinx Tools -> Configure JTAG Settings, the following window will appear.
