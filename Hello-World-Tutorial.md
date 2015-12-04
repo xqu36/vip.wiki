@@ -46,11 +46,11 @@ Instead of selecting Configure JTAG Settings, select Local in Target Connection 
 
 ![target connection](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0764/221b4026-9a8a-11e5-851e-356cdb4e8e21.png)
 
-Once the JTAG port is configured, notice that under **Console** "Process STDIO not connected to console".
+Once the JTAG port is configured, notice that under **Console** "Process STDIO not connected to console" appears. Instead of setting the terminal, use minicom to communicate with the device. Note that one of the USB cord should be plugged into the UART Micro-USB port on the board. Proceed to program the board and "Hello World" should appear in minicom.
+
 ![hello_world](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0763/ddedbd9e-9a88-11e5-8d33-889a43e1fe1e.png)
 
-##Issue
-####Program FPGA
-After completing steps up to program FPGA, Program FPGA fails. Reasons: blank.
-Restart of the DONE LED will take place if successfully programmed the device. 
-![Program FPGA Failed](https://i.imgur.com/CNL9aiS.png)
+####Next Step
+After completing this tutorial, the next step is to complete:
+
+[System Memory Run Time Integrity and Authentication Check(Not Started)](http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
