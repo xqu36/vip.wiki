@@ -1,7 +1,7 @@
 # Goal
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
 # Setup OpenCV on Visual Studio
-*https://www.youtube.com/watch?v=e_TQ9c3n_d8
+https://www.youtube.com/watch?v=e_TQ9c3n_d8
 # Vision Algorithms
 * Absolute Difference
   - Simply takes the difference of the current frame from the previous frame. This allows you to see objects that have moved. A sample program can be found in the programs section of Embedded Vision.
