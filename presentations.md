@@ -1,8 +1,8 @@
 ## Advisor Lectures
 
-[Week 1](doc/presentations/2016_spring/lectures/2016_spring_week_1_lecture.pptx)
+[Week 1](doc/presentations/2016_spring/2016_spring_week_1_lecture.pptx)
 
-[Week 2](doc/presentations/2016_spring/lectures/2016_spring_week_2_lecture.pptx)
+[Week 2](doc/presentations/2016_spring/2016_spring_week_2_lecture.pptx)
 
 ## Weekly Subteam Presentations
 
