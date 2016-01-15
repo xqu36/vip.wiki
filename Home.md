@@ -1,6 +1,6 @@
 ## Project Home
 
-[Weekly Presentations/Lectures](general_presentations)
+[Lectures](general_presentations)
 
 [General Project Notes/Reference](general_reference)
 
