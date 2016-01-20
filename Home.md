@@ -4,6 +4,11 @@
 
 [General Project Notes/Reference](general_reference)
 
+### Getting Started Guides
+* [Setting Up Your Development Environment](getting_started_development)
+
+* [Using the Class Repository](getting_started_git)
+
 ### Sub-team pages:
 
   * [Embedded Vision](embedded_vision)
