@@ -4,12 +4,12 @@
 
 [General Project Notes/Reference](general_reference)
 
-### Getting Started Guides
+### Getting Started Guides:
 * [Setting Up Your Development Environment](getting_started_development)
 
 * [Using the Class Repository](getting_started_git)
 
-### Sub-team pages:
+### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)
 
@@ -17,7 +17,7 @@
 
   * [Security and Trust](security_and_trust)
 
-### Member notes pages:
+### Member Notes Pages:
 
   * [Michael Capone](notes_michael_capone)
 
