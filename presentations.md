@@ -1,12 +1,9 @@
 ## Advisor Lectures
-
 [Week 1](doc/presentations/2016_spring/2016_spring_week_1_lecture.pptx)
 
 [Week 2](doc/presentations/2016_spring/2016_spring_week_2_lecture.pptx)
 
-## Weekly Subteam Presentations
-
-### Embedded Vision
+## Embedded Vision
 [Week 3](doc/presentations/2016_spring/2016_spring_week_3_embedded_vision.pptx)
 
 [Week 4](doc/presentations/2016_spring/2016_spring_week_4_embedded_vision.pptx)
@@ -33,7 +30,62 @@
 
 [Week 15](doc/presentations/2016_spring/2016_spring_week_15_embedded_vision.pptx)
 
-### Security and Trust
+## General Design
+### General Design - Applications
+[Week 3](doc/presentations/2016_spring/2016_spring_week_3_general_design_applications.pptx)
+
+[Week 4](doc/presentations/2016_spring/2016_spring_week_4_general_design_applications.pptx)
+
+[Week 5](doc/presentations/2016_spring/2016_spring_week_5_general_design_applications.pptx)
+
+[Week 6](doc/presentations/2016_spring/2016_spring_week_6_general_design_applications.pptx)
+
+[Week 7](doc/presentations/2016_spring/2016_spring_week_7_general_design_applications.pptx)
+
+[Week 8](doc/presentations/2016_spring/2016_spring_week_8_general_design_applications.pptx)
+
+[Week 9](doc/presentations/2016_spring/2016_spring_week_9_general_design_applications.pptx)
+
+[Week 10](doc/presentations/2016_spring/2016_spring_week_10_general_design_applications.pptx)
+
+[Week 11](doc/presentations/2016_spring/2016_spring_week_11_general_design_applications.pptx)
+
+[Week 12](doc/presentations/2016_spring/2016_spring_week_12_general_design_applications.pptx)
+
+[Week 13](doc/presentations/2016_spring/2016_spring_week_13_general_design_applications.pptx)
+
+[Week 14](doc/presentations/2016_spring/2016_spring_week_14_general_design_applications.pptx)
+
+[Week 15](doc/presentations/2016_spring/2016_spring_week_15_general_design_applications.pptx)
+
+### General Design - Infrastructure
+[Week 3](doc/presentations/2016_spring/2016_spring_week_3_general_design_infrastructure.pptx)
+
+[Week 4](doc/presentations/2016_spring/2016_spring_week_4_general_design_infrastructure.pptx)
+
+[Week 5](doc/presentations/2016_spring/2016_spring_week_5_general_design_infrastructure.pptx)
+
+[Week 6](doc/presentations/2016_spring/2016_spring_week_6_general_design_infrastructure.pptx)
+
+[Week 7](doc/presentations/2016_spring/2016_spring_week_7_general_design_infrastructure.pptx)
+
+[Week 8](doc/presentations/2016_spring/2016_spring_week_8_general_design_infrastructure.pptx)
+
+[Week 9](doc/presentations/2016_spring/2016_spring_week_9_general_design_infrastructure.pptx)
+
+[Week 10](doc/presentations/2016_spring/2016_spring_week_10_general_design_infrastructure.pptx)
+
+[Week 11](doc/presentations/2016_spring/2016_spring_week_11_general_design_infrastructure.pptx)
+
+[Week 12](doc/presentations/2016_spring/2016_spring_week_12_general_design_infrastructure.pptx)
+
+[Week 13](doc/presentations/2016_spring/2016_spring_week_13_general_design_infrastructure.pptx)
+
+[Week 14](doc/presentations/2016_spring/2016_spring_week_14_general_design_infrastructure.pptx)
+
+[Week 15](doc/presentations/2016_spring/2016_spring_week_15_general_design_infrastructure.pptx)
+
+## Security and Trust
 [Week 3](doc/presentations/2016_spring/2016_spring_week_3_security_trust.pptx)
 
 [Week 4](doc/presentations/2016_spring/2016_spring_week_4_security_trust.pptx)
@@ -59,33 +111,6 @@
 [Week 14](doc/presentations/2016_spring/2016_spring_week_14_security_trust.pptx)
 
 [Week 15](doc/presentations/2016_spring/2016_spring_week_15_security_trust.pptx)
-
-### General Design
-[Week 3](doc/presentations/2016_spring/2016_spring_week_3_general_design.pptx)
-
-[Week 4](doc/presentations/2016_spring/2016_spring_week_4_general_design.pptx)
-
-[Week 5](doc/presentations/2016_spring/2016_spring_week_5_general_design.pptx)
-
-[Week 6](doc/presentations/2016_spring/2016_spring_week_6_general_design.pptx)
-
-[Week 7](doc/presentations/2016_spring/2016_spring_week_7_general_design.pptx)
-
-[Week 8](doc/presentations/2016_spring/2016_spring_week_8_general_design.pptx)
-
-[Week 9](doc/presentations/2016_spring/2016_spring_week_9_general_design.pptx)
-
-[Week 10](doc/presentations/2016_spring/2016_spring_week_10_general_design.pptx)
-
-[Week 11](doc/presentations/2016_spring/2016_spring_week_11_general_design.pptx)
-
-[Week 12](doc/presentations/2016_spring/2016_spring_week_12_general_design.pptx)
-
-[Week 13](doc/presentations/2016_spring/2016_spring_week_13_general_design.pptx)
-
-[Week 14](doc/presentations/2016_spring/2016_spring_week_14_general_design.pptx)
-
-[Week 15](doc/presentations/2016_spring/2016_spring_week_15_general_design.pptx)
 
 ## Previous Semesters
 
