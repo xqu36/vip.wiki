@@ -11,6 +11,8 @@
 
 * [Using the Class Repository](getting_started_git)
 
+* [Vivado](getting_started_vivado)
+
 ### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)
