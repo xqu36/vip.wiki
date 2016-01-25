@@ -7,6 +7,7 @@ At the moment, the development disk image is contained in a .ova archive for use
 * Use scp to copy the file from the VIP computer over a network connection
     * You must be connected to the Georgia Tech VPN (anyc.vpn.gatech.edu) to connect to the VIP machine
     * From a terminal with scp installed,
+
 ```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/image_name.ova /PATH_TO_DOWNLOAD```
 
 ## Installing the Image
