@@ -21,6 +21,7 @@ Once the appliance has been imported to VirtualBox it can be run by selecting it
 # Troubleshooting
 ## Screen resolution issues
 Oracle provides software called the "Guest Additions" that provides better support for screen resolution, shared devices, and shared disk usage between the host and guest (Virtual) machines. This software is already installed but does not fully work with Ubuntu's installation of the X windows system so screen resolution options are limited. It can be frustrating to use a GUI tool like Vivado without enough screen real estate. If you can not get anything better than 800x600, then do the following:
+
 1. Open a terminal to enter ```sudo xdiagnose``` and provide your password
 2. A small window will open. Make sure that your settings match the following image:
 
