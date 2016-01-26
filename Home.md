@@ -7,7 +7,7 @@
 [Materials Checkout](materials_checkout)
 
 ### Getting Started Guides:
-* [Setting Up Your Development Environment](getting_started_development)
+* [Using the Virtual Machine](getting_started_vm)
 
 * [Using the Class Repository](getting_started_git)
 
