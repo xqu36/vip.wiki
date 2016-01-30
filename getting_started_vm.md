@@ -9,7 +9,7 @@ Presently, the development virtual machine is available in a .ova archive for us
     * You must be connected to the Georgia Tech VPN (anyc.vpn.gatech.edu) to connect to the VIP machine
     * From a terminal with scp installed,
 
-```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/vip/software/VIP_Development_VM.ova /PATH_TO_DOWNLOAD```
+```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/vip/software/vm/VIP_Development_VM.ova /PATH_TO_DOWNLOAD```
 
 ## Installing the Image
 Once you have completed the previous steps and obtained the archive, it can be installed. To use it, you must download and install VirtualBox, an open-source virtual machine environment provided by Oracle. When this is done, the downloaded virtual machine can be imported by opening VirtualBox and using the File->Import Appliance dialogue. Select your downloaded file called ```VIP_Development_VM.ova``` and begin the import process.
