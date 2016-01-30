@@ -29,3 +29,11 @@ Oracle provides software called the "Guest Additions" that provides better suppo
 
 3. Click on the apply button and then restart your virtual machine.
 4. Open the System Settings, open the Displays pane, and choose a higher resolution from the menu.
+
+### Last Ditch Fix
+1. Click the VM's window and click on the devices menu
+2. Select the Insert Guest Additions CD image
+3. Wait for the machine to load the CD disk into the machine
+4. Click the popup window that asks if you would like the install the Guest Additions
+5. Once completed, restart the machine.
+The full screen issue should be resolved after restart
