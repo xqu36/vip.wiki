@@ -11,7 +11,7 @@
 
 ## How Do I Do _____ in Vivado?
 
-* [Upgrading a Vivado project for a new version of Vivado](Updating Vivado Projects)
+* [Update a Vivado project for a new version of Vivado](Updating Vivado Projects)
 
 ## Previous Work
 
