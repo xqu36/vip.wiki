@@ -9,6 +9,10 @@
 * [Adding the Zybo to the Vivado Boards List](https://reference.digilentinc.com/vivado:boardfilesold)
 * [A Hands-On Guide to Effective Embedded System Design](doc/general/xilinx_zynq.pdf)
 
+## How Do I Do _____ in Vivado?
+
+* [Upgrading a Vivado project for a new version of Vivado](Updating Vivado Projects)
+
 ## Previous Work
 
 Previous work includes a prototype sensor box deployed in Decatur, running on a RaspberryPi 2 and an array of sensors.
