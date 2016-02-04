@@ -1,8 +1,8 @@
 | Item  | Full Name |
 |---|---|
-| 1x ZedBoard  | Missing  |
-|   |   |
-|   |   |
-|   |   |
-|   |   |
-|   |   |
+| 1x ZedBoard             | Missing        |
+| 1X IR sensor            | Madeleyne Vaca |
+| 1X Ultrasonic sensor    | Ricky Acosta   |
+| 7X small proto-wires    | Ricky Acosta   |
+| 2X microphone           | Ryan Beckmann  |
+| 1X audio-jack converter | Ryan Beckmann  |

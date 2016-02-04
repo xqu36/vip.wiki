@@ -9,7 +9,7 @@ Presently, the development virtual machine is available in a .ova archive for us
     * You must be connected to the Georgia Tech VPN (anyc.vpn.gatech.edu) to connect to the VIP machine
     * From a terminal with scp installed,
 
-```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/vip/VIP_Development_VM.ova /PATH_TO_DOWNLOAD```
+```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/vip/software/vm/VIP_Development_VM.ova /PATH_TO_DOWNLOAD```
 
 ## Installing the Image
 Once you have completed the previous steps and obtained the archive, it can be installed. To use it, you must download and install VirtualBox, an open-source virtual machine environment provided by Oracle. When this is done, the downloaded virtual machine can be imported by opening VirtualBox and using the File->Import Appliance dialogue. Select your downloaded file called ```VIP_Development_VM.ova``` and begin the import process.
@@ -29,3 +29,11 @@ Oracle provides software called the "Guest Additions" that provides better suppo
 
 3. Click on the apply button and then restart your virtual machine.
 4. Open the System Settings, open the Displays pane, and choose a higher resolution from the menu.
+
+### Last Ditch Fix
+1. Click the VM's window and click on the devices menu
+2. Select the Insert Guest Additions CD image
+3. Wait for the machine to load the CD disk into the machine
+4. Click the popup window that asks if you would like the install the Guest Additions
+5. Once completed, restart the machine.
+The full screen issue should be resolved after restart
