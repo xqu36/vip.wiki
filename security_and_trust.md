@@ -11,6 +11,8 @@
 ### Security Documentation and Outlines
 [Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
 
+[Secure Boot]()
+
 [Progress on the Milestones](Progress on the Milestones)
 
 [Xilinx SDK](Xilinx SDK)
