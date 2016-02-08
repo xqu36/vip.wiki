@@ -11,7 +11,7 @@
 ### Security Documentation and Outlines
 [Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
 
-[Secure Boot]()
+[Secure Boot](security_and_trust_secure_boot)
 
 [Progress on the Milestones](Progress on the Milestones)
 
