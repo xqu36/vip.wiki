@@ -3,6 +3,7 @@ To securely boot the Zedboard, a number of steps must be completed. It is assume
 
 ## Creating the Key
 Note: Key generation is automated using the project's build script. In a terminal, navigate to PATH_TO_REPO/vip/fpga/build/ and enter ```sh build.sh -t=key```.
+
 Xilinx device keys are programmed using files of the .nky format. The general layout of such a file is  
 
 ```Device xc7z020;  
@@ -17,6 +18,7 @@ The keyfile must be programmed to the board in order to boot securely. From Viva
 
 ## Building the Secure Boot Image
 Note: Secure boot build is automated using the project's build script. In a terminal, navigate to PATH_TO_REPO/vip/fpga/build/ and enter ```sh build.sh -t=boot -s```.
+
 The secure boot image is built using Xilinx's BootGen. The settings for Vivado must be sourced to use BootGen. BootGen As of December 2015, this means using AES encryption for the FSBL and U-Boot. The bitstream encryption settings should be set to none as it was encrypted when generated. The image below shows the proper configuration:
 
 ![Create the bootloader](images/security_images/create_bootloader.png)
