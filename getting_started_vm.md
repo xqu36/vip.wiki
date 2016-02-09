@@ -5,6 +5,7 @@ Welcome to the VIP Configurable Computing & Embedded Systems Class! The majority
 Presently, the development virtual machine is available in a .ova archive for use with Oracle's VirtualBox. The file is rather large, at about 30GB, so take the size into account when deciding where you will install it. There are a few options to obtain the image:
 * Manually transfer the image to a USB drive from the computer in the VIP classroom
     * The file is located in the directory ```/shares/vip/```
+    * Note: Do not use a drive that is FAT formatted. FAT does not support files larger than 4GB and the VM archive is much larger than this limit.
 * Use scp to copy the file from the VIP computer over a network connection
     * You must be connected to the Georgia Tech VPN (anyc.vpn.gatech.edu) to connect to the VIP machine
     * From a terminal with scp installed,
