@@ -13,6 +13,8 @@
 
 * [Vivado](getting_started_vivado)
 
+* [Petalinux](getting_started_petalinux)
+
 ### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)
