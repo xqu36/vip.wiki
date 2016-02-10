@@ -1,0 +1,23 @@
+#Using MongoDB to Store Sensor Data
+
+###Installation and Setup
+MongoDB offers both community and enterprise editions. Per the version 3.2 release notes, encryption of the database is only supported in the enterprise edition so that is what we will be using. Although we do not intend to ever have data that could identify an individual stored on the sensor nodes the database should still be kept secure. MongoDB's provided [setup guide](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/) describes the rest of the setup procedure.
+
+###Setting Up an Encrypted Database
+Having secure communication between the sensor nodes and the server is only as secure as the database where the sensor data ends up residing. MongoDB uses symmetric encryption with its data, meaning that the same key is used to encrypting and decrypting the database. MongoDB recommends interfacing with key management software as it is required for regulatory compliance. For now, local key files will be used. In the future, switching to a key manager will be trivial.
+####Creating a Keyfile
+MongoDB uses base64-encoded strings with a length of 16 or 32 characters as keyfiles. Generate such a keyfile with ```openssl rand -base64 32 > mongodb-keyfile``` and place it in a folder that will be accessible by user mongodb. I created a new directory, ```/home/mongodb/``` and placed the keyfile in it. The permissions of the keyfile must be set so that only user mongodb can access it. As root, ```chown -R mongodb:mongodb /home/mongodb/``` and ```chmod 600 /home/mongodb/mongodb-keyfile``` accomplish this.
+####Configuring MongoDB
+If you followed the [guide](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/) from MongoDB's website, then you should have already started and stopped your server. This creates ```/etc/mongod.conf```, the default configuration file for MongoDB. We would like MongoDB to encrypt its database, so we add the following settings:
+```
+# encryption management
+security:
+  enableEncryption: true
+  encryptionCipherMode: AES256-CBC
+  encryptionKeyFile: /home/mongodb/mongodb-keyfile
+```
+The next time we start MongoDB with ```sudo service mongod start``` it will see the changes to the configuration file and use the generated key to encrypt the database. You can verify that MongoDB is up and running by checking the log in ```/var/log/mongodb/mongod.log```. Confirm that the server is listening for incoming connections by seeing a line similar to
+```
+2016-02-10T15:07:57.685-0500 I NETWORK  [initandlisten] waiting for connections on port 27017
+```
+in your log. MongoDB is now listening and storing incoming data in an encrypted database.
