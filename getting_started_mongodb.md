@@ -25,4 +25,4 @@ in your log. MongoDB is now listening and storing incoming data in an encrypted 
 TODO: copy Thomas' wiki page to here
 
 ###Posting Data to the Database
-To post connect to MongoDB and post data, you need what is called a driver. This is the software that talks to a MongoDB instance (remote or local). If you have installed the MongoDB metapackage, then you already have the MongoDB shell driver, mongo. From a computer with mongo installed, connect to MongoDB with ```mongo --ssl --ssl
+TODO: Figure out how to allow remote connections without specifying IP address of incoming connection
