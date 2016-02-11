@@ -31,6 +31,8 @@ Otherwise, you can just copy and paste the entire command list into your termina
     printf "${hmac_key:26:64}" >> zedboard_key.nky
     printf ';' >> zedboard_key.nky
 
+This script does not work with certain installations of OpenSSL. For example, given two computers running Ubuntu Linux both with OpenSSL version 1.01f installed will not both recognize the command ```openssl enc -aes-256-cbc-hmac-sha1 -k secret -P``` because of the ```-aes-256-cbc-hmac-sha1``` argument.
+
 ## Github ##
 
 Here are the typical commands you need to add a file to the git repository
