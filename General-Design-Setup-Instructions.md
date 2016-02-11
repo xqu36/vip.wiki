@@ -1,5 +1,7 @@
 Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/llerner3/vip/tree/master/gen-des-ubuntu-v1.0) details
 
+Ubuntu rootfs tar: [ubuntu-core-14.04.3-core-armhf](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.3/release/ubuntu-core-14.04.3-core-armhf.tar.gz) Download and then follow instructions in the Booting with Non Xilinx rootfs section.
+
 ## Table of Contents ##
 
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)

@@ -1,0 +1,6 @@
+###Field-Testing Sensors
+Testing out a sensor in various situations is an important part of the design process. For a given physical situation, we must know what value to expect from our sensor. Field-testing sensors is a good way to figure out just what the relationship is between a physical phenomenon and the sensor's output signal, a voltage.
+
+###Using a Raspberry Pi 2 to Field-Test Sensors
+The Raspberry Pi 2 is a small, low-power computer with GPIO headers for connection to other devices. It can run off battery power, making it ideal for field-testing sensors. This wiki page will guide you through the process of setting up a Raspberry Pi 2 to field-test a sensor.
+First, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.gatech.edu``` under the ```/shares/vip/``` folder. If you are on Linux, copy this image to a micro-SD card with ```pv < /PATH/TO/RPI2/IMAGE > /PATH/TO/SD/CARD```. Insert the SD card into the slot on the Raspberry Pi 2, connect it to a power source (battery or wall wart), and follow [this guide](http://elinux.org/RPi_Serial_Connection#Connection_to_a_PC) to connect over serial. When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values. Currently, this program only supports analog sensors connected to the ADS1115 ADC.
