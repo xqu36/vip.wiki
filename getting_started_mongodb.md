@@ -21,3 +21,8 @@ The next time we start MongoDB with ```sudo service mongod start``` it will see 
 2016-02-10T15:07:57.685-0500 I NETWORK  [initandlisten] waiting for connections on port 27017
 ```
 in your log. MongoDB is now listening and storing incoming data in an encrypted database.
+####Using SSL
+TODO: copy Thomas' wiki page to here
+
+###Posting Data to the Database
+To post connect to MongoDB and post data, you need what is called a driver. This is the software that talks to a MongoDB instance (remote or local). If you have installed the MongoDB metapackage, then you already have the MongoDB shell driver, mongo. From a computer with mongo installed, connect to MongoDB with ```mongo --ssl --ssl
