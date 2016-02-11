@@ -13,6 +13,10 @@
 
 * [Vivado](getting_started_vivado)
 
+* [Petalinux](getting_started_petalinux)
+
+* [MongoDB](getting_started_mongodb)
+
 ### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)
