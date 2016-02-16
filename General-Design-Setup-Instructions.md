@@ -364,7 +364,12 @@ Using the dhclient command, the device will be reverted back to an up status aft
     sudo dhclient eth0
 
 Network access should now be available using the ubuntu v1.0 build.
-    
+
+The script used for the cron job is
+
+    #1/bin/bash
+    sudo ip link set dev eth0 down
+    sudo dhclient eth0
 
 ## I2C Tools and Sensor Scripts ##
 
