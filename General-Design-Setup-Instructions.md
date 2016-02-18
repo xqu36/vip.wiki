@@ -1,5 +1,7 @@
 Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/llerner3/vip/tree/master/gen-des-ubuntu-v1.0) details
 
+Ubuntu rootfs tar: [ubuntu-core-14.04.3-core-armhf](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.3/release/ubuntu-core-14.04.3-core-armhf.tar.gz) Download and then follow instructions in the Booting with Non Xilinx rootfs section.
+
 ## Table of Contents ##
 
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
@@ -158,6 +160,8 @@ Once the device tree is up-to-date, rebuild the kernel using the petalinux-build
 
 ## Booting With Non-Xilinx rootfs ##
 
+**NOTE** If you just want a fresh build, GD-I will be uploading a tar file to the shares drive. Alternatively, you can just get the working BOOT.BIN and image.ub along with the 14.04.03 ubuntu rootfs.
+
 The current working build is posted at the top of this page. However if you want to use a different rootfs here are the steps that you will need to follow. This example is written for the ubuntu core, but there are other options such as linaro.
 
 [Ubuntu Core Releases](http://cdimage.ubuntu.com/ubuntu-core/releases/)
@@ -222,13 +226,6 @@ Once you are chrooted use the following command to add a user, and add them to t
     addgroup <name> adm
     addgroup <name> sudo
 
-If this is the first time you have chrooted into the system run the following commands to update the apt package management software:
-
-    apt-get dist-upgrade
-    apt-get update
-
-It is also helpful to add some utility to your rootfs before booting on the board, but the following steps are optional based on your needs.
-
 Add additional repositories for apt to use:
 
     echo "deb http://ports.ubuntu.com/ trusty main restricted universe multiverse" > /etc/apt/sources.list
@@ -236,11 +233,16 @@ Add additional repositories for apt to use:
     echo "deb http://ports.ubuntu.com/ trusty-updates main restricted universe multiverse" >> /etc/apt/sources.list
     echo "deb http://ports.ubuntu.com/ trusty-backports main restricted universe multiverse" >> /etc/apt/sources.list
 
+If this is the first time you have chrooted into the system run the following commands to update the apt package management software (do this after echoing servers):
+
+    apt-get dist-upgrade
+    apt-get update
+
+It is also helpful to add some utility to your rootfs before booting on the board, but the following steps are optional based on your needs.
 
 Some things you might consider adding if you want to use the scripts for the sensors from the raspberry pi (not yet ported to the v1.0 build):
 
     sudo apt-get install i2c-tools
-    sudo apt-get install python
     sudo apt-get install python-dev
     sudo apt-get install python-pip
     sudo apt-get install ntp
@@ -362,7 +364,12 @@ Using the dhclient command, the device will be reverted back to an up status aft
     sudo dhclient eth0
 
 Network access should now be available using the ubuntu v1.0 build.
-    
+
+The script used for the cron job is
+
+    #1/bin/bash
+    sudo ip link set dev eth0 down
+    sudo dhclient eth0
 
 ## I2C Tools and Sensor Scripts ##
 
