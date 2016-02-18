@@ -17,6 +17,8 @@
 
 * [MongoDB](getting_started_mongodb)
 
+* [Testing Sensors](getting_started_testing_sensors)
+
 ### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)

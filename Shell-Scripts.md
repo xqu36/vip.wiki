@@ -78,8 +78,9 @@ Then run the following:
 
 To get out of chroot:
 
+    exit
     for m in `echo 'sys dev proc'`; do sudo umount ./$m; done
-    mv etc/resolv.conf.saved etc/resolv.conf
+    sudo mv etc/resolv.conf.saved etc/resolv.conf
 
 ## Installing Petalinux ##
 
