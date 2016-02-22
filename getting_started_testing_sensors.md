@@ -32,6 +32,6 @@ Next, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.
 
 |Username|Password|
 |--------|--------|
-|student |reconfig|
+|root    |reconfig|
 
 When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values. Currently, this program only supports analog sensors connected to the ADS1115 ADC.
