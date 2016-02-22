@@ -25,4 +25,13 @@ The I<sup>2</sup>C ADC converter is now ready to sample data from analog sensors
 |#4: SDA (green)            |ADC: A<sub>IN</sub> (#4-#7)|
 |#5: GND (blue)             |RPi2: GPIO #6 (GND)
 
-Next, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.gatech.edu``` under the ```/shares/vip/``` folder. If you are on Linux, copy this image to a micro-SD card with ```pv < /PATH/TO/RPI2/IMAGE > /PATH/TO/SD/CARD``` (sudo required). Insert the SD card into the slot on the Raspberry Pi 2, connect it to a power source (battery or wall wart), and follow [this guide](http://elinux.org/RPi_Serial_Connection#Connection_to_a_PC) to connect over serial. When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values. Currently, this program only supports analog sensors connected to the ADS1115 ADC.
+###Setting Up I<sup>2</sup>C Sensors
+The original RPi2 powered box also contained a number of sensors connected directly to the I<sup>2</sup>C bus. Sensors used included a UV sensor, humidity sensor, pressure sensor, and RGB sensor. Each of these sensors has a python library to support reading from it.
+###Getting the Image onto the Raspberry Pi 2
+Next, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.gatech.edu``` under the ```/shares/vip/``` folder. If you are on Linux, copy this image to a micro-SD card with ```pv < /PATH/TO/RPI2/IMAGE > /PATH/TO/SD/CARD``` (sudo required). Insert the SD card into the slot on the Raspberry Pi 2, connect it to a power source (battery or wall wart), and follow [this guide](http://elinux.org/RPi_Serial_Connection#Connection_to_a_PC) to connect over serial. The login information is as follows:
+
+|Username|Password|
+|--------|--------|
+|student |reconfig|
+
+When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values. Currently, this program only supports analog sensors connected to the ADS1115 ADC.
