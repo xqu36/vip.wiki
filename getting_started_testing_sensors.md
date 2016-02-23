@@ -26,12 +26,30 @@ The I<sup>2</sup>C ADC converter is now ready to sample data from analog sensors
 |#5: GND (blue)             |RPi2: GPIO #6 (GND)
 
 ###Setting Up I<sup>2</sup>C Sensors
-The original RPi2 powered box also contained a number of sensors connected directly to the I<sup>2</sup>C bus. Sensors used included a UV sensor, humidity sensor, pressure sensor, and RGB sensor. Each of these sensors has a python library to support reading from it.
+The original RPi2 powered box also contained a number of sensors connected directly to the I<sup>2</sup>C bus. Sensors used included a UV sensor, humidity sensor, pressure sensor, and RGB sensor. Each of these sensors has a python library to support reading from it. These sensors have already been mounted to a perma-protoboard for ease of use. Although the sensors themselves operate on 3V or less, the Adafruit breakout boards include voltage regulation circuitry so that the sensors can be supplied power at 5V. In the VIP room, there is a protoboard that has 4 I<sup>2</sup>C sensor modules mounted and connected to the Raspberry Pi 2.
+
 ###Getting the Image onto the Raspberry Pi 2
-Next, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.gatech.edu``` under the ```/shares/vip/``` folder. If you are on Linux, copy this image to a micro-SD card with ```pv < /PATH/TO/RPI2/IMAGE > /PATH/TO/SD/CARD``` (sudo required). Insert the SD card into the slot on the Raspberry Pi 2, connect it to a power source (battery or wall wart), and follow [this guide](http://elinux.org/RPi_Serial_Connection#Connection_to_a_PC) to connect over serial. The login information is as follows:
+Next, grab a copy of the OS to use on the Raspberry Pi 2 from ```configlab2.vip.gatech.edu``` under the ```/shares/vip/``` folder. If you are on Linux, copy this image to a micro-SD card with ```pv < /PATH/TO/RPI2/IMAGE > /PATH/TO/SD/CARD``` (sudo required). Insert the SD card into the slot on the Raspberry Pi 2,  connect the sensors, connect the RPi2 to a power source (battery or wall wart), and ensure it boots properly before moving on.
+###Connecting to the Raspberry Pi 2
+We communicate with the Raspberry Pi 2 over ethernet. This has been tested with a Raspberry Pi 2 and a computer connected to the same network switch, but should also work with a direct Ethernet connection between the Raspberry Pi 2 and a laptop. Log in using SSH (if on Windows, you can use PuTTY). The login information is as follows:
 
 |Username|Password|
 |--------|--------|
 |pi      |reconfig|
 
-When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values. Currently, this program only supports analog sensors connected to the ADS1115 ADC.
+To log in on Linux, you would do the following:
+```
+ssh pi@raspberrypi
+```
+To copy a file (such as the sensor data log) from the RPi2 to a computer with scp installed, do the following:
+* From the Raspberry Pi 2:
+```
+scp /PATH/TO/FILE/TO/COPY USERNAME@DESTINATION_HOSTNAME:/PATH/TO/DESTINATION
+```
+* From the destination computer:
+```
+scp pi@raspberrypi:/PATH/TO/FILE/TO/COPY /PATH/TO/DESTINATION
+```
+One could also simply use a USB drive to move files to/from the Raspberry Pi 2.
+
+When you are logged in to the Raspberry Pi 2, cd to the home folder and then enter ```sudo python read_sensors.py``` to start viewing sensor values and follow the prompts. Data is logged to a file in the root directory called ```sensor_data_log.txt```. The python script to read the sensors is just a starting point, so feel free to expand and improve upon what is already there. For example, JSON-formatted data packaging, individual sensor read functions, and conditional sensor reads are all features that can be added in.
