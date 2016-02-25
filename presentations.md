@@ -3,6 +3,8 @@
 
 [Week 2](doc/presentations/2016_spring/2016_spring_week_2_lecture.pptx)
 
+[Week 6](doc/presentations/2016_spring/2016_spring_week_6_lecture.pptx)
+
 ## Embedded Vision
 [Week 3](doc/presentations/2016_spring/2016_spring_week_3_embedded_vision.pptx)
 

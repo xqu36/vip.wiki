@@ -1,20 +1,12 @@
-##Security and Trust Sub-Team
-
-[Research Papers](Security-and-Trust-Research-Documents)
-
-[Reference](security_and_trust_reference)
-
-[How To: Threat/Risk Modeling](Threat-Modeling)
-
-[Xilinx Documentation](Xilinx-Documentation)
+## Security and Trust Sub-Team
+* [Research Papers](Security-and-Trust-Research-Documents)
+* [Reference](security_and_trust_reference)
+* [How To: Threat/Risk Modeling](Threat-Modeling)
+* [Xilinx Documentation](Xilinx-Documentation)
 
 ### Security Documentation and Outlines
-[Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
-
-[Secure Boot](security_and_trust_secure_boot)
-
-[Progress on the Milestones](Progress on the Milestones)
-
-[Xilinx SDK](Xilinx SDK)
-
-
+* [Multiboot](security_and_trust_multiboot)
+* [Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
+* [Secure Boot](security_and_trust_secure_boot)
+* [Progress on the Milestones](Progress on the Milestones)
+* [Xilinx SDK](Xilinx SDK)
