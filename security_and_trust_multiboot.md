@@ -38,3 +38,7 @@ FSBL Multiboot is the mechanism that allows the currently executing FSBL to load
 ###Current Problems
 
 ##Loading New Version of Firmware
+
+###Backup U-boot Solution
+
+###Current Problems
