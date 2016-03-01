@@ -10,6 +10,11 @@ It is imperative that the Multiboot process be completed before the first releas
 ###Relation to Xilinx Documentation
 ![alt text](images/security_images/muiltiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
 
+![alt text](images/security_images/muiltiboot/flash_partitions.png "Xilinx Flash Partition Diagram")
+
+![alt text](images/security_images/muiltiboot/hardware_flow_diagram.png "Xilinx Hardware Multiboot Flow Diagram")
+
+
 *Prettier graphic to come*
 
 ##Secure Boot Process
