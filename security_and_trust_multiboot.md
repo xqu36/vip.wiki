@@ -7,4 +7,6 @@ Secure Boot Process
 
 FallBack vs. Multiboot
 
-Firmware Update Process
+To avoid confusion, 
+
+Loading New Version of Firmware
