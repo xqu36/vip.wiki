@@ -8,7 +8,7 @@ It is imperative that the Multiboot process be completed before the first releas
 ##Flow Chart of Overall Sequence
 
 ###Relation to Xilinx Documentation
-![alt text](images/security_images/multiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
+![alt text](images/security_images/muiltiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
 
 *Prettier graphic to come*
 
