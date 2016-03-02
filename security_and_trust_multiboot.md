@@ -50,6 +50,8 @@ The firmware update mechanism is created using a combination of functionality wi
 3. BootGen allows for the insertion of a user-defined field in authentication certificates so this field will be read in along with the HMAC and signature.
 4. If the version number from the user-defined authentication certificate field on the SD card is greater than the version number from the user-defined authentication certificate field stored in QSPI, the iFSBL loads the update image into OCM and then writes it to QSPI, overwriting the previous update image with a lower version number.
 
+###Code Flow
+
 ###Necessary Modifications
 
 ###Backup U-boot Solution
