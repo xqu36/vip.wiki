@@ -1,4 +1,11 @@
 # Multiboot Outline
+## Table of Contents
+1. [Synopsis](security_and_trust_multiboot#synopsis)
+2. [Flow Chart](security_and_trust_multiboot#flow-chart-of-overall-sequence)
+3. [Secure Boot Process](security_and_trust_multiboot#secure-boot-process)
+4. [FSBL FallBack vs. FSBL Multiboot](security_and_trust_multiboot#fsbl-fallback-vs-fsbl-multiboot)
+5. [Loading New Version of Firmware](security_and_trust_multiboot#loading-new-version-of-firmware)
+6. [Potential Security Concerns](security_and_trust_multiboot#potential-security-concerns)
 
 ##Synopsis
 The purpose of this document is to fully flesh out all the subtle technical details and requirements of the Multiboot process. For clarification, this document defines Multiboot as the process of establishing a secure boot mechanism (Git Issue #5), the capabilities of falling back to a functional "Golden" image in the case of an error (Git Issue #14), and the ability of the initial First Stage Boot Loader (iFSBL) to load newer versions of firmware from the SD card to the board's QSPI flash memory (Git Issues #9, #11). Additionally, this document contains an outline of S&T's current list of questions, misunderstandings, and problems regarding the Multiboot process. 
@@ -14,7 +21,9 @@ It is imperative that the Multiboot process be completed before the first releas
 
 ##Secure Boot Process
 
-##FSBL FallBack vs. FSBL Multiboot
+Jude, write something up here if you could
+
+##FSBL FallBack vs FSBL Multiboot
 
 ###Definitions
 Although seemingly synonymous, FallBack and Multiboot provide distinct functions. To avoid confusion, Xilinx defines these functions as follows (UG821 pg 34 & 44):
