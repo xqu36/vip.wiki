@@ -1,4 +1,4 @@
 ###VIP Class Meetings
-[February 25, 2016](notes_vip_2_23_2016)
-[March 3, 2016](notes_vip_3_3_2016)
+* [February 25, 2016](notes_vip_2_23_2016)
+* [March 3, 2016](notes_vip_3_3_2016)
 ###Security and Trust Subteam Meetings
