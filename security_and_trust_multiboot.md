@@ -48,6 +48,7 @@ The firmware update mechanism is created using a combination of functionality wi
 4. If the version number from the user-defined authentication certificate field on the SD card is greater than the version number from the user-defined authentication certificate field stored in QSPI, the iFSBL loads the update image into OCM and then writes it to QSPI, overwriting the previous update image with a lower version number.
 
 ###FSBL Code Modifications
+To provide the desired firmware update capabilities, the FSBL needs to be modified as demonstrated below:
 
     int main() {
     ...
@@ -66,16 +67,24 @@ The firmware update mechanism is created using a combination of functionality wi
     // Function that executes user defined logic after initializing the FPGA logic 
     u32 FallBackHook() {
         ...
+        // Set the multiboot_enable register
         ctrl_reg = 1 << 24
         ...
+        // Test to see if there is a newer version firmware located on the SD card
+        // This is done by analyzing the user defined header parameters
         if( isNewUpdate() ) {
+            // Store address in memory
             u32 array[x]
+            // Move new image from SD to QSPI flash
             SDAccess(&array, Partition_Addr, x)
             QSPIWrite(&array, specified_update_addr, x)
         }
         ...
     }
 
+The figure above shows that 
+
 ###Backup U-boot Solution
+In the event that modifications to the custom boot loader exceeds the stated 1.0 release cycle, it is possible to automate U-boot to download remote firmware updates as well as read/write data to and from both the QSPI flash memory and the SD card. This is not an ideal design choice because it removes the triage/update capabilities away from our Root of Trust (ROT), the initial FSBL. It is possible to extend trust from the initial FSBL to the secondary boot loader, U-boot; however, this may require alterations to the Petalinux build script to incorporate authentication. 
 
 ###Current Problems
