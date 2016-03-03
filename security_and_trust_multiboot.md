@@ -17,11 +17,9 @@ It is imperative that the Multiboot process be completed before the first releas
 ###Relation to Xilinx Documentation
 ![alt text](images/security_images/muiltiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
 
-*Prettier graphics to come*
-
 ##Secure Boot Process
 
-Jude, write something up here if you could
+![our_secure_boot](https://github.gatech.edu/github-enterprise-assets/0000/5024/0000/0997/2e244900-e14b-11e5-81de-02ccce0ba7c8.png)
 
 ##FSBL FallBack vs FSBL Multiboot
 
@@ -37,7 +35,7 @@ FSBL Multiboot is the mechanism that allows the currently executing FSBL to load
 NOTE:This process should only occur if the image stored at the address in the Multiboot register has been authenticated
 
 ###Comparative Analysis
-These distinctive mechanisms can either be used individually or in tandem. 
+These distinctive mechanisms can either be used individually or in tandem. From a security perspective, using only the FSBL multiboot functionality would be ideal because it only allows images at pre-specified locations to be loaded from the QSPI flash memory; however, more testing is necessary to determine which capabilities should be enabled.
 
 ###Memory Layout
 In order for our project to take advantage of these mechanisms, the memory in QSPI flash needs to be structured as illustrated below:
