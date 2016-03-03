@@ -10,9 +10,6 @@ It is imperative that the Multiboot process be completed before the first releas
 ###Relation to Xilinx Documentation
 ![alt text](images/security_images/muiltiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
 
-![alt text](images/security_images/muiltiboot/hardware_flow_diagram.png "Xilinx Hardware Multiboot Flow Diagram")
-
-
 *Prettier graphics to come*
 
 ##Secure Boot Process
@@ -50,9 +47,34 @@ The firmware update mechanism is created using a combination of functionality wi
 3. BootGen allows for the insertion of a user-defined field in authentication certificates so this field will be read in along with the HMAC and signature.
 4. If the version number from the user-defined authentication certificate field on the SD card is greater than the version number from the user-defined authentication certificate field stored in QSPI, the iFSBL loads the update image into OCM and then writes it to QSPI, overwriting the previous update image with a lower version number.
 
-###Code Flow
+###FSBL Code Modifications
 
-###Necessary Modifications
+    int main() {
+    ...
+    // The board detects the set boot mode
+    if(QSPIFlashBoot() {
+        // Before accessing the memory structures the devices need to be initialized\
+        initQSPIFlash()
+        // SD card initializing, so it can be used later to check for new version of code
+        initSD()
+    }
+    ...
+    FallBackHook()
+    ...
+    }
+    
+    // Function that executes user defined logic after initializing the FPGA logic 
+    u32 FallBackHook() {
+        ...
+        ctrl_reg = 1 << 24
+        ...
+        if( isNewUpdate() ) {
+            u32 array[x]
+            SDAccess(&array, Partition_Addr, x)
+            QSPIWrite(&array, specified_update_addr, x)
+        }
+        ...
+    }
 
 ###Backup U-boot Solution
 
