@@ -85,6 +85,9 @@ To provide the desired firmware update capabilities, the FSBL needs to be modifi
 The figure above shows that 
 
 ###Backup U-boot Solution
-In the event that modifications to the custom boot loader exceeds the stated 1.0 release cycle, it is possible to automate U-boot to download remote firmware updates as well as read/write data to and from both the QSPI flash memory and the SD card. This is not an ideal design choice because it removes the triage/update capabilities away from our Root of Trust (ROT), the initial FSBL. It is possible to extend trust from the initial FSBL to the secondary boot loader, U-boot; however, this may require alterations to the Petalinux build script to incorporate authentication. 
+In the event that modifications to the custom boot loader exceeds the stated 1.0 release cycle, it is possible to automate U-boot to download remote firmware updates as well as read/write data to and from both the QSPI flash memory and the SD card. This is not an ideal design choice because it removes the triage/update capabilities away from our Root of Trust (ROT), the initial FSBL. It is possible to extend trust from the initial FSBL to the secondary boot loader, U-boot; however, this may require alterations to the Petalinux build script to incorporate authentication by adding a digital signature. 
+
+###Potential Security Concerns
+
 
 ###Current Problems
