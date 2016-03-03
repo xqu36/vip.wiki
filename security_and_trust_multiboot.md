@@ -60,12 +60,12 @@ To provide the desired firmware update capabilities, the FSBL needs to be modifi
         initSD()
     }
     ...
-    FallBackHook()
+    FsblHookBeforeHandoff()
     ...
     }
     
     // Function that executes user defined logic after initializing the FPGA logic 
-    u32 FallBackHook() {
+    u32 FsblHookBeforeHandoff() {
         ...
         // Set the multiboot_enable register
         ctrl_reg = 1 << 24
@@ -82,8 +82,8 @@ To provide the desired firmware update capabilities, the FSBL needs to be modifi
         ...
     }
 
-The figure above shows that 
-
+Inside the main function, the only modification that needs to be made is to initialize the SD card regardless of the selected boot mode; however, this initialization could be placed inside of FsblHookAfterBitstreamDload or FsblHookBeforeHandoff--two functions that Xilinx advises customers to place their user defined logic. The difference between the two functions is that, as the name suggests, FsblHookAfterBitstreamDload executes after the bitstream is loaded into the FPGA fabric and FsblHookBeforeHandoff executes before the FSBL hands over control to the application. Next, the FsblHookBeforeHandoff routine is called and three events occur: the Multiboot control register is set to enable Multiboot functionality, the system checks using a custom function to see if a newer version of firmware is available on the SD card, and the new firmware image is loaded into QSPI depending on the version header field embedded into the new update image. 
+    
 ###Backup U-boot Solution
 In the event that modifications to the custom boot loader exceeds the stated 1.0 release cycle, it is possible to automate U-boot to download remote firmware updates as well as read/write data to and from both the QSPI flash memory and the SD card. This is not an ideal design choice because it removes the triage/update capabilities away from our Root of Trust (ROT), the initial FSBL. It is possible to extend trust from the initial FSBL to the secondary boot loader, U-boot; however, this may require alterations to the Petalinux build script to incorporate authentication by adding a digital signature. 
 
