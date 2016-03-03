@@ -17,11 +17,9 @@ It is imperative that the Multiboot process be completed before the first releas
 ###Relation to Xilinx Documentation
 ![alt text](images/security_images/muiltiboot/bootROM_code_flow.png "Xilinx BootROM Code Flow Diagram")
 
-*Prettier graphics to come*
-
 ##Secure Boot Process
 
-Jude, write something up here if you could
+![our_secure_boot](https://github.gatech.edu/github-enterprise-assets/0000/5024/0000/0997/2e244900-e14b-11e5-81de-02ccce0ba7c8.png)
 
 ##FSBL FallBack vs FSBL Multiboot
 
