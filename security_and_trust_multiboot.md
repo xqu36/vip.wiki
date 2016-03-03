@@ -37,7 +37,7 @@ FSBL Multiboot is the mechanism that allows the currently executing FSBL to load
 NOTE:This process should only occur if the image stored at the address in the Multiboot register has been authenticated
 
 ###Comparative Analysis
-These distinctive mechanisms can either be used individually or in tandem. 
+These distinctive mechanisms can either be used individually or in tandem. From a security perspective, using only the FSBL multiboot functionality would be ideal because it only allows images at pre-specified locations to be loaded from the QSPI flash memory; however, more testing is necessary to determine which capabilities should be enabled.
 
 ###Memory Layout
 In order for our project to take advantage of these mechanisms, the memory in QSPI flash needs to be structured as illustrated below:
