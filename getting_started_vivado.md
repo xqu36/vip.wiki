@@ -8,5 +8,6 @@ source /opt/Xilinx/Vivado/2015.4/settings64.sh
 
 vivado &
 
+To open minicom on configlab2 type: minicom -D /dev/ttyACM0
 
 Note: To access this license server you must be on the ECE network, e.g. use "anyc.vpn.gatech.edu"

@@ -1,33 +1,25 @@
 ## Project Home
 
-[Presentations](presentations)
-
-[General Project Notes/Reference](general_reference)
-
-[Materials Checkout](materials_checkout)
+* [Presentations](presentations)
+* [General Project Notes/Reference](general_reference)
+* [Materials Checkout](materials_checkout)
 
 ### Getting Started Guides:
 * [Using the Virtual Machine](getting_started_vm)
-
 * [Using the Class Repository](getting_started_git)
-
 * [Vivado](getting_started_vivado)
-
 * [Petalinux](getting_started_petalinux)
-
 * [MongoDB](getting_started_mongodb)
-
 * [Testing Sensors](getting_started_testing_sensors)
 
 ### Sub-team Pages:
 
   * [Embedded Vision](embedded_vision)
-
   * [General Design](general_design)
-
   * [Security and Trust](security_and_trust)
 
 ### Member Notes Pages:
 
   * [Michael Capone](notes_michael_capone)
+  * [Jude Nifong](notes_jude_nifong)
 
