@@ -101,6 +101,7 @@ That being said, on March 3, 2016 we decided to move forward with the U-Boot sol
 ```
 git clone https://github.gatech.edu/jnifong3/vip.git && cd vip/
 git checkout multiboot
+cd fpga/sw/u-boot-xlnx-xilinx-v2015.4
 export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
 make zynq_zed_config
 make
