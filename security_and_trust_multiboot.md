@@ -96,9 +96,11 @@ Despite our best effort to avoid non-native functions, the design requires the a
 ###Backup U-boot Solution
 In the event that modifications to the custom boot loader exceeds the stated 1.0 release cycle, it is possible to automate U-boot to download remote firmware updates as well as read/write data to and from both the QSPI flash memory and the SD card. This is not an ideal design choice because it removes the triage/update capabilities away from our Root of Trust (ROT), the initial FSBL. It is possible to extend trust from the initial FSBL to the secondary boot loader, U-boot; however, this may require alterations to the Petalinux build script to incorporate authentication by "appending" a digital signature.
 
-That being said, on March 3, 2016 we decided to move forward with the U-Boot solution in the hope that it leads to a rapid 1.0 implementation. Although Xilinx's PetaLinux distribution bundles U-Boot into the build process, we have decided that we will build U-Boot direct from source ourselves to maintain control of the boot images on the board. The version of U-Boot used is xilinx-v2015.4 and can be found on [Xilinx's GitHub](https://github.com/Xilinx/u-boot-xlnx/releases/tag/xilinx-v2015.4). This directory was cloned into the fpga/sw/ directory of the VIP repo so that our customization of U-Boot can be version-controlled. As an initial test, run
+That being said, on March 3, 2016 we decided to move forward with the U-Boot solution in the hope that it leads to a rapid 1.0 implementation. Although Xilinx's PetaLinux distribution bundles U-Boot into the build process, we have decided that we will build U-Boot direct from source ourselves to maintain control of the boot images on the board. The version of U-Boot used is xilinx-v2015.4 and can be found on [Xilinx's GitHub](https://github.com/Xilinx/u-boot-xlnx/releases/tag/xilinx-v2015.4). This directory was cloned into the fpga/sw/ directory of the VIP repo so that our customization of U-Boot can be version-controlled. If you are okay with a fresh copy of the entire repository and want a quick test build, run
 
 ```
+git clone https://github.gatech.edu/jnifong3/vip.git && cd vip/
+git checkout multiboot
 export CROSS_COMPILE=arm-xilinx-linux-gnueabi-
 make zynq_zed_config
 make
