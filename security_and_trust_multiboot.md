@@ -99,6 +99,7 @@ In the event that modifications to the custom boot loader exceeds the stated 1.0
 That being said, on March 3, 2016 we decided to move forward with the U-Boot solution in the hope that it leads to a rapid 1.0 implementation. Although Xilinx's PetaLinux distribution bundles U-Boot into the build process, we have decided that we will build U-Boot direct from source ourselves to maintain control of the boot images on the board. The version of U-Boot used is xilinx-v2015.4 and can be found on [Xilinx's GitHub](https://github.com/Xilinx/u-boot-xlnx/releases/tag/xilinx-v2015.4). This directory was cloned into the fpga/sw/ directory of the VIP repo so that our customization of U-Boot can be version-controlled. If you are okay with a fresh copy of the entire repository and want a quick test build, run
 
 ```
+source /opt/Xilinx/SDK/2015.4/settings64.sh
 git clone https://github.gatech.edu/jnifong3/vip.git && cd vip/
 git checkout multiboot
 cd fpga/sw/u-boot-xlnx-xilinx-v2015.4
