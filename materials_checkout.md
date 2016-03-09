@@ -8,3 +8,4 @@
 | 1X r-pi portable battery| Ricky Acosta   |
 | 2X microphone           | Ryan Beckmann  |
 | 1X audio-jack converter | Ryan Beckmann  |
+| 1x ZedBoard             | Michael Capone |
