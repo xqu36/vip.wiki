@@ -3,6 +3,8 @@
 * [Presentations](presentations)
 * [General Project Notes/Reference](general_reference)
 * [Materials Checkout](materials_checkout)
+* [Sensor Node Parts List](parts_list)
+  * This is a components list showing pricing and quantities for 10 sensor nodes.
 
 ### Getting Started Guides:
 * [Using the Virtual Machine](getting_started_vm)
