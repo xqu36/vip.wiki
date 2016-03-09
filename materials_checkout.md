@@ -9,3 +9,4 @@
 | 2X microphone           | Ryan Beckmann  |
 | 1X audio-jack converter | Ryan Beckmann  |
 | 1x ZedBoard             | Michael Capone |
+| 1x 32GB SD Card         | Michael Capone |
