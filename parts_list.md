@@ -41,3 +41,5 @@
 |  |  |  |  | Power Supply Total: | $215.00 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
 |  |  |  |  | Purchase Total: | $4,463.03 |  |  |  |
+
+Note: Shipping costs are not included in these figures
