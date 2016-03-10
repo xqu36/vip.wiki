@@ -14,13 +14,13 @@
 |  |  |  |  | Devices Total: | $2,396.24 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
 | Casing |  |  |  |  |  |  |  |  |
-| Case | Polycase yh-100804 (10.59 x 8.59 x 5.11 in) | $67.05 | N/A | 10 | $670.50 |  | [Link](https://www.polycase.com/yh-100804) | [Link](https://www.polycase.com/yh-100804) |
+| Case | Polycase yh-100804 (10.59 x 8.59 x 5.11 in) | $51.37 | N/A | 10 | $513.70 | Options: gray, screw-close, mounting feet | [Link](https://www.polycase.com/yh-100804) | [Link](https://www.polycase.com/yh-100804) |
 | Mounting Panel | Polycase YX-1008K | $14.53 | N/A | 10 | $145.30 |  | [Link](http://www.polycase.com/yx-1008k?) | [Link](http://www.polycase.com/yx-1008k?) |
 | Cable Glands | Polycase CG-30 | $1.41 | N/A | 50 | $70.50 |  | [Link](http://www.polycase.com/cg-30) | [Link](http://www.polycase.com/cg-30) |
 | Case Vent | Polycase UA-006 | $2.98 | N/A | 20 | $59.60 |  | [Link](http://www.polycase.com/ua-006) | [Link](http://www.polycase.com/ua-006) |
 | Camera Housing | Mini MTV Box Housing (32mmx32mm) | $19.31 | 10 housings | 1 | $19.31 |  |  | [Link](http://www.dhgate.com/product/10x-mini-mtv-box-housing-for-32mmx32mm-cctv/199341213.html#s1-5-1b;srp&#124;363550805) |
 | USB Extender | Panel-Mount USB M2F Cable | $13.99 | 3 feet | 10 | $139.90 |  | [Link](http://www.cablestogo.com/product/28064/3ft-panel-mount-usb-2.0-a-male-to-a-female-cable) | [Link](http://www.cablestogo.com/product/28064/3ft-panel-mount-usb-2.0-a-male-to-a-female-cable) |
-|  |  |  |  | Casing Total: | $965.21 |  |  |  |
+|  |  |  |  | Casing Total: | $808.41 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
 | Mounting |  |  |  |  |  |  |  |  |
 | Pole Mount | SUNLUXY Universal Pole Mounting Mount Bracket for CCTV Security Camera PTZ Dome | $23.99 | N/A | 2 | $47.98 |  |  | [Link](http://www.amazon.com/gp/product/B00VWLIYPY?psc=1&redirect=true&ref_=ox_sc_act_title_1&smid=A4UR0CIMT4MQR) |
@@ -40,4 +40,4 @@
 | 60W@12VDC Supply | Unknown | $21.50 | N/A | 10 | $215.00 |  |  | [Link](http://www.dhgate.com/product/10pcs-ac-dc-12v-transformer-power-supply/238550604.html#s1-2-7b;searl&#124;3089682669) |
 |  |  |  |  | Power Supply Total: | $215.00 |  |  |  |
 |  |  |  |  |  |  |  |  |  |
-|  |  |  |  | Purchase Total: | $4,619.83 |  |  |  |
+|  |  |  |  | Purchase Total: | $4,463.03 |  |  |  |
