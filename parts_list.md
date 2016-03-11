@@ -3,7 +3,7 @@
 | Type | Model | Ordered | Unit Price | Unit | Quantity | Total Price | Notes | Manufacturer URL | Purchase URL |
 |------------------------|---------------------------------------------------------------------------------|---------|------------|-------------|---------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |  |  |  |  |  |  |  |  |  |  |
-| Devices |  |  |  |  |  |  |  |  |  |
+| __Devices__ |  |  |  |  |  |  |  |  |  |
 | Waterproof Microphone | Knowles MR-28406-000 | N | $35.68 | N/A | 3 | $107.04 | Extras to trial | [Link](http://www.knowles.com/eng/Products/Microphones/Waterproof/MR-series) | [Link](https://www.digikey.com/product-detail/en/knowles/MR-28406-000/423-1016-ND/458527) |
 | Waterproof Microphone | PUI Audio Inc POW-1644L-LWC50 | N | $5.60 | N/A | 10 | $56.00 |  | [Link](http://www.puiaudio.com/pdf/POW-1644L-LWC50-B-R.pdf) | [Link](https://www.digikey.com/product-detail/en/POW-1644L-LWC50-B-R/668-1210-ND/1745693) |
 | Microphone Amplifier | Maxim MAX9814 | N | $1.50 | N/A | 13 | $19.50 | Includes extras for trial of Knowles Microphone | [Link](https://datasheets.maximintegrated.com/en/ds/MAX9814.pdf) | [Link](https://www.digikey.com/product-detail/en/maxim-integrated/MAX9814ETD%2BT/MAX9814ETD%2BTCT-ND/2037128) |
@@ -14,7 +14,7 @@
 | USB Camera | ELP 3.6mm Omnivision | N | N/A | N/A | N/A | N/A | Backup in case there are sizing issues with current camera | [Link](http://www.elpcctv.com/mini-720p-usb-camera-usb20-omnivision-ov9712-color-sensor-support-yuy-and-mjpeg-with-36mm-lens-p-196.html) |  |
 |  |  |  |  |  | Devices Total: | $2,396.24 |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
-| Casing |  |  |  |  |  |  |  |  |  |
+| __Casing__ |  |  |  |  |  |  |  |  |  |
 | Case | Polycase yh-100804 (10.59 x 8.59 x 5.11 in) | N | $51.37 | N/A | 10 | $513.70 | options: gray, screw-close, mounting feet | [Link](https://www.polycase.com/yh-100804) | [Link](https://www.polycase.com/yh-100804) |
 | Mounting Panel | Polycase YX-1008K | N | $14.53 | N/A | 10 | $145.30 |  | [Link](http://www.polycase.com/yx-1008k?) | [Link](http://www.polycase.com/yx-1008k?) |
 | Cable Glands | Polycase CG-30 | N | $1.41 | N/A | 50 | $70.50 |  | [Link](http://www.polycase.com/cg-30) | [Link](http://www.polycase.com/cg-30) |
@@ -23,11 +23,11 @@
 | Camera Dome | Acrylic Camera Dome Cover | N | $98.00 | 10 domes | 1 | $98.00 |  |  | [Link](http://www.aliexpress.com/item/Vandal-proof-camera-dome-cover-4inch/511543115.html) |
 |  |  |  |  |  | Casing Total: | $906.41 |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
-| Mounting |  |  |  |  |  |  |  |  |  |
+| __Mounting__ |  |  |  |  |  |  |  |  |  |
 | Pole Mount | SUNLUXY Universal Pole Mounting Mount Bracket for CCTV Security Camera PTZ Dome | N | $23.99 | N/A | 2 | $47.98 |  |  | [Link](http://www.amazon.com/gp/product/B00VWLIYPY?psc=1&redirect=true&ref_=ox_sc_act_title_1&smid=A4UR0CIMT4MQR) |
 |  |  |  |  |  | Mounting Total: | $47.98 |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
-| Feedback |  |  |  |  |  |  |  |  |  |
+| __Feedback__ |  |  |  |  |  |  |  |  |  |
 | LED Lighting | Adafruit NeoPixel 30 LED/m | N | $17.95 | 1 meter | 6 | $107.70 |  | [Link](https://www.adafruit.com/products/2824) | [Link](https://www.adafruit.com/products/2824) |
 | LED Lighting | SuperBirghtLEDs 9SMD/ft | N | $21.95 | 1 meter | 6 | $131.70 |  | [Link](https://www.superbrightleds.com/moreinfo/rgb-bars-and-strips/outdoor-led-light-strips-with-multi-color-leds-weatherproof-led-tape-light-with-9-smdsft-3-chip-rgb-smd-led-5050/1472/#/tab/Specifications) | [Link](https://www.superbrightleds.com/moreinfo/rgb-bars-and-strips/outdoor-led-light-strips-with-multi-color-leds-weatherproof-led-tape-light-with-9-smdsft-3-chip-rgb-smd-led-5050/1472/#/tab/Specifications) |
 | Power Plug | Adafruit 2880 2-pin JST SM Plug and Receptacle | N | $0.75 | N/A | 10 | $7.50 |  | [Link](https://www.adafruit.com/products/2880) | [Link](https://www.adafruit.com/products/2880) |
@@ -36,7 +36,7 @@
 | Strip Lighting | Green EL Wire | N | $9.95 | 3 meters | 10 | $99.50 |  | [Link](https://www.sparkfun.com/products/10191) | [Link](https://www.sparkfun.com/products/10191) |
 |  |  |  |  |  | Feedback Total: | $545.40 |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |
-| Power |  |  |  |  |  |  |  |  |  |
+| __Power__ |  |  |  |  |  |  |  |  |  |
 | 60W@12VDC Supply | SingPad Waterproof Power Supply | N | $25.99 | N/A | 10 | $259.90 |  |  | [Link](http://www.amazon.com/SingPad-Waterproof-Transformer-Switching-Lighting/dp/B011ET3G60/ref=pd_sim_60_12?ie=UTF8&dpID=41c1bPkyOtL&dpSrc=sims&preST=_AC_UL160_SR160%2C160_&refRID=0CSVSY4BM3YEX8Q6MAHS) |
 | Buck Converter to 5V | Pololu Step-Down Voltage Regulator D15V35F5S3 | N | $13.46 | N/A | 10 | $134.60 |  |  | [Link](https://www.pololu.com/product/2110) |
 | Buck Converter to 1.8V | Analog Devices ADP2371ACPZ-R7 | N | $3.15 | N/A | 10 | $31.50 | This is all general design has provided so far as a solution for the BBRAM. This part is necessary but will have to be a part of a switching circuit to ensure BBRAM runs off outlet power when available. | [Link](http://www.mouser.com/ds/2/609/ADP2370_2371-878850.pdf) | [Link](http://www.mouser.com/ProductDetail/Analog-Devices-Inc/ADP2371ACPZ-R7/?qs=WIvQP4zGang64PCEddI%252baw%3D%3D&gclid=Cj0KEQiAsP-2BRCFl4Lb2NTJttEBEiQAmj2tbRJQ4nmCGhTxv1Cj8NTjiaCgL8f2mQ8rA66DTr6qKucaAkCq8P8HAQ) |
