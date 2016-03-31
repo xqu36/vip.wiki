@@ -15,3 +15,17 @@
 * Ryan - Audio
     * Figuring out how to apply FFTs practically
 * Madeleyne - struggling with using the ZedBoard, more to come
+
+###### Infrastructure
+* Version 1 feature list available
+* Chris
+    * Working on strFifo, rootfs, and build script
+* Jake
+    * Learning how to 3D-print internal parts for the enclosure
+    * Also testing GPIO feedback
+* Jeremy
+    * Still investigating low-level Linux drivers
+        * spin-lock is a bit that locks a device
+* Nick
+    * Tested GPIO output Linux driver
+    * Working to make the GPIO devices easily accessible
