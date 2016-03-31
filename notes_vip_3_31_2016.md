@@ -29,3 +29,6 @@
 * Nick
     * Tested GPIO output Linux driver
     * Working to make the GPIO devices easily accessible
+
+##### Security & Trust
+* my slides, no notes
