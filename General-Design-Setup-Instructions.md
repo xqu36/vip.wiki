@@ -1,7 +1,7 @@
 
 **ROOTFS BUILD INFORMATION AS OF 3/31/2016:**
 
-In order to run an up-to-date version of the rootfs for deployment with b1.0, start by downloading the file listed below, and then following the instructions starting at [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup). A quick check list for implementing the design.
+In order to run an up-to-date version of the rootfs for deployment with v1.0, start by downloading the file listed below, and then following the instructions starting at [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup). A quick check list for implementing the design.
 
 1. Format SD Card.
 
