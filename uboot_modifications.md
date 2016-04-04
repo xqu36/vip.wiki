@@ -12,4 +12,4 @@ Before doing anything else, make sure your environment is properly set up by run
 source /opt/pkg/petalinux-v2015.4-final/settings.sh
 ```
 If you are using the VIP class' project, and you are using a fresh clone of the repository, then navigate to ```vip/fpga/build``` and run ```sh build.sh```, ensuring that the project directory is created. When the script is done, change into the root directory of the PetaLinux project (e.g. ```cd vip/fpga/sw/petalinux/zedboard-baseline```) and then enter the ```petalinux-config``` command. You will see a menu that looks like this:
-![petalinux-config menu](docs/images/security_images/petalinuxconfigmenuroot.PNG)
+![petalinux-config menu](images/security_images/petalinuxconfigmenuroot.PNG)
