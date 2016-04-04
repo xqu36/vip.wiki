@@ -15,3 +15,9 @@ If you are using the VIP class' project, and you are using a fresh clone of the 
 ![petalinux-config menu](images/security_images/petalinuxconfigmenuroot.PNG)
 Navigate to the ```linux Components Selection --->``` submenu. Navigate to ```u-boot --->``` and select remote. A new menu, ```Remote u-boot settings --->``` will appear. Enter it and fill in the appropriate values for ```Remote u-boot git URL``` and ```Remote git TAG/Commit ID```. You can specify a local path in the first field, e.g. ```/home/jnifong3/Desktop/u-boot-xlnx-custom```, if needed. When not given a specific tag or commit, PetaLinux will default to the most recent commit to the master branch of the repository. **Save your changes using the arrow keys and enter** before exiting the menu.
 PetaLinux is now configured to use custom U-Boot source code. When you make changes to the source, ensure that PetaLinux' copy reflects those changes by running ```petalinux-build -c u-boot -x mrproper``` and then ```petalinux-config -c u-boot```.
+##### Adding U-Boot Commands
+Commands can be added to U-Boot and selected for a configuration using the Kbuild system. Before doing anything else, navigate to the cloned U-Boot repository. Once at the root source directory, ```cd common && ls``` to see the commands already available. Adding a command consists of the following steps:
+1. Implement the command in C.
+2. Add the command configuration option to the Kconfig.
+3. Update the Makefile.
+4. Test with ```petalinux-build -c u-boot```
