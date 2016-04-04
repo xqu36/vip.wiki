@@ -1,3 +1,5 @@
+###Guides and Other Assorted Write-Ups
+* [Making Custom U-Boot Commands](uboot_modifications)
 ###VIP Class Meetings
 * [February 25, 2016](notes_vip_2_23_2016)
 * [March 3, 2016](notes_vip_3_3_2016)
