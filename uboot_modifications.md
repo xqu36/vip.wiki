@@ -17,6 +17,7 @@ Navigate to the ```linux Components Selection --->``` submenu. Navigate to ```u-
 PetaLinux is now configured to use custom U-Boot source code. When you make changes to the source, ensure that PetaLinux' copy reflects those changes by running ```petalinux-build -c u-boot -x mrproper``` and then ```petalinux-config -c u-boot```.
 ##### Adding U-Boot Commands
 Commands can be added to U-Boot and selected for a configuration using the Kbuild system. Before doing anything else, navigate to the cloned U-Boot repository. Once at the root source directory, ```cd common && ls``` to see the commands already available. Adding a command consists of the following steps:
+
 1. Implement the command in C.
 2. Add the command configuration option to the Kconfig.
 3. Update the Makefile.
