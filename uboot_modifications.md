@@ -7,9 +7,10 @@ In normal use, Petalinux builds U-Boot by copying the U-Boot source from a direc
 * a working PetaLinux project *(tested with the [VIP-CC&ES project](https://github.gatech.edu/llerner3/vip))*
 * a U-Boot source git repo *(tested with [my repo](https://github.gatech.edu/jnifong3/u-boot-xlnx-custom))*
 
-Before doing anything else, make sure your environment is properly set up by running the following command:
+Before doing anything else, make sure your environment is properly set up by running the following commands:
 ```
 source /opt/pkg/petalinux-v2015.4-final/settings.sh
+export GIT_SSL_NO_VERIFY=1 # only run this if you have issues cloning from Georgia Tech's GitHub
 ```
 If you are using the VIP class' project, and you are using a fresh clone of the repository, then navigate to ```vip/fpga/build``` and run ```sh build.sh```, ensuring that the project directory is created. When the script is done, change into the root directory of the PetaLinux project (e.g. ```cd vip/fpga/sw/petalinux/zedboard-baseline```) and then enter the ```petalinux-config``` command. You will see a menu that looks like this:
 ![petalinux-config menu](images/security_images/petalinuxconfigmenuroot.PNG)
