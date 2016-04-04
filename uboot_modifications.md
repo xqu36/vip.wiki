@@ -18,7 +18,30 @@ PetaLinux is now configured to use custom U-Boot source code. When you make chan
 ##### Adding U-Boot Commands
 Commands can be added to U-Boot and selected for a configuration using the Kbuild system. Before doing anything else, navigate to the cloned U-Boot repository. Once at the root source directory, ```cd common && ls``` to see the commands already available. Adding a command consists of the following steps:
 
-1. Implement the command in C.
+1. Write the command in C.
 2. Add the command configuration option to the Kconfig.
 3. Update the Makefile.
 4. Test with ```petalinux-build -c u-boot```
+
+###### Writing New U-Boot Commands
+We will be using a dummy command (credit to [John Arrizza](http://arrizza.org/wiki/index.php/RPI_U-boot_Custom_command)) called ja to demonstrate how to add a new command to Xilinx's U-Boot. Start in the root directory of the U-Boot source code. All commands are contained in the common folder, so create a C source code file for your new command in that folder and start editing with ```vim common/cmd_ja.c``` For now, just copy the code from the link to John Arrizza's blog into the new file. To modify the name of the command, edit the last line of code starting with ```U_BOOT_CMD```. The rest of the work is now up to how you decide to implement your command.
+###### Adding Command Options to Kconfig
+These instructions use the same dummy ```ja``` command as before. Change the name wherever appropriate. Open up the ```common/Kconfig``` file in your editor and navigate to the line with ```menu "Boot timing"```. We will add a new menu here for all of our custom commands. To do so, add the following before the aforementioned line:
+```
+menu "Custom commands"
+config CMD_JA
+        bool "ja dummy command for proof-of-concept"
+        help
+          Includes support for the ja command from arrizza.org/wiki/index.php/RPI_U-boot_Custom_command
+endmenu
+```
+This creates a new submenu under the ```Command line interface``` option from the main menu reached via ```petalinux-config -c u-boot``` and adds an option to enable/disable the ja command. Add other commands here as needed. If you do not want an option to be visible unless an option it depends upon is selected, then add an extra line to the config as follows:
+```
+config CMD_JA_DEPENDENT
+        bool "a command that depends on the ja command"
+        depends on CMD_JA
+        help
+          This is not very helpful.
+```
+###### Adding Commands to the Makefile
+###### Testing New U-Boot Commands
