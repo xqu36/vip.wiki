@@ -58,3 +58,9 @@ This is a running log of issues I have encountered while working on U-Boot and t
   diff -y /PROJECT_TOP/subsystems/linux/configs/u-boot/config /PROJECT_TOP/build/linux/u-boot/download/u-boot-xlnx-custom/configs/zynq_zed_smartcities_defconfig
   ```
 Your current config you are using to build will be shown on the left. Look for differences (indicated with a "|") and update your config where it differs using a text editor or ```petalinux-config -c u-boot```. Then recompile and test.
+
+##### TL;DR
+__Rebuild U-Boot after Pushing Changes__
+1. ```petalinux-build -x mrproper -c u-boot``` clears out the old source
+2. ```petalinux-build -c u-boot``` pulls in the new source and builds
+3. ```petalinux-boot --qemu --u-boot``` opens up the freshly-compiled U-Boot in QEMU. Alternatively, change to the images/linux directory of the PetaLinux project and create a new BOOT.bin with ```petalinux-package --boot --fsbl zynq_fsbl.elf --fpga zedboard_baseline_wrapper.bit --u-boot u-boot.elf``` and copy it over to your SD card.
