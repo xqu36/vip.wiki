@@ -52,5 +52,9 @@ After you have finished making changes to the Kconfig and the Makefile, commit t
 ##### Issues
 This is a running log of issues I have encountered while working on U-Boot and their resolutions when possible. In general, if you break U-Boot and are completely lost, configure PetaLinux to use a git release tag. All tagged releases have been confirmed to work on the ZedBoard.
 
-* Despite minor changes to the source, a new version of U-Boot does not compile or does not function after compilation by PetaLinux.
-    * I believe I have traced this issue to how PetaLinux keeps track of config files for all of its components. Using the project build script to clean the software project fixes this for me (from vip/fpga/build, ```sh build.sh -c -t=sw```).
+* Despite no changes to hardware, something such as UART no longer works in U-Boot
+  * This is probably a configuration issue. This can be fixed by going through your configuration and finding what is wrong, a manually intensive and difficult procedure. To speed it use the following command that will compare your current U-Boot configuration to a known working configuration. Run it from the top-level PetaLinux project directory:
+  ```
+  diff -y /PROJECT_TOP/subsystems/linux/configs/u-boot/config /PROJECT_TOP/build/linux/u-boot/download/u-boot-xlnx-custom/configs/zynq_zed_smartcities_defconfig
+  ```
+Your current config you are using to build will be shown on the left. Look for differences (indicated with a "|") and update your config where it differs using a text editor or ```petalinux-config -c u-boot```. Then recompile and test.
