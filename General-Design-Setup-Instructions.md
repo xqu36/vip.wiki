@@ -1,6 +1,29 @@
-Current working standard OS: [gen-des-ubuntu-v1.0](https://github.gatech.edu/llerner3/vip/tree/master/gen-des-ubuntu-v1.0) details
+
+**ROOTFS BUILD INFORMATION AS OF 3/31/2016:**
+
+In order to run an up-to-date version of the rootfs for deployment with v1.0, start by downloading the file listed below, and then following the instructions starting at [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup). A quick check list for implementing the design.
+
+1. Format SD Card.
+
+2. Copy the Image.ub and BOOT.bin files created from the build script to the BOOT partition of the SD Card.
+
+3. Unpack the ubuntu core rootfs onto the rootfs partition of the SD card.
+
+4. Edit/Create the .conf files in order for the rootfs to be bootable on the zedboard.
+
+5. Chroot into the rootfs and setup the ubuntu/root user, adding them into the SU groups.
+
+6. Copy over the /fpga/sw/apps/modules folder from the cloned er88/vip git to the /lib/modules folder on the SD card. The modules folder may need to be created if not already on the device.
+
+7. While still in chroot, apt-get update, and download and install the listed packages.
+
+8. If on first boot the clock sync error persists, follow the instructions in the FAQ down below.
+
+Optional: To copy over any files to the rootfs, access the SD card through a personal, or lab computer and copy the files over into the usr/bin, or /lib folders to be accessible once the SD card is used to boot the zedboard.
+
 
 Ubuntu rootfs tar: [ubuntu-core-14.04.3-core-armhf](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.3/release/ubuntu-core-14.04.3-core-armhf.tar.gz) Download and then follow instructions in the Booting with Non Xilinx rootfs section.
+ANY SD CARD PREPARED BY GD-I HAS THE LOGIN INFORMATION ubuntu:root
 
 ## Table of Contents ##
 
