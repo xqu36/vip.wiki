@@ -77,7 +77,7 @@
 
 [Week 10](doc/presentations/2016_spring/2016_spring_week_10_general_design_infrastructure.pptx)
 
-[Week 11](doc/presentations/2016_spring/2016_spring_week_11_general_design_infrastructure.pptx)
+[Week 11](doc/presentations/2016_spring/2016_spring_week_11_general_design_infrastructure.pdf)
 
 [Week 12](doc/presentations/2016_spring/2016_spring_week_12_general_design_infrastructure.pptx)
 
@@ -104,9 +104,9 @@
 
 [Week 10](doc/presentations/2016_spring/2016_spring_week_10_security_trust.pptx)
 
-[Week 11](doc/presentations/2016_spring/2016_spring_week_11_security_trust.pptx)
+[Week 11](doc/presentations/2016_spring/2016_spring_week_11_security_trust.pdf)
 
-[Week 12](doc/presentations/2016_spring/2016_spring_week_12_security_trust.pptx)
+[Week 12](doc/presentations/2016_spring/2016_spring_week_12_security_trust.pdf)
 
 [Week 13](doc/presentations/2016_spring/2016_spring_week_13_security_trust.pptx)
 
