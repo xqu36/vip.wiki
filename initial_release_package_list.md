@@ -45,3 +45,5 @@ A good portion of our data-gathering is done in Python, so it makes sense to con
 Daemon to interface with a wireless device. In our case, this is an Edimax 7811Un USB WiFi dongle.
 * How to Use:  
 Take a look at the relevant issue ([#123](https://github.gatech.edu/llerner3/vip/issues/123)) on llerner3/vip
+* Why:  
+Essential for internet access on boards
