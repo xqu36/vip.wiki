@@ -83,7 +83,7 @@ After sourcing the settings file, the petalinux commands can be used to create a
 
 This will create the folder structure for the petalinux project under the name given. The template option can be used to setup a project based on the zynq family of boards. Once the project has been established, change to the project directory and import the hardware description file to begin configuring the system.
 
-     petalinux-config --get-hw-descrioption=</path/location/>
+     petalinux-config --get-hw-description=</path/location/>
 
 The location should be to the folder in which the .hdf file is stored and not to the .hdf itself. Once the hardware file has been imported, the user will be placed into the basic petalinux configuration window. The configuration options are numerous and not covered in this general setup guide, for more details regarding the configuration options, including how to setup to boot from an SD card, see [Configuring Projects](General-Design-Setup-Instructions#configuring-projects). To build the kernel after the configuration is complete use the petalinux-build command.
      
