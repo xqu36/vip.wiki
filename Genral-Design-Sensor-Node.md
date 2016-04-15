@@ -4,8 +4,11 @@ This is an overview of the physical considerations for constructing a senor node
 
 1. [Box Considerations](General-Design-Sensor-Node#box-considerations)
  2. [3D Printing](General-Design-Sensor-Node#3D-printing)
+  3. [Working in Solid works](General-Design-Sensor-Node#working-in-solid-works)
   3. [Commercial Box](General-Design-Sensor-Node#commercial-box)
-   4. [Construction of Box](
+   4. [Construction of Box](construction-of-box)
+
+2. [Power Considerations](General-Design-Sensor-Node#)
 
 ## Box Considerations ##
 
@@ -40,6 +43,10 @@ http://zedboard.org/support/documentation/1521
 
 there is a 3-D model of the ZedBoard. This will be a good place to start going forward. When designing a case clearance is an important factor. Looking into it, for most materials, a clearance of about 0.4 mm seems appropriate for heat dissipation.
 
+## Working in Solid Works ## 
+
+(*add honeycomb tutorial*)
+
 ## Commercial Box ##
 
 To best find an off the shelf box to suit the project's needs, the following assumptions were drawn up:
@@ -68,3 +75,26 @@ Here is the final parts [list](https://github.gatech.edu/llerner3/vip/wiki/parts
 
 ## Construction of Box ##
 
+We began by attaching the zedboard to the electronics mounting plate, making sure that the SD port had enough clearance that replacing it would not be a challenge if doing it while it is mounted 10 ft in the air. This also leaves space at the bottom of the mounting plate for the power circuits.
+
+(*insert picture here of mounted board and confirm bit size*)
+
+The next step is to attach the cable glands. As always when drilling a hole, clamp the material you are drilling and start with a smaller bit size and work your way up. These are the two bits that best fit M12 in standard. If you use the smaller one, you will need to tap the hole. Using the larger, you will need to apply a sealant.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a89c9d82-0300-11e6-9c05-54d6f23e8835" width="400">
+
+After completing the cable glands, we then moved on to the power supply. There are a range of bit sizes that will work on the holes in the power supply case, but this is what we went with. Will also assuredly need to be waterproofed. 
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a871cbe8-0300-11e6-9127-3f98d99a3f60" width="400">
+
+An example of the above referenced waterproof sealer.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a803a9e2-0300-11e6-872b-1128fcbf73d8" width="400">
+
+An almost complete box!
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a8352206-0300-11e6-90a0-9339407e2b51" width="400">
+
+The final step in modifying the case is to add in holes for the vents. 
+
+(*Insert Picture of drill bits used and Vents in. Also add completed box picture*) 
