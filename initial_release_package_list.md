@@ -47,3 +47,11 @@ Daemon to interface with a wireless device. In our case, this is an Edimax 7811U
 Take a look at the relevant issue ([#123](https://github.gatech.edu/llerner3/vip/issues/123)) on llerner3/vip
 ######Why
 Essential for internet access on boards
+
+#### libopencv-dev
+###### What
+Pre-built ARM packages for OpenCV 2.4.8.
+###### How to Use
+...code with the OpenCV API.
+###### Why
+EV's lifeblood.
