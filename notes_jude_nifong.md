@@ -2,7 +2,7 @@
 * [Making Custom U-Boot Commands](uboot_modifications)
 
 ###Miscellaneous
-* [Ubuntu Repository Packages Need in 1.0 Release](initial_release_package_list)
+* [Ubuntu Repository Packages For 1.0 Release](initial_release_package_list)
 
 ###VIP Class Meetings
 * [February 25, 2016](notes_vip_2_23_2016)
