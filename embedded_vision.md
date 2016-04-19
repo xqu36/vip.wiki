@@ -18,6 +18,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## Failed Methods
 * Otsu's Method
 * Universal Thresholding Values
+
 # Testing
 # Results
 * [Car Path with Queue](https://www.youtube.com/watch?v=v2wKcjIcn7g)
