@@ -17,7 +17,13 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Issues
 ## Failed Methods
 * Otsu's Method
-* Universal Thresholding Values
+* Universal Threshold Values
+* Kmeans
+* Houghlines
+* Watershed
+
+## Failed Strategies
+* Crosswalk Detection
 
 # Testing
 # Results
