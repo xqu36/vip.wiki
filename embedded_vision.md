@@ -24,6 +24,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 ## Failed Strategies
 * Crosswalk Detection
+* Color Detection
 
 # Testing
 # Results
