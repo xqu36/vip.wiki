@@ -24,9 +24,10 @@ http://derekmolloy.ie/writing-a-linux-kernel-module-part-1-introduction/
 
 http://derekmolloy.ie/writing-a-linux-kernel-module-part-2-a-character-device/
 
+####Xilinx Training for Linux Device Driver####
+
 Here is a slide deck given during Xilinx Training specifically for Linux Device Driver development. It specifically discusses Driver Development within Petalinux (which is the Operating System we are using). It also discusses character device files which is the type of driver we will want to implement.
 
-####Please access this resource here:####
 
 https://forums.xilinx.com/xlnx/attachments/xlnx/ELINUX/11786/2/drivers-sessions1-2-public.pdf
 
@@ -48,7 +49,7 @@ A list of register names and descriptions are listed in "Register Space" section
 
 ### AXI FIFO Driver Testing ###
 
-
+Place holder.
 
 ### General Reference ###
 
