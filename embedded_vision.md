@@ -11,6 +11,9 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Issues
 # Testing
 # Results
+* Car Path with Queue: https://www.youtube.com/watch?v=v2wKcjIcn7g
+* Car Path: https://www.youtube.com/watch?v=cthYttiWp4M
+* Segmentation by Size: https://www.youtube.com/watch?v=WuovYh10xUc
 # Future Work
 # Past Goals
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
