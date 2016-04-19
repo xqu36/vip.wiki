@@ -6,7 +6,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## Object Counting
 ## Segmentation Car Classification
 ## Pedestrian Path
-## Car Path
+## [Create Car Path](https://github.gatech.edu/llerner3/vip/issues/138)
 ## Danger Path
 ## [Segmentation by Shape (#53)](https://github.gatech.edu/llerner3/vip/issues/53)
 * distinguish foreground objects by shape
