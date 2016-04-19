@@ -2,13 +2,12 @@
 Create  an embedded vision algorithm to detect pedestrians in a cross-walk and loiter areas as they prepare to enter the cross-walk. Then use this algorithm to alert cars to the presence of these individuals.
 
 # Implementation
-* Voting System
-* Object Counting
-* Segmentation Car Classification
-*  Pedestrian Path
-* Car Path
-* Segmentation by Size
-* 
+## Voting System
+## Object Counting
+## Segmentation Car Classification
+## Pedestrian Path
+## Car Path
+## Segmentation by Size
 # Issues
 # Testing
 # Results
