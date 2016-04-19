@@ -36,7 +36,7 @@ This will start the node sever, and if you go to your localhost now, you should 
 
 ## The MongoDB Server
 
-Follow the instructions ![here](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/), and once you're done, you have a working MongoDB server!
+Follow the instructions [here](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/), and once you're done, you have a working MongoDB server!
 
 ## The decsend.sh Script
 
