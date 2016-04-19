@@ -4,10 +4,13 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Implementation
 ## Voting System
 ## Object Counting
+* 
 ## Segmentation Car Classification
 ## Pedestrian Path
 ## Car Path
 ## Segmentation by Size
+* use connected components to distinguish separate objects in a frame
+* if that object greater than a threshold 
 # Issues
 # Testing
 # Results
