@@ -10,6 +10,9 @@ For the script to work, keep it in the same directory as its accompanying files:
 
 The only dependencies for the python script it PyCrypto, which can be installed with pip, or any other python package managers
 
+IMPORTANT: You will have to change two lines in the `ssendf.sh` file:
+The curl command calls on lines 13 and 14 both set localhost as the address to post the files, this must be changed to the IP address of URL of whatever server you are trying to send to if you are not sending files from your local machine.
+
 ## Usage
 
 Again, to execute the script, just run it with the relative path of the desired file:
