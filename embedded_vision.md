@@ -16,7 +16,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Issues
 # Testing
 # Results
-* Car Path with Queue: https://www.youtube.com/watch?v=v2wKcjIcn7g
+* Car Path with Queue: [Car Path with Queue](https://www.youtube.com/watch?v=v2wKcjIcn7g)
 * Car Path: https://www.youtube.com/watch?v=cthYttiWp4M
 * Segmentation by Size: https://www.youtube.com/watch?v=WuovYh10xUc  
 
