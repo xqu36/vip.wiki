@@ -1,6 +1,3 @@
-Placeholder for Notes and Architecture Design documentation for the Linux Kernel driver to support Xilinx's AXI FIFO IP block 
-
-
 ## Xilinx AXI Streaming FIFO Device Driver Development ##
  (Reference: Research Linux Kernel Driver Implementation for AXI Streaming FIFO # 73)
 
