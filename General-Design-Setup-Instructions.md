@@ -46,7 +46,13 @@ ANY SD CARD PREPARED BY GD-I HAS THE LOGIN INFORMATION ubuntu:root
    5. [Download and Unpackage](General-Design-Setup-Instructions#download-and-unpackage)
     6. [Connecting to a Network](General-Design-Setup-Instructions#using-dhcp)
 
-4. [Issues and FAQ](General-Design-Setup-Instructions#issues-and-faq)
+4. [Xilinx AXI Streaming FIFO Device Driver Development](General-Design-Setup-Instructions#xilinx-axi-streaming-fifo-device-driver-development)
+ 5. [Linux Character Device Driver Basics](General-Design-Setup-Instructions#linux-character-device-driver-basics)
+ 6. [Understand AXI FIFO User Manual](General-Design-Setup-Instructions#understand-axi-fifo-user-manual)
+ 7. [AXI FIFO Driver Testing](General-Design-Setup-Instructions#axi-fifo-driver-testing)
+ 8. [General Reference](General-Design-Setup-Instructions#general-reference)
+
+5. [Issues and FAQ](General-Design-Setup-Instructions#issues-and-faq)
  
 ## GETTING STARTED ##
 
