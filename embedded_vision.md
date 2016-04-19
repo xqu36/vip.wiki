@@ -1,4 +1,19 @@
 # Goal
+Create  an embedded vision algorithm to detect pedestrians in a cross-walk and loiter areas as they prepare to enter the cross-walk. Then use this algorithm to alert cars to the presence of these individuals.
+
+# Implementation
+* Voting System
+* Object Counting
+* Segmentation Car Classification
+*  Pedestrian Path
+* Car Path
+* Segmentation by Size
+* 
+# Issues
+# Testing
+# Results
+# Future Work
+# Past Goals
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
 # Setup OpenCV on Visual Studio
 https://www.youtube.com/watch?v=e_TQ9c3n_d8
