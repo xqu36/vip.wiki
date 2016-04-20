@@ -3,4 +3,4 @@ This guide walks you through the process of adding a new sensor to an existing b
 
 ##Testing Sensors##
 
-It is important to first test the sensor in multiple 
+If you are able to ssh and use an r-pi, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
