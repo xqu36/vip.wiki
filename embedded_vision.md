@@ -7,7 +7,13 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## Segmentation Car Classification
 ## Pedestrian Path
 ## [Create Car Path](https://github.gatech.edu/llerner3/vip/issues/138)
-## Danger Path
+## [Create 'Pedestrian Danger Path' (#141)](https://github.gatech.edu/llerner3/vip/issues/141)
+* Results can be seen on issue.
+* Formation
+ - First, Car Path is modified so that sidewalk is removed. To do so, pixels from the initial Car Path are sampled and average RGB values are calculated. Then, Threshold windows are created with the average RGB values as the medians. The Car Path image is then split into RGB frames, thresholded with the respective windows, and merged back together.
+ - Second, the intersection of the modified Car Path and Pedestrian Path is found. This is the Pedestrian Danger Path.
+* Pedestrians on the Danger Path are recognized and a boolean value is output.
+
 ## [Segmentation by Shape (#53)](https://github.gatech.edu/llerner3/vip/issues/53)
 * distinguish foreground objects by shape
 * if that object size greater than a threshold size use its shape to determine if pedestrian or car 
