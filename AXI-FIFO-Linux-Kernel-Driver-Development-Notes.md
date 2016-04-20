@@ -157,14 +157,21 @@ spin_unlock_irqrestore(&strfifo->mlock, flags);
 ```
 
 ##RX Functions##
-*"read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
-*"strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
+* "read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
+* "strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
 
-##Platform driver setup## (probe - initialize driver and assign major number, remove)
-##Init & Exit## (deallocate memory for the driver) functions.
+##Platform driver setup## 
+* Probe function initializes the Streaming FIFO module by assigning a major number for the device driver, registering the device class. In addition, the function gets iospace and IRQ for the driver, which has been implemented by Xilinx by default.
+* Remove function deallocates the IRQ, kernel memory space allocated for the device driver.
+
+
+##Init & Exit##
+* Init function prints kernel statement on terminal upon successful initiation of the driver. 
+* Exit function removes the device, unregister the device class, remove the device class, and unregister the major number.
+
 ## AXI FIFO Driver Testing ##
 
-Place holder.
+TBA
 
 ## General Reference ##
 
@@ -172,10 +179,16 @@ Product documentation for AXI Steaming FIFO:
 
 http://www.xilinx.com/support/documentation/ip_documentation/axi_fifo_mm_s/v4_1/pg080-axi-fifo-mm-s.pdf
 
-More Linux Device Driver resources:
+Character Device Driver Tutorials:
 
 http://free-electrons.com/doc/training/linux-kernel/linux-kernel-slides.pdf
 
 http://derekmolloy.ie/writing-a-linux-kernel-module-part-1-introduction/
 
 http://derekmolloy.ie/writing-a-linux-kernel-module-part-2-a-character-device/
+
+Miscellaneous:
+
+completion tutorial: https://www.kernel.org/doc/Documentation/scheduler/completion.txt
+
+Definition Lookup: https://lxr.missinglinkelectronics.com/linux+v4.0/+search
