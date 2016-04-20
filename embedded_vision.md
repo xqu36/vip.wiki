@@ -28,7 +28,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - Similar to Houghlines in that it showed slight promise for some isolated situations. For a standard road with sidewalks on either side and regularly sized and colored crosswalks, this could be an effective method if implemented correctly. For this project, proved insufficient when used with irregular situations.
 
 ## Failed Strategies
-* Crosswalk Detection
+* [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
  - After many failed attempts to isolate the crosswalk from an RGB frame, this strategy was aborted. Most significant problem was different RGB values for the road and crosswalk for different lighting or different locations. It was replaced by tracking paths of cars and pedestrians.
 * Segmentation by Color
 
