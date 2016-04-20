@@ -3,8 +3,9 @@
 1. [Xilinx AXI Streaming FIFO Device Driver Development](General-Design-Setup-Instructions#xilinx-axi-streaming-fifo-device-driver-development)
  2. [Linux Character Device Driver Basics](linux-character-device-driver-basics)
  3. [Understand AXI FIFO User Manual](understand-axi-fifo-user-manual)
- 4. [AXI FIFO Driver Testing](axi-fifo-driver-testing)
- 5. [General Reference](general-reference)
+ 4.
+ 5. [AXI FIFO Driver Testing](axi-fifo-driver-testing)
+ 6. [General Reference](general-reference)
 
 
 
@@ -47,7 +48,7 @@ It’s important for you to understand the general design flow before developing
 
 A list of register names and descriptions are listed in "Register Space" section, on page 20 of the user manual. Each register is 32 bit long and each bit serves different functionalities. Individual register's bit definition and access right are defined and explained on the following pages.
 
-## Skeleton of the current code: ##
+## Structure of the Current Code ##
 
 
 
@@ -159,7 +160,7 @@ spin_unlock_irqrestore(&strfifo->mlock, flags);
 * "read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
 * "strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
 
-###Platform driver setup###
+###Platform Driver Setup###
 * Probe function initializes the Streaming FIFO module by assigning a major number for the device driver, registering the device class. In addition, the function gets iospace and IRQ for the driver, which has been implemented by Xilinx by default.
 * Remove function deallocates the IRQ, kernel memory space allocated for the device driver.
 
@@ -176,7 +177,7 @@ The general structure for the Streaming FIFO has been created, but the existing 
 
 The existing code was developed based on the the example here: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fifo.c
 
-However, the reference code is **not** working and the developer did not strictly follow the guidelines in the user manual. Keep in mind that the application of spin_lock, completion, linked_list, miscdev and etc. can be confusing for the students who have no experience with kernel development before. 
+However, **the reference code is not working** and the developer did not strictly follow the guidelines in the user manual. Keep in mind that the application of spin_lock, completion, linked_list, miscdev and etc. can be confusing for the students who have no experience with kernel development before. 
 
 ## General Reference ##
 
