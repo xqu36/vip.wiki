@@ -124,7 +124,6 @@ Reference: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fif
 
 
 
-
 ###IRQ Functions ###
 
 * These functions can be used to read from or write to specific bits in IRQ register.
@@ -156,22 +155,28 @@ else
 spin_unlock_irqrestore(&strfifo->mlock, flags);
 ```
 
-##RX Functions##
+###RX Functions###
 * "read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
 * "strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
 
-##Platform driver setup## 
+###Platform driver setup###
 * Probe function initializes the Streaming FIFO module by assigning a major number for the device driver, registering the device class. In addition, the function gets iospace and IRQ for the driver, which has been implemented by Xilinx by default.
 * Remove function deallocates the IRQ, kernel memory space allocated for the device driver.
 
 
-##Init & Exit##
+###Init & Exit###
 * Init function prints kernel statement on terminal upon successful initiation of the driver. 
 * Exit function removes the device, unregister the device class, remove the device class, and unregister the major number.
 
 ## AXI FIFO Driver Testing ##
 
 TBA
+## Current Stage in Development##
+The general structure for the Streaming FIFO has been created, but the existing code has not been successfully compiled and tested on a machine. A lot of the functions are not completed (or are omitted)and some contain only pseudo code due to time constraint. 
+
+The existing code was developed based on the the example here: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fifo.c
+
+However, the reference code is **not** working and the developer did not strictly follow the guidelines in the user manual. Keep in mind that the application of spin_lock, completion, linked_list, miscdev and etc. can be confusing for the students who have no experience with kernel development before. 
 
 ## General Reference ##
 
