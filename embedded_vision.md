@@ -17,13 +17,19 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Issues
 ## Failed Methods
 * Otsu's Method
+ - Attempted using to extract crosswalk from frame. Wasn't able to isolate crosswalk due to insufficient contrast between road, crosswalk, sidewalk, sky, etc. in image.
 * Universal Threshold Values
+ - Attempted to find RGB values that isolated road in any image. Different lighting and different locations made for different RGB values of road in different images. Another major issue was detecting the sidewalk in addition to the road.
 * Kmeans
+ - Like Otsu's method, this method failed because the RGB values of different elements in the frame are not distinct enough to separate the elemnts solely by RGB values.
 * Houghlines
+ - Showed some promise for road detection by drawnig two parallel lines along road. Proved ineffective for any unusual situations (wide, differently colored crosswalk).
 * Watershed
+ - Similar to Houghlines in that it showed slight promise for some isolated situations. For a standard road with sidewalks on either side and regularly sized and colored crosswalks, this could be an effective method if implemented correctly. For this project, proved insufficient when used with irregular situations.
 
 ## Failed Strategies
 * Crosswalk Detection
+ - After many failed attempts to isolate the crosswalk from an RGB frame, this strategy was aborted. Most significant problem was different RGB values for the road and crosswalk for different lighting or different locations. It was replaced by tracking paths of cars and pedestrians.
 * Segmentation by Color
 
 # Testing
