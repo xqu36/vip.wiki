@@ -3,7 +3,7 @@
 1. [Xilinx AXI Streaming FIFO Device Driver Development](General-Design-Setup-Instructions#xilinx-axi-streaming-fifo-device-driver-development)
  2. [Linux Character Device Driver Basics](linux-character-device-driver-basics)
  3. [Understand AXI FIFO User Manual](understand-axi-fifo-user-manual)
- 4.
+ 4. [Structure of the Existing Code](structure-of-the-existing-code)
  5. [AXI FIFO Driver Testing](axi-fifo-driver-testing)
  6. [General Reference](general-reference)
 
@@ -48,7 +48,7 @@ It’s important for you to understand the general design flow before developing
 
 A list of register names and descriptions are listed in "Register Space" section, on page 20 of the user manual. Each register is 32 bit long and each bit serves different functionalities. Individual register's bit definition and access right are defined and explained on the following pages.
 
-## Structure of the Current Code ##
+## Structure of the Existing Code ##
 
 
 
