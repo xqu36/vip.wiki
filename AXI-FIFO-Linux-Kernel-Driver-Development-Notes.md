@@ -48,9 +48,7 @@ It’s important for you to understand the general design flow before developing
 
 A list of register names and descriptions are listed in "Register Space" section, on page 20 of the user manual. Each register is 32 bit long and each bit serves different functionalities. Individual register's bit definition and access right are defined and explained on the following pages.
 
-## Structure of the Existing Code ##
-
-
+##Structure of the Existing Code##
 
 ###Streaming FIFO Declaration and Initialization###
 
