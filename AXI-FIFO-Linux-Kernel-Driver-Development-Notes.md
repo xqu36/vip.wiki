@@ -156,9 +156,12 @@ else
 spin_unlock_irqrestore(&strfifo->mlock, flags);
 ```
 
-Functions related to receiving data
-Platform driver setup (probe - initialize driver and assign major number, remove)
-Init & Exit (deallocate memory for the driver) functions.
+##RX Functions##
+*"read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
+*"strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
+
+##Platform driver setup## (probe - initialize driver and assign major number, remove)
+##Init & Exit## (deallocate memory for the driver) functions.
 ## AXI FIFO Driver Testing ##
 
 Place holder.
