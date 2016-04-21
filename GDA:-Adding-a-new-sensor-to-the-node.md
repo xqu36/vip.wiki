@@ -1,5 +1,12 @@
 This guide walks you through the process of adding a new sensor to an existing box.  The steps that follow take you from initial sensor testing to writing scripts that send data to the server. Included are the code and results from testing and integrating the MB7363 ultrasonic sensor, Sharp 47 2Y0A710 infrared, and "microphone". 
 
+##Table of Contents##
+1. [Testing Sensors](GDA:-Adding-a-new-sensor-to-the-node#table-of-contents)
+2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
+3. [Writing python scripts] (GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
+4. [Adding json] (GDA:-Adding-a-new-sensor-to-the-node#adding-json)
+5. [FAQ] (GDA:-Adding-a-new-sensor-to-the-node#FAQ)
+
 ##Testing Sensors##
 
 TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
@@ -8,7 +15,7 @@ Otherwise, the arduino uno is a microcontroller that allows fast prototyping for
 
 We used arduinos for initial field-testing due to its straightforward IDE that allows rapid prototyping. A drawback is that the scripts used on zedboard are written in python, so you would need to translate any scripts you found useful on the arduino into python. 
 
-## Hardware considerations##
+##Hardware considerations##
 
 Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
 
@@ -31,7 +38,7 @@ Here is the partially complete auxiliary box.  All that is left is to drill a ho
 
 <img src="https://github.gatech.edu/storage/user/8153/files/e4301246-07cb-11e6-9352-ba97675bbf60" width="400">
 
-## Writing python scripts##
+##Writing python scripts##
 
 How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors. Python scripts were used because the raspberry pi runs python out of the box. While many of the libraries are standard, the raspberry pi may not come installed with them. The ones used for the initial release were: 
 
@@ -151,4 +158,10 @@ This helps with some quick debugging.
 
 ![Name](images/general_design/errors/terminal_weirdness.png "Name")
 
-Just click enter a few times and keep typing
+Just click enter a few times and keep typing. THis isn't actually a problem.
+
+- If a file is in the directory when you run ls but not recognized when you run your script:
+
+![Name](images/general_design/errors/madeleyne_I CAN SEE YOU.png "Name")
+
+In this image Adafruit_I2C.py is the problem. Note how it appears bolded after the ls command is run. To fix this, scp a fresh copy of the file into the directory. 
