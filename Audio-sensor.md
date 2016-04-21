@@ -24,6 +24,6 @@ The problems are well documented with comments throughout the code. The main iss
 - Saving the WAV files takes a long time and might not be necessary
 - The calculation for the RMS value is too process heavy and there might be a simpler way
 - Calculating the average slope takes too much processing power for what it does and needs to be replaced with a simpler method
-
+##Instructions to implement code##
 - As of now, the code is set up to print the RMS value each time one is taken. This needs to be taken out. Instructions are included in the code to fix this.
 - The loop should be fixed to be an infinite loop of recording 2 sec time intervals. There are instructions in the code to fix this. It is not infinite now for testing purposes and getting rid of the errors previously mentioned.
