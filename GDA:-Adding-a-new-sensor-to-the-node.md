@@ -66,7 +66,7 @@ OR there are certain libraries, like some Adafruit libraries, that can't be foun
 
      `cd library_Folder`
     
-    touch __init__.py
+    `touch __init__.py`
 
 To remove a library run the command: 
 
