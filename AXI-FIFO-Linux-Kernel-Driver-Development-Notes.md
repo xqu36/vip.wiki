@@ -41,11 +41,11 @@ http://www.xilinx.com/support/documentation/ip_documentation/axi_fifo_mm_s/v4_1/
 
 ###How to understand the user manual?###
 
-1. Understand the Design Flow
+####Understand the Design Flow####
 
 It’s important for you to understand the general design flow before developing the driver. The entire design flow is specified in the "Programming Sequence" section, starting on page 36 in the user manual. It's provided as pseudo code that goes through "Power-up", "Transmit a Packet" and "Receive a Packet". The pseudo code looks at FIFO functionalities from a high-level and can then be implemented by the functions written to access low-level addresses in the FIFO module. 
 
-2. Understand the Register Space
+####Understand the Register Space####
 
 A list of register names and descriptions are listed in "Register Space" section, on page 20 of the user manual. Each register is 32 bit long and each bit serves different functionalities. Individual register's bit definition and access right are defined and explained on the following pages.
 
