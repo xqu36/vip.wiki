@@ -5,6 +5,7 @@ This guide walks you through the process of adding a new sensor to an existing b
 2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
 3. [Writing python scripts] (GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
 4. [Adding json] (GDA:-Adding-a-new-sensor-to-the-node#adding-json)
+5. [Future Work] (GDA:-Adding-a-new-sensor-to-the-node#future-work)
 5. [FAQ] (GDA:-Adding-a-new-sensor-to-the-node#FAQ)
 
 ##Testing Sensors##
@@ -140,7 +141,7 @@ All of this is written in one line. If you want to format it for human reading, 
 
     data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
 
-##FUTURE WORK##
+##Future Work##
 
 - Add the mic to master script
 - remove terminal interaction from script once debugging is done
