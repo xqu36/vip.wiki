@@ -4,9 +4,14 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Implementation
 ## Voting System
 ## Object Counting
-## Segmentation Car Classification
-## Pedestrian Path
-## [Create Car Path](https://github.gatech.edu/llerner3/vip/issues/138)
+## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
+* implement car classification through Haar detection
+ - run Haar detection on objects of certain size
+## [Create 'Pedestrian Path' (#139)](https://github.gatech.edu/llerner3/vip/issues/139)  
+* Create path of pedestrians
+* Help to determine what areas of the image make up the crosswalk.
+
+## [Create 'Car Path' (#138)](https://github.gatech.edu/llerner3/vip/issues/138)
 ## [Create 'Pedestrian Danger Path' (#141)](https://github.gatech.edu/llerner3/vip/issues/141)
 * Results can be seen on issue.
 * Formation
