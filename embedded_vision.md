@@ -8,12 +8,21 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 * Can be done in two ways
   - coonneted component boundingbox size
   - pixels in each connected component  
+
+## [Segmentation by Shape (#53)](https://github.gatech.edu/llerner3/vip/issues/53)
+* distinguish foreground objects by shape
+* if that object size greater than a threshold size use its shape to determine if pedestrian or car 
+ - car : width > height  
+ - pedestrian: height > width  
+
 ## [Foreground Object Counting (#105)](https://github.gatech.edu/llerner3/vip/issues/105)  
 * Counts the number of objects (connected components) and gives their centroids/positions
 * Used as basis of segmentation algorithms  
+
 ## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
 * implement car classification through Haar detection
  - run Haar detection on objects of certain size  
+
 ## [Create 'Car Path' (#138)](https://github.gatech.edu/llerner3/vip/issues/138)  
 * path of traveling cars
 * Implemented in three ways
@@ -21,7 +30,8 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
   - running average- use accumulateWeighted() opencv algorithm
     -- more faint path than other implementations
   - queue - made of finite number of cars- updated for most recent data
-* if object of size typical to car in car path votes added in car category
+* if object of size typical to car in car path votes added in car category  
+
 ## [Create 'Pedestrian Path' (#139)](https://github.gatech.edu/llerner3/vip/issues/139)  
 * Create path of pedestrians
 * Help to determine what areas of the image make up the crosswalk.
@@ -32,12 +42,6 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - First, Car Path is modified so that sidewalk is removed. To do so, pixels from the initial Car Path are sampled and average RGB values are calculated. Then, Threshold windows are created with the average RGB values as the medians. The Car Path image is then split into RGB frames, thresholded with the respective windows, and merged back together.
  - Second, the intersection of the modified Car Path and Pedestrian Path is found. This is the Pedestrian Danger Path.
 * Pedestrians on the Danger Path are recognized and a boolean value is output.
-
-## [Segmentation by Shape (#53)](https://github.gatech.edu/llerner3/vip/issues/53)
-* distinguish foreground objects by shape
-* if that object size greater than a threshold size use its shape to determine if pedestrian or car 
- - car : width > height  
- - pedestrian: height > width  
 
 # Issues
 ## Failed Methods
