@@ -4,7 +4,18 @@ The final objective of sound processing is to sense when cars are approaching an
 
 #Progress#
 
+###Software###
+
 Now, the sensor and python code (2.7.9) are set up to read values and return the Root Mean Square (RMS) for a .125 second time interval. 16 time intervals are recorded (2 sec) and a RMS calculation is performed on each time stamp. These RMS values are then compared to inquire if they are increasing, decreasing or remaining the same. The pattern of these intervals that is of interest is if they are increasing. This indicates that some disturbance is consistently increasing in dB (wether it be a car or some other interference).
+
+###Hardware###
+
+Both of the waterproof mics do not work. Each time they are hooked up to 12V, they short and the manufacturer has discontinued that product. All of the testing done with the current software has been done with the raspberry pi 2 using a "SYBA SD-CM-UAUD USB card" and a non-waterproof microphone. 
+The following microphones have been ordered:
+- Knowles MR-28406-000
+- PUI Audio inc POW-1644L-LWC50
+The following amps have been ordered:
+- Maxim MAX9814
 
 ###Libraries###
 
