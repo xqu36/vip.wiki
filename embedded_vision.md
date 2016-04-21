@@ -2,18 +2,30 @@
 Create  an embedded vision algorithm to detect pedestrians in a cross-walk and loiter areas as they prepare to enter the cross-walk. Then use this algorithm to alert cars to the presence of these individuals.
 
 # Implementation
-## Voting System
+## Voting System  
+## [Segmentation: Size (#52)](https://github.gatech.edu/llerner3/vip/issues/52)  
+* Distinguish foreground objects by size
+* Can be done in two ways
+  - coonneted component boundingbox size
+  - pixels in each connected component  
 ## [Foreground Object Counting (#105)](https://github.gatech.edu/llerner3/vip/issues/105)  
 * Counts the number of objects (connected components) and gives their centroids/positions
 * Used as basis of segmentation algorithms
 ## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
 * implement car classification through Haar detection
- - run Haar detection on objects of certain size
+ - run Haar detection on objects of certain size  
+## [Create 'Car Path' (#138)](https://github.gatech.edu/llerner3/vip/issues/138)  
+* path of traveling cars
+* Implemented in three ways
+  - "Or" ing - or car frames to build path
+  - running average- use accumulateWeighted() opencv algorithm
+    -- more faint path than other implementations
+  - queue - made of finite number of cars- updated for most recent data
+* if object of size typical to car in car path votes added in car category
 ## [Create 'Pedestrian Path' (#139)](https://github.gatech.edu/llerner3/vip/issues/139)  
 * Create path of pedestrians
 * Help to determine what areas of the image make up the crosswalk.
 
-## [Create 'Car Path' (#138)](https://github.gatech.edu/llerner3/vip/issues/138)
 ## [Create 'Pedestrian Danger Path' (#141)](https://github.gatech.edu/llerner3/vip/issues/141)
 * Results can be seen on issue.
 * Formation
