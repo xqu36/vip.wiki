@@ -23,6 +23,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 ## [Foreground Object Counting (#105)](https://github.gatech.edu/llerner3/vip/issues/105)  
 * Counts the number of objects (connected components) and gives their centroids/positions
+ - The centroids of each object is calculated based on the centroid of the bounding box of the detected object.
 * Used as basis of segmentation algorithms  
 
 ## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
