@@ -124,3 +124,9 @@ Here you can see the vents added to the box in the lower right corner of the pho
 
 <img src="https://github.gatech.edu/storage/user/5026/files/29b617e6-07bf-11e6-85e1-4092fe9ac309" width="400">
 
+## Remaining Issues ##
+
+QSPI Boot (U-BOOT on QSPI) #78
+LED Feedback System #77
+AXI Streaming FIFO #75,#74,#73
+Mounting Structure #68
