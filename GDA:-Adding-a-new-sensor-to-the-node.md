@@ -64,7 +64,7 @@ OR there are certain libraries, like some Adafruit libraries, that can't be foun
 
 - verify that the library folder has an `__init__.py` file. If it doesn't, this can cause some issues when running your script. Create the file with:
 
-     `cd library_Folder
+     `cd library_Folder \n
      touch __init__.py`
 
 To remove a library run the command: 
