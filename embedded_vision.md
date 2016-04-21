@@ -62,7 +62,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 * Watershed
  - Similar to Houghlines in that it showed slight promise for some isolated situations. For a standard road with sidewalks on either side and regularly sized and colored crosswalks, this could be an effective method if implemented correctly. For this project, proved insufficient when used with irregular situations.
 * Contours
- - Methods, such as findContour and contourArea, used to detect the contour lines of an object. It showed slight promise because it was able to fully detect the contour lines of an object. However, this method was ineffective when it was used for object detection and for finding the centroid of an object based on its contour lines.
+ - Methods, such as findContour and contourArea, were used to detect the contour lines of an object. It showed slight promise because it was able to fully detect the contour lines of an object. However, this method was ineffective when it was used for object detection and for finding the centroid of an object based on its contour lines.
 
 ## Failed Strategies
 * [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
