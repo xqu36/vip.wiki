@@ -14,6 +14,7 @@ Both of the waterproof mics do not work. Each time they are hooked up to 12V, th
 The following microphones have been ordered:
 - Knowles MR-28406-000
 - PUI Audio inc POW-1644L-LWC50
+
 The following amps have been ordered:
 - Maxim MAX9814
 
