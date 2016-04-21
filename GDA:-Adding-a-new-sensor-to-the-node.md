@@ -4,17 +4,10 @@ This guide walks you through the process of adding a new sensor to an existing b
 
 If you are able to ssh and use an r-pi, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
 
-Otherwise, the arduino uno is a microcontroller that allows fast prototyping for field-testing sensors. Click [here](https://www.arduino.cc/en/Main/Software) to download the arduino software. To wire the sensor correctly to the arduino, use the following arduino for pinout reference. 
-
- ![arduino_pinout](http://www.webondevices.com/wp-content/uploads/2015/06/callouts.jpg "arduino_pinout")
-
-This is the specific layout for testing the MB7363 ultrasonic sensor:
-
-![US_wiring](http://www.maxbotix.com/pictures/articles/HRLV-AN-Single%20sensor.jpg "US_wiring")
-
-
+Otherwise, the arduino uno is a microcontroller that allows fast prototyping for field-testing sensors. Click [here](https://www.arduino.cc/en/Main/Software) to download the arduino software. To wire the sensor correctly to the arduino, follow the [pinout](http://www.webondevices.com/wp-content/uploads/2015/06/callouts.jpg) diagram for reference. 
 
 
 ## Writing python scripts##
 
+How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors.
 
