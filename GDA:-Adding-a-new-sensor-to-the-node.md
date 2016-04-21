@@ -140,6 +140,12 @@ All of this is written in one line. If you want to format it for human reading, 
 
     data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
 
+##FUTURE WORK##
+
+- Add the mic to master script
+- remove terminal interaction from script once debugging is done
+- begin work on pre-processing in vivado
+- enable XADC on FPGA
 
 ##FAQ##
 - If your code is crashing, like in the following image:
