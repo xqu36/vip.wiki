@@ -72,8 +72,13 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## ['Loiter Zone' Detection (#49)](https://github.gatech.edu/llerner3/vip/issues/49)  
 * Determine pedestrian waiting areas before entering the crosswalk  
 
+## [Segmentation: Velocity (#54)](https://github.gatech.edu/llerner3/vip/issues/54)  
+* Classify objects based on their velocity 
+* This will be another tool in the voting scheme
+
 ## [Segmentation: Custom (#56)](https://github.gatech.edu/llerner3/vip/issues/56)  
 * Combine methods of segmentation to more accurately and consistently classify objects  
+
 
 # Past Goals
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
