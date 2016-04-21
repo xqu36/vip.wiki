@@ -57,11 +57,12 @@ OR certain python libraries need to be installed with pip
      sudo apt-get pip     (should already be on the board)
      pip install name_of_library
 OR there are certain libraries, like some Adafruit libraries, that can't be found with apt-get or pip. For these, 
--scp the entire library folder into the directory that the script that makes use of this library is residing in with:
-     scp path_to_file_or_folder path_to_destination_of_file_or_folder
--verify that the library folder has an __init__.py file. If it doesn't, this can cause some issues when running your script. Create the file with:
-     cd library_Folder
-     touch __init__.py
+
+- scp the entire library folder into the directory that the script that makes use of this library is residing in with:
+    scp path_to_file_or_folder path_to_destination_of_file_or_folder
+- verify that the library folder has an '__init__.py' file. If it doesn't, this can cause some issues when running your script. Create the file with:
+    cd library_Folder
+    touch __init__.py
 
 To remove a library run the command: 
 
