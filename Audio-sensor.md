@@ -18,6 +18,8 @@ The following microphones have been ordered:
 The following amps have been ordered:
 - Maxim MAX9814
 
+The mic in the box not is NOT waterproof
+
 ###Libraries###
 
 - pyaudio
