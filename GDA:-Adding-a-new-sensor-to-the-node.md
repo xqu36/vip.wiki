@@ -8,6 +8,24 @@ Otherwise, the arduino uno is a microcontroller that allows fast prototyping for
 
 We used arduinos for initial field-testing due to its straightforward IDE that allows rapid prototyping. A drawback is that the scripts used on zedboard are written in python, so you would need to translate any scripts you found useful on the arduino into python. 
 
+## Hardware considerations##
+
+Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
+
+The box design was laser cutted from a sheet of acrylic. The box faces interlock so that in order to drill additional holes each face can simply be removed.
+
+<img src="https://github.gatech.edu/storage/user/8153/files/858618f6-07c8-11e6-9f6c-ff0168889321" width="400">
+
+
+The disassembled box after being laser cut. 
+
+A 1" diameter hole was drilled using a hole bit. If possible, use a laser cutter instead to avoid cracking the acrylic. If drilling, be sure to drill a couple of smaller holes first to also prevent cracking.
+
+<img src="https://github.gatech.edu/storage/user/8153/files/854b98ca-07c8-11e6-846f-9030639e8560" width="400">
+
+The 1" drilled to the front face.
+
+The adhesive side of a breadboard was attached to the face opposite the hole in order to make wiring neater. For future release solder the wires for a more secure connection. Another advantage for the puzzle piece construction is the relative ease of attaching the components.  This is of course prior to adhering the pieces together. 
 
 ## Writing python scripts##
 
