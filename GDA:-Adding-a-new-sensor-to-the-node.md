@@ -3,7 +3,11 @@ This guide walks you through the process of adding a new sensor to an existing b
 ##Table of Contents##
 1. [Testing Sensors](GDA:-Adding-a-new-sensor-to-the-node#table-of-contents)
 2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
-
+3. [Writing python scripts] (GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
+4. [Adding json] (GDA:-Adding-a-new-sensor-to-the-node#adding-json)
+5. [FAQ] (GDA:-Adding-a-new-sensor-to-the-node#FAQ)
+Adding json
+FAQ
 ##Testing Sensors##
 
 TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
@@ -35,7 +39,7 @@ Here is the partially complete auxiliary box.  All that is left is to drill a ho
 
 <img src="https://github.gatech.edu/storage/user/8153/files/e4301246-07cb-11e6-9352-ba97675bbf60" width="400">
 
-## Writing python scripts##
+##Writing python scripts##
 
 How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors. Python scripts were used because the raspberry pi runs python out of the box. While many of the libraries are standard, the raspberry pi may not come installed with them. The ones used for the initial release were: 
 
