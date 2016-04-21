@@ -3,10 +3,14 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 # Implementation
 ## Voting System  
+* Apply multiple object classification methods detected object
+* Use methods to vote on objects identity
+* The more accurate the method the more votes its classification worth  
+
 ## [Segmentation: Size (#52)](https://github.gatech.edu/llerner3/vip/issues/52)  
 * Distinguish foreground objects by size
 * Can be done in two ways
-  - coonneted component boundingbox size
+  - connected component bounding-box size
   - pixels in each connected component  
 
 ## [Segmentation by Shape (#53)](https://github.gatech.edu/llerner3/vip/issues/53)
