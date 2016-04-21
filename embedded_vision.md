@@ -68,6 +68,8 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - Similar to Houghlines in that it showed slight promise for some isolated situations. For a standard road with sidewalks on either side and regularly sized and colored crosswalks, this could be an effective method if implemented correctly. For this project, proved insufficient when used with irregular situations.
 * Contours
  - Methods, such as findContour and contourArea, were used to detect the contour lines of an object. It showed slight promise because it was able to fully detect the contour lines of an object. However, this method was ineffective when it was used for object detection and for finding the centroid of an object based on its contour lines.
+* Distance Transformation
+ - The idea showed slight promise when calculating the centroid of each object and detecting the object as a foreground object. The algorithm calculates the distance of each pixel of the object from the background. The idea of using this algorithm was to find the centroid and to detect the object as a foreground object was based on value of the pixel that is furthest away from the background. However, it is very possible that many detect object can have similar, if not the same pixel values. Therefore, there is a possibility that the algorithm may not be able to distinguish one object from another.
 
 ## Failed Strategies
 * [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
