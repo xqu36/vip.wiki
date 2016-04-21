@@ -45,7 +45,8 @@ there is a 3-D model of the ZedBoard. This will be a good place to start going f
 
 ## Working in Solid Works ## 
 
-(*add honeycomb tutorial*)
+https://www.youtube.com/watch?v=oWwQa1FmMms
+
 
 ## Commercial Box ##
 
