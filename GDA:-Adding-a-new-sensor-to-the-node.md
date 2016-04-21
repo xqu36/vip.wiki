@@ -151,4 +151,10 @@ This helps with some quick debugging.
 
 ![Name](images/general_design/errors/terminal_weirdness.png "Name")
 
-Just click enter a few times and keep typing
+Just click enter a few times and keep typing. THis isn't actually a problem.
+
+- If a file is in the directory when you run ls but not recognized when you run your script:
+
+![Name](images/general_design/errors/madeleyne_I CAN SEE YOU.png "Name")
+
+In this image Adafruit_I2C.py is the problem. Note how it appears bolded after the ls command is run. To fix this, scp a fresh copy of the file into the directory. 
