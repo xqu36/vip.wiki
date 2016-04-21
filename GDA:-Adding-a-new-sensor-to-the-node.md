@@ -1,5 +1,9 @@
 This guide walks you through the process of adding a new sensor to an existing box.  The steps that follow take you from initial sensor testing to writing scripts that send data to the server. Included are the code and results from testing and integrating the MB7363 ultrasonic sensor, Sharp 47 2Y0A710 infrared, and "microphone". 
 
+##Table of Contents##
+1. [Testing Sensors](GDA:-Adding-a-new-sensor-to-the-node#table-of-contents)
+2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
+
 ##Testing Sensors##
 
 TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
@@ -8,7 +12,7 @@ Otherwise, the arduino uno is a microcontroller that allows fast prototyping for
 
 We used arduinos for initial field-testing due to its straightforward IDE that allows rapid prototyping. A drawback is that the scripts used on zedboard are written in python, so you would need to translate any scripts you found useful on the arduino into python. 
 
-## Hardware considerations##
+##Hardware considerations##
 
 Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
 
