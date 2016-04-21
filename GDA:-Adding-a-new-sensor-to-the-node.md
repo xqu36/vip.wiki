@@ -12,7 +12,7 @@ We used arduinos for initial field-testing due to its straightforward IDE that a
 
 Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
 
-The box design was laser cutted from a sheet of acrylic. The box faces interlock so that in order to drill additional holes each face can simply be removed.
+The box design was laser cutted from a sheet of acrylic. The box faces interlock so that in order to drill additional holes each face can simply be removed. You can file the DXF file [here] (/doc/general_design/vip_sensor_box.dxf)
 
 <img src="https://github.gatech.edu/storage/user/8153/files/858618f6-07c8-11e6-9f6c-ff0168889321" width="400">
 
