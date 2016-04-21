@@ -39,10 +39,11 @@ How you choose to filter data depends on the type of sensor as well as the data 
 - subprocess
 - time
 - datetime
-- numpy
+- ython-numpy
 - csv
 - json
 - Adafruit_ADS1x15 (for the ADC)
+- Adafruit_I2C (Also for the ADC)
 - pyaudio
 - wave
 - math
@@ -52,6 +53,15 @@ Most libraries can be installed via the commands:
 
      sudo apt-get update
      sudo apt-get install name_of_library 
+OR certain python libraries need to be installed with pip
+     sudo apt-get pip     (should already be on the board)
+     pip install name_of_library
+OR there are certain libraries, like some Adafruit libraries, that can't be found with apt-get or pip. For these, 
+-scp the entire library folder into the directory that the script that makes use of this library is residing in with:
+     scp path_to_file_or_folder path_to_destination_of_file_or_folder
+-verify that the library folder has an __init__.py file. If it doesn't, this can cause some issues when running your script. Create the file with:
+     cd library_Folder
+     touch __init__.py
 
 To remove a library run the command: 
 
@@ -63,7 +73,9 @@ and to completely remove:
 
 Once you have written your python script, ```ssh``` onto the r-pi "username: pi, password: reconfig". And scp the .py file from your computer to the r-pi. To run the python script from the r-pi, run from the r-pi terminal the command: 
 
-     sudo python name_of_file.py
+     python name_of_file.py
+
+If you want to run the script on the Zedboard
 
 
 ##Adding json##
