@@ -5,7 +5,9 @@ In order to be able to control the EL Wire, an external GPIO pin output had to b
 
 ![](https://github.gatech.edu/storage/user/3414/files/a54e2e2a-00c6-11e6-9a7e-ff7e2bfcb583)
 
-In this project, the new GPIO was assigned to pints AA9 and Y10. These correspond to Pmod connections on the board which is where the wires will be running from.
+In this project, the new GPIO was assigned to pins AA9 and Y10. These correspond to Pmod connections on the board which is where the wires will be running from.
+
+![New Block Diagram](https://github.gatech.edu/storage/user/3414/files/b70f8840-07d6-11e6-819c-e3ed00d0a76c)
 
 ##EL Wire##
 ![EL Wire](https://cdn.sparkfun.com//assets/parts/4/5/1/3/10195-00.jpg)
@@ -15,17 +17,21 @@ The [EL Wire](https://www.sparkfun.com/products/10195) used for this project was
 ##Relay Circuit##
 ![Beefcake Relay](https://cdn.sparkfun.com//assets/parts/6/3/9/0/11042-02.jpg)
 
-A power relay was used for this implementation because the Zedboard does not have enough Voltage to power the EL Wire. The Zedboard has a max 3.3V output and that is not nearly enough. With the power relay, a low voltage signal, such as the output from our Zedboard, is able to act as a control signal to a switch. This allows a higher power source to be inputted to our inverter and controlled.
+A power relay was used for this implementation because the Zedboard does not have enough Voltage to power the EL Wire. The Zedboard has a max 3.3V output and that is not nearly enough. With the power relay, a low voltage signal, such as the output from our Zedboard, is able to act as a control signal to a switch. This allows a higher power source to be inputted to our inverter and controlled. 
 
-The power relay connects the power supply and the 12V inverter for our EL Wire. When ever the control signal turns high from our Zedboard, the NPN transistor in the relay connects to ground, allowing current to flow to the inverter.
+The power relay connects the power supply and the 12V inverter for our EL Wire. When ever the control signal turns high from our Zedboard, the NPN transistor in the relay connects to ground, allowing current to flow to the inverter. The power relay itself needs 5V which can be obtained from the buck regulator circuit.
 
 ##Wiring##
 
-To wire the
+To wire the circuit, connect the inverter to the EL Wire first. Then connect the power supply to the input of the relay and the inverter to the output of the relay. The wire from the FPGA is determined by the mapping to the FPGA. For example, Y10 and AA9 mapped to JA3 and JA4.
 
 ##Controlling Feedback System##
 
-Controlling the feedback system is relatively simple. All that needs to happen i to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project. Since the GPIO is using axi_gpio2, the base address would be 0x4122_0000. This will be used for the peek and poke. Now with the address, peeking and poking is easy. Alos, be sure to get rid of the underscore in the address when using the address. For example:
+Controlling the feedback system is relatively simple. All that needs to happen i to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project.
+
+![](https://github.gatech.edu/storage/user/3414/files/b6e5956c-07d6-11e6-90e3-fefe03da1173)
+
+Since the GPIO is using axi_gpio2, the base address would be 0x4122_0000. This will be used for the peek and poke. Now with the address, peeking and poking is easy. Also, be sure to get rid of the underscore in the address when using the address. For example:
 
 ```
 poke <address> <value>
@@ -35,8 +41,26 @@ poke 0x41220000 0x0001
 
 This poke's the address 0x41220000 with the value 0x0001.  This would output a 1 to ext_led[0]. If I wanted to output 1's to both ext_led[0] and ext_led[1], I would do:
 
-#Application#
-For use in other applications, a python script could be easily used. Using the [subprocess](https://docs.python.org/2/library/subprocess.html) module, 
+```
+poke 0x41220000 0x0003
+```
+
+This is because 3 in binary is 11, which means that the 0th and 1st bits would turn on for ext_led. 
+
+To turn it off, just poke the address with 0's.
+
+##Application##
+For use in other applications, a python script could be easily used. Using the [subprocess](https://docs.python.org/2/library/subprocess.html) module, anyone could write a script to simplify the process of turning the feedback system on or off. The subprocess module allows python to spawn new processes which can be used to run the poke commands.
+
+```
+import subprocess
+
+e = 'poke 0x41220000 0x0001'
+subprocess.call(e, shell=True)
+
+```
 
 ##Future Updates##
-Multiple different types of LEDs were considered to be used, but EL Wire was chosen for it's simplicity. There are also 
+Multiple different types of LEDs were considered to be used, but EL Wire was chosen for it's simplicity. There are also LED strips that are already bought. [LED Strip 1](https://www.superbrightleds.com/moreinfo/rgb-bars-and-strips/outdoor-led-light-strips-with-multi-color-leds-weatherproof-led-tape-light-with-9-smdsft-3-chip-rgb-smd-led-5050/1472/#/tab/Specifications) [LED Strip 2](https://www.adafruit.com/products/2824)
+
+These however are more complicated to control and require more than just a basic on and off.

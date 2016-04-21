@@ -12,7 +12,7 @@ We used arduinos for initial field-testing due to its straightforward IDE that a
 
 Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
 
-The box design was laser cutted from a sheet of acrylic. The box faces interlock so that in order to drill additional holes each face can simply be removed. You can file the DXF file [here] (/doc/general_design/vip_sensor_box.dxf)
+The box design was laser cutted from a sheet of acrylic. The box faces interlock so that in order to drill additional holes each face can simply be removed. You can file the DXF file [here] (doc/general_design/vip_sensor_box.dxf)
 
 <img src="https://github.gatech.edu/storage/user/8153/files/858618f6-07c8-11e6-9f6c-ff0168889321" width="400">
 
@@ -57,11 +57,16 @@ OR certain python libraries need to be installed with pip
      sudo apt-get pip     (should already be on the board)
      pip install name_of_library
 OR there are certain libraries, like some Adafruit libraries, that can't be found with apt-get or pip. For these, 
--scp the entire library folder into the directory that the script that makes use of this library is residing in with:
-     scp path_to_file_or_folder path_to_destination_of_file_or_folder
--verify that the library folder has an __init__.py file. If it doesn't, this can cause some issues when running your script. Create the file with:
-     cd library_Folder
-     touch __init__.py
+
+- scp the entire library folder into the directory that the script that makes use of this library is residing in with:
+
+     `scp path_to_file_or_folder path_to_destination_of_file_or_folder`
+
+- verify that the library folder has an `__init__.py` file. If it doesn't, this can cause some issues when running your script. Create the file with:
+
+     `cd library_Folder`
+    
+    `touch __init__.py`
 
 To remove a library run the command: 
 
@@ -127,3 +132,16 @@ and close out everything:
 All of this is written in one line. If you want to format it for human reading, change the indentation by instead calling:
 
     data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
+
+
+##FAQ##
+If your code is crashing, like in the following image:
+![Name](images/general_design/errors/problem reading sensor on bus.png "Name")
+add the following lines of code somewhere in your program:
+
+    try: 
+    ##insert code that is crashing here
+    except Exception as e:
+        print "Error type:{0} message:{1}".format(type(e), e)
+
+This helps with some quick debugging.
