@@ -5,6 +5,7 @@
  3. [Understand AXI FIFO User Manual](#understand-axi-fifo-user-manual)
  4. [Structure of the Existing Code](#structure-of-the-existing-code)
  5. [AXI FIFO Driver Testing](#axi-fifo-driver-testing)
+ 6. [Current Stage in Development](#current-stage-in-development)
  6. [General Reference](#general-reference)
 
 
