@@ -10,7 +10,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
   - pixels in each connected component  
 ## [Foreground Object Counting (#105)](https://github.gatech.edu/llerner3/vip/issues/105)  
 * Counts the number of objects (connected components) and gives their centroids/positions
-* Used as basis of segmentation algorithms
+* Used as basis of segmentation algorithms  
 ## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
 * implement car classification through Haar detection
  - run Haar detection on objects of certain size  
