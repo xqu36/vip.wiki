@@ -43,7 +43,9 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## Failed Strategies
 * [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
  - After many failed attempts to isolate the crosswalk from an RGB frame, this strategy was aborted. Most significant problem was different RGB values for the road and crosswalk for different lighting or different locations. It was replaced by tracking paths of cars and pedestrians.
-* Segmentation by Color
+* [Segmentation: Color (#57)](https://github.gatech.edu/llerner3/vip/issues/57)
+ - Attempt to distinguish foreground objects by color
+ - color not significant factor of classifying objects.
 
 # Testing
 # Results
