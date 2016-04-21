@@ -2,12 +2,44 @@ This guide walks you through the process of adding a new sensor to an existing b
 
 ##Testing Sensors##
 
-If you are able to ssh and use an r-pi, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
+TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
 
 Otherwise, the arduino uno is a microcontroller that allows fast prototyping for field-testing sensors. Click [here](https://www.arduino.cc/en/Main/Software) to download the arduino software. To wire the sensor correctly to the arduino, follow the [pinout](http://www.webondevices.com/wp-content/uploads/2015/06/callouts.jpg) diagram for reference. 
+
+We used arduinos for initial field-testing due to its straightforward IDE that allows rapid prototyping. A drawback is that the scripts used on zedboard are written in python, so you would need to translate any scripts you found useful on the arduino into python. 
 
 
 ## Writing python scripts##
 
-How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors.
+How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors. Python scripts were used because the raspberry pi runs python out of the box. While many of the libraries are standard, the raspberry pi may not come installed with them. The ones used for the initial release were: 
+
+- os
+- subprocess
+- time
+- datetime
+- numpy
+- csv
+- json
+- Adafruit_ADS1x15
+
+The last library is for the 16-bit ADC. 
+
+Most libraries can be installed via the commands: 
+
+     sudo apt-get update
+     sudo apt-get install name_of_library 
+
+To remove a library run the command: 
+
+     sudo apt-get remove name_of_library
+
+and to completely remove:
+
+     sudo apt-get remove name_of_library --purge
+
+Once you have written your python script, ```ssh``` onto the r-pi "username: pi, password: reconfig". And scp the .py file from your computer to the r-pi. To run the python script from the r-pi, run from the r-pi terminal the command: 
+
+     sudo python name_of_file.py
+
+
 
