@@ -67,3 +67,49 @@ Once you have written your python script, ```ssh``` onto the r-pi "username: pi,
 
 
 ##Adding json##
+
+The easiest way to to create a JSON file is to convert it from a csv file. However, we don't want to keep too much data on the board, so we will be using StringIO instead of creating an actual csv file.
+
+The modules you'd need for this are:
+
+    import csv
+    import json
+    import time
+    try:
+        from cStringIO import StringIO
+    except:
+        from StringIO import StringIO
+
+We are recording time in using the unix epoch standard. This is the number of seconds from 1/1/1970. To call the timestamp, you use:
+
+    var_name = time.time()
+
+The current system we are using to name the JSON is the initial timestamp. Calling time.time() saves the timestame as a float so we need it to cast it as an integer then a string.
+
+    json_name = str(int(time.time())) + ".json"
+
+Since we are using temporary files, we are storing the csv-formatted data into a StringIO. We define the fields for the json in a list variable first. We initialize these as:
+
+    fields = ["timestamp","valid","sensor","data1"]
+    strio = StringIO()
+
+The fields represent the order and type of information that we will put in. Be mindful that in order to write to a StringIO, it has to be a string. We write the information by calling:
+
+    strio.write(str(time.time()) + "<# of data points>,<sensor>,%s" % <values retrieved from sensor> + "/r/n")
+
+Once you have gathered enough data values, you can will create another StringIO and dump it into the json. You can call:
+
+    output = StringIO(strio.getvalue())
+    data = json.dumps(list(csv.DictReader(output,fields)))
+    jsonf = open(json_name, 'w')
+    jsonf.write(data)
+
+and close out everything:
+
+    jsonf.close()
+    output.close()
+    strio.close()
+
+All of this is written in one line. If you want to format it for human reading, change the indentation by instead calling:
+
+    data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
