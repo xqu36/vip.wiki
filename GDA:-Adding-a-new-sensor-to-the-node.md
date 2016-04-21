@@ -42,12 +42,11 @@ How you choose to filter data depends on the type of sensor as well as the data 
 - numpy
 - csv
 - json
-- Adafruit_ADS1x15
+- Adafruit_ADS1x15 (for the ADC)
 - pyaudio
 - wave
 - math
 
-The last library is for the 16-bit ADC. 
 
 Most libraries can be installed via the commands: 
 
