@@ -25,6 +25,8 @@ The power relay connects the power supply and the 12V inverter for our EL Wire. 
 
 To wire the circuit, connect the inverter to the EL Wire first. Then connect the power supply to the input of the relay and the inverter to the output of the relay. The wire from the FPGA is determined by the mapping to the FPGA. For example, Y10 and AA9 mapped to JA3 and JA4.
 
+![Testing relay and EL Wire](https://github.gatech.edu/storage/user/3414/files/d315efd4-07db-11e6-8d41-61d8e869a928)
+
 ##Controlling Feedback System##
 
 Controlling the feedback system is relatively simple. All that needs to happen i to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project.
