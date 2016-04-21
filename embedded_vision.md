@@ -71,6 +71,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 # Future Work  
 ## ['Loiter Zone' Detection (#49)](https://github.gatech.edu/llerner3/vip/issues/49)  
 * Determine pedestrian waiting areas before entering the crosswalk  
+
 ## [Segmentation: Custom (#56)](https://github.gatech.edu/llerner3/vip/issues/56)  
 * Combine methods of segmentation to more accurately and consistently classify objects  
 
