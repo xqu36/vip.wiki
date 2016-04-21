@@ -27,6 +27,10 @@ The 1" drilled to the front face.
 
 The adhesive side of a breadboard was attached to the face opposite the hole in order to make wiring neater. For future release solder the wires for a more secure connection. Another advantage for the puzzle piece construction is the relative ease of attaching the components.  This is of course prior to adhering the pieces together. 
 
+Here is the partially complete auxiliary box.  All that is left is to drill a hole a the top for the ethernet connection and to adhere the pieces together.  
+
+<img src="https://github.gatech.edu/storage/user/8153/files/e4301246-07cb-11e6-9352-ba97675bbf60" width="400">
+
 ## Writing python scripts##
 
 How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors. Python scripts were used because the raspberry pi runs python out of the box. While many of the libraries are standard, the raspberry pi may not come installed with them. The ones used for the initial release were: 
