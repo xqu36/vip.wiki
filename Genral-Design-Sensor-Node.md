@@ -127,6 +127,9 @@ Here you can see the vents added to the box in the lower right corner of the pho
 ## Remaining Issues ##
 
 QSPI Boot (U-BOOT on QSPI) #78
+
 LED Feedback System #77
+
 AXI Streaming FIFO #75,#74,#73
+
 Mounting Structure #68
