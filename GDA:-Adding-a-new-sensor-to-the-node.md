@@ -140,7 +140,7 @@ All of this is written in one line. If you want to format it for human reading, 
 add the following lines of code somewhere in your program:
 
     try: 
-    _insert code that is crashing here_
+    insert code that is crashing here
     except Exception as e:
         print "Error type:{0} message:{1}".format(type(e), e)
 
