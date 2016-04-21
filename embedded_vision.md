@@ -68,7 +68,12 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 * [Car Path]( https://www.youtube.com/watch?v=cthYttiWp4M)
 * [Segmentation by Size]( https://www.youtube.com/watch?v=WuovYh10xUc)  
 
-# Future Work
+# Future Work  
+## ['Loiter Zone' Detection (#49)](https://github.gatech.edu/llerner3/vip/issues/49)  
+* Determine pedestrian waiting areas before entering the crosswalk  
+## [Segmentation: Custom (#56)](https://github.gatech.edu/llerner3/vip/issues/56)  
+* Combine methods of segmentation to more accurately and consistently classify objects  
+
 # Past Goals
 To implement program on ZedBoard utilizing hardware acceleration and USB camera vision to acquire vision oriented statistics
 # Setup OpenCV on Visual Studio
