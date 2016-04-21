@@ -27,7 +27,10 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 ## [Segmentation: Car Classification (#136)](https://github.gatech.edu/llerner3/vip/issues/136)  
 * implement car classification through Haar detection
- - run Haar detection on objects of certain size  
+ - Haar detection is used to establish confidence on objects that are precieved as vehicles based on its size.
+ - run Haar detection on objects of certain size
+ - If Haar detects the object as a vehicle, more votes will be added to identify the object as a car.
+ - 
 
 ## [Create 'Car Path' (#138)](https://github.gatech.edu/llerner3/vip/issues/138)  
 * path of traveling cars
