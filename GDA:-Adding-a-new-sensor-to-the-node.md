@@ -127,3 +127,12 @@ and close out everything:
 All of this is written in one line. If you want to format it for human reading, change the indentation by instead calling:
 
     data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
+
+
+##FAQ##
+If your code is crashing, add the following lines of code somewhere in your program:
+    try: 
+    ##insert code that is crashing here
+    except Exception as e:
+        print "Error type:{0} message:{1}".format(type(e), e)
+This helps with some quick debugging.
