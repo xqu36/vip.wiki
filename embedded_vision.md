@@ -62,6 +62,7 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - Attempted to find RGB values that isolated road in any image. Different lighting and different locations made for different RGB values of road in different images. Another major issue was detecting the sidewalk in addition to the road.
 * Kmeans
  - Like Otsu's method, this method failed because the RGB values of different elements in the frame are not distinct enough to separate the elemnts solely by RGB values.
+ - Attempted to use K-means for foreground object counting; however, failed because the method requires the number of clusters to split the set by.
 * Houghlines
  - Showed some promise for road detection by drawnig two parallel lines along road. Proved ineffective for any unusual situations (wide, differently colored crosswalk).
 * Watershed
