@@ -136,7 +136,7 @@ All of this is written in one line. If you want to format it for human reading, 
 
 ##FAQ##
 If your code is crashing, like in the following image:
-(images/general_design/errors/problem reading sensor on bus.png)
+![Name](images/general_design/errors/problem reading sensor on bus.png)
 add the following lines of code somewhere in your program:
 
     try: 
