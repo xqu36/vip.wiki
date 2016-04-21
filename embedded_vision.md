@@ -55,6 +55,14 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
 * Pedestrians on the Danger Path are recognized and a boolean value is output.
 
 # Issues
+## Failed Strategies
+* [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
+ - After many failed attempts to isolate the crosswalk from an RGB frame, this strategy was aborted. Most significant problem was different RGB values for the road and crosswalk for different lighting or different locations. It was replaced by tracking paths of cars and pedestrians.
+* [Segmentation: Color (#57)](https://github.gatech.edu/llerner3/vip/issues/57)
+ - Attempt to distinguish foreground objects by color.
+ - Color too dependent on the lighting.
+ - Color not significant factor of classifying objects.
+
 ## Failed Methods
 * Otsu's Method
  - Attempted using to extract crosswalk from frame. Wasn't able to isolate crosswalk due to insufficient contrast between road, crosswalk, sidewalk, sky, etc. in image.
@@ -71,14 +79,6 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - Methods, such as findContour and contourArea, were used to detect the contour lines of an object. It showed slight promise because it was able to fully detect the contour lines of an object. However, this method was ineffective when it was used for object detection and for finding the centroid of an object based on its contour lines.
 * Distance Transformation
  - The idea showed slight promise when calculating the centroid of each object and detecting the object as a foreground object. The algorithm calculates the distance of each pixel of the object from the background. The idea of using this algorithm was to find the centroid and to detect the object as a foreground object was based on value of the pixel that is furthest away from the background. However, it is very possible that many detect object can have similar, if not the same pixel values. Therefore, there is a possibility that the algorithm may not be able to distinguish one object from another.
-
-## Failed Strategies
-* [Crosswalk Detection (#48)](https://github.gatech.edu/llerner3/vip/issues/48)
- - After many failed attempts to isolate the crosswalk from an RGB frame, this strategy was aborted. Most significant problem was different RGB values for the road and crosswalk for different lighting or different locations. It was replaced by tracking paths of cars and pedestrians.
-* [Segmentation: Color (#57)](https://github.gatech.edu/llerner3/vip/issues/57)
- - Attempt to distinguish foreground objects by color.
- - Color too dependent on the lighting.
- - Color not significant factor of classifying objects.
 
 # Results
 * [Car Path with Queue](https://www.youtube.com/watch?v=v2wKcjIcn7g)
