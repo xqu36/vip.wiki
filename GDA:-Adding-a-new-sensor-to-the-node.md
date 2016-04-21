@@ -6,8 +6,7 @@ This guide walks you through the process of adding a new sensor to an existing b
 3. [Writing python scripts] (GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
 4. [Adding json] (GDA:-Adding-a-new-sensor-to-the-node#adding-json)
 5. [FAQ] (GDA:-Adding-a-new-sensor-to-the-node#FAQ)
-Adding json
-FAQ
+
 ##Testing Sensors##
 
 TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
