@@ -39,7 +39,7 @@ How you choose to filter data depends on the type of sensor as well as the data 
 - subprocess
 - time
 - datetime
-- ython-numpy
+- python-numpy
 - csv
 - json
 - Adafruit_ADS1x15 (for the ADC)
@@ -75,8 +75,10 @@ Once you have written your python script, ```ssh``` onto the r-pi "username: pi,
 
      python name_of_file.py
 
-If you want to run the script on the Zedboard
+If you want to run the script on the Zedboard, follow the General Design instructions [here] (https://github.gatech.edu/llerner3/vip/wiki/General-Design-Setup-Instructions) to begin communicating with the board. The username and login is 'ubuntu' and 'root'. Once you are in the file system, scp the .py file onto the board. If you included any new libraries, read above for how to add libraries in the terminal. To run the python script from the zed-board, run from the zedboard terminal the command: 
 
+     sudo python name_of_file.py
+Sudo is necessary for the script to have access to the I2C bus.
 
 ##Adding json##
 
