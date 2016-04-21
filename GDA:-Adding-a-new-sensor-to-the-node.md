@@ -95,7 +95,7 @@ Since we are using temporary files, we are storing the csv-formatted data into a
 
 The fields represent the order and type of information that we will put in. Be mindful that in order to write to a StringIO, it has to be a string. We write the information by calling:
 
-    strio.write(str(time.time()) + "<# of data points>,<sensor>,%s" % <values retrieved from sensor> + "/r/n")
+    strio.write(str(time.time()) + "<# of data points>,<sensor>,%s" % <values received from sensor> + "/r/n")
 
 Once you have gathered enough data values, you can will create another StringIO and dump it into the json. You can call:
 
