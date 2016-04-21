@@ -60,12 +60,12 @@ OR there are certain libraries, like some Adafruit libraries, that can't be foun
 
 - scp the entire library folder into the directory that the script that makes use of this library is residing in with:
 
-     scp path_to_file_or_folder path_to_destination_of_file_or_folder
+     `scp path_to_file_or_folder path_to_destination_of_file_or_folder`
 
 - verify that the library folder has an `__init__.py` file. If it doesn't, this can cause some issues when running your script. Create the file with:
 
-     cd library_Folder
-     touch __init__.py
+     `cd library_Folder`
+     `touch __init__.py`
 
 To remove a library run the command: 
 
