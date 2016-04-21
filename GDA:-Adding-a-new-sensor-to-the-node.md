@@ -2,12 +2,12 @@ This guide walks you through the process of adding a new sensor to an existing b
 
 ##Table of Contents##
 
-1. [Testing Sensors](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#future-work)
-2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
-3. [Writing python scripts](GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
-4. [Adding json](GDA:-Adding-a-new-sensor-to-the-node#adding-json)
-5. [Future Work](GDA:-Adding-a-new-sensor-to-the-node#future-work)
-5. [FAQ](GDA:-Adding-a-new-sensor-to-the-node#faq)
+1. [Testing Sensors](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#testing-sensors)
+2. [Hardware Considerations](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
+3. [Writing python scripts](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
+4. [Adding json](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#adding-json)
+5. [Future Work](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#future-work)
+5. [FAQ](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#faq)
 
 ##Testing Sensors##
 
