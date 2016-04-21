@@ -1,12 +1,13 @@
 This guide walks you through the process of adding a new sensor to an existing box.  The steps that follow take you from initial sensor testing to writing scripts that send data to the server. Included are the code and results from testing and integrating the MB7363 ultrasonic sensor, Sharp 47 2Y0A710 infrared, and "microphone". 
 
 ##Table of Contents##
-1. [Testing Sensors](GDA:-Adding-a-new-sensor-to-the-node#table-of-contents)
+
+1. [Testing Sensors](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#future-work)
 2. [Hardware Considerations](GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
-3. [Writing python scripts] (GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
-4. [Adding json] (GDA:-Adding-a-new-sensor-to-the-node#adding-json)
-5. [Future Work] (GDA:-Adding-a-new-sensor-to-the-node#future-work)
-5. [FAQ] (GDA:-Adding-a-new-sensor-to-the-node#FAQ)
+3. [Writing python scripts](GDA:-Adding-a-new-sensor-to-the-node#writing-python-scripts)
+4. [Adding json](GDA:-Adding-a-new-sensor-to-the-node#adding-json)
+5. [Future Work](GDA:-Adding-a-new-sensor-to-the-node#future-work)
+5. [FAQ](GDA:-Adding-a-new-sensor-to-the-node#faq)
 
 ##Testing Sensors##
 
