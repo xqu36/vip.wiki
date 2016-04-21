@@ -135,7 +135,7 @@ All of this is written in one line. If you want to format it for human reading, 
 
 
 ##FAQ##
-If your code is crashing, like in the following image:
+- If your code is crashing, like in the following image:
 ![Name](images/general_design/errors/problem reading sensor on bus.png "Name")
 add the following lines of code somewhere in your program:
 
@@ -145,3 +145,9 @@ add the following lines of code somewhere in your program:
         print "Error type:{0} message:{1}".format(type(e), e)
 
 This helps with some quick debugging.
+
+- If the terminal looks weird after you type in a particularly long command (such as scp) as in this picture:
+
+![Name](images/general_design/errors/terminal_weirdness.png "Name")
+
+Just click enter a few times and keep typing
