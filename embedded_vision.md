@@ -63,7 +63,6 @@ Create  an embedded vision algorithm to detect pedestrians in a cross-walk and l
  - Attempt to distinguish foreground objects by color
  - color not significant factor of classifying objects.
 
-# Testing
 # Results
 * [Car Path with Queue](https://www.youtube.com/watch?v=v2wKcjIcn7g)
 * [Car Path]( https://www.youtube.com/watch?v=cthYttiWp4M)
