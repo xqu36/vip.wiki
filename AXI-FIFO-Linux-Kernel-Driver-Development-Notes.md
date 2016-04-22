@@ -170,7 +170,7 @@ spin_unlock_irqrestore(&strfifo->mlock, flags);
 
 ## AXI FIFO Driver Testing ##
 
-TBA
+For more information about Petalinux setup, please refer to [General Design Setup Instructions](https://github.gatech.edu/llerner3/vip/wiki/General-Design-Setup-Instructions)
 ## Current Stage in Development##
 The general structure for the Streaming FIFO has been created, but the existing code has not been successfully compiled and tested on a machine. A lot of the functions are not completed (or are omitted)and some contain only pseudo code due to time constraint. 
 
