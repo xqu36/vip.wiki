@@ -11,7 +11,7 @@
 
 
 # Xilinx AXI Streaming FIFO Device Driver Development #
- (Reference: Research Linux Kernel Driver Implementation for AXI Streaming FIFO # 73)
+ (Reference Issue: Research Linux Kernel Driver Implementation for AXI Streaming FIFO # 73)
 
 ## Linux Character Device Driver Basics ##
 
