@@ -169,14 +169,14 @@ spin_unlock_irqrestore(&strfifo->mlock, flags);
 * Exit function removes the device, unregister the device class, remove the device class, and unregister the major number.
 
 ## AXI FIFO Driver Testing ##
+TBA
 
-For more information about Petalinux setup, please refer to [General Design Setup Instructions](https://github.gatech.edu/llerner3/vip/wiki/General-Design-Setup-Instructions)
-## Current Stage in Development##
+## Current Stage and Future Work##
 The general structure for the Streaming FIFO has been created, but the existing code has not been successfully compiled and tested on a machine. A lot of the functions are not completed (or are omitted)and some contain only pseudo code due to time constraint. 
 
 The existing code was developed based on the the example here: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fifo.c
 
-However, **the reference code is not working** and the developer did not strictly follow the guidelines in the user manual. Keep in mind that the application of spin_lock, completion, linked_list, miscdev and etc. can be confusing for the students who have no experience with kernel development before. 
+However, **the reference code is not working** and the developer did not strictly follow the guidelines in the user manual. Keep in mind that the application of spin_lock, completion, linked_list, miscdev and etc. can be confusing for the students who have no experience with kernel development before. Therefore, sticking to the steps specified in programming sequence and creating a really basic driver would be a good starting point. Later on, extra features can be added in to enhance the performance of the driver.
 
 ## General Reference ##
 
