@@ -6,5 +6,3 @@
 | 7X small proto-wires    | Ricky Acosta   |
 | 1X raspberry pi         | Ricky Acosta   |
 | 1X r-pi portable battery| Ricky Acosta   |
-| 1x ZedBoard             | Michael Capone |
-| 1x 32GB SD Card         | Michael Capone |
