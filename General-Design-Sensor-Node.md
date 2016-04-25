@@ -137,7 +137,13 @@ The power systems for the sensor node consists of the power supply, the power re
 
 ### Power Supply ###
 
-The power supply used for the initial release is the [AspenTek 12v 60watts Low Voltage Waterproof Power Supply](http://www.amazon.com/AspenTek-60watts-Voltage-Waterproof-Transformer/dp/B00HHYDU4K)
+The power supply used for the initial release is the [AspenTek 12v 60watts Low Voltage Waterproof Power Supply](http://www.amazon.com/AspenTek-60watts-Voltage-Waterproof-Transformer/dp/B00HHYDU4K). This power supply provides the needed 12V DC required to operate the EL Wire feedback system used during this release. Additionally, this supply should allow for expansion into the desired LED strip feedback at a later date. 
+
+Due to the size and component limitations of the sensor node enclosure, heat production, and access to the external power lines, it was decided to place the power supply on the outside of the enclosure. This required a weather proof supply, as well as modifications to the enclosure. With the power unit on the outside, the leads are threaded inside the case using a water resistance attachment.
+
+
+
+
 
 ## Remaining Issues ##
 
