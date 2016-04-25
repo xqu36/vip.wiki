@@ -146,7 +146,13 @@ Due to the size and component limitations of the sensor node enclosure, heat pro
 
 <img src="https://github.gatech.edu/storage/user/5023/files/32f02d70-0ade-11e6-9b39-a03f4989d35e" width="400">
 
-Shown above are the connections that will be fed through the attachment, and then soldered onto a permanent PCB inside the box. The blue line is ground, and the brown line is the positive voltage. For the initial deployment, the two vertical rails of the PCB were set to +5V and common ground, as those are the two connections used most in the system. One of the shorter 5 pin rows can be set to 12V, as the only system which will need higher voltage will be the feedback. The completed permanent PCB is located on the left side of the box below. Connected are the power supply, the voltage regulator, and the barrel jack connection for the ZedBoard.
+Shown above are the connections that will be fed through the attachment, and then soldered onto a permanent PCB inside the box. The blue line is ground, and the brown line is the positive voltage. For the initial deployment, the two vertical rails of the PCB were set to 5V and common ground, as those are the two connections used most in the system. One of the shorter 5 pin rows can be set to 12V, as the only system which will need higher voltage will be the feedback. 
+
+The ZedBoard requires a 5V barrel jack connection. The 5V DC from the regulator output can be used, but the connection will need to be made in the ring adapter. The cylinder connection uses a outer ring is for the ground connection, and is connected by the longer of the two jack connections. The inner ring, which is the shorter of the two connections, should be attached to the 5V rail.
+
+<img src="https://github.gatech.edu/storage/user/5023/files/30e771ae-0adf-11e6-81ed-46fb0ccb49fd" width="400">
+
+The completed permanent PCB is located on the left side of the box below. Connected are the power supply, the voltage regulator, and the barrel jack connection for the ZedBoard.
 
 <img src="https://github.gatech.edu/storage/user/5023/files/35430d76-0adf-11e6-831d-01736951ab8e" width="400">
 
