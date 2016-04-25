@@ -1,4 +1,4 @@
-## Table of Contents
+## Table of Contents ##
 
 This is an overview of the physical considerations for constructing a senor node
 
