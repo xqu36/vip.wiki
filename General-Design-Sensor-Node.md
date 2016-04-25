@@ -133,6 +133,8 @@ Here you can see the vents added to the box in the lower right corner of the pho
 
 ##Power Systems##
 
+The power systems for the sensor node consists of the power supply, the power regulator, and the power relay. The power supply used during initial deployment provides 12V DC power up to 60W. This supply is used to provide power to all of the devices, and is used to directly power the feedback system which requires 12V power, with a much more significant current draw than the rest of the node. The power regulator reduces the 12V of the power supply to 5V, which is required by the ZedBoard itself, as well as some of the sensors and auxiliary systems. Finally, the power relay circuit is used to power and control the feedback system. The relay is needed as the current draw can be high depending on the feedback method used, and the circuit is required to control the power using the much smaller 3.3V provided by the ZedBoard GPIO Out.
+
 ## Remaining Issues ##
 
 QSPI Boot (U-BOOT on QSPI) #78
