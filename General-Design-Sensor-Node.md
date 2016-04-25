@@ -9,6 +9,7 @@ This is an overview of the physical considerations for constructing a senor node
    4. [Construction of Box](construction-of-box)
 
 2. [Power Considerations](General-Design-Sensor-Node#power-systems)
+  2. [Power Supply](General-Design-Sensor-Node#power-supply)
 
 ## Box Considerations ##
 
