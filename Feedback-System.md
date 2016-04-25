@@ -29,6 +29,10 @@ To wire the circuit, connect the inverter to the EL Wire first. Then connect the
 
 ![Testing relay and EL Wire](https://github.gatech.edu/storage/user/3414/files/d315efd4-07db-11e6-8d41-61d8e869a928)
 
+The relay is designed with an 'output' side, and an 'input' side. The output side consists of the load and normally open pins. The load pin should be connected to the desired output. In case of the initial release, this means that load should be connected to the EL inverter's positive wire. The normally open pin should be connected to the desired output voltage and current, for our use it is connected to the 12V rail.
+
+The input side of the relay consists of three pins, the 5V, control, and ground. Normally these would be connected as indicated, however because the relay is a 5V logic control switch, and the ZedBoard can output a maximum of 3.3V from the GPIO blocks, a level shift will be needed to control the relay. Because of this, the 5V, and control pins should be connected to the 5V rail. 
+
 ##Controlling Feedback System##
 
 Controlling the feedback system is relatively simple. All that needs to happen i to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project.
