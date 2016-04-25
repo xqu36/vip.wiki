@@ -10,6 +10,7 @@ This is an overview of the physical considerations for constructing a senor node
 
 2. [Power Considerations](General-Design-Sensor-Node#power-systems)
   2. [Power Supply](General-Design-Sensor-Node#power-supply)
+   3. [Working in Solid works](General-Design-Sensor-Node#power-regulator)
 
 ## Box Considerations ##
 
@@ -153,10 +154,11 @@ The ZedBoard requires a 5V barrel jack connection. The 5V DC from the regulator 
 
 <img src="https://github.gatech.edu/storage/user/5023/files/30e771ae-0adf-11e6-81ed-46fb0ccb49fd" width="400">
 
-The completed permanent PCB is located on the left side of the box below. Connected are the power supply, the voltage regulator, and the barrel jack connection for the ZedBoard.
+Once the power cables have been connected to the barrel jack connector, the black protective sleeve can be slipped over the lines, and the wires soldered to the permanent PCB. The completed permanent PCB is located on the left side of the box below. Connected are the power supply, the voltage regulator, and the barrel jack connection for the ZedBoard.
 
 <img src="https://github.gatech.edu/storage/user/5023/files/35430d76-0adf-11e6-831d-01736951ab8e" width="400">
 
+### Power Regulator ###
 
 ## Remaining Issues ##
 
