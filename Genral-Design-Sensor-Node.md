@@ -45,15 +45,8 @@ there is a 3-D model of the ZedBoard. This will be a good place to start going f
 
 ## Working in Solid Works ## 
 
-For information about the very basics of solidworks, please check [here](https://www.solidworks.com/sw/resources/getting-started-with-solidworks.htm).
+https://www.youtube.com/watch?v=oWwQa1FmMms
 
-This semester, the team attempted to work on a 3-D printed model that we could attach to the zedboard to make the basic case look more appealing. 
-
-Although the design is not finalized, here are some of the steps we took to produce an initial design. This [video](https://www.youtube.com/watch?v=oWwQa1FmMms) was extremely helpful.
-
-
-
-(*add honeycomb tutorial*)
 
 ## Commercial Box ##
 
@@ -83,15 +76,35 @@ Here is the final parts [list](https://github.gatech.edu/llerner3/vip/wiki/parts
 
 ## Construction of Box ##
 
-We began by attaching the zedboard to the electronics mounting plate, making sure that the SD port had enough clearance that replacing it would not be a challenge if doing it while it is mounted 10 ft in the air. This also leaves space at the bottom of the mounting plate for the power circuits.
+We began by attaching the zedboard to the electronics mounting plate, making sure that the SD port had enough clearance that replacing it would not be a challenge if doing it while it is mounted 10 ft in the air. This also leaves space at the bottom of the mounting plate for the power circuits. After the initial mounting of the plate, it was determined that we needed to move it over half an inch as the power adaptor needed more room. The bit needed to drill through the plate is 9/16. Here is the final mounted position:
 
-(*insert picture here of mounted board and confirm bit size*)
+<img src="https://github.gatech.edu/storage/user/5026/files/2a24900e-07bf-11e6-9409-47899e26caef" width="400">
 
 The next step is to attach the cable glands. As always when drilling a hole, clamp the material you are drilling and start with a smaller bit size and work your way up. These are the two bits that best fit M12 in standard. If you use the smaller one, you will need to tap the hole. Using the larger, you will need to apply a sealant.
 
 <img src="https://github.gatech.edu/storage/user/5026/files/a89c9d82-0300-11e6-9c05-54d6f23e8835" width="400">
 
-After completing the cable glands, we then moved on to the power supply. There are a range of bit sizes that will work on the holes in the power supply case, but this is what we went with. Will also assuredly need to be waterproofed. 
+When sealing any holes in the case it is important to seal them with a waterproof barrier. I was very generous with my usage of silicone.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/274f77d6-07bf-11e6-81cd-84d3f3128f6f" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/27c68416-07bf-11e6-860c-1a5168732be0" width="400">
+
+After attaching the cable glands, wipe any excess sealer off and allow to dry for at least 24 hours.
+
+Following the cable glands, we then moved on to the power supply. There are a range of bit sizes that will work on the holes in the power supply case, but this is what we went with. Below are pictures of the process.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/27155452-07bf-11e6-93f8-ca09f51ce5b6" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/26266a5e-07bf-11e6-92d3-0a54c34446ae" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/27879aa8-07bf-11e6-89d7-042e8f3cb29c" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/26abf6ec-07bf-11e6-95e2-9e847b3f6c29" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/266ff44e-07bf-11e6-81fb-6c8e60736f6f" width="400">
+
+<img src="https://github.gatech.edu/storage/user/5026/files/cb2f9e10-07c1-11e6-923d-fdcec6a71761" width="400">
 
 <img src="https://github.gatech.edu/storage/user/5026/files/a871cbe8-0300-11e6-9127-3f98d99a3f60" width="400">
 
@@ -103,6 +116,17 @@ An almost complete box!
 
 <img src="https://github.gatech.edu/storage/user/5026/files/a8352206-0300-11e6-90a0-9339407e2b51" width="400">
 
-The final step in modifying the case is to add in holes for the vents. 
+The final step in modifying the case is to add in holes for the vents. The shop didn't have the correct size drills for an M20 hole, which is between a 25/32 or 51/64 in standard. To drill the hole, I started with a 9/16 spade bit. In hindsight, I should have gone ahead and chosen a much larger one as it is very difficult to expand a hole with a spade bit. I then attempted to use a stepper bit combined with a burr remover, pictured below. This resulted in a too large hole for the vent, but the silicone seal should prevent any water from leaking in. 
 
-(*Insert Picture of drill bits used and Vents in. Also add completed box picture*) 
+<img src="https://github.gatech.edu/storage/user/5026/files/2942f87e-07bf-11e6-9ddf-65de0bfb1d23" width="400">
+
+Here you can see the vents added to the box in the lower right corner of the photo.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/29b617e6-07bf-11e6-85e1-4092fe9ac309" width="400">
+
+## Remaining Issues ##
+
+QSPI Boot (U-BOOT on QSPI) #78
+LED Feedback System #77
+AXI Streaming FIFO #75,#74,#73
+Mounting Structure #68
