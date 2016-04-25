@@ -10,7 +10,7 @@ This is an overview of the physical considerations for constructing a senor node
 
 2. [Power Considerations](General-Design-Sensor-Node#power-systems)
   2. [Power Supply](General-Design-Sensor-Node#power-supply)
-   3. [Working in Solid works](General-Design-Sensor-Node#power-regulator)
+   3. [Power Regulator](General-Design-Sensor-Node#power-regulator)
 
 ## Box Considerations ##
 
@@ -159,6 +159,13 @@ Once the power cables have been connected to the barrel jack connector, the blac
 <img src="https://github.gatech.edu/storage/user/5023/files/35430d76-0adf-11e6-831d-01736951ab8e" width="400">
 
 ### Power Regulator ###
+
+The buck regulator reduces the output voltage of the 12V supply to 5V. The regulator used for the initial deployment is the Pololu Step-Down Voltage Regulator. This regulator is useful as it has the capability to reduce the voltage to 5V, or 3.3V by use of a jumper to connect the two contacts in the center of the board. The input side is marked with Vin, and the output is marked with Vout. The Vout will be the reduced voltage, and both ground connections should be attached to common.
+
+### Power Relay ###
+
+Detailed information about the power relay circuit is available on the [Feedback System](Feedback-System) page.
+
 
 ## Remaining Issues ##
 
