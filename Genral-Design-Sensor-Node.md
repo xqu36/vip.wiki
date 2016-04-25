@@ -45,6 +45,13 @@ there is a 3-D model of the ZedBoard. This will be a good place to start going f
 
 ## Working in Solid Works ## 
 
+For information about the very basics of solidworks, please check [here](https://www.solidworks.com/sw/resources/getting-started-with-solidworks.htm).
+ 
+This semester, the team attempted to work on a 3-D printed model that we could attach to the zedboard to make the basic case look more appealing. 
+
+Although the design is not finalized, here are some of the steps we took to produce an initial design. This [video](https://www.youtube.com/watch?v=oWwQa1FmMms) was extremely helpful.
+
+
 https://www.youtube.com/watch?v=oWwQa1FmMms
 
 
