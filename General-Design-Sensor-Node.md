@@ -141,7 +141,7 @@ The power supply used for the initial release is the [AspenTek 12v 60watts Low V
 
 Due to the size and component limitations of the sensor node enclosure, heat production, and access to the external power lines, it was decided to place the power supply on the outside of the enclosure. This required a weather proof supply, as well as modifications to the enclosure. With the power unit on the outside, the leads are threaded inside the case using a water resistance attachment.
 
-
+<img src="https://github.gatech.edu/storage/user/5026/files/2a24900e-07bf-11e6-9409-47899e26caef" width="400">
 
 
 
