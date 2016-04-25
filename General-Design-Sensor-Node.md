@@ -46,16 +46,13 @@ http://zedboard.org/support/documentation/1521
 
 there is a 3-D model of the ZedBoard. This will be a good place to start going forward. When designing a case clearance is an important factor. Looking into it, for most materials, a clearance of about 0.4 mm seems appropriate for heat dissipation.
 
-## Working in Solid Works ## 
+## Working in Solid Works  
 
 For information about the very basics of solidworks, please check [here](https://www.solidworks.com/sw/resources/getting-started-with-solidworks.htm).
  
 This semester, the team attempted to work on a 3-D printed model that we could attach to the zedboard to make the basic case look more appealing. 
 
 Although the design is not finalized, here are some of the steps we took to produce an initial design. This [video](https://www.youtube.com/watch?v=oWwQa1FmMms) was extremely helpful.
-
-
-https://www.youtube.com/watch?v=oWwQa1FmMms
 
 
 ## Commercial Box ##
@@ -126,13 +123,25 @@ An almost complete box!
 
 <img src="https://github.gatech.edu/storage/user/5026/files/a8352206-0300-11e6-90a0-9339407e2b51" width="400">
 
-The final step in modifying the case is to add in holes for the vents. The shop didn't have the correct size drills for an M20 hole, which is between a 25/32 or 51/64 in standard. To drill the hole, I started with a 9/16 spade bit. In hindsight, I should have gone ahead and chosen a much larger one as it is very difficult to expand a hole with a spade bit. I then attempted to use a stepper bit combined with a burr remover, pictured below. This resulted in a too large hole for the vent, but the silicone seal should prevent any water from leaking in. 
+The final step in modifying the case is to add in holes for the vents. The shop didn't have the correct size drills for an M20 hole, which is between a 25/32 or 51/64 in standard. To drill the hole, I started with a 9/16 spade bit. In hindsight, I should have gone ahead and chosen a larger one as it is very difficult/impossible to expand a hole with a spade bit. I then attempted to use a stepper bit combined with a burr remover, pictured below. This resulted in a too large hole for the vent on the first attempt and a more accurate one on the second. It should not effect the waterproofness of the box as the silicone seal should prevent any water from leaking in. 
 
 <img src="https://github.gatech.edu/storage/user/5026/files/2942f87e-07bf-11e6-9ddf-65de0bfb1d23" width="400">
 
 Here you can see the vents added to the box in the lower right corner of the photo.
 
 <img src="https://github.gatech.edu/storage/user/5026/files/29b617e6-07bf-11e6-85e1-4092fe9ac309" width="400">
+
+After the modifications to the box are in place, the next step is building the circuit for the feedback system and constructing the cable interface. 
+
+The connection to the auxiliary box is through a cat5 cable. The cable coming from the main box will be short as it will connect to a waterproof junction. Using the same setup on the Aux box will allow the intermediary cord to be expandable to fit the needs of the site. On the inside of the box, the cable head is clipped and the individual wires are fitted with male header pins. This will allow the 8 cables to connect to separate areas in the board and will allow them to be removable and adjustable.
+
+Here is the tool that you will need to use to attach the pins to the cat5 cables. For information on how to use the tool, see the staff in the senior design lab or try [this](https://www.google.com/search?q=molex+use&rlz=1C1CHFX_enUS580US581&oq=molex+use&aqs=chrome..69i57j0l5.2711j0j7&sourceid=chrome&ie=UTF-8#q=how+to+make+a+molex+connector&tbm=vid).
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a3d726ec-0b97-11e6-972c-5cbc567321e9" width="400">
+
+The lab ran out of single pin connectors, so I just used larger ones. Make sure to pass the cord inside the box before you start placing these connectors on the cord.
+
+<img src="https://github.gatech.edu/storage/user/5026/files/a5ed076c-0b97-11e6-8225-484900b96dfd" width="400">
 
 ##Power Systems##
 
@@ -150,6 +159,8 @@ Due to the size and component limitations of the sensor node enclosure, heat pro
 <img src="https://github.gatech.edu/storage/user/5023/files/32f02d70-0ade-11e6-9b39-a03f4989d35e" width="400">
 
 Shown above are the connections that will be fed through the attachment, and then soldered onto a permanent PCB inside the box. The blue line is ground, and the brown line is the positive voltage. For the initial deployment, the two vertical rails of the PCB were set to 5V and common ground, as those are the two connections used most in the system. One of the shorter 5 pin rows can be set to 12V, as the only system which will need higher voltage will be the feedback. 
+
+<img src="https://github.gatech.edu/storage/user/5026/files/b53b22a8-0b97-11e6-9380-04c03466e0dc" width="400">
 
 The ZedBoard requires a 5V barrel jack connection. The 5V DC from the regulator output can be used, but the connection will need to be made in the ring adapter. The cylinder connection uses a outer ring is for the ground connection, and is connected by the longer of the two jack connections. The inner ring, which is the shorter of the two connections, should be attached to the 5V rail.
 
