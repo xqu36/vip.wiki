@@ -3,12 +3,12 @@
 This is an overview of the physical considerations for constructing a senor node
 
 1. [Box Considerations](General-Design-Sensor-Node#box-considerations)
- 2. [3D Printing](General-Design-Sensor-Node#3D-printing)
+ 2. [3D Printing](General-Design-Sensor-Node#3d-printing)
   3. [Working in Solid works](General-Design-Sensor-Node#working-in-solid-works)
   3. [Commercial Box](General-Design-Sensor-Node#commercial-box)
    4. [Construction of Box](construction-of-box)
 
-2. [Power Considerations](General-Design-Sensor-Node#)
+2. [Power Considerations](General-Design-Sensor-Node#power-systems)
 
 ## Box Considerations ##
 
@@ -130,6 +130,8 @@ The final step in modifying the case is to add in holes for the vents. The shop 
 Here you can see the vents added to the box in the lower right corner of the photo.
 
 <img src="https://github.gatech.edu/storage/user/5026/files/29b617e6-07bf-11e6-85e1-4092fe9ac309" width="400">
+
+##Power Systems##
 
 ## Remaining Issues ##
 
