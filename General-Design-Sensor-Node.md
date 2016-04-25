@@ -139,10 +139,16 @@ The power systems for the sensor node consists of the power supply, the power re
 
 The power supply used for the initial release is the [AspenTek 12v 60watts Low Voltage Waterproof Power Supply](http://www.amazon.com/AspenTek-60watts-Voltage-Waterproof-Transformer/dp/B00HHYDU4K). This power supply provides the needed 12V DC required to operate the EL Wire feedback system used during this release. Additionally, this supply should allow for expansion into the desired LED strip feedback at a later date. 
 
-Due to the size and component limitations of the sensor node enclosure, heat production, and access to the external power lines, it was decided to place the power supply on the outside of the enclosure. This required a weather proof supply, as well as modifications to the enclosure. With the power unit on the outside, the leads are threaded inside the case using a water resistance attachment.
-
 <img src="https://github.gatech.edu/storage/user/5023/files/30b9c700-0ade-11e6-8587-d99a6fdbed44" width="400">
 
+Due to the size and component limitations of the sensor node enclosure, heat production, and access to the external power lines, it was decided to place the power supply on the outside of the enclosure. This required a weather proof supply, as well as modifications to the enclosure. With the power unit on the outside, the leads are threaded inside the case using a water resistance attachment.
+
+
+<img src="https://github.gatech.edu/storage/user/5023/files/32f02d70-0ade-11e6-9b39-a03f4989d35e" width="400">
+
+Shown above are the connections that will be fed through the attachment, and then soldered onto a permanent PCB inside the box. The blue line is ground, and the brown line is the positive voltage. For the initial deployment, the two vertical rails of the PCB were set to +5V and common ground, as those are the two connections used most in the system. One of the shorter 5 pin rows can be set to 12V, as the only system which will need higher voltage will be the feedback. The completed permanent PCB is located on the left side of the box below. Connected are the power supply, the voltage regulator, and the barrel jack connection for the ZedBoard.
+
+<img src="https://github.gatech.edu/storage/user/5023/files/35430d76-0adf-11e6-831d-01736951ab8e" width="400">
 
 
 ## Remaining Issues ##
