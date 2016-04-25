@@ -14,6 +14,8 @@ In this project, the new GPIO was assigned to pins AA9 and Y10. These correspond
 
 The [EL Wire](https://www.sparkfun.com/products/10195) used for this project was from Sparkfun and 3 meters long. It needs an AC current to be powered so an inverter needs to be used. The [inverter](https://www.adafruit.com/products/448) used for this project takes in a 12V input and generates the AC current needed. 
 
+In order to power the EL wire, only the power and ground lines are needed as the wire is binary and only has an on or off state. Controlling the power to the wire with the GPIO of the ZedBoard the EL wire can be turned on or off, or set to blink by alternating the power on and off.
+
 ##Relay Circuit##
 ![Beefcake Relay](https://cdn.sparkfun.com//assets/parts/6/3/9/0/11042-02.jpg)
 
