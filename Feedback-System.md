@@ -65,4 +65,4 @@ subprocess.call(e, shell=True)
 ##Future Updates##
 Multiple different types of LEDs were considered to be used, but EL Wire was chosen for it's simplicity. There are also LED strips that are already bought. [LED Strip 1](https://www.superbrightleds.com/moreinfo/rgb-bars-and-strips/outdoor-led-light-strips-with-multi-color-leds-weatherproof-led-tape-light-with-9-smdsft-3-chip-rgb-smd-led-5050/1472/#/tab/Specifications) [LED Strip 2](https://www.adafruit.com/products/2824)
 
-These however are more complicated to control and require more than just a basic on and off.
+These however are more complicated to control and require more than just a basic on and off. The LED strips have built in micro-controllers allowing for multiple color output. Because of this the LED Strips require 2 data wires as well as power lines to control. LED's draw a greater current than the EL Wire, and every few meters the strips will have to be reconnected to the voltage output of the power supply to prevent voltage drop across the LEDs.
