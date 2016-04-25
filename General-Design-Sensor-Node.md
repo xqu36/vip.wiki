@@ -12,6 +12,7 @@ This is an overview of the physical considerations for constructing a senor node
   2. [Power Supply](General-Design-Sensor-Node#power-supply)
    3. [Power Regulator](General-Design-Sensor-Node#power-regulator)
     4. [Power Relay](General-Design-Sensor-Node#power-relay)
+
 ## Box Considerations ##
 
 At the most basic level the box for the sensor node needs to be:
