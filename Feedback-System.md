@@ -79,7 +79,7 @@ g++ -o poke.o poke
 ```
 Not that the peek and poke files have been recompiled under the correct version, they can be run using the bash `./poke 0x----0000 0xffff` or `peek 0x----0000`. The peek command is used with the registry of the location that would like to be viewed, peek ADDR, and poke is used by the command and arguments, poke ADDR VAL.
 
-It may be advantageous in the future to access the GPIO outputs in a more direct method instead of using the peek and poke. ![Issue #150](https://github.gatech.edu/llerner3/vip/issues/150) has additional information, and below are some of the materials listed which may be helpful.
+It may be advantageous in the future to access the GPIO outputs in a more direct method instead of using the peek and poke. [Issue #150](https://github.gatech.edu/llerner3/vip/issues/150) has additional information, and below are some of the materials listed which may be helpful.
 
 https://www.kernel.org/doc/Documentation/gpio/sysfs.txt
 http://falsinsoft.blogspot.com/2012/11/access-gpio-from-linux-user-space.html
