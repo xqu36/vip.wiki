@@ -31,7 +31,7 @@ To wire the circuit, connect the inverter to the EL Wire first. Then connect the
 
 The relay is designed with an 'output' side, and an 'input' side. The output side consists of the load and normally open pins. The load pin should be connected to the desired output. In case of the initial release, this means that load should be connected to the EL inverter's positive wire. The normally open pin should be connected to the desired output voltage and current, for our use it is connected to the 12V rail.
 
-![Testing relay and EL Wire](https://github.gatech.edu/storage/user/5023/files/32bb3e34-0adf-11e6-925f-4169a2ce952c)
+![Power Relay Connections](https://github.gatech.edu/storage/user/5023/files/32bb3e34-0adf-11e6-925f-4169a2ce952c)
 
 The input side of the relay consists of three pins, the 5V, control, and ground. Normally these would be connected as indicated, however because the relay is a 5V logic control switch, and the ZedBoard can output a maximum of 3.3V from the GPIO blocks, a voltage shifter will be needed to control the relay. Because of this, the 5V, and control pins on the relay should be connected to the 5V rail.  The ground pin should be connected to the collector side of the NPN transistor. The base of the transistor is controlled by the GPIO out of the FPGA, and the emitter closes the circuit connected to common as shown below.
 
@@ -39,7 +39,7 @@ The input side of the relay consists of three pins, the 5V, control, and ground.
 
 ##Controlling Feedback System##
 
-Controlling the feedback system is relatively simple. All that needs to happen i to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project.
+Controlling the feedback system is relatively simple. All that needs to happen is to turn the GPIO output on or off. This can be done by poke commands. The poke command is simple and only has two arguments, the address where you are poking and the value you want to give it. To find the address of the GPIO, you would have to go to the block design and then the address editor for the project.
 
 ![](https://github.gatech.edu/storage/user/3414/files/b6e5956c-07d6-11e6-90e3-fefe03da1173)
 
