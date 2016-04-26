@@ -417,3 +417,7 @@ There is a current bug for the Ubuntu core version that we are using that causes
 ![themagiczarerealz](images/general_design/invalidmagic.png "Linux Runs on Magic.")
 
 Your flux capacitor has drained to a recent electrical storm, and your laptop must be placed in the magnetron on Van Leer 6th floor.
+
+### HOW TO BREAK A USB HUB ###
+
+![20160421_103935](https://github.gatech.edu/storage/user/5023/files/34759b84-0adf-11e6-810d-8801be36a5a3 width = "400")
