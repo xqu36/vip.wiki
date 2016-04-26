@@ -420,5 +420,5 @@ Your flux capacitor has drained to a recent electrical storm, and your laptop mu
 
 ### HOW TO BREAK A USB HUB ###
 
-![20160421_103935]("https://github.gatech.edu/storage/user/5023/files/34759b84-0adf-11e6-810d-8801be36a5a3" width = "400")
+
 <img src="https://github.gatech.edu/storage/user/5023/files/34759b84-0adf-11e6-810d-8801be36a5a3" width="400">
