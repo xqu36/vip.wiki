@@ -77,7 +77,7 @@ g++ -c poke.c poke
 g++ -o peek.o peek
 g++ -o poke.o poke
 ```
-Not that the peek and poke files have been recompiled under the correct version, they can be run using the bash `./poke 0x----0000 0xffff' or 'peek 0x----0000'. The peek command is used with the registry of the location that would like to be viewed, peek ADDR, and poke is used by the command and arguments, poke ADDR VAL.
+Not that the peek and poke files have been recompiled under the correct version, they can be run using the bash ```./poke 0x----0000 0xffff'`` or `peek 0x----0000`. The peek command is used with the registry of the location that would like to be viewed, peek ADDR, and poke is used by the command and arguments, poke ADDR VAL.
 
 ##Application##
 For use in other applications, a python script could be easily used. Using the [subprocess](https://docs.python.org/2/library/subprocess.html) module, anyone could write a script to simplify the process of turning the feedback system on or off. The subprocess module allows python to spawn new processes which can be used to run the poke commands.
