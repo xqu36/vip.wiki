@@ -420,5 +420,6 @@ Your flux capacitor has drained to a recent electrical storm, and your laptop mu
 
 ### HOW TO BREAK A USB HUB ###
 
+Attempting to add an externally powered USB hub, the model below was taken apart in order to power the device without using a circular power jack. Removing the jack however shorted the board resulting in a higher than intended power draw, and the metal USB contacts increasing in temperature. In order to add an USB hub, a model with power jumpers should be selected, or a barrel jack plug, similar to the ZedBoard power, should be used.
 
 <img src="https://github.gatech.edu/storage/user/5023/files/34759b84-0adf-11e6-810d-8801be36a5a3" width="400">
