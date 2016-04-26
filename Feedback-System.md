@@ -63,7 +63,21 @@ To turn it off, just poke the address with 0's.
 
 ### Accessing Peek and Poke in None Petalinux rootfs ###
 
-Because peek and poke are proprietary to the petalinux rootfs build, they will need to be ported to any other rootfs used on FPGA. 
+Because peek and poke are proprietary to the petalinux rootfs build, they will need to be ported to any other rootfs used on the FPGA. The .c and .o files can be found in the /bin folder of the petalinux rootfs. These can be copied by building a baseline project with the petalinux rootfs set to the initramfs mode, and then the files can be copied off the board once booted. 
+
+Otherwise, after building the project with the rootfs set to initramfs, a directory is created under the project folder located at, 
+
+    /<petalinux project folder>/build/linux/rootfs/apps/peekpoke
+
+All of the necessary .c files are located in the peekpoke folder. The folder can be copied to the new rootfs on the SD card, and after booting from the SD card, the files can be accessed. If the current working build is being used, a cross compiler should already be available, otherwise use the package manager to download a compiler. The next steps assume that gcc is available. After accessing the SD card and navigating to the /peekpoke folder, recompile the files to match the version of linux that is currently being used by running the commands:
+
+```
+g++ -c peek.c peek
+g++ -c poke.c poke
+g++ -o peek.o peek
+g++ -o poke.o poke
+```
+
 
 ##Application##
 For use in other applications, a python script could be easily used. Using the [subprocess](https://docs.python.org/2/library/subprocess.html) module, anyone could write a script to simplify the process of turning the feedback system on or off. The subprocess module allows python to spawn new processes which can be used to run the poke commands.
