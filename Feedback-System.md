@@ -61,6 +61,10 @@ This is because 3 in binary is 11, which means that the 0th and 1st bits would t
 
 To turn it off, just poke the address with 0's.
 
+### Accessing Peek and Poke in None Petalinux rootfs ###
+
+Because peek and poke are proprietary to the petalinux rootfs build, they will need to be ported to any other rootfs used on FPGA. 
+
 ##Application##
 For use in other applications, a python script could be easily used. Using the [subprocess](https://docs.python.org/2/library/subprocess.html) module, anyone could write a script to simplify the process of turning the feedback system on or off. The subprocess module allows python to spawn new processes which can be used to run the poke commands.
 
