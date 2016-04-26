@@ -33,7 +33,9 @@ The relay is designed with an 'output' side, and an 'input' side. The output sid
 
 ![Testing relay and EL Wire](https://github.gatech.edu/storage/user/5023/files/32bb3e34-0adf-11e6-925f-4169a2ce952c)
 
-The input side of the relay consists of three pins, the 5V, control, and ground. Normally these would be connected as indicated, however because the relay is a 5V logic control switch, and the ZedBoard can output a maximum of 3.3V from the GPIO blocks, a level shift will be needed to control the relay. Because of this, the 5V, and control pins should be connected to the 5V rail. 
+The input side of the relay consists of three pins, the 5V, control, and ground. Normally these would be connected as indicated, however because the relay is a 5V logic control switch, and the ZedBoard can output a maximum of 3.3V from the GPIO blocks, a voltage shifter will be needed to control the relay. Because of this, the 5V, and control pins on the relay should be connected to the 5V rail.  The ground pin should be connected to the collector side of the NPN transistor. The base of the transistor is controlled by the GPIO out of the FPGA, and the emitter closes the circuit connected to common as shown below.
+
+![Power Relay Diagram](https://github.gatech.edu/storage/user/5023/files/8a1c0df0-0b1d-11e6-936c-b5e303d8a9fd)
 
 ##Controlling Feedback System##
 
