@@ -174,9 +174,12 @@ Once the power cables have been connected to the barrel jack connector, the blac
 
 The buck regulator reduces the output voltage of the 12V supply to 5V. The regulator used for the initial deployment is the Pololu Step-Down Voltage Regulator. This regulator is useful as it has the capability to reduce the voltage to 5V, or 3.3V by use of a jumper to connect the two contacts in the center of the board. The input side is marked with Vin, and the output is marked with Vout. The Vout will be the reduced voltage, and both ground connections should be attached to common.
 
+![voltage_regulator](https://github.gatech.edu/storage/user/5023/files/c0121036-0bd5-11e6-8aee-5478c0944036)
+
+Above is the Pololu Buck Regulator. The square and circle pins on the edges of the circuit are the in and out pins, which are indicated on the bottom of the board. The two circular holes in the center of the board are the 3.3V jumper contacts. Below is the diagram for the circuit including the 12V and 5V nodes. 
+
 ![power regulator circuit](https://github.gatech.edu/storage/user/5023/files/8a34bba2-0b1d-11e6-9762-5c8937636d71)
 
-![voltage_regulator](https://github.gatech.edu/storage/user/5023/files/c0121036-0bd5-11e6-8aee-5478c0944036)
 
 
 ### Power Relay ###
