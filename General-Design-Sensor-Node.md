@@ -22,6 +22,8 @@ At the most basic level the box for the sensor node needs to be:
 * Functional
 * Aesthetically Pleasing (optional)
 
+The parts mentioned throughout this wiki page are either listed within the text, or on the [parts_list](https://github.gatech.edu/llerner3/vip/wiki/parts_list) page.
+
 ## 3D Printing ##
 
 The original goal was to construct a 3-D printed case to house the sensor node. However upon investigation, this was not found to be an optimal solution. One of the main reasons for this was that fused deposition modeling is believed to leave cracks where water can seep into. There are ways to work around this issue, but it did not seem to be much cheaper or easier to go this route. 
