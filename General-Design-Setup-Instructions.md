@@ -273,6 +273,7 @@ Some things you might consider adding if you want to use the scripts for the sen
     sudo apt-get install ntp-simple
     sudo apt-get install ssh
     sudo apt-get install etc
+    sudo apt-get install wpasupplicant
 
 If you add pip you will need to install these components aswell:
 
