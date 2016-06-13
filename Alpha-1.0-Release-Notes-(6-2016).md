@@ -15,3 +15,5 @@ As of currently, the default build script assumes that the individual is targeti
 ##New Scripts
 ###getCertificate.sh
 ###assign_version.py      
+
+##Dealing with the city of Atlanta...
