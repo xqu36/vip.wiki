@@ -37,3 +37,7 @@ New script designed to handle fetching updated SSL certificates. Similarly to th
 New script written to handle the binary modification process of inserting text into completed, version-marked BOOT.bins. This script will take in either raw terminal input or file input and place the data into the user defined header field of the BOOT.bin. For usage information, simply type ./assign_version.py -h.       
 
 ##Dealing with the city of Atlanta...
+###Internet Access
+To connect to the city of Atlanta network, the city will provide Cisco routers operating via 4GLTE. Unfortunately, all attached devices must have their MAC addresses white listed before they can be deployed on the network. This requires prior approval and communications between VIP and the city of Atlanta. 
+###Deployment
+###Physical Setup
