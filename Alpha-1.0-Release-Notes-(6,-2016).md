@@ -1,7 +1,7 @@
 #Introduction
 The purpose of this document is to outline the events that occurred in the build/deployment of the Alpha 1.0 release. This page is not intended as a full-proof mechanism for recreating the build process but rather a historical repository of potential debug information, pitfalls, and explanation for future semesters. The remainder of the document covers events of the first release that occurred on June, 2016.
 
-##General Feelings of first deployment
+##General Feelings of First Deployment
 ![June Jay's Summer](http://i3.kym-cdn.com/photos/images/original/000/962/640/658.png)
 
 ##Build Script Modifications
