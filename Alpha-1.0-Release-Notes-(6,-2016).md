@@ -19,6 +19,16 @@ NOTE: The pre-included AES does not use an IV to increase entropy in the search 
 ###Cronjob
 ###Security
 ###USB Driver Update
+After initial testing, the Edimax USB wireless dongles exhibited undesirable qualities such as a high frequency of dropped packets and extreme latency. To rectify the issue, we replaced the original driver with an updated driver. The process to replace the originals drivers:
+
+1. Build the drivers found at https://github.com/pvaret/rtl8192cu-fixes.git. This is done by executing the following command:
+  *    make ARCH=arm CROSS_COMPILE=arm-xilinx-linux-gnueabi- -C /home/ctisl/workspace/zynq/git/vip/vip/fpga/sw/petalinux/zedboard-baseline/build/linux/kernel/xlnx-4.0/ M=/home/ctisl/workspace/zynq/git/rtl8192cu-fixes  modules
+2. Once built, move 8192cu.ko in to the folder /lib/modules/4.0.0-xilinx/kernel/drivers/net/wireless/rtlwifi and rename it rtl8192.
+3. In the file /etc/udev/rules.d/70-persistent-net.rules, Remove all existing entries associated with rtl8192cu
+4. Move 8192cu_disable_power_management.conf from the previously build git repo and place it in /etc/modprobe.d/
+5. Copy 8192cu_disable_power_management.conf (not move) to the same directory and prepend rtl to the name.
+6. Execute the commands rsync and reboot
+7. Verify that it is working by viewing the files (cat) /sys/module/8192cu/parameters/rtw_power_management and /sys/module/8192cu/parameters/rtw_ennubus and seeing that they are both set to zero 
 
 ##New Scripts
 ###[getCertificate.sh](https://github.gatech.edu/llerner3/vip/blob/master/fpga/sw/scripts/OS_Scripts/getCertificate.sh)
