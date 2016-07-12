@@ -37,7 +37,7 @@ Enter the following after the prompts:
 
 
 _**The CA Key passphrase is a secret that is not distributed. It can be found (as of 7/12/2016) on a DVD by contacting**_
-_**either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com) or Lee W. Lerner (lee.lerner@gtri.gatech.edu).**_
+_**either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com) or Lee W. Lerner (lee.lerner@gtri.gatech.edu) or Mike Ruiz (mike.ruiz@gtri.gatech.edu).**_
 
 
 At this point, you've created a new cert! Find it in /etc/ssl/newcerts.
