@@ -27,11 +27,17 @@ To enable all of these sensors on the Zedboard, two packages were installed: 1) 
 
 The Data sheets/ websites for the sensors can be found at the following links:
 
+
 Visible/ UV: SI1145:  https://learn.adafruit.com/
+
 Pressure/ Temp: BMP180: https://www.adafruit.com/
+
 CO sensor: MQ-7: http://www.gearbest.com/
+
 Camera: ELP USB with Camera … 2.1mm: https://www.skodot.com/us/
+
 Usb sound card: SYBA: http://www.newegg.com/Product/
+
 
 ##Useful commands:##
 
