@@ -23,7 +23,7 @@ The box is encased in a 1/8” clear acrylic. It is designed to have two chamber
 
 To enable all of these sensors on the Zedboard, two packages were installed: 1)  install python-smbus, and 2) python-numpy. One library was also installed in the Adafruit_Python_BMP-master folder (cd into it and use “sudo python setup.py install”.) I2c bus 1 was also activated and connected to PMOD JA1 in the block diagram. This can be done using vivado.
 
-##Useful Information##
+#Useful Information#
 
 The Data sheets/ websites for the sensors can be found at the following links:
 
@@ -33,6 +33,6 @@ CO sensor: MQ-7: http://www.gearbest.com/
 Camera: ELP USB with Camera … 2.1mm: https://www.skodot.com/us/
 Usb sound card: SYBA: http://www.newegg.com/Product/
 
-###Useful commands:###
+##Useful commands:##
 
 Find which register data is streaming from: sudo i2cdetect -y -r 1
