@@ -10,3 +10,11 @@ The box consists of six sensors on three chips. These include Adafruit's SI1145 
 The RJ-45 connects to the Zedboard via PMOD JA1 and ADS1115 (ADC). Because the MQ-7 outputs an analog signal, it must be converted to i2c to be read by the Zedboard. The following is a schematic for the opposite side of the RJ-45 shown previously:
 
 ![](https://github.gatech.edu/storage/user/8162/files/e4552f84-4a7b-11e6-9115-cbb172c5e6fa)
+
+#Enclosure Construction#
+
+The box is encased in a 1/8” clear acrylic. It is designed to have two chambers. One of them will protect the electronics by being completely waterproof while the other will allow for air to waft in so the carbon monoxide sensor will be as accurate as possible. The acrylic parts are assembled and waterproofed with silicone. To make a box, open the .DXF file on inkscape, arrange the pieces how they will be cut and print using a laser cutter. To add an engraved logo, change the color of the cut parts to red and change the engraved part to solid black on inkscape and set your printing instructions accordingly. To assemble, use silicone on the inside to secure the parts together. When all of the parts have been glued, cover all of the faces with tape while excluding the edges and corners. Paint the bare acrylic with silicone then remove the tape for a smooth edges and clean faces. A picture of the inkscape project with the engraved GT logo is shown below:
+
+![](https://github.gatech.edu/storage/user/8162/files/3474f890-4a7d-11e6-8554-15319a333cc1)
+
+To enable all of these sensors on the Zedboard, two packages were installed: 1)  install python-smbus, and 2) python-numpy. One library was also installed in the Adafruit_Python_BMP-master folder (cd into it and use “sudo python setup.py install”.) I2c bus 1 was also activated and connected to PMOD JA1 in the block diagram. This can be done using vivado.
