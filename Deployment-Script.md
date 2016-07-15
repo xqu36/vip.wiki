@@ -2,6 +2,8 @@
 
 The purpose of this script is to transition the box from development to deployment. It has 3 tasks:
 
+###Tasks###
+
 1) Setting up the cron job: This is both editing the "crontab -e" files and moving files into the /etc/cron.weekly or /etc/cron.monthly folder.
 
 2) Changing the password to something stronger
