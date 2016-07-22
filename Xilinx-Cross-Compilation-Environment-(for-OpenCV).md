@@ -1,5 +1,11 @@
-> __Note: Currently this environment is present on GTRI's configlabserver, at 250 14th St.__
+> __Note: Currently this environment is only present on GTRI's configlabserver, at 250 14th St.__
 
+### Table of Contents
+
+1. [Need-to-Know](#need-to-know)
+
+2. [Cross-Compiling your OpenCV Application](#cross-compiling-your-opencv-application)
+***
 So you want to build-a-binary for a Xilinx ARM chip? Stay a while and listen.
 
 ### Need-to-Know
