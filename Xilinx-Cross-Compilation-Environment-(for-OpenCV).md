@@ -49,4 +49,48 @@ Now with that background out of the way, here are helpful steps on how to cross-
 
 ##### Dependencies
 
+Your OpenCV program will have quite a few dependencies. Most of them will have been taken care of on the node already. However, some of them will need to be compiled from source. They are as follows:
+* x264
+* ffmpeg
+* OpenCV
 
+##### x264
+
+First, we will remove any version of `x264` you already have on your system.
+
+`sudo apt-get remove libx264-dev`
+
+Then, get and unpack the source code:
+
+`wget ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-20120528-2245-stable.tar.bz2`
+`tar xvf x264-snapshot-20120528-2245-stable.tar.bz2`
+`cd x264-snapshot-20120528-2245-stable`
+
+Now to configure and make:
+
+`./configure --enable-static --enable-shared --enable-pic`
+`make`
+`sudo make install`
+
+##### FFmpeg
+
+> __NOTE: If the `make` and `make install` portions of this are not functional, consider reinstalling `x264` via `sudo apt-get install x264`__
+
+Before we get FFmpeg, let's make sure its dependencies are satisfied. Most should be, but go ahead and 
+
+`sudo apt-get install yasm`
+
+before we start. Now - Similar procedure as above. Download the source listed here to keep parity with our deployment boxes.
+
+`wget http://ffmpeg.org.releases/ffmpeg-0.11.1.tar.bz2`
+`tar xvf ffmpeg-0.11.1.tar.bz2`
+`cd ffmpeg-0.11.1`
+
+Much longer `configure` command:
+
+`./configure --enable-gpl --enable-libfaac --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libtheora --enable-libvorbis --enable-libx264 --enable-libxvid --enable-nonfree --enable-postproc --enable-version3 --enable-x11grab --enable-shared --enable-pic`
+
+The `--enable-shared` is particularly important here; it is what allows these libraries to be compiled and used for ARM OpenCV.
+
+`make`
+`sudo make install`
