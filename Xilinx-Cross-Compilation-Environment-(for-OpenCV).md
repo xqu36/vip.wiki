@@ -21,6 +21,7 @@ So you want to build-a-binary for a Xilinx ARM chip? Stay a while and listen.
 * `pkg-config`
 * `objdump`
 * `ldconfig`
+* `cmake` and `ccmake`
 * Other general utilities, such as `ln`.
 
 ##### Compilers
@@ -63,13 +64,17 @@ First, we will remove any version of `x264` you already have on your system.
 Then, get and unpack the source code:
 
 `wget ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-20120528-2245-stable.tar.bz2`
+
 `tar xvf x264-snapshot-20120528-2245-stable.tar.bz2`
+
 `cd x264-snapshot-20120528-2245-stable`
 
 Now to configure and make:
 
 `./configure --enable-static --enable-shared --enable-pic`
+
 `make`
+
 `sudo make install`
 
 ##### FFmpeg
@@ -83,7 +88,9 @@ Before we get FFmpeg, let's make sure its dependencies are satisfied. Most shoul
 before we start. Now - Similar procedure as above. Download the source listed here to keep parity with our deployment boxes.
 
 `wget http://ffmpeg.org.releases/ffmpeg-0.11.1.tar.bz2`
+
 `tar xvf ffmpeg-0.11.1.tar.bz2`
+
 `cd ffmpeg-0.11.1`
 
 Much longer `configure` command:
@@ -93,4 +100,62 @@ Much longer `configure` command:
 The `--enable-shared` is particularly important here; it is what allows these libraries to be compiled and used for ARM OpenCV.
 
 `make`
+
 `sudo make install`
+
+Now finally, to make it accessible/visible: 
+
+`export LD_LIBRARY_PATH=<local path>/lib:${LD_LIBRARY_PATH}`
+
+`export C_INCLUDE_PATH=<local path>/include:${C_INCLUDE_PATH}`
+
+`export CPLUS_INCLUDE_PATH=<local path>/include:${CPLUS_INCLUDE_PATH}`
+
+##### OpenCV
+
+Time for the main course.
+
+`wget http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip`
+
+`unzip opencv-2.4.9.zip`
+
+`cd opencv-2.4.9 && mkdir build && cd build`
+
+Now insert the following into a file named `toolchain.make`:
+
+* `set( CMAKE_SYSTEM_NAME Linux )`
+* `set( CMAKE_SYSTEM_PROCESSOR arm )`
+* `set( CMAKE_C_COMPILER arm-xilinx-linux-gnueabu-gcc )`
+* `set( CMAKE_CXX_COMPILER arm-xilinx-linux-gnueabi-g++ )`
+* `set( CMAKE_INSTALL_PREFIX /usr/arm-xilinx-linux-gnueabi )`
+* `set( CMAKE_FIND_ROOT_PATH /usr/arm-xilinx-linux-gnueabi )`
+
+From here use `cmake`.
+
+`cmake -D CMAKE_TOOLCHAIN_FILE=toolchain.make -D BUILD_opencv_nonfree=OFF .`
+
+Now use `ccmake .` to customize your making process. As per Xilinx's suggestions for dependencies, turn off building of the following:
+
+* WITH_1394
+* WITH_CUDA
+* WITH_CUFFT
+* WITH_EIGEN
+* WITH_GSTREAMER
+* WITH_GTK
+* WITH_JASPER
+* WITH_JPEG
+* WITH_OPENEXR
+* WITH_PNG
+* WITH_PVAPI
+* WITH_QT
+* WITH_TBB
+* WITH_TIFF
+* WITH_UNICAP
+* WITH_V4L
+* WITH_XINE
+
+After the configuration is done, 
+
+`make && sudo make install`
+
+At this point, you may see errors coming form now being able to find `ffmpeg` libraries. I solved this by `cp`ing all libraries starting with `libav*` and `libsw` to the OpenCV src folder in `build/lib`.
