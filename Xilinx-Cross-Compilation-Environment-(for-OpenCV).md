@@ -191,7 +191,7 @@ respectively. Next, to the `CFLAGS` variable:
 
 `CFLAGS="pkg-config --libs opencv-arm" -std=c++0x`
 
-> _NOTE: Replace the quotes (") with backticks (`), located above TAB on your computer.
+> __NOTE: Replace the quotes (") with backticks (`), located above TAB on your computer.__
 
 Add `-std=c++0x` only if you're using C++. Two more variables:
 
