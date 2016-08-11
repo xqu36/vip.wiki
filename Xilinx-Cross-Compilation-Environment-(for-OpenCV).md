@@ -4,7 +4,9 @@
 
 1. [Need-to-Know](#need-to-know)
 
-2. [Cross-Compiling your OpenCV Application](#cross-compiling-your-opencv-application)
+2. [Cross-Compiling your OpenCV Libraries](#cross-compiling-your-opencv-libraries)
+
+3. [Cross-Compiling your Binary](#cross-compiling-your-binary)
 ***
 So you want to build-a-binary for a Xilinx ARM chip? Stay a while and listen.
 
@@ -44,7 +46,7 @@ When an executable is compiled, it is compiled specifically to that machine's ar
 Once your libraries are cross-compiled, they need to be on the node themselves. In our case, we download ARM's precompiled ARM libraries via `apt-get install`. 
 > While it may be possible to then copy those libraries over to your development environment, and cross-compile your executable with those, it is generally good form to know how to cross-compile a library from source code.
 
-### Cross Compiling your OpenCV Application
+### Cross Compiling your OpenCV Libraries
 
 Now with that background out of the way, here are helpful steps on how to cross-compile your own ARM executable with OpenCV.
 
@@ -105,30 +107,32 @@ The `--enable-shared` is particularly important here; it is what allows these li
 
 Now finally, to make it accessible/visible: 
 
-`export LD_LIBRARY_PATH=<local path>/lib:${LD_LIBRARY_PATH}`
-
-`export C_INCLUDE_PATH=<local path>/include:${C_INCLUDE_PATH}`
-
-`export CPLUS_INCLUDE_PATH=<local path>/include:${CPLUS_INCLUDE_PATH}`
+```
+export LD_LIBRARY_PATH=<local path>/lib:${LD_LIBRARY_PATH}
+export C_INCLUDE_PATH=<local path>/include:${C_INCLUDE_PATH}
+export CPLUS_INCLUDE_PATH=<local path>/include:${CPLUS_INCLUDE_PATH}
+```
 
 ##### OpenCV
 
 Time for the main course.
 
-`wget http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip`
-
-`unzip opencv-2.4.9.zip`
-
-`cd opencv-2.4.9 && mkdir build && cd build`
+```
+wget http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/opencv-2.4.9.zip
+unzip opencv-2.4.9.zip
+cd opencv-2.4.9 && mkdir build && cd build
+```
 
 Now insert the following into a file named `toolchain.make`:
 
-* `set( CMAKE_SYSTEM_NAME Linux )`
-* `set( CMAKE_SYSTEM_PROCESSOR arm )`
-* `set( CMAKE_C_COMPILER arm-xilinx-linux-gnueabu-gcc )`
-* `set( CMAKE_CXX_COMPILER arm-xilinx-linux-gnueabi-g++ )`
-* `set( CMAKE_INSTALL_PREFIX /usr/arm-xilinx-linux-gnueabi )`
-* `set( CMAKE_FIND_ROOT_PATH /usr/arm-xilinx-linux-gnueabi )`
+```
+set( CMAKE_SYSTEM_NAME Linux )
+set( CMAKE_SYSTEM_PROCESSOR arm )
+set( CMAKE_C_COMPILER arm-xilinx-linux-gnueabu-gcc )
+set( CMAKE_CXX_COMPILER arm-xilinx-linux-gnueabi-g++ )
+set( CMAKE_INSTALL_PREFIX /usr/arm-xilinx-linux-gnueabi )
+set( CMAKE_FIND_ROOT_PATH /usr/arm-xilinx-linux-gnueabi )
+```
 
 From here use `cmake`.
 
@@ -158,4 +162,85 @@ After the configuration is done,
 
 `make && sudo make install`
 
-At this point, you may see errors coming form now being able to find `ffmpeg` libraries. I solved this by `cp`ing all libraries starting with `libav*` and `libsw` to the OpenCV src folder in `build/lib`.
+At this point, you may see errors coming form now being able to find `ffmpeg` libraries (`libavutil`, `libswscale`, etc). I solved this by `cp`ing all libraries starting with `libav*` and `libsw` to the OpenCV src folder in `build/lib`.
+
+After this step, a cross-compiled version of OpenCV should be resident on your computer. In OpenCV's `build/unix-install` folder, you can see a file named `opencv.pc`. This file is necessary for linking the correct libraries when you are trying to compile a binary with these libraries. Rename it with a quick `mv opencv.pc opencv-arm.pc`. This is a `pkg-config` file, from which the program `pkg-config` will extract info about the libraries. To install it, 
+
+`sudo cp opencv-arm.pc /usr/lib/pkgconfig/opencv-arm.pc`
+
+Now this file can be accessed via `pkg-config`, to be used soon. To test, try two commands and observe the output:
+
+* `pkg-config --cflags opencv-arm`
+* `pkg-config --libs opencv-arm`
+
+### Cross Compiling your Binary
+
+##### Building the binary
+
+This guide assumes you are familiar with compiling a binary with Makefiles. This will therefore be a guide to modifications of an existing Makefile.
+
+First, use the correct compiler. Replace
+
+`CC=g++` or `CC=gcc`
+
+with
+
+`CC=arm-xilinx-linux-gnueabi-g++` or `CC=arm-xilinx-linux-gnueabi-gcc`
+
+respectively. Next, to the `CFLAGS` variable:
+
+`CFLAGS="pkg-config --libs opencv-arm" -std=c++0x`
+
+> _NOTE: Replace the quotes (") with backticks (`), located above TAB on your computer.
+
+Add `-std=c++0x` only if you're using C++. Two more variables:
+
+`LIBS="pkg-config --libs opencv-arm"`
+
+`LIBDIR=  "pkg-config --libs libavcodec" \
+          "pkg-config --libs libswscale" \
+          "pkg-config --libs libavutil" \
+          "pkg-config --libs libavformat"`
+
+These are all quality of life variables. In order to use them to compile, reference them in the actual compile command in the Makefile. Example Makefile below.
+
+```
+CC=arm-xilinx-linux-gnueabi-g++
+CFLAGS=`pkg-config --cflags opencv-arm` -std=c++0x
+LIBS=`pkg-config --libs opencv-arm`
+LIBDIR=   `pkg-config --libs libavcodec` \
+          `pkg-config --libs libswscale` \
+          `pkg-config --libs libavutil` \
+          `pkg-config --libs libavformat` \
+          #`pkg-config --libs libavfilter` \
+          #`pkg-config --libs libswresample`
+          #`pkg-config --libs libavdevice`
+OBJDIR=.obj
+
+SOURCES=segmentation.cpp vidstab.cpp utils.cpp ccomp.cpp pclass.cpp peddetect.cpp
+
+TARGETS=segmentation
+
+$(OBJDIR)/%.o: %.cpp
+        @mkdir -p $(OBJDIR)
+        $(CC) -c -o $@ $^ $(CFLAGS)
+
+.PHONY: all
+all: $(TARGETS)
+
+segmentation: $(OBJDIR)/segmentation.o $(OBJDIR)/vidstab.o $(OBJDIR)/utils.o $(OBJDIR)/ccomp.o $(OBJDIR)/pclass.o $(OBJDIR)/peddetect.o
+        $(CC) $(CFLAGS) -o segmentation $(OBJDIR)/segmentation.o $(OBJDIR)/vidstab.o $(OBJDIR)/utils.o $(OBJDIR)/ccomp.o $(OBJDIR)/pclass.o $(OBJDIR)/peddetect.o $(LIBS) $(LIBDIR)
+
+.PHONY: clean
+clean: ; rm -rf $(OBJDIR) $(TARGETS) *.log
+```
+
+If all goes well, you should have a 32-bit ARM ELF binary! Verify this with the `file` command:
+
+`file [binary name]`
+
+Output should look something like this:
+
+`[binary name]: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.32, BuildID[sha1]=2e902433d24ef4167b9d50a763a943a14cdda43f, not stripped`
+
+##### Running the binary
