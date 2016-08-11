@@ -195,12 +195,14 @@ respectively. Next, to the `CFLAGS` variable:
 
 Add `-std=c++0x` only if you're using C++. Two more variables:
 
-`LIBS="pkg-config --libs opencv-arm"`
+```
+LIBS="pkg-config --libs opencv-arm"
 
-`LIBDIR=  "pkg-config --libs libavcodec" \
+LIBDIR=  "pkg-config --libs libavcodec" \
           "pkg-config --libs libswscale" \
           "pkg-config --libs libavutil" \
-          "pkg-config --libs libavformat"`
+          "pkg-config --libs libavformat"
+```
 
 These are all quality of life variables. In order to use them to compile, reference them in the actual compile command in the Makefile. Example Makefile below.
 
@@ -244,3 +246,39 @@ Output should look something like this:
 `[binary name]: ELF 32-bit LSB  executable, ARM, EABI5 version 1 (SYSV), dynamically linked (uses shared libs), for GNU/Linux 2.6.32, BuildID[sha1]=2e902433d24ef4167b9d50a763a943a14cdda43f, not stripped`
 
 ##### Running the binary
+
+So you have a binary. Now you want to copy it over to your ARM platform and run it. First, make sure the cross compiled libraries you built are on the device, in the location the binary is expecting them to be! You can point your binary in the correct direction by modifying the LD_LIBRARY_PATH variable:
+
+`export LD_LIBRARY_PATH=[path to ARM libs]:{LD_LIBRARY_PATH}`
+
+Your binary may also need the correct executing permissions. Make the binary executable via
+
+`chmod +x [binary name]`
+
+and try executing it via `./[binary name]`. If it works, woo! 
+
+...it may not. I've had to finagle to make this work. If this does not work, we will figure out what your binary needs that it isn't getting. Take a look at the output of 
+
+`objdump -j .interp -s ./[binary name]`
+
+Looks somewhat like this:
+
+```
+$ objdump -j .interp -s ./segmentation.arm
+
+./segmentation.arm:     file format elf32-little
+
+Contents of section .interp:
+ 8154 2f6c6962 2f6c642d 6c696e75 782d6172  [LIBRARY THING]
+ 8164 6d68662e 736f2e33 00                 mhf.so.3.
+```
+
+Speaking from my own experience, `[LIBRARY THING]` was `/lib/ld-linux.so.3`. On the board was `/lib/ld-linux-armhf.so.3`, so this issue was solved by creating a symlink from `-armhf` to the one I needed:
+
+`ln -s /lib/ld-linux-armhf.so.3 /lib/ld-linux.so.3`
+
+Furthermore, certain libraries may be named incorrectly. In this case, make another symlink (example):
+
+`ln -s /usr/lib/arm-linux-gnuhf/libavutil.so.51 /usr/lib/arm-linux/gnuhf/libavutil.so.52`
+
+Your binary should be able to run now!
