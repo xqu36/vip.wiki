@@ -1,6 +1,8 @@
-### Who... _is_ the MOOCAN?
+## Who... _is_ the MOOCAN?
 
-#### The Big Idea
+
+### The Big Idea
+***
 
 __MOO__: Mesh of Objects
 > Better than Array of Things.
@@ -26,7 +28,9 @@ So who is the MOOCAN? Our patron saint, MOOfasa.
 5% pleasure, 50% pain,
 and 100% reason to remember MOOfasa = 300% Heart
 
-#### Logistics
+
+### Logistics
+***
 
 __FARM__: Fabrication Acceleration & Research Module 
 > Lab 259 @ GTRI 14th St, for construction of boxes to be deployed. And other sundries.
@@ -34,7 +38,9 @@ __FARM__: Fabrication Acceleration & Research Module
 __GRILL__: Git Research, Information, and Logistics Library
 > Github-hosted Wiki.
 
-#### Hardware
+
+### Hardware
+***
 
 __BEEF__: Basic Environmental Enclosure for FPGA
 > Polycase NEMA certified enclosure.
@@ -54,7 +60,9 @@ __RIBeye__: Real-time Integrated BUFFALO eye
 __FILET__: FPGA Internal Logic & Electrical Technology
 > Internal data and power circuit systems. Currently controlled via Arduino.
 
-#### Software
+
+### Software
+***
 
 __PASTURE__: Public Access Statistical Temporal User Response Environment
 > Forward-facing server-side dashboard for display and analysis of data trends.
@@ -62,7 +70,9 @@ __PASTURE__: Public Access Statistical Temporal User Response Environment
 __BUFFALO__: BUFFering ALgorithm for Observation
 > Embedded Vision program for traffic analysis and feedback.
 
-#### Miscellaneous
+
+### Miscellaneous
+***
 
 __MARBLE__: Multi-actuating Reconfigurable BEEF Lightweight Extender
 > Tripod-based testbed simulation for real world scenarios.
