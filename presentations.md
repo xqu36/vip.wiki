@@ -116,4 +116,6 @@
 
 ## Previous Semesters
 
+[Spring 2016](2016_spring_presentations)
+
 [Fall 2015](2015_fall_presentations)
