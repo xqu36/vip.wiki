@@ -11,7 +11,7 @@
   * This is a components list showing pricing and quantities for 10 sensor nodes.
 
 ### Getting Started Guides:
-* [Using the Class Repository](getting_started_git)
+* [Using the Class Repository](! - Class Logistics)
 * [Using the Virtual Machine](getting_started_vm)
 * [Vivado](getting_started_vivado)
 * [Petalinux](getting_started_petalinux)
