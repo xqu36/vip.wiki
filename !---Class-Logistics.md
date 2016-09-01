@@ -7,7 +7,10 @@ This will create a folder in your current directory titled 'vip' and then downlo
 
 When using git, the concept of branches is important to keep in mind. Branches are different working versions of a project's code base. Code which has passed increasing levels of verification works its way up from temporary working branches to release-ready branches.
 
-For this semester, we will be working out of the [VIP_Fall2016](https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2016) branch. However, when you first clone the repository you will be working in the master branch by default. To change to the current working branch, issue the following terminal command
+For this semester, we will be working out of the [VIP_Fall2016](https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2016) branch. However, when you first clone the repository you will be working in the master branch by default. To change to the current working branch, issue the following terminal command:
+```
+git checkout VIP_Fall2016
+```
 
 [[images/git-logistics.png]]
 
