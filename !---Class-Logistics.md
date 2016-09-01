@@ -27,6 +27,11 @@ Finally, the VIP_Fall2016 branch should be committed to the remote with '''git p
 git pull origin VIP_Fall2016
 ```
 [[images/git-logistics.png]]
+
+__NOTE__: Students will only work out of the VIP_[SemesterYear] branch. The 'master' branch will always remain in a state of 'deployment-ready.' If Mom and Pop's R&D Department want us to deploy a node, we only have to clone the most recent master branch and build it.
+
+The master branch will of course be updated; however, instead of directly pushing to the master branch, students will create a 'pull request' through github, which notifies the admins on the access control list (Dr. Lerner, Mike, and Jay) that there are new features/fixes/what have you ready to be merged into the master branch. Those with access will carefully merge in the VIP_Fall2016 branch, testing to make sure nothing is broken or incongruous with the current deployment. Team leads will have the responsibility of making sure the VIP_Fall2016 branch is in a non-broken state that is worthy of being merged when the time comes.
+
 ### Issues
 We use [GitHub's issue tracking](https://github.gatech.edu/llerner3/vip/issues) as our primary method of communication for working on the project. Making use of this system demonstrates active involvement in the project. Good issue writeups are also a great place to post working information for eventual migration to the [wiki](https://github.gatech.edu/llerner3/vip/wiki).
 
