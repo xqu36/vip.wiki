@@ -13,7 +13,7 @@ Presently, the development virtual machine is available in a .ova archive for us
 ```scp YOUR_USERNAME@configlab2.vip.gatech.edu:/shares/vip/VIP_CCES_Development_VM.ova /PATH_TO_DOWNLOAD```
 
 ## Installing the Image
-Once you have completed the previous steps and obtained the archive, it can be installed. To use it, you must download and install VirtualBox, an open-source virtual machine environment provided by Oracle. When this is done, the downloaded virtual machine can be imported by opening VirtualBox and using the File->Import Appliance dialogue. Select your downloaded file called ```VIP_Development_VM.ova``` and begin the import process.
+Once you have completed the previous steps and obtained the archive, it can be installed. To use it, you must download and install VirtualBox, an open-source virtual machine environment provided by Oracle. When this is done, the downloaded virtual machine can be imported by opening VirtualBox and using the File->Import Appliance dialogue. Select your downloaded file called ```VIP_CCES_Development_VM.ova``` and begin the import process.
 
 ## Using the Virtual Machine
 Once the appliance has been imported to VirtualBox it can be run by selecting it from the menu and then clicking on the green arrow. The virtual machine will boot to the Ubuntu Unity desktop. Follow the instructions in the README.txt file located on the desktop.
