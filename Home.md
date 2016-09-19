@@ -7,7 +7,7 @@
 * [Presentations](presentations)
 * [General Project Notes/Reference](general_reference)
 * [Materials Checkout](materials_checkout)
-* [Sensor Node Parts List](parts_list)
+* [Sensor Node Parts List (Alpha)](parts_list)
   * This is a components list showing pricing and quantities for 10 sensor nodes.
 * [Current Inventory and Purchase Order List](doc/general/tech_cities_inventory.xlsx)
 
