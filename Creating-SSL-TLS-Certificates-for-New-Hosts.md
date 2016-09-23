@@ -4,11 +4,11 @@
 ### How to Create New Certificates
 Certificates must be created and signed on the certificate authority. Currently, we host our own certificate authority in a physically secured lab at GTRI. Speak with a GTRI employee to access this server, called ```configlabserver```. Once access to the certificate authority has been granted, the useful script are located in ```/shares/configlab/VIP/certs```.
 
-First, send a request to sign a new certificate to the certificate authority:
+First, send a request to sign a new certificate to the certificate authority (as superuser):
 ```
-./create_csr.sh
+sudo ./create_csr.sh
 ```
-This script will prompt you for a password which is necessary but unimportant. I usually use 'techcities.' **This password will never be used for any future purposes and knowledge of its plaintext value poses zero risk.** The script will then prompt for some information to be included in the newly signed certificate. For each of the fields, use the following values:
+This script will prompt you for a password which is necessary but unimportant. For example, use 'techcities.' **This password will never be used for any future purposes and knowledge of its plaintext value poses zero risk.** The script will then prompt for some information to be included in the newly signed certificate. For each of the fields, use the following values:
 
 |Field                   |Value                           |
 |------------------------|--------------------------------|
@@ -20,7 +20,7 @@ This script will prompt you for a password which is necessary but unimportant. I
 |Common Name             |certificate destination hostname|
 |Email Address           |lee.lerner@gtri.gatech.edu      |
 
-Once this script exits it is time to have the certificate authority actually sign the new certificate. To do so, run the signing script with superuser privileges.
+Once this script exits it is time to have the certificate authority actually sign the new certificate. But first, take note of the two files created in the current directory, ```server.csr``` and ```server.key```. It might be a good idea to rename these according to the host on which they will be used. Now sign the certificate. To do so, run the signing script with superuser privileges:
 ```
 sudo ./sign.sh
 ```
