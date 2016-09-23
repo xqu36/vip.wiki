@@ -9,6 +9,7 @@ First, send a request to sign a new certificate to the certificate authority:
 ./create_csr.sh
 ```
 This script will prompt you for a password which is necessary but unimportant. I usually use 'techcities.' **This password will never be used for any future purposes and knowledge of its plaintext value poses zero risk.** The script will then prompt for some information to be included in the newly signed certificate. For each of the fields, use the following values:
+
 |Field                   |Value                     |
 |------------------------|--------------------------|
 |Country Name            |US                        |
