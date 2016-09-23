@@ -37,7 +37,7 @@ In addition to storing the "data-at-rest" in an encrypted format it is useful to
 ##### Using SSL
 [Reference](https://docs.mongodb.com/manual/tutorial/configure-ssl/)
 
-##### Example Final Configuration File
+##### Example Configuration File
 ```
 
 ```
