@@ -1,6 +1,10 @@
 # Using MongoDB to Store Sensor Data
 
 ### Reference
+* [Prodution Notes](https://docs.mongodb.com/manual/administration/production-notes/)
+* [Security Checklist](https://docs.mongodb.com/manual/administration/security-checklist/)
+* [Configuration Hardening](https://docs.mongodb.com/manual/core/security-mongodb-configuration/)
+
 ### Installation and Setup
 MongoDB offers both community and enterprise editions. Per the version 3.2 release notes, encryption of the database is only supported in the enterprise edition so that is what we will be using. Although we do not intend to ever have data that could identify an individual stored on the sensor nodes the database should still be kept secure. MongoDB's provided [setup guide](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/) describes the rest of the setup procedure.
 
