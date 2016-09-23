@@ -24,7 +24,7 @@ Once this script exits it is time to have the certificate authority actually sig
 ```
 sudo ./sign.sh
 ```
-The script will prompt for a passphrase._**The CA Key passphrase is a secret that is not distributed. It can be accessed (as of 9/23/2016) by contacting**__**either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com), Lee W. Lerner (lee.lerner@gtri.gatech.edu), or Mike Ruiz (mike.ruiz@gtri.gatech.edu).**_
+The script will prompt for a passphrase.**The CA Key passphrase is a secret that is not distributed.** It can be accessed (as of 9/23/2016) by contacting either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com), Lee W. Lerner (lee.lerner@gtri.gatech.edu), or Mike Ruiz (mike.ruiz@gtri.gatech.edu).
 
 At this point, you've created and signed a new cert! The cert was signed by /etc/ssl/certs/cacert.pem and its private CA key, /etc/ssl/private/cakey.pem. Find it in /etc/ssl/newcerts. It will be the latest in the serial numbers. The default length of the validity of a certificate is 365 days, as defined in /etc/ssl/openssl.cnf. This can be altered if necessary.
 
