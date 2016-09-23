@@ -8,13 +8,13 @@
 ### Installation and Setup
 MongoDB offers both community and enterprise editions. Per the version 3.2 release notes, encryption of the database is only supported in the enterprise edition so that is what we will be using. Although we do not intend to ever have data that could identify an individual stored on the sensor nodes the database should still be kept secure. MongoDB's provided [setup guide](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/) describes the rest of the setup procedure.
 
-### Setting Up an Encrypted Database
+#### Configuring MongoDB
 Having secure communication between the sensor nodes and the server is only as secure as the database where the sensor data ends up residing. MongoDB uses symmetric encryption with its data, meaning that the same key is used for encrypting and decrypting the database. MongoDB recommends interfacing with key management software as it is required for regulatory compliance. For now, local key files will be used. In the future, switching to a key manager will be trivial.
 
-#### Creating a Keyfile
+##### Creating a Keyfile
 MongoDB uses base64-encoded strings with a length of 16 or 32 characters as keyfiles. Generate such a keyfile with ```openssl rand -base64 32 > mongodb-keyfile``` and place it in a folder that will be accessible by user mongodb. I created a new directory, ```/home/mongodb/``` and placed the keyfile in it. The permissions of the keyfile must be set so that only user mongodb can access it. As root, ```chown -R mongodb:mongodb /home/mongodb/``` and ```chmod 600 /home/mongodb/mongodb-keyfile``` accomplish this.
 
-#### Configuring MongoDB
+##### Setting Up an Encrypted Database
 If you followed the [guide](https://docs.mongodb.org/manual/tutorial/install-mongodb-enterprise-on-ubuntu/) from MongoDB's website, then you should have already started and stopped your server. This creates ```/etc/mongod.conf```, the default configuration file for MongoDB. We would like MongoDB to encrypt its database, so we add the following settings:
 ```
 # encryption management
@@ -31,11 +31,11 @@ in your log. MongoDB is now listening and storing incoming data in an encrypted 
 
 **Note:** If you previously launched the mongod service and actually created data then that data will need to be remove before mongod will reinitialize the encrypted database. Solve this with a backup and then ```rm -rf /var/lib/mongodb```
 
-### Enabling User Authorization
+##### Enabling User Authorization
 In addition to storing the "data-at-rest" in an encrypted format it is useful to require a password to actually make changes to the contents of the database. This is done by adding an administrative user account and enabling authorization in ```/etc/mongod.conf```. For more detailed instructions, see [this document](https://docs.mongodb.com/manual/tutorial/enable-authentication/). Once an administrative user is set up that account can be used to create other roles as needed. Speak with Dr. Lee Lerner or Mike Ruiz if for some reason you need to access the administrative MongoDB account. Note that the admin account is only used for user management. To control an individual database, a user account must be created in it with the appropriate permissions. The aforementioned link details this procedure.
 
-#### Using SSL
-TODO: copy Thomas' wiki page to here
+##### Using SSL
+[Reference](https://docs.mongodb.com/manual/tutorial/configure-ssl/)
 
 ### Posting Data to the Database
 TODO: Figure out how to allow remote connections without specifying IP address of incoming connection
