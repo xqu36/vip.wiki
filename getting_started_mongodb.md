@@ -28,6 +28,7 @@ The next time we start MongoDB with ```sudo service mongod start``` it will see 
 2016-02-10T15:07:57.685-0500 I NETWORK  [initandlisten] waiting for connections on port 27017
 ```
 in your log. MongoDB is now listening and storing incoming data in an encrypted database.
+
 **Note:** If you previously launched the mongod service and actually created data then that data will need to be remove before mongod will reinitialize the encrypted database. Solve this with a backup and then ```rm -rf /var/lib/mongodb```
 
 ### Enabling User Authorization
