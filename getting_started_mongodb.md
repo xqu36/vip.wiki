@@ -32,7 +32,7 @@ in your log. MongoDB is now listening and storing incoming data in an encrypted 
 **Note:** If you previously launched the mongod service and actually created data then that data will need to be remove before mongod will reinitialize the encrypted database. Solve this with a backup and then ```rm -rf /var/lib/mongodb```
 
 ### Enabling User Authorization
-In addition to storing the "data-at-rest" in an encrypted format it is useful to require a password to actually make changes to the contents of the database. This is done by adding an administrative user account and enabling authorization in ```/etc/mongod.conf```. For more detailed instructions, see [this document](https://docs.mongodb.com/manual/tutorial/enable-authentication/).
+In addition to storing the "data-at-rest" in an encrypted format it is useful to require a password to actually make changes to the contents of the database. This is done by adding an administrative user account and enabling authorization in ```/etc/mongod.conf```. For more detailed instructions, see [this document](https://docs.mongodb.com/manual/tutorial/enable-authentication/). Once an administrative user is set up that account can be used to create other roles as needed. Speak with Dr. Lee Lerner or Mike Ruiz if for some reason you need to access the administrative MongoDB account. Note that the admin account is only used for user management. To control an individual database, a user account must be created in it with the appropriate permissions.
 
 #### Using SSL
 TODO: copy Thomas' wiki page to here
