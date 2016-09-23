@@ -10,34 +10,25 @@ First, send a request to sign a new certificate to the certificate authority:
 ```
 This script will prompt you for a password which is necessary but unimportant. I usually use 'techcities.' **This password will never be used for any future purposes and knowledge of its plaintext value poses zero risk.** The script will then prompt for some information to be included in the newly signed certificate. For each of the fields, use the following values:
 
-|Field                   |Value                     |
-|------------------------|--------------------------|
-|Country Name            |US                        |
-|State or Province Name  |Georgia                   |
-|Locality Name           |Atlanta                   |
-|Organization Name       |GTRI                      |
-|Organizational Unit Name|CTISL                     |
-|Common Name             |(relevant hostname)       |
-|Email Address           |lee.lerner@gtri.gatech.edu|
+|Field                   |Value                           |
+|------------------------|--------------------------------|
+|Country Name            |US                              |
+|State or Province Name  |Georgia                         |
+|Locality Name           |Atlanta                         |
+|Organization Name       |GTRI                            |
+|Organizational Unit Name|CTISL                           |
+|Common Name             |certificate destination hostname|
+|Email Address           |lee.lerner@gtri.gatech.edu      |
 
-> sudo ./sign.sh
-> (Enter CA Key passphrase)*
-> Y
-> Y
+Once this script exits it is time to have the certificate authority actually sign the new certificate. To do so, run the signing script with superuser privileges.
+```
+sudo ./sign.sh
+```
+The script will prompt for a passphrase._**The CA Key passphrase is a secret that is not distributed. It can be accessed (as of 9/23/2016) by contacting**__**either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com), Lee W. Lerner (lee.lerner@gtri.gatech.edu), or Mike Ruiz (mike.ruiz@gtri.gatech.edu).**_
 
+At this point, you've created and signed a new cert! The cert was signed by /etc/ssl/certs/cacert.pem and its private CA key, /etc/ssl/private/cakey.pem. Find it in /etc/ssl/newcerts. It will be the latest in the serial numbers. The default length of the validity of a certificate is 365 days, as defined in /etc/ssl/openssl.cnf. This can be altered if necessary.
 
-_**The CA Key passphrase is a secret that is not distributed. It can be found (as of 7/12/2016) on a DVD by contacting**_
-_**either Jay Danner (jay.danner.stu@gtri.gatech.edu / jaydanner@gmail.com) or Lee W. Lerner (lee.lerner@gtri.gatech.edu) or Mike Ruiz (mike.ruiz@gtri.gatech.edu).**_
-
-
-At this point, you've created a new cert! Find it in /etc/ssl/newcerts.
-It will be the latest in the serial numbers. The default length of the
-validity of a cert is 365, as per /etc/ssl/openssl.cnf. Edit if necessary.
-
-(This cert was signed by /etc/ssl/certs/cacert.pem and its
-private ca key, /etc/ssl/private/cakey.pem.)
-
-In order for this cert to begin working, see the following for the server/client.
+In order for this certificate to be used it must be placed into the appropriate location for a host using it. This host could be a remote sensor node, a backend database, static file-hosting server, or any other service working within the mesh of objects. See the following for the sensor data server/client configuration:
 
 ### SERVER:
 
