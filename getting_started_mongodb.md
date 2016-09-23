@@ -28,6 +28,11 @@ The next time we start MongoDB with ```sudo service mongod start``` it will see 
 2016-02-10T15:07:57.685-0500 I NETWORK  [initandlisten] waiting for connections on port 27017
 ```
 in your log. MongoDB is now listening and storing incoming data in an encrypted database.
+**Note:** If you previously launched the mongod service and actually created data then that data will need to be remove before mongod will reinitialize the encrypted database. Solve this with a backup and then ```rm -rf /var/lib/mongodb```
+
+### Enabling User Authorization
+In addition to storing the "data-at-rest" in an encrypted format it is useful to require a password to actually make changes to the contents of the database. This is done by adding an administrative user account and enabling authorization in ```/etc/mongod.conf```. For more detailed instructions, see [this document](https://docs.mongodb.com/manual/tutorial/enable-authentication/).
+
 #### Using SSL
 TODO: copy Thomas' wiki page to here
 
