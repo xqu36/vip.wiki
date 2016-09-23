@@ -1,34 +1,23 @@
 ### Reference
 [Canonical Certificates & Security Guide](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html)
 
-### In order to sign certs:
+### How to Create New Certificates
+Certificates must be created and signed on the certificate authority. Currently, we host our own certificate authority in a physically secured lab at GTRI. Speak with a GTRI employee to access this server, called ```configlabserver```. Once access to the certificate authority has been granted, the useful script are located in ```/shares/configlab/VIP/certs```.
 
-*(username)@configlabserver:/shares/AoT/certs*
-
-> ./create_csr.sh
-
-Password prompt here is necessary but unimportant, I usually use 'smartcities.'
-**THIS PASSWORD WILL NEVER AGAIN BE USED AND DOES NOT COMPROMISE SECURITY.**
-
-Enter the following after the prompts:
-> US
-
-> Georgia
-
-> Atlanta
-
-> GTRI
-
-> CTISL
-
-> (common name unique to host)
-
-> lee.lerner@gtri.gatech.edu
-
-> (enter)
-
-> (enter)
-
+First, send a request to sign a new certificate to the certificate authority:
+```
+./create_csr.sh
+```
+This script will prompt you for a password which is necessary but unimportant. I usually use 'techcities.' **This password will never be used for any future purposes and knowledge of its plaintext value poses zero risk.** The script will then prompt for some information to be included in the newly signed certificate. For each of the fields, use the following values:
+|Field                   |Value                     |
+|------------------------|--------------------------|
+|Country Name            |US                        |
+|State or Province Name  |Georgia                   |
+|Locality Name           |Atlanta                   |
+|Organization Name       |GTRI                      |
+|Organizational Unit Name|CTISL                     |
+|Common Name             |(relevant hostname)       |
+|Email Address           |lee.lerner@gtri.gatech.edu|
 
 > sudo ./sign.sh
 > (Enter CA Key passphrase)*
