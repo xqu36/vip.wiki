@@ -1,6 +1,6 @@
 ## Project Home
 * [Version 1 Release](! Version 1)
-* [v1.1 Update](!---v1.1-Deployment)
+    * [v1.1 Update](!---v1.1-Deployment)
 
 ***
 
