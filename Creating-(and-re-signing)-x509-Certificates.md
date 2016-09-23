@@ -1,5 +1,5 @@
-(If you need more help with Certificates, go to:
-https://help.ubuntu.com/lts/serverguide/certificates-and-security.html)
+### Reference
+[Canonical Certificates & Security Guide](https://help.ubuntu.com/lts/serverguide/certificates-and-security.html)
 
 ### In order to sign certs:
 
