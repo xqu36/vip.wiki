@@ -1,4 +1,4 @@
-# Using MongoDB to Store Sensor Data
+## Using MongoDB to Store Sensor Data
 
 ### Reference
 * [Prodution Notes](https://docs.mongodb.com/manual/administration/production-notes/)
@@ -93,4 +93,17 @@ security:
 ```
 
 ### Posting Data to the Database
-TODO: Figure out how to allow remote connections without specifying IP address of incoming connection
+Remote sensor nodes post data to MongoDB via a Python SSL server listening on port 50008. Sending data to this server is outside the scope of this document. Only the process of inserting data into MongoDB from the SSL server is described here.
+#### Running the SSL Server
+The SSL server is implemented in a Python script running on ```techcities.vip.gatech.edu```. To increase reliability, this script is run as an Ubuntu upstart job configured in ```/etc/init/sensorsslserver.conf```. Operate the script as follows:
+* Start the service: ```sudo service sensorsslserver start```
+    * This enables the service indefinitely until it crashes due to an error. This is persistent across reboots.
+* Stop the service: ```sudo service sensorsslserver stop```
+    * If it exists, the currently running instance of the upstart job is terminated.
+* Restart the service: ```sudo service sensorsslserver restart```
+    * As one might imagine, this is equivalent to ```sudo service sensorsslserver stop; sudo service sensorsslserver start```
+* Get service status: ```sudo service sensorsslserver status```
+    * If it exists, returns the PID of the currently running sensorsslserver.
+#### Script Functionality
+When started, the sensorsslserver securely connects to MongoDB as the user ```python_ssl_server```. Starting at this point, regular status messages are added to the ```log``` collection of the ```incoming_sensor_data``` database. Once authenticated to MongoDB, the sensorsslserver binds a socket to port 50008 on the host's IP and begins listening for incoming connections.
+Incoming connections are always checked against an SSL context. When a new connection arrives, sensorsslserver checks that is has the certificate authority's certificate, a client certificate, and a client key. If these parameters are validated then the socket is wrapped in an SSL context. An initial handshake occurs and then the sensorsslserver attempts to get a data packet from the client. If successful, the data is then inserted into MongoDB.
