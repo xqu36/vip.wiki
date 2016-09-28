@@ -35,7 +35,7 @@ in your log. MongoDB is now listening and storing incoming data in an encrypted 
 In addition to storing the "data-at-rest" in an encrypted format it is useful to require a password to actually make changes to the contents of the database. This is done by adding an administrative user account and enabling authorization in ```/etc/mongod.conf```. For more detailed instructions, see [this document](https://docs.mongodb.com/manual/tutorial/enable-authentication/). Once an administrative user is set up that account can be used to create other roles as needed. Speak with Dr. Lee Lerner or Mike Ruiz if for some reason you need to access the administrative MongoDB account. Note that the admin account is only used for user management. To control an individual database, a user account must be created in it with the appropriate permissions. The aforementioned link details this procedure.
 
 ##### Using SSL
-[Reference](https://docs.mongodb.com/manual/tutorial/configure-ssl/)
+MongoDB runs as a daemon service called mongod. Clients then connect to mongod to access and/or modify data. In the mongod configuration file, ```/etc/mongod.cont```, a certificate authority certificate, client certificate, and private key are specified. mongod passes these parameters to OpenSSL to verify that its clients have been issues a certificate by the same authority that issued mongod itself a certificate.
 
 ##### Example Configuration File
 ```
