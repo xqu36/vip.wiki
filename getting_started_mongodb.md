@@ -39,6 +39,56 @@ In addition to storing the "data-at-rest" in an encrypted format it is useful to
 
 ##### Example Configuration File
 ```
+# mongod.conf
+
+# for documentation of all options, see:
+#   http://docs.mongodb.org/manual/reference/configuration-options/
+
+# Where and how to store data.
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+#  engine:
+#  mmapv1:
+#  wiredTiger:
+
+# where to write logging data.
+systemLog:
+  destination: file
+  logAppend: true
+  path: /var/log/mongodb/mongod.log
+
+# network interfaces
+net:
+  port: 27017
+  bindIp: 127.0.0.1
+  ssl:
+    mode: requireSSL
+    PEMKeyFile: /home/mongodb/security/mongodb/mongodb.pem
+    CAFile: /home/mongodb/security/configlabca.crt
+# Disabled CRLFile until an old cert is blacklisted
+#    CRLFile: /home/mongodb/security/compromised_nodes.pem
+
+#processManagement:
+
+security:
+  authorization: enabled
+  enableEncryption: true
+  encryptionCipherMode: AES256-CBC
+  encryptionKeyFile: /home/mongodb/security/mongodb/mongo_private_key
+
+#operationProfiling:
+
+#replication:
+
+#sharding:
+
+## Enterprise-Only Options:
+
+#auditLog:
+
+#snmp:
 
 ```
 
