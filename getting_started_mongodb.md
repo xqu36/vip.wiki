@@ -107,4 +107,5 @@ The SSL server is implemented in a Python script running on ```techcities.vip.ga
 
 #### Script Functionality
 When started, the sensorsslserver securely connects to MongoDB as the user ```python_ssl_server```. Starting at this point, regular status messages are added to the ```log``` collection of the ```incoming_sensor_data``` database. Once authenticated to MongoDB, the sensorsslserver binds a socket to port 50008 on the host's IP and begins listening for incoming connections.
+
 Incoming connections are always checked against an SSL context. When a new connection arrives, sensorsslserver checks that is has the certificate authority's certificate, a client certificate, and a client key. If these parameters are validated then the socket is wrapped in an SSL context. An initial handshake occurs and then the sensorsslserver attempts to get a data packet from the client. If successful, the data is then inserted into MongoDB.
