@@ -25,7 +25,7 @@
 
 [Week 4](doc/presentations/2016_fall/2016_fall_week_4_general_design.pptx)
 
-[Week 6](doc/presentations/2016_fall/2016_fall_week_6_general_design.pptx)
+[Week 6](doc/presentations/2016_fall/2016_fall_week_6_general_design.pdf)
 
 [Week 8](doc/presentations/2016_fall/2016_fall_week_8_general_design.pptx)
 
