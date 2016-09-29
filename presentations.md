@@ -41,7 +41,7 @@
 
 [Week 4](doc/presentations/2016_fall/2016_fall_week_4_security_trust.pptx)
 
-[Week 6](doc/presentations/2016_fall/2016_fall_week_6_security_trust.pptx)
+[Week 6](doc/presentations/2016_fall/2016_fall_week_6_security_trust.pdf)
 
 [Week 8](doc/presentations/2016_fall/2016_fall_week_8_security_trust.pptx)
 
