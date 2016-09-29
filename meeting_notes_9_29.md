@@ -10,7 +10,7 @@
     * Overall, trying to isolating data coming in from nodes and data being inserted into the database
 * Rishab
     * Dr. Lerner: Starting point could be a sanity check communication between the video algorithm and S&T board
-        * Could be as simple as checking that # of blacked out pixels is below a reasonable threshold
+    * Could be as simple as checking that # of blacked out pixels is below a reasonable threshold
 *Jude
     * Dr. Lerner: node's ssl can only be compromised with access to certificate and node
     * Authenticating firmware - disable firmware updates until authentication of updates works
