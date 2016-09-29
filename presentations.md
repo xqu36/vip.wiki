@@ -9,7 +9,7 @@
 
 [Week 4](doc/presentations/2016_fall/2016_fall_week_4_embedded_vision.pptx)
 
-[Week 6](doc/presentations/2016_fall/2016_fall_week_6_embedded_vision.pptx)
+[Week 6](doc/presentations/2016_fall/2016_fall_week_6_embedded_vision.pdf)
 
 [Week 8](doc/presentations/2016_fall/2016_fall_week_8_embedded_vision.pptx)
 
