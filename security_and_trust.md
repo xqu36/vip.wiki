@@ -16,3 +16,4 @@
 
 ### Subteam Meeting Notes
 * [September 20, 2016](notes_9_20_2016)
+* [October 4, 2016](notes_10_4_2016)
