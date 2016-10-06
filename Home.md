@@ -22,7 +22,7 @@
 
 ### Sub-team Pages:
 
-  * [Embedded Vision](embedded_vision)
+  * [Embedded Vision](Embedded_Vision_landing_page)
   * [General Design](general_design)
   * [Security and Trust](security_and_trust)
 
