@@ -6,3 +6,4 @@
 | 7X small proto-wires    | Ricky Acosta   |
 | 1X raspberry pi         | Ricky Acosta   |
 | 1X r-pi portable battery| Ricky Acosta   |
+| 1X Arty Board           | Thomas Hardt   |
