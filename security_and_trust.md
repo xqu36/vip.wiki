@@ -10,6 +10,7 @@
 * [Secure Boot](security_and_trust_secure_boot)
 * [Progress on the Milestones](Progress on the Milestones)
 * [Xilinx SDK](Xilinx SDK)
+* [SerDes Integration into the Arty Baseline](SerDes Integration into the Arty Baseline)
 
 ### General Meeting Notes
 * [September 29, 2016](meeting_notes_9_29)
