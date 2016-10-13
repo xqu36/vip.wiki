@@ -18,3 +18,4 @@
 | 1x Phihong 75W 56V PoE Injector | Jake Ashmore   |
 | 1x Phihong 60W 56V PoE Injector | Jake Ashmore   |
 | 1x Phihong PoE Splitter         | Jake Ashmore   |
+| 1x Arty Board                   | Jude Nifong    |
