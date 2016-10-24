@@ -30,6 +30,9 @@ Pages setup by general design sub-team.
 
 > [General Design Setup](General-Design-Sensor-Node)
 
+> [Testing Sensors using Raspberry Pi](getting_started_testing_sensors)
+Information for testing sensors using a raspberry pi micro-controller. Setup by Jude Nifong, and not currently being used.
+
 ---
 
 > __Data Transfer pages:__
@@ -57,6 +60,9 @@ Good reference page and getting started exercise for the Vivado software suite w
 
 > [VM Setup](getting_started_vm)
 Reference for setting up virtual machine access to project files and configlab2.
+
+> [Vivado Setup](getting_started_vivado)
+Includes license information for Vivado versions installed on personal machines.
 
 ---
 
