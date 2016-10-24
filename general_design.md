@@ -22,6 +22,7 @@
 > __Misc Pages:__
 
 > [Shell Scripts](Shell-Scripts)
+Useful shell scripts for misc. functions.
 
 
 ---
