@@ -11,6 +11,10 @@ Pages setup by general design sub-team.
 
 > [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
 
+>
+
+> [Raspberry Pi Pin-out](Raspberry-Pi-Pin-Diagrams)
+
 ---
 
 
@@ -41,6 +45,9 @@ Pages setup by general design sub-team.
 
 > [Shell Scripts](Shell-Scripts)
 Useful shell scripts for misc. functions.
+
+> [Material Checkout Page](materials_checkout)
+For checking materials out from the VIP lab.
 
 
 ---
