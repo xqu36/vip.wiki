@@ -1,4 +1,6 @@
-[General Design Team Contact Information](general_design_contact_info)
+[General Design Team Contact Information](general_design_contact_info) : Updated for Fall 2016.
+
+
 
 > __General Design pages:__
 Pages setup by general design sub-team.
