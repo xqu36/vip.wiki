@@ -5,8 +5,9 @@
 
 > [General design presentations](presentations#general-design) are located on the presentations page.
 
+---
 
-> __General Design pages:__
+### General Design Pages ###
 Pages setup by general design sub-team.
 
 > [General Design Setup](General-Design-Sensor-Node)
