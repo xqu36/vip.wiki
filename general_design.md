@@ -10,8 +10,6 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
-> [General Design Setup](General-Design-Sensor-Node)
-
 > [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
 
 > [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
