@@ -11,6 +11,8 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
+> [AXI Fifo Information](AXI-FIFO-Linux-Kernel-Driver-Development-Notes)
+
 > [Feedback System](Feedback-System) Currently unused.
 
 > [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
