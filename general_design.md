@@ -49,6 +49,9 @@ Useful shell scripts for misc. functions.
 > [Material Checkout Page](materials_checkout)
 For checking materials out from the VIP lab.
 
+> [Initial Package List](initial_release_package_list)
+List of packages added to default build package. Add any additional packages needed to have them added to the build script for future deployments.
+
 
 ---
 
