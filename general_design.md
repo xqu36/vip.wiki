@@ -83,6 +83,8 @@ Includes license information for Vivado versions installed on personal machines.
 > [General Reference Documents and Pages](general_design_reference)
 Includes excellent and broad information for working with the Zynq systems, Vivado, and Linux.
 
+> [Boot and SD Setup](Basic-Board-SD-Boot-Setup)
+
 ---
 
 [Reference](general_design_reference)
