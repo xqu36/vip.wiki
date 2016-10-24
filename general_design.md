@@ -13,7 +13,7 @@ Pages setup by general design sub-team.
 
 > [Feedback System](Feedback-System) Currently unused.
 
-> [Adding a New Sensor to Node](GDA:-Adding-a-new-sensor-to-the-node)
+> [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
 
 > [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
 
