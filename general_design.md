@@ -2,10 +2,23 @@
 
 > [General Design Setup](General-Design-Sensor-Node)
 
+---
+
+> __Sensor and Aux Box pages:__
+
+> [General Design Setup](General-Design-Sensor-Node)
 
 ---
 
+> __Data Transfer pages:__
+
+> [General Design Setup](General-Design-Sensor-Node)
+
+---
+
+
 > __General Design pages:__
+Pages setup by general design sub-team.
 
 > [General Design Setup](General-Design-Sensor-Node)
 
