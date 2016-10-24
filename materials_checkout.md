@@ -9,8 +9,8 @@
 | 1x Arty Board                   | Thomas Hardt   |
 | 1x Arty Board                   | Jake Ashmore   |
 | 1x ATT IoT Box                  | Jake Ashmore   |
-| 1x Carbon Monoxide Recorder     | Ryan Beckmann  |
-| 1x Illuminance UV Recorder      | Ryan Beckmann  |
+| 1x Carbon Monoxide Recorder     | Chris Turner   |
+| 1x Illuminance UV Recorder      | Chris Turner   |
 | 1x Adafruit FONA 808 uFL        | Jake Ashmore   |
 | 1x uFL Antenna Connector        | Jake Ashmore   |
 | 1x Antenna                      | Jake Ashmore   |
