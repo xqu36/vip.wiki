@@ -1,4 +1,11 @@
-General Design Sub-Team
+
+> __General Design Related pages:__
+
+> [Deployment Script](Deployment-Script)
+
+> [Sensor Polling]([v1.0]-Sensor-Polling)
+
+---
 
 
 [Reference](general_design_reference)
