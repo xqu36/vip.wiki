@@ -14,7 +14,7 @@ Pages setup by general design sub-team.
 ---
 
 
-## Other Useful and Related Pages ##
+### Other Useful and Related Pages ###
 
 > __Getting Started pages:__
 
