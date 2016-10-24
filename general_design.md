@@ -1,5 +1,11 @@
+> __Getting Started pages:__
 
-> __General Design Related pages:__
+> [General Design Setup](General-Design-Sensor-Node)
+
+
+---
+
+> __General Design pages:__
 
 > [General Design Setup](General-Design-Sensor-Node)
 
@@ -13,6 +19,12 @@
 
 ---
 
+> __Misc Pages:__
+
+> [General Design Setup](General-Design-Sensor-Node)
+
+
+---
 
 [Reference](general_design_reference)
 
