@@ -1,9 +1,15 @@
 
 > __General Design Related pages:__
 
-> [Deployment Script](Deployment-Script)
+> [General Design Setup](General-Design-Sensor-Node)
 
-> [Sensor Polling]([v1.0]-Sensor-Polling)
+> [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
+
+> [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
+
+> [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
+
+> [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
 
 ---
 
