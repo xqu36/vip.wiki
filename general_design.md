@@ -21,7 +21,7 @@
 
 > __Misc Pages:__
 
-> [General Design Setup](General-Design-Sensor-Node)
+> [Shell Scripts](Shell-Scripts)
 
 
 ---
