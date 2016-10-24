@@ -15,9 +15,13 @@ Pages setup by general design sub-team.
 
 > [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
 
->
+> [Alpha Version Enclosure Design](General-Design-Sensor-Node)
+Includes the physical construction and diagrams for the Alpha node enclosures. See the [latest up-to-date version](!-Version-1) for accurate information.
 
 > [Raspberry Pi Pin-out](Raspberry-Pi-Pin-Diagrams)
+
+> [General Design Setup](General-Design-Setup-Instructions)
+Includes hardware and software setup for pre-build script packages. Outdated as of Summer 2016.
 
 ---
 
