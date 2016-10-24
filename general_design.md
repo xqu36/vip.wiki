@@ -55,6 +55,9 @@ List of packages added to default build package. Add any additional packages nee
 > [Hello World Tutorial](Hello-World-Tutorial)
 Good reference page and getting started exercise for the Vivado software suite written by embedded vision sub-team.
 
+> [VM Setup](getting_started_vm)
+Reference for setting up virtual machine access to project files and configlab2.
+
 ---
 
 [Reference](general_design_reference)
