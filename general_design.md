@@ -11,6 +11,8 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
+> [Adding a New Sensor to Node](GDA:-Adding-a-new-sensor-to-the-node)
+
 > [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
 
 > [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
