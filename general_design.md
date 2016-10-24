@@ -1,3 +1,21 @@
+> __General Design pages:__
+Pages setup by general design sub-team.
+
+> [General Design Setup](General-Design-Sensor-Node)
+
+> [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
+
+> [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
+
+> [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
+
+> [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
+
+---
+
+
+## Other Useful and Related Pages ##
+
 > __Getting Started pages:__
 
 > [General Design Setup](General-Design-Sensor-Node)
@@ -17,20 +35,7 @@
 ---
 
 
-> __General Design pages:__
-Pages setup by general design sub-team.
 
-> [General Design Setup](General-Design-Sensor-Node)
-
-> [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
-
-> [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
-
-> [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
-
-> [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
-
----
 
 > __Misc Pages:__
 
