@@ -1,10 +1,8 @@
 ### Team Information ###
 
-[General Design Team Contact Information](general_design_contact_info) : Updated for Fall 2016.
+* [General Design Team Contact Information](general_design_contact_info) : Updated for Fall 2016.
 * See the [latest up-to-date version](!-Version-1) for accurate information.
-
 * [General design presentations](presentations#general-design) are located on the presentations page.
-
 * The [Current Inventory and Purchase Order List](doc/general/tech_cities_inventory.xlsx) Contains the current inventory and purchasing requests.
 
 
