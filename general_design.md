@@ -54,7 +54,7 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 
 > [General Design Setup](General-Design-Sensor-Node)
 
-> [v1.0 Getting Started]([v1.0]-Who-is-the-MoOCAN?-(Getting-Started))
+> [v1.0 Getting Started](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Who-is-the-MoOCAN%3F-(Getting-Started))
 
 ---
 
