@@ -65,11 +65,15 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 > [Testing Sensors using Raspberry Pi](getting_started_testing_sensors)
 Information for testing sensors using a raspberry pi micro-controller. Setup by Jude Nifong, and not currently being used.
 
+> [GPS Integration]([v1.0]-GPS-Integration)
+
 ---
 
 > __Data Transfer pages:__
 
-> [General Design Setup](General-Design-Sensor-Node)
+> [Sensor Polling]([v1.0]-Sensor-Polling)
+
+> [Node to Sensor Communication]([v1.0]-Node-to-Sensor-Communication)
 
 ---
 
