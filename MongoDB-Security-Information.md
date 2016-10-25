@@ -53,41 +53,41 @@
     a. Create the base64 encoded keyfile with the 16 or 32 character
 string. You can generate the encoded keyfile using any method
 you prefer. For example:
-i.
-openssl rand -base64 32 > mongodb-keyfile
-b. Update the file permissions.
-i.
-chmod 600 mongodb-keyfile
-c. To use the key file, start mongod with the following options:
-i.
-mongod --enableEncryption --encryptionKeyFile mongodb-keyfile
-d. Verify if the encryption key manager successfully initialized
-with the keyfile.--------------------------------------------------------------------------
---------------------------------------------------------------------------
---
-ENCRYPTED STORAGE ENGINE
-__________________________________________________________________________
-__________________________________________________________________________
-__
+
+        i.`openssl rand -base64 32 > mongodb-keyfile`
+
+    b. Update the file permissions.
+
+        i.`chmod 600 mongodb-keyfile`
+
+    c. To use the key file, start mongod with the following options:
+
+        i.`mongod --enableEncryption --encryptionKeyFile mongodb-keyfile`
+
+    d. Verify if the encryption key manager successfully initialized with the keyfile.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# ENCRYPTED STORAGE ENGINE
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 ● MongoDB is has many layers:
-○ Sharding
-○ Replication
-○ Query execution framework
-○ Network
-○ Storage integration layer (SIL), a.k.a storage api layer
-● The SIL is the layer that handles the communication with whichever
-storage engine the database is using (MMap, WiredTiger, etc). In our
-case, WiredTiger which is the default storage engine that comes with
-MongoDB v3.0 and later.
-● The SIL is used for thick grained concurrency, will also be useful
-when implementing encryption at rest
-● The storage engine manages the on disk layout of data and also fine
-grain concurrency.
-● Until now, third party vendors have been handling the encryption of
-data at rest on the disk. Now, MongoDB is creating its own encryption
-of data.
-● Performance hit compared to low/unencrypted data. Based on user
-testing, the Encrypted storage engine minimizes performance overhead
-to around 15% (this can vary, based on data types being encrypted),
-which can be much less than the observed overhead imposed by some
-filesystem encryption solutions.
+
+    ○ Sharding
+    
+    ○ Replication
+
+    ○ Query execution framework
+
+    ○ Network
+    
+    ○ Storage integration layer (SIL), a.k.a storage api layer
+
+● The SIL is the layer that handles the communication with whichever storage engine the database is using (MMap, WiredTiger, etc). In our case - WiredTiger which is the default storage engine that comes with MongoDB v3.0 and later.
+
+● The SIL is used for thick grained concurrency, will also be useful when implementing encryption at rest
+
+● The storage engine manages the on disk layout of data and also fine grain concurrency.
+
+● Until now, third party vendors have been handling the encryption of data at rest on the disk. Now, MongoDB is creating its own encryption of data.
+
+● Performance hit compared to low/unencrypted data. Based on user testing, the Encrypted storage engine minimizes performance overhead to around 15% (this can vary, based on data types being encrypted),
+which can be much less than the observed overhead imposed by some filesystem encryption solutions.
