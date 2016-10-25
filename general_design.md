@@ -11,7 +11,12 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
-> 
+> [Sensor Integration]([v1.0]-I2C-Sensors)
+
+> [Microphone Integration]([v1.0]-Microphone)
+V1.0 Microphone installation guide.
+
+> [Deployment Script]([v1.1]-Deployment-Script)
 
 > [Human Orientated Observational Forensics System]([v1.1]-Ground-Level-AUX-Box)
 
@@ -48,6 +53,8 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 > __Getting Started pages:__
 
 > [General Design Setup](General-Design-Sensor-Node)
+
+> [v1.0 Getting Started]([v1.0]-Who-is-the-MoOCAN?-(Getting-Started))
 
 ---
 
