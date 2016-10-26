@@ -7,14 +7,6 @@
 | 1x raspberry pi                 | Ricky Acosta   |
 | 1x r-pi portable battery        | Ricky Acosta   |
 | 1x Arty Board                   | Thomas Hardt   |
-| 1x Arty Board                   | Jake Ashmore   |
-| 1x ATT IoT Box                  | Jake Ashmore   |
 | 1x Carbon Monoxide Recorder     | Chris Turner   |
 | 1x Illuminance UV Recorder      | Chris Turner   |
-| 1x Adafruit FONA 808 uFL        | Jake Ashmore   |
-| 1x uFL Antenna Connector        | Jake Ashmore   |
-| 1x Antenna                      | Jake Ashmore   |
-| 1x Phihong 75W 56V PoE Injector | Jake Ashmore   |
-| 1x Phihong 60W 56V PoE Injector | Jake Ashmore   |
-| 1x Phihong PoE Splitter         | Jake Ashmore   |
 | 1x Arty Board                   | Jude Nifong    |
