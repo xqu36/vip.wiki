@@ -107,7 +107,7 @@ Includes excellent and broad information for working with the Zynq systems, Viva
 
 ---
 
-[Reference](general_design_reference)
+[General Design Reference](general_design_reference)
 
 Directions the Fall 2015 General Design team went and future plans.
 
