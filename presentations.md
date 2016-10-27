@@ -29,7 +29,7 @@
 
 [Week 8](doc/presentations/2016_fall/2016_fall_week_8_general_design.pdf)
 
-[Week 10](doc/presentations/2016_fall/2016_fall_week_10_general_design.pptx)
+[Week 10](doc/presentations/2016_fall/2016_fall_week_10_general_design.pdf)
 
 [Week 12](doc/presentations/2016_fall/2016_fall_week_12_general_design.pptx)
 
