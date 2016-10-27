@@ -40,7 +40,7 @@
 
     b. Support for Intel’s AES-NI equipped CPUs for acceleration of the encryption/decryption process.
 
-    c. As documents are modified, only updated storage blocks need to be encrypted, rather than the entire database.
+    c. As documents are modified, only updated storage blocks need to be encrypted, rather than the entire database., i.e., Encryption is performed at the page level to provide optimal performance. Instead of having to encrypt/decrypt the entire file or database for each change, only the modified pages need to be encrypted or decrypted.
 
 11. Encryption at rest, when used in conjunction with transport encryption and good security policies that protect relevant accounts, passwords, and encryption keys, can help ensure compliance with security and privacy standards, including HIPAA, PCI-DSS, and FERPA.
 
@@ -91,3 +91,4 @@ ________________________________________________________________________________
 
 ● Performance hit compared to low/unencrypted data. Based on user testing, the Encrypted storage engine minimizes performance overhead to around 15% (this can vary, based on data types being encrypted),
 which can be much less than the observed overhead imposed by some filesystem encryption solutions.
+Here is this link that gives a more clear explanation of the performance issue: [At-Rest Encryption in MongoDB 3.2: Features and Performance](https://www.mongodb.com/blog/post/at-rest-encryption-in-mongodb-3-2-features-and-performance)
