@@ -12,6 +12,8 @@
 
 4. MongoDB enterprise supports FIPS 140-2.
 
+    a. [Configure MongoDB for FIPS](https://docs.mongodb.com/v3.2/tutorial/configure-fips/).
+
 5. Ways to implement disk encryption for MongoDB 3.2:
 
     a. Application level
