@@ -26,3 +26,18 @@ RFID Readers
 > [ugrokit Smart Phone RFID Reader[(https://dev.ugrokit.com/), includes SDK for iOS and Android.
 
 > [Zebra RFD8500 bluetooth reader.](https://www.zebra.com/us/en/products/rfid/rfid-handhelds/rfd8500.html), connects to smart phone via bluetooth for RFID scanning. iOS and Android apps and SDK available.
+
+Antennas
+
+> [Laird PEL90206 Circular Antenna](http://www.lairdtech.com/products/pel90206)
+
+> [MTI MT-24](https://www.atlasrfidstore.com/mti-mt-242025-trh-a-rhcp-outdoor-rfid-antenna-865-956-mhz/), 7dBic, RP-TNC female connector.
+
+> [RFMAX S9028PCR](https://www.atlasrfidstore.com/rfmax-s9028pcr-s8658pcr-rhcp-indoor-rfid-antenna-fcc-etsi/), [Datasheet](http://rfmax.us/public/images/products/RFMAX%20S9028%20Datasheet.pdf)
+
+Tags
+> RFID Asset Sample
+
+> RFID Impinj M6 Tags
+
+> nexgen WHBM Tags
