@@ -8,6 +8,8 @@ Included is the full list of possible options and equipment donated to the ECE d
 
 > [SDK and libraries available.](http://www.thingmagic.com/index.php/manuals-firmware)
 
+> Based around the [m6e Micro reader.](http://www.digikey.com/en/product-highlight/t/thingmagic/m6e-m-micro-rfid-reader)
+
 [Impinj X-Array Gateway](http://www.impinj.com/products/gateways/xarray-gateway/)
 > Passive detection in X,Y plane. Movement tracking, covers 1500 sqft.
 
