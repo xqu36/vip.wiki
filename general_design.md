@@ -45,6 +45,8 @@ Includes the physical construction and diagrams for the Alpha node enclosures. S
 > [General Design Setup](General-Design-Setup-Instructions)
 Includes hardware and software setup for pre-build script packages. Outdated as of Summer 2016.
 
+> [RFID Equipment Info and Initial Research](RFID-Equipment-and-Reference)
+
 ---
 
 
