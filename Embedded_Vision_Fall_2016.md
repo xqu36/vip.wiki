@@ -5,7 +5,7 @@
 
 //Links here
 
-### Method used:
+### Methods used:
 ***
 Face Detection HAAR Cascade: Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
 
@@ -15,7 +15,7 @@ Canny Edge:
 
 Harris Corner:
 
-### Method in progress:
+### In progress:
 ***
 Detection using Fourier Analysis, Head detection and Interest point based counts:
 
