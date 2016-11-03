@@ -1,6 +1,6 @@
 ## Dense crowd counting (Issues #170)
 
-***
+
 
 ### Method used:
 ***
