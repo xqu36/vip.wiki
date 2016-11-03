@@ -1,4 +1,4 @@
-## Dense crowd counting
+## Dense crowd counting (Issues #170)
 
 ***
 
