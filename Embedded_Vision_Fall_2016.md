@@ -15,6 +15,8 @@ Canny Edge:
 
 Harris Corner:
 
+Frequency of RGB values in a dense crowd image:
+
 ### In progress:
 ***
 Detection using Fourier Analysis, Head detection and Interest point based counts:
