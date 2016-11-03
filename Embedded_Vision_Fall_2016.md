@@ -1,6 +1,9 @@
 ## Dense crowd counting (Issues #170)
 
+### Research papers of interest:
+***
 
+//Links here
 
 ### Method used:
 ***
@@ -16,3 +19,8 @@ Harris Corner:
 ***
 Detection using Fourier Analysis, Head detection and Interest point based counts:
 
+Fourier Analysis:
+
+Head Detection:
+
+Interest Point Based Counts: 
