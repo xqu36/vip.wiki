@@ -35,16 +35,16 @@ Before creating a new symbol for a device, gather the following:
 Follow these steps to creating a new symbol: 
 
 1. Open the Schematic Library Editor.
-2. Place a new pin. Number and name it according to the actual device. The pins can be placed anywhere (this makes connecting components in the schematic much cleaner-looking), but just make sure that each pin is numbered correctly. Example:
+2. Place a new pin. Number and name it according to the actual device. The pins can be placed anywhere (this makes connecting components in the schematic much cleaner-looking), but just make sure that each pin is numbered correctly. 
 
-
-The first pin on the device (left) is "3.3V." The pin can be placed anywhere on the schematic symbol so long as the 3.3V pin has pin number "1."
 
 3. Select the "add graphic rectangle to component body" icon and trace around the pins. 
 4. Name the component's symbol. 
 5. Save the symbol. A library called "v1.1-cache.lib" was created to house any of the components needed for the 1.1 version of the PCB. Therefore, save the newly created symbol under that library or a new similar library for future versions of the project.
 
-### Creating New Device Footprints
+Example: The first pin on the device (left) is "3.3V." The pin can be placed anywhere on the schematic symbol so long as the 3.3V pin has pin number "1."
+
+## Creating New Device Footprints
 
 After making the schematic symbol, the next step is to create the footprint for the new device. Before drawing the footprint however, gather the following information:
 
