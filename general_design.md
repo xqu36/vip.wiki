@@ -11,6 +11,8 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
+> [PCB Design for v1.1](PCB-Design)
+
 > [Sensor Integration]([v1.0]-I2C-Sensors)
 
 > [Microphone Integration]([v1.0]-Microphone)
