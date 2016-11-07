@@ -42,7 +42,6 @@ Follow these steps to creating a new symbol:
 4. Name the component's symbol. 
 5. Save the symbol. A library called "v1.1-cache.lib" was created to house any of the components needed for the 1.1 version of the PCB. Therefore, save the newly created symbol under that library or a new similar library for future versions of the project.
 
-Example: The first pin on the device (left) is "3.3V." The pin can be placed anywhere on the schematic symbol so long as the 3.3V pin has pin number "1."
 
 ## Creating New Device Footprints
 
@@ -80,9 +79,11 @@ Open Pcbnew and load the current versions PCB layout. Select the "Read netlist" 
 A similar process to that listed above is followed for updating the PCB with new circuit devices. For example, if a new resistor is to be added, first add it to the schematic using eeschema and make necessary wire connections. Assign a footprint to the resistor, run the ERC, generate the netlist and save the schematic. Open pcbnew and read the recently updated netlist. The resistor will appear in the upper left corner. Connect the resistor using tracks, run the DRC, and save the board. Follow this "Eeschema -> Generate netlist -> Pcbnew -> Read netlist" action for any updates to the board.  
 
 ## v1.1
-### Devices and Ports
+### Schematic Devices and Ports
 
-Here are the current components and their connections:
+![](https://github.gatech.edu/storage/user/11399/files/0304ea8e-a4ed-11e6-97d5-07cf841bcd3b)
+
+Here are the current components and their connections for the above schematic:
 
 - U1: Arduino Nano
 - U2: Real-Time Clock (RTC)
@@ -96,3 +97,9 @@ Here are the current components and their connections:
 - P7: Connects relay to FPGA-power and 12V
 
 Symbols for components U1 and U4 were imported from libraries found [here] (http://www.kicadlib.org). Components U2 and U3 were created using the Schematic Library Editor.
+
+### Board Footprints
+
+![](https://github.gatech.edu/storage/user/11399/files/03978376-a4ed-11e6-8e81-4f8999ce8e5a)
+
+Above is the final version of the PCB layout for the version 1.1 design. There are three mounting holes (labeled as "1pin") for variable screwing onto the mounting plate. The NFET circuit uses an NPN transistor, surface mount resistors, and an NFET transitor. The relay circuit also uses surface mount resistors, a diode, and an NPN transistor. The connection pins (P1-P7) are located on the South and East ends of the board so that the PCB can be easily mounted to one of the corners of the sensor node box. 
