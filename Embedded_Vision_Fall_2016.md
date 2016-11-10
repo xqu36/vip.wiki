@@ -9,7 +9,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ### Methods used:
 ***
 Face Detection using HAAR Cascade: Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
-
+![](http://i58.photobucket.com/albums/g245/traitran/frame1_zps8yftwdbf.jpg)
 Sobel filter:
 
 Canny Edge:
