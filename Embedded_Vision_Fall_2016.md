@@ -10,7 +10,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ***
 **Face Detection using HAAR Cascade:** Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
 ![](http://i58.photobucket.com/albums/g245/traitran/frame1_zps8yftwdbf.jpg)
-
+![](http://www.w3schools.com/css/img_fjords.jpg)
 **Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
