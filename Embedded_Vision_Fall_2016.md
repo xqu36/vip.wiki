@@ -2,8 +2,9 @@
 
 ### Research papers of interest:
 ***
+http://crcv.ucf.edu/projects/crowdCounting/index.php
 
-//Links here
+http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 ### Methods used:
 ***
