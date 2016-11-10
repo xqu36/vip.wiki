@@ -15,10 +15,13 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ![](http://i58.photobucket.com/albums/g245/traitran/sobelFilter_result_zps3fk714ua.jpg)
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
+![](http://i58.photobucket.com/albums/g245/traitran/canny_result_zpsrt5dthcu.jpg)
 
 **Harris Corner:** Detect corners or intersection of lines in an image
+![](http://i58.photobucket.com/albums/g245/traitran/harrisCorner_result_zpsmpq0em0n.jpg)
 
 **Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
+
 
 ### In progress:
 ***
