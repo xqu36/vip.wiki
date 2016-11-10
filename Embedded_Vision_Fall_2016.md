@@ -15,23 +15,23 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
 
-Harris Corner: Detect corners or intersection of lines in an image
+**Harris Corner:** Detect corners or intersection of lines in an image
 
-Frequency of RGB values in a dense crowd image: show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
+**Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
 
 ### In progress:
 ***
-Detection using Fourier Analysis, Head detection and Interest point based counts:
+### Detection using Fourier Analysis, Head detection and Interest point based counts:
 
-Fourier Analysis: Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
+**Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
 
 
-Interest Point Based Counts: Looking for the confidence level for the existence of crowd and assign it a level of certainty.
+**Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty.
 
 This is useful for saving computational power and increase the accuracy of dense crowd counting as it throws out the unnecessary computation on the image.
 
 For example, if a part of image does have crowd then we do not have to count there and can move on to count different part of the image
 
 
-Head Detection: determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
+**Head Detection:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
 
