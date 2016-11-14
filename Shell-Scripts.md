@@ -139,7 +139,7 @@ Move into the correct spot in the repo
     
      cd vip/fpga/build
 
-Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)
+Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)**
 
      export XILINXD_LICENSE_FILE='2100@configlab.vip.gatech.edu'
      export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
@@ -148,16 +148,27 @@ Export licenses and source software (locations of sourcing may not be accurate) 
 
 Run the build - there are many options to enable check [line 34 here](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/build.sh)
 
-     ./build.sh -V
+     ./build.sh -v
 
-Copy the files to the SD card that you set up [correctly](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup)
+If that doesn’t run, execute the command 
 
+    sudo chmod a+rwx build.sh
+
+Then try the build again. After completion there will be a folder called boot which will have your image.ub and BOOT.bin. Copy both of these onto your SD card that you set up [correctly](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup). To build the root fs, cd to the folder vip/fpga/sw 
+
+    cd vip/fpga/sw
+
+and run the command 
+
+    ./build_rootfs.sh –t=<path to rootfs on sd card>
+
+Note that this step will ask for a password to use for the default user "ubuntu". 
 
 ## Minicom Examples
 
 When using your machine, usually requires sudo to change settings. On configlab can do the following if plugging zedboard into usb.
 
-    minicom -D USB0
+    minicom -D /dev/ttyACM0
 
 To find all devices (need this to change minicom settings to right spot)
 
