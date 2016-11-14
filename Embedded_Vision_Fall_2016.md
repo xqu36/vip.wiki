@@ -27,6 +27,8 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ***
 ### Detection using Fourier Analysis, Head detection and Interest point based counts:
 
+To approach this method, we split the image into even sub-sections.
+
 **Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
 
 
@@ -34,7 +36,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 This is useful for saving computational power and increase the accuracy of dense crowd counting as it throws out the unnecessary computation on the image.
 
-For example, if a part of image does have crowd then we do not have to count there and can move on to count different part of the image
+For example, if a sub-part of image does not have crowd then we do not have to count there and can move on to count different sub-part of the image
 
 
 **Head Detection:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
