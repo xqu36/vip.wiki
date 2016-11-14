@@ -49,6 +49,10 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 
 > [RFID Equipment Info and Initial Research](RFID-Equipment-and-Reference)
 
+> [New Sensor Integration Ideas](Ideas-for-New-Sensor-Integration)
+
+> [3G Integration](3G-Integration)
+
 ---
 
 
