@@ -16,7 +16,8 @@ Otherwise, you can just copy and paste the entire command list into your termina
 2. [Github](Shell-Scripts#github)
 3. [Chroot](Shell-Scripts#chroot)
 4. [Installing Petalinux](Shell-Scripts#installing-petalinux)
-5. [Sourcing Petalinux](Shell-Scripts#sourcing-petalinux)
+5. [Using the Build Script](Shell-Scripts#using-the-build-script)
+6. [Minicom Examples](Shell-Scripts#minicom-examples)
 
 ## Key Generation ##
 
@@ -39,15 +40,19 @@ Here are the typical commands you need to add a file to the git repository
 
 If it is your first time:
 
-    sudo git config http.sslVerify false
+Follow [this](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) to get your SSH key generated.
 
-Or
+After generation of your ssh key, go to your .ssh folder and output the contents of your ssh public key. Manually copy and paste it into your user profile.
 
-    export GIT_SSL_NO_VERIFY=1
+    cd .ssh
+    cat id_ras.pub
+
+Follow [this](https://help.github.com/articles/setting-your-email-in-git/) to set up your global username and email.
 
 then
 
-    git clone https://github.gatech.edu/llerner3/vip.wiki
+    git clone git@github.gatech.edu:llerner3/vip.git
+    git clone git@github.gatech.edu:llerner3/vip.wiki
 
 To add a weekly presentation navigate to vip.wiki folder
 
@@ -55,9 +60,13 @@ To add a weekly presentation navigate to vip.wiki folder
 
 Manually add the file you want to change into the correct folder (format is week_<#>_general_design.ppt) and then:
 
-    git add .
+    git add <file name> 
     git commit -m "<your message>"
     git push
+
+To checkout a branch
+
+    git checkout <branch>
 
 ## Chroot ##
 
@@ -118,9 +127,42 @@ http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/
     mkdir /opt/pkg
     ./petalinux-v2014.4-final-installer.run /opt/pkg
 
-## Sourcing Petalinux ##
+## Using the Build Script 
 
-This is the command you will have to type every time you want to work in petalinux in the current terminal.
+To use the build script, do the following:
 
-    cd /opt/pkg
-    source settings.sh
+1. Clone or move to the right folder and pull the repo
+
+    git pull 
+
+2. Move into the correct spot in the repo
+    
+    cd vip/fpga/build
+
+3. Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)
+
+    export XILINXD_LICENSE_FILE='2100@configlab.vip.gatech.edu'
+    export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
+    source /opt/Xilinx/Vivado/2015.4/settings64.sh
+    source /opt/Xilinx/petalinux/2015.4/settings64.sh
+
+4. Run the build - there are many options to enable check [line 34 here](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/build.sh)
+
+    ./build.sh -V
+
+5. Copy the files to the SD card that you set up [correctly](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup)
+
+
+## Minicom Examples
+
+When using your machine, usually requires sudo to change settings. On configlab can do the following if plugging zedboard into usb.
+
+    minicom -D USB0
+
+To find all devices (need this to change minicom settings to right spot)
+
+    ls /dev | grep tty 
+
+To find a recently plugged in device
+
+    dmesg | grep tty
