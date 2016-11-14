@@ -5,12 +5,18 @@
 2. [Adafruit Fona](3G-Integration#Adafruit-Fona)
  3. [Important Notes](3G-Integration#Important-Notes)
  4. [Pinout Explanations](3G-Integration#Pinout-Explanations)
- 5. [References and Downloads FONA](3G-Integration#References-and-Downloads-FONA)
+ 5. [References and Downloads FONA](3G-Integration#References-and-Downloads-fona)
 
 3. [ATT IOT](3G-Integration#ATT-IOT)
   4. [Kit Contents](3G-Integration#kit-contents)
+  5. [Working with the Kit](3G-Integration#working-with-the-kit)
+     6. [The Basics](3G-Integration#the-basics)
+     7. [Sending Data to the Server](3G-Integration#sending-data-to-the-server)
   5. [ARTY Baseline](3G-Integration#arty-baseline)
-  6. [References and Downloads ATT IOT](3G-Integration#References-and-Downloads-ATT-IOT)
+  6. [References and Downloads ATT IOT](3G-Integration#References-and-Downloads-att-iot)
+
+4. [SSL and HTTP](3G-Integration#ssl-and-http)
+
 
 # Overview
 
@@ -85,19 +91,70 @@ Another compelling reason to use the kits are that the WNC M14A2A cellular shiel
 
 ## Kit Contents
 
-• NXP K64F Freedom Board
-  - Accelerometer and magnetometer onboard
-• Avnet M14A2A Cellular Shield
-  - Micro Sim card slot (Not compatible with FONA Ting Cards)
-• AT&T IoT SIM (We currently have unlimited data)
-• Two Pulse LTE Stealth Blade Antennas
-  - SB698SMA3
-• Two micro-USB Cables 
-• 5V AC/DC USB Power Supply 
-• Quick Start Card 
-• Downloadable Tutorials and Documentation
+* NXP K64F Freedom Board (Accelerometer and magnetometer onboard)
+* Avnet M14A2A Cellular Shield - Micro Sim card slot (Not compatible with FONA Ting Cards)
+* AT&T IoT SIM (We currently have unlimited data)
+* Two Pulse LTE Stealth Blade Antennas - SB698SMA3
+* Two micro-USB Cables 
+* 5V AC/DC USB Power Supply 
+* Quick Start Card
+* Downloadable Tutorials and Documentation
 
- ## ARTY Baseline
+## Working with kit
+
+### The basics
+
+**Note that there is a dedicated data and power cord in the IOT kit. Mixing the two will have poor results**
+
+The first step in working with the ATT IOT kit is to update the firmware following this [guide](https://developer.mbed.org/handbook/Firmware-FRDM-K64F)
+
+After the correct firmware has been loaded onto the MBED and the unit is assembled, clone the [Avnet libraries](https://developer.mbed.org/teams/Avnet/) into your MBED complier. For a basic tutorial and check to ensure that the unit is working correctly, use [this](https://developer.mbed.org/teams/Avnet/code/Avnet_ATT_Cellular_IOT/) code and follow [this](http://cloudconnectkits.org/system/files/MasterMakerFaire.pdf) guide. Set up the flow and m2x accounts as they are free and follow the steps. 
+
+After these steps are done, compile your code and load it onto the board. Make sure you have the appropriate device selected when you compile.
+
+*insert correct_board and compile
+
+You should be able to see data going to your flow project when you connect to the unit with a serial terminal. 
+
+[Instructions](https://developer.mbed.org/handbook/Terminals) for setting up your terminal. Use minicom for linux or [tera term](http://download.cnet.com/Tera-Term/3000-20432_4-75766675.html) for windows.
+
+After installing tera term, go to setup and change receive to LF. This MBED also needs the baud set to 115200
+
+*insert tera term settings pic
+
+Results after you follow the instructions and boot the MBED. The device is checking for the sensors, getting their data, converting it into JSON format, and sending the data to the provided location.
+
+![att first startup](https://github.gatech.edu/storage/user/5026/files/ff04e6bc-962a-11e6-83ba-de88406912a4)
+
+If you want to change where the unit is sending information, this is the location of the parameters you will need to change to enable that. 
+
+![things to change](https://github.gatech.edu/storage/user/5026/files/091a8c7e-962b-11e6-8182-3b4e05b2532d)
+
+### Sending Data to the Server
+
+To use the MBED and shield with this project, we need to do several things. We would like to change where the unit is sending its information. The current location for data transfer is to:
+
+    techcities.vip.gatech.edu
+
+However, clients attempting to connect without a valid SSL certificate will be rejected. This means that to use the MBED device in this project we will need to implement SSL. For information on SSL and HTTP connections, please refer to this [section](3G-Integration#ssl-and-http). For information on how the server is set up refer to [this guide](Creating-SSL-TLS-Certificates-for-New-Hosts). 
+
+In the code there are several things that will need to be set up based on how the techcities server is set up. The two main points are:
+
+enable the correct SSL version
+
+*insert picture of location of ssl version
+
+program the unit with the client certificate, trusted server certificate, and key file
+
+The trusted server certificate is hard coded into the unit in main.cpp
+
+*insert example certificate
+
+There is no completed tutorial from ATT on SSL as of this moment (11/13/2016), there is [one](https://developer.mbed.org/teams/Avnet/code/WNCInterface_tls_client_example/) in production. Although it is possible to implement this ourselves (and substantial time was spent looking into it), it would be an extremely difficult task. Therefore, further implementation of the ATT 3G unit will be suspended until the firmware issue is resolved and the TLS example project is finished. 
+
+**Even when tutorial is complete, it will not be all that is required. Please read [this](https://docs.mbed.com/docs/mbed-os-handbook/en/5.2/advanced/tls_porting/) for more information**
+
+## ARTY Baseline
 
 There will be an arty baseline in the code repo shortly, but these are the steps to build your own. [Here](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) is the reference where all of this came from.
 
@@ -127,7 +184,9 @@ For more tutorials with the arty board:
 
 > [Avnet Documentation](http://cloudconnectkits.org/product/att-cellular-iot-starter-kit) - contains all manuals and getting started guides.
 
-> https://developer.mbed.org/platforms/FRDM-K64F/ - Overview of the MBED device in the kit
+> [Avnet Libraries](https://developer.mbed.org/teams/Avnet/)
+
+> [FRDM-K64F](https://developer.mbed.org/platforms/FRDM-K64F/) - Overview of the MBED device in the kit
 
 > [Old Repo](https://developer.mbed.org/users/JMF/code/Avnet_ATT_Cellular_IOT/) of code for ATT IOT kits. Useful for a more basic example of device.
 
@@ -135,3 +194,4 @@ For more tutorials with the arty board:
 
 > [Arty](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) board baseline design instructions.
 
+# SSL and HTTP
