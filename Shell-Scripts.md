@@ -131,26 +131,26 @@ http://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/
 
 To use the build script, do the following:
 
-1. Clone or move to the right folder and pull the repo
+Clone or move to the right folder and pull the repo
 
-    git pull 
+     git pull 
 
-2. Move into the correct spot in the repo
+Move into the correct spot in the repo
     
-    cd vip/fpga/build
+     cd vip/fpga/build
 
-3. Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)
+Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)
 
-    export XILINXD_LICENSE_FILE='2100@configlab.vip.gatech.edu'
-    export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
-    source /opt/Xilinx/Vivado/2015.4/settings64.sh
-    source /opt/Xilinx/petalinux/2015.4/settings64.sh
+     export XILINXD_LICENSE_FILE='2100@configlab.vip.gatech.edu'
+     export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
+     source /opt/Xilinx/Vivado/2015.4/settings64.sh
+     source /opt/Xilinx/petalinux/2015.4/settings64.sh
 
-4. Run the build - there are many options to enable check [line 34 here](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/build.sh)
+Run the build - there are many options to enable check [line 34 here](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/build.sh)
 
-    ./build.sh -V
+     ./build.sh -V
 
-5. Copy the files to the SD card that you set up [correctly](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup)
+Copy the files to the SD card that you set up [correctly](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup)
 
 
 ## Minicom Examples
