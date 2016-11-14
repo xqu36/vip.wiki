@@ -6,7 +6,7 @@ export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
 
 source /opt/Xilinx/Vivado/2015.4/settings64.sh
 
-vivado &
+source /opt/Xilinx/petalinux/petalinux-v2015.4-final/settings.sh
 
 To open minicom on configlab2 type: minicom -D /dev/ttyACM0
 
