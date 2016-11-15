@@ -22,6 +22,8 @@
 
 We are motivated to have 3G in the sensor nodes as a backup for situations where we do not have access to a wired internet connection or a wireless network. Adding a 3G module will also allow us to send and receive SMS messages as well as make phone calls. Both of which are avenues to make the boxes interactive with the public, for the team or researchers to get status updates on the box, etc. If we chose to go with the FONA and decide to add a speaker, it would enable us to communicate with the installer via cellphone. 
 
+Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.com/modems.html) for connecting to the internet. 
+
 **Definitions**
 
 [GPRS](https://en.wikipedia.org/wiki/General_Packet_Radio_Service) - General packet radio service is the standard for sending data over GSM networks. Supports IP (internet protocol) and PPP (Point to Point Protocol). 
@@ -31,6 +33,12 @@ We are motivated to have 3G in the sensor nodes as a backup for situations where
 [PPP](https://en.wikipedia.org/wiki/Point-to-Point_Protocol) - Point to Point protocol is a standard (old) for connection a computer to a network through a serial link. One way to connect the FONA to a network.
 
 [APN](https://en.wikipedia.org/wiki/Access_Point_Name) - Access Point Name is the name used to identify the gateway between a GPSR network and the internet. 
+
+[SSL/TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) - Secure Socket Layer / Transport Layer Security. 
+
+[HTTP](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) - Hypertext Transfer Protocol. 
+
+[TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) -  Transmission Control Protocol. This protocol ensures that transmitted data packets are reliable, ordered, and error-checked upon delivery.
 
 # Adafruit Fona
 
@@ -74,6 +82,8 @@ These pins are all 3-5V input safe and if they are an output, the logic level is
 ## References and Downloads FONA
 
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
+
+>[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
 
 >[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
 
@@ -195,3 +205,36 @@ For more tutorials with the arty board:
 > [Arty](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) board baseline design instructions.
 
 # SSL and HTTP
+
+## SSL
+
+This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
+
+SSL is a protocol that works on top of TCP. The connection from the client to a server is established via a TCP connection and the handshake is started. 
+
+Overview of the handshake:
+
+-> client initiates handshake. 
+-> The client initiates a connection with the server and sends its wishes for version of SSL/cipher suites/compression to use during communication. It also sends its certificate (if applicable)
+-> server sends back to client actual SSL version/cipher suite/compression that will be used during the connection, as well as the server's certificate 
+-> The client establishes trust by trusting certificate itself or certificate authority that signed the server's certificate
+-> A key is exchanged allowing symmetric encryption. Client sends encrypted message, server decrypts message and sends it back to client as verification.
+-> The handshake is completed.
+
+The client, in our case, is a node and the server is techcities. 
+
+### References
+
+> [Qualitative Overview](http://security.stackexchange.com/questions/20803/how-does-ssl-tls-work) of what SSL is and what it does.
+
+> [Basics](https://www.tutorialspoint.com//security_testing/https_protocol_basics.htm) of HTTPS.
+
+> [Certificate](https://www.digicert.com/ssl.htm) overview and importance. 
+
+## HTTP
+
+This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
+
+### References
+
+> ["Quick" Guide](https://www.tutorialspoint.com/http/http_quick_guide.htm) that breaks down HTTP and gives examples of correct formatting
