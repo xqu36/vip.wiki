@@ -214,12 +214,12 @@ SSL is a protocol that works on top of TCP. The connection from the client to a 
 
 Overview of the handshake:
 
--> client initiates handshake. 
--> The client initiates a connection with the server and sends its wishes for version of SSL/cipher suites/compression to use during communication. It also sends its certificate (if applicable)
--> server sends back to client actual SSL version/cipher suite/compression that will be used during the connection, as well as the server's certificate 
--> The client establishes trust by trusting certificate itself or certificate authority that signed the server's certificate
--> A key is exchanged allowing symmetric encryption. Client sends encrypted message, server decrypts message and sends it back to client as verification.
--> The handshake is completed.
+* client initiates handshake. 
+* The client initiates a connection with the server and sends its wishes for version of SSL/cipher suites/compression to use during communication. It also sends its certificate (if applicable)
+* server sends back to client actual SSL version/cipher suite/compression that will be used during the connection, as well as the server's certificate 
+* The client establishes trust by trusting certificate itself or certificate authority that signed the server's certificate
+* A key is exchanged allowing symmetric encryption. Client sends encrypted message, server decrypts message and sends it back to client as verification.
+* The handshake is completed.
 
 The client, in our case, is a node and the server is techcities. 
 
