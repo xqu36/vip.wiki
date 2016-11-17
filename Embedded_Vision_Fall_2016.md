@@ -12,6 +12,12 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 ![](http://i58.photobucket.com/albums/g245/traitran/frame1_zps8yftwdbf.jpg)
 
+Some other images using HAAR Cascade detection:
+
+![](http://i58.photobucket.com/albums/g245/traitran/frame2_zpsn1khjbl7.jpg)
+
+![](http://i58.photobucket.com/albums/g245/traitran/frame10_zpsyktjryqy.jpg)
+
 **Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction
 
 ![](http://i58.photobucket.com/albums/g245/traitran/sobelFilter_result_zps3fk714ua.jpg)
