@@ -32,6 +32,9 @@ To approach this method, we split the image into even sub-sections.
 **Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
 ![](http://i58.photobucket.com/albums/g245/traitran/sobelFiler_result_zpsztd1grlv.jpg)
 
+The following image is being marked with peaks being detected through the sample image
+
+![](http://i58.photobucket.com/albums/g245/traitran/markMaxLocation_zpsypveiyo7.png)
 
 **Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty.
 
