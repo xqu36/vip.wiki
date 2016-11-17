@@ -30,7 +30,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 To approach this method, we split the image into even sub-sections.
 
 **Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
-![](file:///home/trai/GIT/VIP/vip/fpga/sw/apps/ev/crowdcounting/Result/sobelFiler_result.jpg)
+![](http://i58.photobucket.com/albums/g245/traitran/sobelFiler_result_zpsztd1grlv.jpg)
 
 
 **Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty.
