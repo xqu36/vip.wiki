@@ -9,15 +9,19 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ### Methods used but still not suffice for extracting relevant information:
 ***
 **Face Detection using HAAR Cascade:** Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
+
 ![](http://i58.photobucket.com/albums/g245/traitran/frame1_zps8yftwdbf.jpg)
 
 **Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction
+
 ![](http://i58.photobucket.com/albums/g245/traitran/sobelFilter_result_zps3fk714ua.jpg)
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
+
 ![](http://i58.photobucket.com/albums/g245/traitran/canny_result_zpsrt5dthcu.jpg)
 
 **Harris Corner:** Detect corners or intersection of lines in an image
+
 ![](http://i58.photobucket.com/albums/g245/traitran/harrisCorner_result_zpsmpq0em0n.jpg)
 
 **Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
