@@ -18,7 +18,7 @@ Some other images using HAAR Cascade detection:
 
 ![](http://i58.photobucket.com/albums/g245/traitran/frame10_zpsyktjryqy.jpg)
 
-**Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction
+**Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction (Useful for using parallel with Fourier Analysis see section Fourier Analysis below)
 
 ![](http://i58.photobucket.com/albums/g245/traitran/sobelFilter_result_zps3fk714ua.jpg)
 
