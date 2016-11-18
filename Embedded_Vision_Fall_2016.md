@@ -45,11 +45,13 @@ To approach this method, we split the image into even sub-sections.
 The following image is being marked with peaks being detected through the sample image, where the blue dots represent the peaks. There is an error where the peak detection stop at the middle of the image instead of going all the way to the edge of the image.(Will be fixed soon)
 ![](http://i58.photobucket.com/albums/g245/traitran/markMaxLocation_zpsypveiyo7.png)
 
-**Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty.
+**Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty whether the crowd exists in the sub-section.
 
-This is useful for saving computational power and increase the accuracy of dense crowd counting as it throws out the unnecessary computation on the image.
+This is useful for saving computational power and increase the accuracy of dense crowd counting as it throws out the unnecessary computation on the image and reduce errors.
 
-For example, if a sub-part of image does not have crowd then we do not have to count there and can move on to count different sub-part of the image
+For example, if a sub-part of image does not have crowd then we do not have to compute there and can move on to different part of the image for further analysis.
+
+* **SIFT:** Apply SIFT feature detector onto an image to obtain features for object identification. This will be used for identifying crowd per sub-section of an image and assign the confidence level to the sub-section.
 
 
 **Head Detection:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
