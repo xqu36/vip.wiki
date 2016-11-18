@@ -54,5 +54,7 @@ For example, if a sub-part of image does not have crowd then we do not have to c
 * **SIFT:** Apply SIFT feature detector onto an image to obtain features for object identification. This will be used for identifying crowd per sub-section of an image and assign the confidence level to the sub-section.
 
 
-**Head Detection:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
+**Head Counting:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
+
+**Markov Random Field:** Will be investigated in the future.
 
