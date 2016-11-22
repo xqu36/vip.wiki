@@ -5,7 +5,9 @@
 2. [Adafruit Fona](3G-Integration#Adafruit-Fona)
  3. [Important Notes](3G-Integration#Important-Notes)
  4. [Pinout Explanations](3G-Integration#Pinout-Explanations)
- 5. [References and Downloads FONA](3G-Integration#References-and-Downloads-fona)
+ 5. [FONA Basics](3G-Integration#fona-basics)
+ 6. [SSL on FONA](3G-Integration#ssl-on-fona)
+ 7. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
 
 3. [ATT IOT](3G-Integration#ATT-IOT)
   4. [Kit Contents](3G-Integration#kit-contents)
@@ -13,18 +15,22 @@
      6. [The Basics](3G-Integration#the-basics)
      7. [Sending Data to the Server](3G-Integration#sending-data-to-the-server)
   5. [ARTY Baseline](3G-Integration#arty-baseline)
-  6. [References and Downloads ATT IOT](3G-Integration#References-and-Downloads-att-iot)
 
 4. [SSL and HTTP](3G-Integration#ssl-and-http)
 
+5. [References and Downloads](3G-Integration#References-and-Downloads)
+  6. [FONA](3G-Integration#References-and-Downloads-FONA)
+  7. [ATT IOT](3G-Integration#References-and-Downloads-att-iot-&-arty)
+  8. [SSL](3G-Integration#References-and-Downloads-ssl)
+  9. [HTTP](3G-Integration#References-and-Downloads-http)
 
 # Overview
 
 We are motivated to have 3G in the sensor nodes as a backup for situations where we do not have access to a wired internet connection or a wireless network. Adding a 3G module will also allow us to send and receive SMS messages as well as make phone calls. Both of which are avenues to make the boxes interactive with the public, for the team or researchers to get status updates on the box, etc. If we chose to go with the FONA and decide to add a speaker, it would enable us to communicate with the installer via cellphone. 
 
-Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.com/modems.html) for connecting to the internet. 
+Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.com/modems.html) for connecting to the internet that is based off the original [Haynes AT command set](https://en.wikipedia.org/wiki/Hayes_command_set). These devices operate in either command mode, where data sent to the modem is interpreted as commands to be executed, or data mode, where the information sent to the local modem is passed on to the remote modem. The set of commands that a modem will accept is usually the original core AT set that can be found [online](http://michaelgellis.tripod.com/modem.html) and the functions enabled by the chip set vendor. 
 
-**Definitions**
+**Definitions and Background Reading**
 
 [GPRS](https://en.wikipedia.org/wiki/General_Packet_Radio_Service) - General packet radio service is the standard for sending data over GSM networks. Supports IP (internet protocol) and PPP (Point to Point Protocol). 
 
@@ -40,11 +46,17 @@ Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.c
 
 [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) -  Transmission Control Protocol. This protocol ensures that transmitted data packets are reliable, ordered, and error-checked upon delivery.
 
+CRLF - carriage return (Ascii 13 \r) required to send at end of http request. Also needed for AT commands.
+
+LF - line feed (Ascii 10 \n) required to send at end of http request. Also needed for AT commands.
+
 # Adafruit Fona
 
 **[The GitHub Libraries for the FONA](https://github.com/adafruit/Adafruit_FONA)**
 
-The [Adafruit Fona](https://www.adafruit.com/?q=fona&) comes in a 2G and 3G version. Currently we only have 2G cards, but both 2G and 3G versions, therefore until we receive 3G cards there is no appreciable benefit for using the 3G version as it has less support from Adafruit (SMS not working for 3G 11/13/16). The fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
+**[AT command set for FONA](https://cdn-shop.adafruit.com/datasheets/SIMCOM_SIM5320_ATC_EN_V2.02.pdf)**
+
+The [Adafruit Fona](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino) comes in a 2G and 3G version. Currently we only have 2G cards, but both 2G and 3G versions, therefore until we receive 3G cards there is no appreciable benefit for using the 3G version as it has less support from Adafruit (SMS not working for 3G 11/13/16). The fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
 
 ### Important Notes
 
@@ -61,39 +73,81 @@ You will have to solder the pins onto the FONA. Follow [this](https://learn.adaf
 
 ## Pin-out Explanations
 
-* Insert Picture of Pinouts *
+![Pinouts](https://github.gatech.edu/storage/user/5026/files/3579bdd4-b0c1-11e6-9cd1-72638b2fa1ba)
 
 These pins are all 3-5V input safe and if they are an output, the logic level is whatever Vio is set to.
 
 Tie Key and ground together, bat and vio to 3-5v. 
 
-* Vio - THIS IS THE MOST IMPORTANT PIN! This is the pin that you MUST drive with an external voltage from 3V-5V to set the logic level converter. The converter also buffers the indicator LEDs so NOTHING will appear to work unless this pin is powered! You should set the voltage to whatever voltage your microcontroller uses for logic. A 5V micro (like Arduino) should have it be 5V, a 3V logic micro should set it to 3V.
-* Key - This is also a super important pin (but not as important as Vio). This is the power on/off indicator. Its also tied to the button in the top left. Tie this pin to ground for 3 to 5 seconds to turn the module on or off. It's not a level signal so it isn't like "low is off, high is on" - instead you must pulse it for ~5 seconds to turn off/on. The module comes by default off. Tie this permanently to ground if you never want your micro to turn off the FONA for power saving
-* 5V - this is the USB 5V from the microUSB connector when its in and powered. Good if you need to know when the microUSB is plugged in and/or want to recharge the battery from an external plug.
-* PS - this is the Power Status pin. It is low when the module is off and high when the module has power. If you're using the Key button or pin, you can monitor this pad to see when the module's booted up. This is tied to the Pwr LED too.
-* NS - this is the Network Status pin. It lights up/blinks to signal the current status of the module. This is also tied to the Net LED so for more detail see the LEDs section below.
-* Reset - this is module hard reset pin. By default it has a high pull-up (module not in reset). If you absolutely got the module in a bad space, toggle this pin low for 100ms to perform a hard reset.
-* RX & TX - OK now that I made you read all that you can actually use the UART pins. The module uses UART to send and receive commands and data. These pins are auto-baud so whatever baud rate you send "AT" after reset or boot is the baud rate is used. RX is into the module, TX is out of the module.
-* RTSin - this is the hardware flow control pin. If you turn on flow control on the FONA you can use this pin to stop and start data transfer from the FONA 3G to your microcontroller
-* CTSout - this is the hardware flow control pin. If you turn on flow control on the FONA you can use this pin to determine when the FONA 3G's serial buffer is full and you should stop and start data transfer to the FONA 3G from your microcontroller
-* DTR - this is a hardware flow control pin, it can be used with the FONA 3G to hang up calls, control data/command mode for TCP/IP, ec.
-* RI - this is the Ring Indicator. It is basically the 'interrupt' out pin from the module. It is by default high and can be configured to go low when a call is received. It can also be configured to go low when an SMS is received.
-* SPK+ and - : This is for connecting an external 8 ohm speaker. The two pins are differential so they don't have output DC blocking capacitors. You cannot connect this to a stereo, powered speakers or other non-differential amplifier without adding a 100uF+ blocking cap in series to the + pin and then not using the - pin. Instead, your amp should use GND for the - reference
-* MIC + and -: this is for connecting an external electret microphone, it will bias the mic with 2V. Most electrets will work just fine. No extra circuitry is required for the mic such as a biaser or amplifier, just wire it up directly!
+* **Vio** - THIS IS THE MOST IMPORTANT PIN! This is the pin that you MUST drive with an external voltage from 3V-5V to set the logic level converter. The converter also buffers the indicator LEDs so NOTHING will appear to work unless this pin is powered! You should set the voltage to whatever voltage your microcontroller uses for logic. A 5V micro (like Arduino) should have it be 5V, a 3V logic micro should set it to 3V.
+* **Key** - This is also a super important pin (but not as important as Vio). This is the power on/off indicator. Its also tied to the button in the top left. Tie this pin to ground for 3 to 5 seconds to turn the module on or off. It's not a level signal so it isn't like "low is off, high is on" - instead you must pulse it for ~5 seconds to turn off/on. The module comes by default off. Tie this permanently to ground if you never want your micro to turn off the FONA for power saving
+* **5V** - this is the USB 5V from the microUSB connector when its in and powered. Good if you need to know when the microUSB is plugged in and/or want to recharge the battery from an external plug.
+* **PS** - this is the Power Status pin. It is low when the module is off and high when the module has power. If you're using the Key button or pin, you can monitor this pad to see when the module's booted up. This is tied to the Pwr LED too.
+* **NS** - this is the Network Status pin. It lights up/blinks to signal the current status of the module. This is also tied to the Net LED so for more detail see the LEDs section below.
+* **Reset** - this is module hard reset pin. By default it has a high pull-up (module not in reset). If you absolutely got the module in a bad space, toggle this pin low for 100ms to perform a hard reset.
+* **RX & TX** - OK now that I made you read all that you can actually use the UART pins. The module uses UART to send and receive commands and data. These pins are auto-baud so whatever baud rate you send "AT" after reset or boot is the baud rate is used. RX is into the module, TX is out of the module.
+* **RTSin** - this is the hardware flow control pin. If you turn on flow control on the FONA you can use this pin to stop and start data transfer from the FONA 3G to your microcontroller
+* **CTSout** - this is the hardware flow control pin. If you turn on flow control on the FONA you can use this pin to determine when the FONA 3G's serial buffer is full and you should stop and start data transfer to the FONA 3G from your microcontroller
+* **DTR** - this is a hardware flow control pin, it can be used with the FONA 3G to hang up calls, control data/command mode for TCP/IP, ec.
+* **RI** - this is the Ring Indicator. It is basically the 'interrupt' out pin from the module. It is by default high and can be configured to go low when a call is received. It can also be configured to go low when an SMS is received.
+* **SPK+ and -** : This is for connecting an external 8 ohm speaker. The two pins are differential so they don't have output DC blocking capacitors. You cannot connect this to a stereo, powered speakers or other non-differential amplifier without adding a 100uF+ blocking cap in series to the + pin and then not using the - pin. Instead, your amp should use GND for the - reference
+* **MIC + and -**: this is for connecting an external electret microphone, it will bias the mic with 2V. Most electrets will work just fine. No extra circuitry is required for the mic such as a biaser or amplifier, just wire it up directly!
 
-## References and Downloads FONA
+## The Basics
 
->[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
+To communicate with the FONA devices for testing or for implementation of features, you will need to be able to communicate with it over serial. There are several ways to do this. For the most basic tests, you can use the CP2102 serial to USB interface board that we have in the lab. You can find the drivers for it [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx). Here is a picture of it and how it is wired up to the FONA. The TXO pin on the CP2102 is wired to the RX (receive) pin on the FONA and the RXI pin on the CP2102 is wired to the TX (transmit) pin on the FONA. 
 
->[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
+![CP2102](https://github.gatech.edu/storage/user/5026/files/8ca5d802-b0cd-11e6-9d84-b01d3f2a058c)
 
->[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
+![Fona Connections](https://github.gatech.edu/storage/user/5026/files/a7549f1c-b0cd-11e6-805d-0558aeaec7d0)
 
->[Tutorial](https://learn.adafruit.com/fona-tethering-to-raspberry-pi-or-beaglebone-black/overview) for working with the FONA
+Note that in this picture, although there is a cord connected to VDD it is not functional. The CP2102 boards in the lab have a pad on the back that needs to be soldered to either connect 5v or 3.3v to the output of the VDD pin, so the FONA was powered from the zedboard rail in the lab. 
+
+Here is a link to the [things](https://learn.adafruit.com/adafruit-fona-mini-gsm-gprs-cellular-phone-module/wiring-to-usb) you can check with a direct serial connection to your computer. You will need a program to initiate a serial connection. I use either [putty](http://www.putty.org/) or tera term for connecting to the FONA. You can find the COM port under the device manager with a windows connection or [here](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#minicom-examples) for linux. The baud rate is 115200.  
+
+Trying to do anything than issue more than a few commands will necessitate hooking the FONA up to a arduino. I followed [these](https://learn.adafruit.com/adafruit-fona-mini-gsm-gprs-cellular-phone-module/wiring) instructions exactly with a nano from the lab and it worked correctly. Some things to note are:
+
+1. The blue LED is for power
+1. The flashing red LED is for the network connection
+1. The yellow/green LED is for the battery power status
+1. Tie the KEY pin to GND (for testing purposes)
+1. Connect VIO to 5v for working with the nano or device will not turn on
+
+Download the Arduino sketch [software](https://www.arduino.cc/en/Main/Software) and clone [The GitHub Libraries for the FONA](https://github.com/adafruit/Adafruit_FONA). Extract the libraries to C:/users/"name"/documents/Arduino/libraries. Next, add URL's for board support by going to file -> preferences -> Additional Boards Manager URLs. This should be the link you need to add: 
+
+>https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
+
+Then go to tools/board/Board Support Manager -> filter by contributed -> click on install for each one. If you are using windows, make sure to download the [drivers](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all#windows-setup). Check here for [full details](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all) and setup instructions. 
+
+If you have done everything correctly, you should now be able to load the fona test to the nano.
+
+![fona test](https://github.gatech.edu/storage/user/5026/files/0f3598c2-b0cc-11e6-8e94-124ae1e1783e)
+
+This will allow you to test a number of options.
+
+![options](https://github.gatech.edu/storage/user/5026/files/76fdd940-ac37-11e6-822d-b35b932f45ef)
+
+## SSL on FONA
+
+The next step is to implement SSL on the FONA device. 
+
+## Working with the Zedboard 
+
+For information on connecting serial devices to the zedboard, please refer to the [GPS](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-GPS-Integration) integration page or the associated [issue](https://github.gatech.edu/llerner3/vip/issues/116). 
+
+The Zedboard currently has UART set up on the MIO pins 14 and 15. Those correspond to JE9 and JE10 on the zedboard PMOD. When connecting the FONA to the zedboard note that MIO14 = JE9 = Zedboard RX= Fona TX and MIO15 = JE10 = Zedbaoard TX = FONA RX. Refer to picture below for location of JE9 and JE10. 
+
+![chipkit_pmod_connector](https://github.gatech.edu/storage/user/5026/files/a02c17c4-955c-11e6-9c5e-45e63ee65a3a)
+
+Since the FONA models that we have contain onboard GPS units, it can replace the GPS module that is currently on the board. The MIO is directly connected to the processor on the zedboard, so when hooking up the RX and TX pins to the board correctly, the processor should automatically recognize it as a serial connection and act accordingly. 
+
+Libraries for the FONA should be added to the baseline design under vip/fpga/sw/apps. After adding the files to the design and then running the [build script](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script) it should automatically include them or you can manually copy them to the correct location on an already built project. 
 
 # ATT IOT
 
-**Firmware Issue in ATT Kits as of 11/13/16**
+**Firmware Issue in ATT Kits File has been re-released. Needs Testing 11/22/16**
+
+**ATT has still not released the AT command set reference manual for the WNC M14A2A 11/22/2016 update with link when released**
 
 **[Code](https://developer.mbed.org/teams/Avnet/code/) for all examples implemented on the board by Avnet.**
 
@@ -112,6 +166,14 @@ Another compelling reason to use the kits are that the WNC M14A2A cellular shiel
 * Quick Start Card
 * Downloadable Tutorials and Documentation
 
+This is a general reference for the setup of the software in the ATT IOT board. 
+
+![IOTsetup](https://github.gatech.edu/storage/user/5026/files/10ee0744-b0c2-11e6-956f-eff6537b892b)
+
+This is the setup of the WNC Controller class. It is a drop in replacement for the MBED ethernet class. It also currently needs to be setup for how to deal with internal failures of the modem. Refer to the read me of the WNCcontroller class for more details on what is needed to be done.
+
+![WNCcontroller](https://github.gatech.edu/storage/user/5026/files/46a9d0e4-b0c1-11e6-8c46-140878facde8)
+
 ## Working with kit
 
 ### The basics
@@ -124,7 +186,9 @@ After the correct firmware has been loaded onto the MBED and the unit is assembl
 
 After these steps are done, compile your code and load it onto the board. Make sure you have the appropriate device selected when you compile.
 
-*insert correct_board and compile
+![correct_board](https://github.gatech.edu/storage/user/5026/files/4cc6709a-b0c1-11e6-9de9-e39ea13f0f83)
+
+![compile](https://github.gatech.edu/storage/user/5026/files/47681df6-b0c1-11e6-8fcf-e0fde9dec0ab)
 
 You should be able to see data going to your flow project when you connect to the unit with a serial terminal. 
 
@@ -132,7 +196,7 @@ You should be able to see data going to your flow project when you connect to th
 
 After installing tera term, go to setup and change receive to LF. This MBED also needs the baud set to 115200
 
-*insert tera term settings pic
+![tera_term_setup](https://github.gatech.edu/storage/user/5026/files/593840ba-b0c1-11e6-9d51-62c86feedbb3)
 
 Results after you follow the instructions and boot the MBED. The device is checking for the sensors, getting their data, converting it into JSON format, and sending the data to the provided location.
 
@@ -154,13 +218,11 @@ In the code there are several things that will need to be set up based on how th
 
 enable the correct SSL version
 
-*insert picture of location of ssl version
-
 program the unit with the client certificate, trusted server certificate, and key file
 
 The trusted server certificate is hard coded into the unit in main.cpp
 
-*insert example certificate
+![trusted_cert_change](https://github.gatech.edu/storage/user/5026/files/59e6cc98-b0c1-11e6-8ff8-05708aa0017e)
 
 There is no completed tutorial from ATT on SSL as of this moment (11/13/2016), there is [one](https://developer.mbed.org/teams/Avnet/code/WNCInterface_tls_client_example/) in production. Although it is possible to implement this ourselves (and substantial time was spent looking into it), it would be an extremely difficult task. Therefore, further implementation of the ATT 3G unit will be suspended until the firmware issue is resolved and the TLS example project is finished. 
 
@@ -168,7 +230,7 @@ There is no completed tutorial from ATT on SSL as of this moment (11/13/2016), t
 
 ## ARTY Baseline
 
-There will be an arty baseline in the code repo shortly, but these are the steps to build your own. [Here](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) is the reference where all of this came from.
+In order to save space in the box and still have the required functionality, there will be a need to migrate the WNC cellular shield from the MBED unit to the arty board. There should be an arty baseline in the code repo shortly to work from, but these are the steps to build your own. [Here](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) is the reference where all of this came from.
 
 Need to have Vivado 2015.4 or later installed along with the SDK. 
 
@@ -188,23 +250,12 @@ Export Hardware design (including bitstream) to SDK.
 
 Launch SDK and program to the board.
 
+Although we can load and OS on the arty board, this will most likely not be done as it will eliminate some desired functionality. This means that some sort of polling system will need to be implemented to work with the cellular shield. A likely jumping off point for this will be the file located at "project name"/source/software/arty_baseline_app/src/sketch.c
+
 For more tutorials with the arty board:
 
 > https://reference.digilentinc.com/learn/programmable-logic/tutorials/start#arty
 
-## Resources and Documentation ATT IOT
-
-> [Avnet Documentation](http://cloudconnectkits.org/product/att-cellular-iot-starter-kit) - contains all manuals and getting started guides.
-
-> [Avnet Libraries](https://developer.mbed.org/teams/Avnet/)
-
-> [FRDM-K64F](https://developer.mbed.org/platforms/FRDM-K64F/) - Overview of the MBED device in the kit
-
-> [Old Repo](https://developer.mbed.org/users/JMF/code/Avnet_ATT_Cellular_IOT/) of code for ATT IOT kits. Useful for a more basic example of device.
-
-> [Another Repo](https://github.com/jflynn129?tab=repositories)
-
-> [Arty](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) board baseline design instructions.
 
 # SSL and HTTP
 
@@ -225,7 +276,48 @@ Overview of the handshake:
 
 The client, in our case, is a node and the server is techcities. 
 
-### References
+## HTTP
+
+This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
+
+The HTTP protocol has a few unique characteristics, it is connection less, so after sending a http request, the client disconnect and waits for a response. It is media independent. It is stateless, so the client nor server retains information between different requests. 
+
+There are four main options of interest to us for making a http call. You can:
+
+Get - to get a resource from a server. Should not change anything on the server
+Post - to update a resource. Can change the status of an application on the server. 
+Put - to send data to the server
+Delete - to request that the server delete a resource
+
+Data transferred from the network level goes to the transport layer (TCP/UDP). This ensures reliable transmission of the data. It then goes to the application layer (http). 
+
+## References
+
+### References and Downloads FONA
+
+>[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
+
+>[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
+
+>[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
+
+>[Tutorial](https://learn.adafruit.com/fona-tethering-to-raspberry-pi-or-beaglebone-black/overview) for working with the FONA
+
+### Resources and Documentation ATT IOT & Arty
+
+> [Avnet Documentation](http://cloudconnectkits.org/product/att-cellular-iot-starter-kit) - contains all manuals and getting started guides.
+
+> [Avnet Libraries](https://developer.mbed.org/teams/Avnet/)
+
+> [FRDM-K64F](https://developer.mbed.org/platforms/FRDM-K64F/) - Overview of the MBED device in the kit
+
+> [Old Repo](https://developer.mbed.org/users/JMF/code/Avnet_ATT_Cellular_IOT/) of code for ATT IOT kits. Useful for a more basic example of device.
+
+> [Another Repo](https://github.com/jflynn129?tab=repositories)
+
+> [Arty](https://reference.digilentinc.com/learn/programmable-logic/tutorials/arty-base-system-design/start) board baseline design instructions.
+
+### References and Downloads SSL
 
 > [Qualitative Overview](http://security.stackexchange.com/questions/20803/how-does-ssl-tls-work) of what SSL is and what it does.
 
@@ -233,10 +325,6 @@ The client, in our case, is a node and the server is techcities.
 
 > [Certificate](https://www.digicert.com/ssl.htm) overview and importance. 
 
-## HTTP
-
-This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
-
-### References
+### References and Downloads HTTP
 
 > ["Quick" Guide](https://www.tutorialspoint.com/http/http_quick_guide.htm) that breaks down HTTP and gives examples of correct formatting
