@@ -10,3 +10,5 @@
 | 1x Carbon Monoxide Recorder     | Chris Turner   |
 | 1x Illuminance UV Recorder      | Chris Turner   |
 | 1x Arty Board                   | Jude Nifong    |
+| 1x Zybo                         | Vic Nandala    |
+| 1x SD card                      | Vic Nandala    |
