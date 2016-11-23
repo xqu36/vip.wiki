@@ -46,9 +46,9 @@ Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.c
 
 [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) -  Transmission Control Protocol. This protocol ensures that transmitted data packets are reliable, ordered, and error-checked upon delivery.
 
-CRLF - carriage return (Ascii 13 \r) required to send at end of http request. Also needed for AT commands.
+CRLF - carriage return (Ascii 13 \r | 0x1A | $1A) required to send at end of http request. Also needed for AT commands.
 
-LF - line feed (Ascii 10 \n) required to send at end of http request. Also needed for AT commands.
+LF - line feed (Ascii 10 \n | 0x0D | $0D) required to send at end of http request. Also needed for AT commands.
 
 # Adafruit Fona
 
