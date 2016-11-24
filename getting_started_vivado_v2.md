@@ -31,3 +31,5 @@ After it is finished, the Vivado license manager should pop up. Just close it, a
 `vivado &`
 
 **You must be connected to the Georgia Tech VPN.** The first two commands point Vivado to licensing files that are on the GT network, which is why you need to be on the VPN. If you don't know how to do this, follow [this](https://faq.oit.gatech.edu/content/how-do-i-install-campus-vpn) guide.
+
+After running those commands in the terminal, Vivado should start and be fully licensed.
