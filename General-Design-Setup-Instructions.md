@@ -76,7 +76,7 @@ To standardize file paths across team member computers and to make writing shell
 
 The first step is to source petalinux and Xilinx tools
 
-     source /opt/pkg/settings.sh
+     source /opt/pkg/petalinux-v2014.4-final/settings.sh
      source /opt/Xilinx/Vivado/2015.4/settings64.sh
      source /opt/Xilinx/SDK/2015.4/settings64.sh
 
