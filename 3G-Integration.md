@@ -119,7 +119,7 @@ Download the Arduino sketch [software](https://www.arduino.cc/en/Main/Software) 
 
 Then go to tools/board/Board Support Manager -> filter by contributed -> click on install for each one. If you are using windows, make sure to download the [drivers](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all#windows-setup). Check here for [full details](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all) and setup instructions. 
 
-If you have done everything correctly, you should now be able to load the fona test to the nano.
+If you have done everything correctly, you should now be able to load the fona test to the nano. Note that you cannot have a serial program connected to the device while attempting to program from the arduino sketch
 
 ![fona test](https://github.gatech.edu/storage/user/5026/files/0f3598c2-b0cc-11e6-8e94-124ae1e1783e)
 
@@ -294,6 +294,10 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 ## References
 
 ### References and Downloads FONA
+
+> [SIM808](http://simcomm2m.com/En/module/detail.aspx?id=137) reference page from simcom. Must create and account to download documents.
+
+> [SIM5320](http://simcomm2m.com/en/module/detail.aspx?id=81) reference page from simcom. Must create and account to download documents.
 
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
 
