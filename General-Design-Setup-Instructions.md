@@ -74,7 +74,7 @@ To standardize file paths across team member computers and to make writing shell
 
 This will extract the files to the /petalinux-v2014.4-final directory, but we don't want that subfolder. Run this command 
 
-mv petalinux-v2014.4-final/* petalinux-v2014.4-final/.* .
+`mv petalinux-v2014.4-final/* petalinux-v2014.4-final/.* .`
 
 mv will take all files and dot files from the install folder and move them directly into the /opt/pkg folder, so the source commands will work. Delete the /petalinux-v2014.4-final directory, since it will be empty. 
 
