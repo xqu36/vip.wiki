@@ -56,13 +56,15 @@ LF - line feed (Ascii 10 \n | 0x0D | $0D) required to send at end of http reques
 
 **[AT command set for FONA](https://cdn-shop.adafruit.com/datasheets/SIMCOM_SIM5320_ATC_EN_V2.02.pdf)**
 
-The [Adafruit Fona](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino) comes in a 2G and 3G version. Currently we only have 2G cards, but both 2G and 3G versions, therefore until we receive 3G cards there is no appreciable benefit for using the 3G version as it has less support from Adafruit (SMS not working for 3G 11/13/16). The fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
+The Adafruit Fona comes in a [2G](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino) and [3G](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/overview) version. Currently we only have 2G cards, but both 2G and 3G versions, 4 units of 808's and 2 units of 3g according to the inventory sheet. There are some differences between the two units that need to be noted. The 808 version can **only** use a passive GPS antenna and not the active ones we have. The 3G version can use the active antenna, but you have to solder a jumper across the bias pin on it. It also has less support from Adafruit in their libraries (SMS not working for 3G 11/13/16). Both of the fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
 
 ### Important Notes
 
 You will have to solder the pins onto the FONA. Follow [this](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/assembly) guide for tips on assembling the unit. For how to solder, read this [link](https://learn.sparkfun.com/tutorials/how-to-solder---through-hole-soldering).
 
-**You will also need some required & recommended accessories to make FONA 3G work. These are not included!**
+**Passive GPS antenna only with the 808. Active antenna with the 3G unit only after bridging the bias pin.**
+
+**You will also need some required accessories to make FONA 3G work**
 
 * [SIM Card](https://learn.adafruit.com/assets/27326) - A 2G or 3G Mini SIM card
 * [Lipoly Battery](https://www.adafruit.com/product/258) - 500mAh or larger
@@ -72,6 +74,8 @@ You will have to solder the pins onto the FONA. Follow [this](https://learn.adaf
 * TRRS 4-Pole Headset - Only if you are looking to make phone calls.
 
 ## Pin-out Explanations
+
+This is for the 3g version, but the 808 is very [similar](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino/pinouts)
 
 ![Pinouts](https://github.gatech.edu/storage/user/5026/files/3579bdd4-b0c1-11e6-9cd1-72638b2fa1ba)
 
@@ -92,6 +96,7 @@ Tie Key and ground together, bat and vio to 3-5v.
 * **RI** - this is the Ring Indicator. It is basically the 'interrupt' out pin from the module. It is by default high and can be configured to go low when a call is received. It can also be configured to go low when an SMS is received.
 * **SPK+ and -** : This is for connecting an external 8 ohm speaker. The two pins are differential so they don't have output DC blocking capacitors. You cannot connect this to a stereo, powered speakers or other non-differential amplifier without adding a 100uF+ blocking cap in series to the + pin and then not using the - pin. Instead, your amp should use GND for the - reference
 * **MIC + and -**: this is for connecting an external electret microphone, it will bias the mic with 2V. Most electrets will work just fine. No extra circuitry is required for the mic such as a biaser or amplifier, just wire it up directly!
+
 
 ## The Basics
 
@@ -119,7 +124,7 @@ Download the Arduino sketch [software](https://www.arduino.cc/en/Main/Software) 
 
 Then go to tools/board/Board Support Manager -> filter by contributed -> click on install for each one. If you are using windows, make sure to download the [drivers](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all#windows-setup). Check here for [full details](https://learn.adafruit.com/adafruit-arduino-ide-setup/arduino-1-dot-0-x-ide?view=all) and setup instructions. 
 
-If you have done everything correctly, you should now be able to load the fona test to the nano. Note that you cannot have a serial program connected to the device while attempting to program from the arduino sketch
+If you have done everything correctly, you should now be able to load the fona test to the nano.
 
 ![fona test](https://github.gatech.edu/storage/user/5026/files/0f3598c2-b0cc-11e6-8e94-124ae1e1783e)
 
@@ -294,10 +299,6 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 ## References
 
 ### References and Downloads FONA
-
-> [SIM808](http://simcomm2m.com/En/module/detail.aspx?id=137) reference page from simcom. Must create and account to download documents.
-
-> [SIM5320](http://simcomm2m.com/en/module/detail.aspx?id=81) reference page from simcom. Must create and account to download documents.
 
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
 
