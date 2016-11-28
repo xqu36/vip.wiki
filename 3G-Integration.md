@@ -5,9 +5,10 @@
 2. [Adafruit Fona](3G-Integration#Adafruit-Fona)
  3. [Important Notes](3G-Integration#Important-Notes)
  4. [Pinout Explanations](3G-Integration#Pinout-Explanations)
- 5. [FONA Basics](3G-Integration#fona-basics)
+   5. [FONA Basics](3G-Integration#fona-basics)
  6. [SSL on FONA](3G-Integration#ssl-on-fona)
- 7. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
+ 7. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
+ 8. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
 
 3. [ATT IOT](3G-Integration#ATT-IOT)
   4. [Kit Contents](3G-Integration#kit-contents)
@@ -134,7 +135,25 @@ This will allow you to test a number of options.
 
 ## SSL on FONA
 
+**SSL commands are written for both the 808 and 3G FONA's. Need to be tested (11/25/2016)**
+
 The next step is to implement SSL on the FONA device. 
+
+[Tutorial](https://github.com/OLIMEX/OLIMEXINO-NANO-GSM/tree/master/SOFTWARE/SIM800H%20FIRMWARE%20UPDATES) for flashing the firmware on the FONA device. [Another](https://forums.adafruit.com/viewtopic.php?f=54&t=106094&p=531037&hilit=ssl#p531037) for SSL.  May be required for SSL support. [Post](https://forums.adafruit.com/viewtopic.php?f=19&t=59358) that talks about SSL on FONA 800 series. 
+
+[Potentially](https://github.com/esp8266/Arduino/issues/43) useful discussion on how SSL is handled on Arduino.
+
+[Discussion](http://electronics.stackexchange.com/questions/10405/ssl-from-a-microcontroller) on micro-controller SSL.
+
+[Client and Server Code](http://simplestcodings.blogspot.com.br/2010/08/secure-server-client-using-openssl-in-c.html) to use open ssl in C
+
+## GPS and Geo Fencing
+
+**[Here](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/)** is the tutorial that the current geo fencing sketch is based off of. 
+
+**The distance formula is currently returning incorrect values for the node allowed distance. Need to get passive antenna and see if that is issue. Script also needs to be updated to log location to the server when the alarm mode is triggered. Current GPS needs to be phased out in threaded_poll.py and new GPS scheme needs to be called. (11/25/2015)**
+
+In order to test the basic functionality of the GPS system, a geo fencing script was enabled. The GPS unit currently being used with the project will become redundant by the FONA 808, therefore it is important to ensure that the FONA’s GPS module works correctly. Because the FONA has GPS and communication capabilities already built in, enabling geo-fencing is a relatively simple task. The idea behind geo-fencing is that one can establish a geographic boundary in which your device is allowed to operate. If the device is moved outside of the boundary by someone then the system is programmed to send an alert. Currently the FONA 808 is set up to accept input latitude and longitude coordinates, which is the location it will be placed. A distance is then set up centered around those coordinates which it will not be allowed to go outside of. This distance is calculated using the Haversine formula, which gives the distance from two latitude and longitude points taking into consideration the sphere of the earth. If the unit is removed from its allowed zone of operation, then it is setup to send a text message to a pre-arranged number along with a message that can be configured individually for each node. For the full code, please refer to the geo fencing script in the baseline design under vip/fpga/sw/apps. 
 
 ## Working with the Zedboard 
 
@@ -300,6 +319,8 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 ### References and Downloads FONA
 
+> [Website](http://m2msupport.net/) that has a great tool for modem testing and a awesome database of modem commands. 
+
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
 
 >[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
@@ -307,6 +328,12 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 >[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
 
 >[Tutorial](https://learn.adafruit.com/fona-tethering-to-raspberry-pi-or-beaglebone-black/overview) for working with the FONA
+
+> [Old](http://linksprite.com/wiki/index.php5?title=3G_%2B_GPS_Shield_for_Arduino#Introduction) yet good code for working with arduinos and networking functions.
+
+> [Simple](http://www.instructables.com/id/How-to-make-a-Mobile-Cellular-Location-Logger-with/?ALLSTEPS) geo fencing tutorial
+
+> [Tutorial](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/) which current geo fencing scheme is mostly implemented from. 
 
 ### Resources and Documentation ATT IOT & Arty
 
@@ -333,3 +360,5 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 ### References and Downloads HTTP
 
 > ["Quick" Guide](https://www.tutorialspoint.com/http/http_quick_guide.htm) that breaks down HTTP and gives examples of correct formatting
+
+> [Guide](https://developer.mbed.org/cookbook/HTTP-Server) to setting up a simple http server on a MBED to test networking functions. 
