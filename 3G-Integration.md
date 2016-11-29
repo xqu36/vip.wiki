@@ -137,6 +137,38 @@ This will allow you to test a number of options.
 
 **SSL commands are written for both the 808 and 3G FONA's. Need to be tested (11/25/2016)**
 
+The pdf's that this portion of the guide is referencing will be linked to in the bottom of the page. The general flow is as follows, yet **still needs to be tested (11/25/2016)**:
+
+* Generate the client side certificate from the VIP lab using [these](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts) instructions. The SIMCOM modules need to be loaded with .der files. To convert from .pem to .der (binary certificate) in OpenSSL use x509 tool and the following commands (from open ssl pdf linked in references):
+
+```
+openssl x509 -inform PEM -in fd.pem -outform DER -out fd.der     #cert pem -> der. Syntax is the same for key but cmd is RSA
+```  
+
+* Run the commands to load the certificate onto the unit (3G supports this according to manual, 808 may. Both need testing). 
+
+** Put Commands Here**
+
+* Have the unit run the commands to open up a TCP connection using SSL
+
+```
+AT+CREG?                              // Check network registration
+AT+CGACT                              // Check attach status
+AT+CGATT=1                            // Attach to network
+AT+CSTT="<APN>"                       // Start task and set APN ('wholesale' for ting)
+AT+CIICR                              // Bring up wireless connection
+AT+CIFSR                              // Get local IP address
+AT+CIPSTATUS                          // Get status of IP connection
+AT+CIPSSL=1                           // Set TCP connection to use SSL
+AT+CIPSTART="TCP","<IP>,"<PORT>"      // Start TCP connection to specified address
+AT+CIPSEND                            // Starts the protocol to send data over TCP ctr-z (0x1A) to send data
+//Function to send data here          // 
+AT+CIPCLOSE=?                         // Find link # of connection
+AT+CIPCLOSE=<link #>                  // Send close request for link
+AT+CIPSHUT                            // Close all TCP connections
+```
+   
+
 The next step is to implement SSL on the FONA device. 
 
 [Tutorial](https://github.com/OLIMEX/OLIMEXINO-NANO-GSM/tree/master/SOFTWARE/SIM800H%20FIRMWARE%20UPDATES) for flashing the firmware on the FONA device. [Another](https://forums.adafruit.com/viewtopic.php?f=54&t=106094&p=531037&hilit=ssl#p531037) for SSL.  May be required for SSL support. [Post](https://forums.adafruit.com/viewtopic.php?f=19&t=59358) that talks about SSL on FONA 800 series. 
@@ -147,13 +179,25 @@ The next step is to implement SSL on the FONA device.
 
 [Client and Server Code](http://simplestcodings.blogspot.com.br/2010/08/secure-server-client-using-openssl-in-c.html) to use open ssl in C
 
+
+
 ## GPS and Geo Fencing
 
 **[Here](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/)** is the tutorial that the current geo fencing sketch is based off of. 
 
 **The distance formula is currently returning incorrect values for the node allowed distance. Need to get passive antenna and see if that is issue. Script also needs to be updated to log location to the server when the alarm mode is triggered. Current GPS needs to be phased out in threaded_poll.py and new GPS scheme needs to be called. (11/25/2015)**
 
+**Must have passive antenna with 808. Must bridge bias pad to use active with 3G**
+
 In order to test the basic functionality of the GPS system, a geo fencing script was enabled. The GPS unit currently being used with the project will become redundant by the FONA 808, therefore it is important to ensure that the FONA’s GPS module works correctly. Because the FONA has GPS and communication capabilities already built in, enabling geo-fencing is a relatively simple task. The idea behind geo-fencing is that one can establish a geographic boundary in which your device is allowed to operate. If the device is moved outside of the boundary by someone then the system is programmed to send an alert. Currently the FONA 808 is set up to accept input latitude and longitude coordinates, which is the location it will be placed. A distance is then set up centered around those coordinates which it will not be allowed to go outside of. This distance is calculated using the Haversine formula, which gives the distance from two latitude and longitude points taking into consideration the sphere of the earth. If the unit is removed from its allowed zone of operation, then it is setup to send a text message to a pre-arranged number along with a message that can be configured individually for each node. For the full code, please refer to the geo fencing script in the baseline design under vip/fpga/sw/apps. 
+
+To initialize the GPS functionality on the SIMCOM units:
+
+```
+AT+CGATT=1                              // Enable GPRS
+AT+CGPS=1                               // Enable GPS
+AT+CSQ                                  // Check signal strength
+```
 
 ## Working with the Zedboard 
 
@@ -303,6 +347,8 @@ The client, in our case, is a node and the server is techcities.
 ## HTTP
 
 This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
+
+For information on setting up a simple HTTP server using an MBED, please reference [this tutorial](https://developer.mbed.org/cookbook/HTTP-Server)
 
 The HTTP protocol has a few unique characteristics, it is connection less, so after sending a http request, the client disconnect and waits for a response. It is media independent. It is stateless, so the client nor server retains information between different requests. 
 
