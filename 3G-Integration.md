@@ -404,8 +404,11 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 > The following were pdf's that were difficult to locate, but were very useful for the FONA
 
-* [OpenSSl cookbook](vip.wiki/doc/general_design/openssl-cookbook.pdf)
-
+* [OpenSSl cookbook](doc/general_design/openssl-cookbook.pdf)
+* [800 series SSL note v1.01](doc/general_design/sim800_series_ssl_application_note_v1.01.pdf)
+* [800 series SSL note v1.00](doc/general_design/SIM800+Series_SSL_Application+Note_V1.00.pdf)
+* [800 series TCPIP note v1.01](doc/general_design/SIM800+Series_TCPIP_Application+Note_V1.01.pdf)
+* [3G series SSL note v1.10](doc/general_design/simcom_3g_ssl_application_note_v1.10.pdf)
 
 > [Website](http://m2msupport.net/) that has a great tool for modem testing and a awesome database of modem commands. 
 
