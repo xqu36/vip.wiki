@@ -5,9 +5,10 @@
 2. [Adafruit Fona](3G-Integration#Adafruit-Fona)
  3. [Important Notes](3G-Integration#Important-Notes)
  4. [Pinout Explanations](3G-Integration#Pinout-Explanations)
- 5. [FONA Basics](3G-Integration#fona-basics)
+   5. [FONA Basics](3G-Integration#fona-basics)
  6. [SSL on FONA](3G-Integration#ssl-on-fona)
- 7. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
+ 7. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
+ 8. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
 
 3. [ATT IOT](3G-Integration#ATT-IOT)
   4. [Kit Contents](3G-Integration#kit-contents)
@@ -46,9 +47,9 @@ Both the FONA and the ATT IOT system use a [modem](http://www.explainthatstuff.c
 
 [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) -  Transmission Control Protocol. This protocol ensures that transmitted data packets are reliable, ordered, and error-checked upon delivery.
 
-CRLF - carriage return (Ascii 13 \r) required to send at end of http request. Also needed for AT commands.
+CRLF - carriage return (Ascii 13 \r | 0x1A | $1A) required to send at end of http request. Also needed for AT commands.
 
-LF - line feed (Ascii 10 \n) required to send at end of http request. Also needed for AT commands.
+LF - line feed (Ascii 10 \n | 0x0D | $0D) required to send at end of http request. Also needed for AT commands.
 
 # Adafruit Fona
 
@@ -56,13 +57,15 @@ LF - line feed (Ascii 10 \n) required to send at end of http request. Also neede
 
 **[AT command set for FONA](https://cdn-shop.adafruit.com/datasheets/SIMCOM_SIM5320_ATC_EN_V2.02.pdf)**
 
-The [Adafruit Fona](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino) comes in a 2G and 3G version. Currently we only have 2G cards, but both 2G and 3G versions, therefore until we receive 3G cards there is no appreciable benefit for using the 3G version as it has less support from Adafruit (SMS not working for 3G 11/13/16). The fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
+The Adafruit Fona comes in a [2G](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino) and [3G](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/overview) version. Currently we only have 2G cards, but both 2G and 3G versions, 4 units of 808's and 2 units of 3g according to the inventory sheet. There are some differences between the two units that need to be noted. The 808 version can **only** use a passive GPS antenna and not the active ones we have. The 3G version can use the active antenna, but you have to solder a jumper across the bias pin on it. It also has less support from Adafruit in their libraries (SMS not working for 3G 11/13/16). Both of the fona cellular shields that we use have capabilities for GPS and an all-in-one cellular phone module with that lets you add location-tracking, voice, text, SMS and data. If using a fona with the node, there is no need for the secondary GPS unit that is currently on board. The FONA is powered by the external Lipoly battery and will not operate without one attached no matter if it is being charged by the USB Cable. Has the capabilities for an external mic and speakers. 
 
 ### Important Notes
 
 You will have to solder the pins onto the FONA. Follow [this](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/assembly) guide for tips on assembling the unit. For how to solder, read this [link](https://learn.sparkfun.com/tutorials/how-to-solder---through-hole-soldering).
 
-**You will also need some required & recommended accessories to make FONA 3G work. These are not included!**
+**Passive GPS antenna only with the 808. Active antenna with the 3G unit only after bridging the bias pin.**
+
+**You will also need some required accessories to make FONA 3G work**
 
 * [SIM Card](https://learn.adafruit.com/assets/27326) - A 2G or 3G Mini SIM card
 * [Lipoly Battery](https://www.adafruit.com/product/258) - 500mAh or larger
@@ -72,6 +75,8 @@ You will have to solder the pins onto the FONA. Follow [this](https://learn.adaf
 * TRRS 4-Pole Headset - Only if you are looking to make phone calls.
 
 ## Pin-out Explanations
+
+This is for the 3g version, but the 808 is very [similar](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino/pinouts)
 
 ![Pinouts](https://github.gatech.edu/storage/user/5026/files/3579bdd4-b0c1-11e6-9cd1-72638b2fa1ba)
 
@@ -92,6 +97,7 @@ Tie Key and ground together, bat and vio to 3-5v.
 * **RI** - this is the Ring Indicator. It is basically the 'interrupt' out pin from the module. It is by default high and can be configured to go low when a call is received. It can also be configured to go low when an SMS is received.
 * **SPK+ and -** : This is for connecting an external 8 ohm speaker. The two pins are differential so they don't have output DC blocking capacitors. You cannot connect this to a stereo, powered speakers or other non-differential amplifier without adding a 100uF+ blocking cap in series to the + pin and then not using the - pin. Instead, your amp should use GND for the - reference
 * **MIC + and -**: this is for connecting an external electret microphone, it will bias the mic with 2V. Most electrets will work just fine. No extra circuitry is required for the mic such as a biaser or amplifier, just wire it up directly!
+
 
 ## The Basics
 
@@ -129,7 +135,106 @@ This will allow you to test a number of options.
 
 ## SSL on FONA
 
+**SSL commands are written for both the 808 and 3G FONA's. Need to be tested (11/25/2016)**
+
+The pdf's that this portion of the guide is referencing will be linked to in the bottom of the page. The general flow is as follows, yet **still needs to be tested (11/25/2016)**:
+
+* Generate the client side certificate from the VIP lab using [these](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts) instructions. The SIMCOM modules need to be loaded with .der files. To convert from .pem to .der (binary certificate) in OpenSSL use x509 tool and the following commands (from open ssl pdf linked in references):
+
+```
+openssl x509 -inform PEM -in fd.pem -outform DER -out fd.der     #cert pem -> der. Syntax is the same for key but cmd is RSA
+```  
+
+* Run the commands to load the certificate onto the unit (3G supports this according to manual, 808 may. Both need testing). 
+
+```
+//Commands for 808 SSL certificate
+AT+FSCREATE=C:\user\henry_ssl.crt"           //Create sertificate file on FS
+AT+FSWRITE=C:\user\henry_ssl.crt,01196,10"   //Write file to FS
+AT+SSLSETCERT="C:\user\henry_ssl.crt",""     //Import certificate file. 
+```
+
+```
+//Commands for 3G SSL certificate
+AT+CERTIDOWN="mycert.der",753"         //Create certificate file on module, second input is the number of bytes of file       
+```
+
+* Have the unit run the commands to open up a TCP connection using SSL
+
+```
+// Commands for 808 TCP
+// We know we are registered with GSM network as that was taken care of in setup, so 
+// no need to call AT+CPIN (PASSWORD), AT+CSQ (RECEIVED SIGNAL STRENGTH), AT+CREG? (CHECK REGISTRATION),
+// OR AT+CGATT? (GPRS STATUS) 
+
+AT+CIPSHUT                             //Make sure there are no old connections
+AT+CIPMUX=0                            //selects TCIP connection mode and n=0 means single connection       
+//Default is non-transparent mode, otherwise would need to call AT+CIPMODE=0      
+AT+CGACT                               //check attach status
+AT+CGATT=1                             //attach to the network
+AT+CSTT="wholesale"                    //start task and set APN (apn may be optional. Here for redundancy)
+AT+CIICR                               //Bring up wireless connection with GPRS
+//This changes the state of the modem to IP START. 
+AT+CIFSR                               //Get local IP address
+AT+CIPSTATUS                           //Get status of IP connection
+AT+CIPSSL=1                            //Set TCP to use SSL function
+AT+CIPSTART="TCP","107.128.190.137","7"//Start TCP connection at IP address and port #
+AT+CIPSEND                             //Initiates the sending of data. Will return a >
+//write function here that sends data
+0x1a"                                  //required to send (0x1a)at end of data to send. If sucessful, will return SEND OK
+AT+CIPCLOSE                            //To close connection 
+```
+
+```
+// Commands for 3G TCP
+// We know we are registered with GSM network as that was taken care of in setup, so 
+// no need to call, AT+CSQ (RECEIVED SIGNAL STRENGTH), AT+CREG? (CHECK REGISTRATION), AT+CPSI? (UE system info),
+// (OR AT+CGATT? (GPRS STATUS) 
+AT+CCHSTOP"                                  //Make sure there are no old connections
+AT+CCHSTART"                                 //Open common channel stack (TCP/UDP)
+AT+CSSLCA=0,"ca_cert.der""                   //Set the CA *point to right location*
+AT+CSSLCERT="client_cert.der",0"             //Set the client certificate
+AT+CSSLKEY="client_key.der""                 //Set the Client Key
+AT+CSSLLOADCK                                //Load the CA/certificate/key files
+AT+CCHOPEN=0,"www.servername.com",<port#>,2" //Connect to the server, =session id, host, port, channel type (2=SSL v3.0/TLSv 1.0 client), bind port (local port for channel)
+AT+CIPSEND=0                                 //Setup sending to the server, 0 is the connection number, with length field empty just send data and end with (0x1A)
+//function to send data to the server
+0x1A                                         //required end of message tag
+AT+CCHSTOP                                   //Stop Common channel stack
+```
+   
+
 The next step is to implement SSL on the FONA device. 
+
+[Tutorial](https://github.com/OLIMEX/OLIMEXINO-NANO-GSM/tree/master/SOFTWARE/SIM800H%20FIRMWARE%20UPDATES) for flashing the firmware on the FONA device. [Another](https://forums.adafruit.com/viewtopic.php?f=54&t=106094&p=531037&hilit=ssl#p531037) for SSL.  May be required for SSL support. [Post](https://forums.adafruit.com/viewtopic.php?f=19&t=59358) that talks about SSL on FONA 800 series. 
+
+[Potentially](https://github.com/esp8266/Arduino/issues/43) useful discussion on how SSL is handled on Arduino.
+
+[Discussion](http://electronics.stackexchange.com/questions/10405/ssl-from-a-microcontroller) on micro-controller SSL.
+
+[Client and Server Code](http://simplestcodings.blogspot.com.br/2010/08/secure-server-client-using-openssl-in-c.html) to use open ssl in C
+
+
+
+## GPS and Geo Fencing
+
+**[Here](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/)** is the tutorial that the current geo fencing sketch is based off of. 
+
+**The distance formula is currently returning incorrect values for the node allowed distance. Need to get passive antenna and see if that is issue. Script also needs to be updated to log location to the server when the alarm mode is triggered. Current GPS needs to be phased out in threaded_poll.py and new GPS scheme needs to be called. (11/25/2015)**
+
+**Must have passive antenna with 808. Must bridge bias pad to use active with 3G**
+
+In order to test the basic functionality of the GPS system, a geo fencing script was enabled. The GPS unit currently being used with the project will become redundant by the FONA 808, therefore it is important to ensure that the FONA’s GPS module works correctly. Because the FONA has GPS and communication capabilities already built in, enabling geo-fencing is a relatively simple task. The idea behind geo-fencing is that one can establish a geographic boundary in which your device is allowed to operate. If the device is moved outside of the boundary by someone then the system is programmed to send an alert. Currently the FONA 808 is set up to accept input latitude and longitude coordinates, which is the location it will be placed. A distance is then set up centered around those coordinates which it will not be allowed to go outside of. This distance is calculated using the Haversine formula, which gives the distance from two latitude and longitude points taking into consideration the sphere of the earth. If the unit is removed from its allowed zone of operation, then it is setup to send a text message to a pre-arranged number along with a message that can be configured individually for each node. For the full code, please refer to the geo fencing script in the baseline design under vip/fpga/sw/apps. 
+
+To initialize the GPS functionality on the SIMCOM units:
+
+```
+AT+CGATT=1                              // Enable GPRS
+AT+CGPS=1                               // Enable GPS
+AT+CSQ                                  // Check signal strength
+```
+
+Refer to Adafruit_FONA.cpp for more specific commands on GPS.
 
 ## Working with the Zedboard 
 
@@ -280,6 +385,8 @@ The client, in our case, is a node and the server is techcities.
 
 This is a quick reference and is not meant to cover the topic in depth. Check the resources section for more details.
 
+For information on setting up a simple HTTP server using an MBED, please reference [this tutorial](https://developer.mbed.org/cookbook/HTTP-Server)
+
 The HTTP protocol has a few unique characteristics, it is connection less, so after sending a http request, the client disconnect and waits for a response. It is media independent. It is stateless, so the client nor server retains information between different requests. 
 
 There are four main options of interest to us for making a http call. You can:
@@ -295,6 +402,8 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 ### References and Downloads FONA
 
+> [Website](http://m2msupport.net/) that has a great tool for modem testing and a awesome database of modem commands. 
+
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
 
 >[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
@@ -302,6 +411,12 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 >[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
 
 >[Tutorial](https://learn.adafruit.com/fona-tethering-to-raspberry-pi-or-beaglebone-black/overview) for working with the FONA
+
+> [Old](http://linksprite.com/wiki/index.php5?title=3G_%2B_GPS_Shield_for_Arduino#Introduction) yet good code for working with arduinos and networking functions.
+
+> [Simple](http://www.instructables.com/id/How-to-make-a-Mobile-Cellular-Location-Logger-with/?ALLSTEPS) geo fencing tutorial
+
+> [Tutorial](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/) which current geo fencing scheme is mostly implemented from. 
 
 ### Resources and Documentation ATT IOT & Arty
 
@@ -328,3 +443,5 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 ### References and Downloads HTTP
 
 > ["Quick" Guide](https://www.tutorialspoint.com/http/http_quick_guide.htm) that breaks down HTTP and gives examples of correct formatting
+
+> [Guide](https://developer.mbed.org/cookbook/HTTP-Server) to setting up a simple http server on a MBED to test networking functions. 

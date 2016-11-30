@@ -6,7 +6,7 @@ http://crcv.ucf.edu/projects/crowdCounting/index.php
 
 http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
-### Methods used but still not suffice for extracting relevant information:
+### Methods used but still not suffice:
 ***
 **Face Detection using HAAR Cascade:** Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
 

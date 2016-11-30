@@ -60,15 +60,11 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 
 > __Getting Started pages:__
 
-> [General Design Setup](General-Design-Sensor-Node)
-
 > [v1.0 Getting Started](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Who-is-the-MoOCAN%3F-(Getting-Started))
 
 ---
 
 > __Sensor and Aux Box pages:__
-
-> [General Design Setup](General-Design-Sensor-Node)
 
 > [Testing Sensors using Raspberry Pi](getting_started_testing_sensors)
 Information for testing sensors using a raspberry pi micro-controller. Setup by Jude Nifong, and not currently being used.
