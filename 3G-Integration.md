@@ -402,6 +402,11 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 ### References and Downloads FONA
 
+> The following were pdf's that were difficult to locate, but were very useful for the FONA
+
+* [OpenSSl cookbook](vip.wiki/doc/general_design/openssl-cookbook.pdf)
+
+
 > [Website](http://m2msupport.net/) that has a great tool for modem testing and a awesome database of modem commands. 
 
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
