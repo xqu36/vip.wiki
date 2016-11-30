@@ -21,7 +21,7 @@
 
 5. [References and Downloads](3G-Integration#references-and-downloads)
   6. [FONA](3G-Integration#references-and-downloads-fona)
-  7. [ATT IOT](3G-Integration#references-and-downloads-att-iot-&-arty)
+  7. [ATT IOT](3G-Integration#references-and-downloads-att-iot-arty)
   8. [SSL](3G-Integration#references-and-downloads-ssl)
   9. [HTTP](3G-Integration#references-and-downloads-http)
 
@@ -74,7 +74,7 @@ You will have to solder the pins onto the FONA. Follow [this](https://learn.adaf
 * [External Active GPS Antenna](https://www.adafruit.com/product/960) (needs a uFL to SMA adapter too) 
 * TRRS 4-Pole Headset - Only if you are looking to make phone calls.
 
-## Pin-out Explanations
+## Pinout Explanations
 
 This is for the 3g version, but the 808 is very [similar](https://learn.adafruit.com/adafruit-fona-808-cellular-plus-gps-shield-for-arduino/pinouts)
 
@@ -99,7 +99,7 @@ Tie Key and ground together, bat and vio to 3-5v.
 * **MIC + and -**: this is for connecting an external electret microphone, it will bias the mic with 2V. Most electrets will work just fine. No extra circuitry is required for the mic such as a biaser or amplifier, just wire it up directly!
 
 
-## The Basics
+## FONA Basics
 
 To communicate with the FONA devices for testing or for implementation of features, you will need to be able to communicate with it over serial. There are several ways to do this. For the most basic tests, you can use the CP2102 serial to USB interface board that we have in the lab. You can find the drivers for it [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx). Here is a picture of it and how it is wired up to the FONA. The TXO pin on the CP2102 is wired to the RX (receive) pin on the FONA and the RXI pin on the CP2102 is wired to the TX (transmit) pin on the FONA. 
 
@@ -279,7 +279,7 @@ This is the setup of the WNC Controller class. It is a drop in replacement for t
 
 ![WNCcontroller](https://github.gatech.edu/storage/user/5026/files/46a9d0e4-b0c1-11e6-8c46-140878facde8)
 
-## Working with kit
+## Working with the Kit
 
 ### The basics
 
@@ -426,7 +426,7 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 > [Tutorial](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/) which current geo fencing scheme is mostly implemented from. 
 
-### Resources and Documentation ATT IOT & Arty
+### Resources and Documentation ATT IOT Arty
 
 > [Avnet Documentation](http://cloudconnectkits.org/product/att-cellular-iot-starter-kit) - contains all manuals and getting started guides.
 
