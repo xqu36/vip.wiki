@@ -147,25 +147,60 @@ openssl x509 -inform PEM -in fd.pem -outform DER -out fd.der     #cert pem -> de
 
 * Run the commands to load the certificate onto the unit (3G supports this according to manual, 808 may. Both need testing). 
 
-** Put Commands Here**
+```
+//Commands for 808 SSL certificate
+AT+FSCREATE=C:\user\henry_ssl.crt"           //Create sertificate file on FS
+AT+FSWRITE=C:\user\henry_ssl.crt,01196,10"   //Write file to FS
+AT+SSLSETCERT="C:\user\henry_ssl.crt",""     //Import certificate file. 
+```
+
+```
+//Commands for 3G SSL certificate
+AT+CERTIDOWN="mycert.der",753"         //Create certificate file on module, second input is the number of bytes of file       
+```
 
 * Have the unit run the commands to open up a TCP connection using SSL
 
 ```
-AT+CREG?                              // Check network registration
-AT+CGACT                              // Check attach status
-AT+CGATT=1                            // Attach to network
-AT+CSTT="<APN>"                       // Start task and set APN ('wholesale' for ting)
-AT+CIICR                              // Bring up wireless connection
-AT+CIFSR                              // Get local IP address
-AT+CIPSTATUS                          // Get status of IP connection
-AT+CIPSSL=1                           // Set TCP connection to use SSL
-AT+CIPSTART="TCP","<IP>,"<PORT>"      // Start TCP connection to specified address
-AT+CIPSEND                            // Starts the protocol to send data over TCP ctr-z (0x1A) to send data
-//Function to send data here          // 
-AT+CIPCLOSE=?                         // Find link # of connection
-AT+CIPCLOSE=<link #>                  // Send close request for link
-AT+CIPSHUT                            // Close all TCP connections
+// Commands for 808 TCP
+// We know we are registered with GSM network as that was taken care of in setup, so 
+// no need to call AT+CPIN (PASSWORD), AT+CSQ (RECEIVED SIGNAL STRENGTH), AT+CREG? (CHECK REGISTRATION),
+// OR AT+CGATT? (GPRS STATUS) 
+
+AT+CIPSHUT                             //Make sure there are no old connections
+AT+CIPMUX=0                            //selects TCIP connection mode and n=0 means single connection       
+//Default is non-transparent mode, otherwise would need to call AT+CIPMODE=0      
+AT+CGACT                               //check attach status
+AT+CGATT=1                             //attach to the network
+AT+CSTT="wholesale"                    //start task and set APN (apn may be optional. Here for redundancy)
+AT+CIICR                               //Bring up wireless connection with GPRS
+//This changes the state of the modem to IP START. 
+AT+CIFSR                               //Get local IP address
+AT+CIPSTATUS                           //Get status of IP connection
+AT+CIPSSL=1                            //Set TCP to use SSL function
+AT+CIPSTART="TCP","107.128.190.137","7"//Start TCP connection at IP address and port #
+AT+CIPSEND                             //Initiates the sending of data. Will return a >
+//write function here that sends data
+0x1a"                                  //required to send (0x1a)at end of data to send. If sucessful, will return SEND OK
+AT+CIPCLOSE                            //To close connection 
+```
+
+```
+// Commands for 3G TCP
+// We know we are registered with GSM network as that was taken care of in setup, so 
+// no need to call, AT+CSQ (RECEIVED SIGNAL STRENGTH), AT+CREG? (CHECK REGISTRATION), AT+CPSI? (UE system info),
+// (OR AT+CGATT? (GPRS STATUS) 
+AT+CCHSTOP"                                  //Make sure there are no old connections
+AT+CCHSTART"                                 //Open common channel stack (TCP/UDP)
+AT+CSSLCA=0,"ca_cert.der""                   //Set the CA *point to right location*
+AT+CSSLCERT="client_cert.der",0"             //Set the client certificate
+AT+CSSLKEY="client_key.der""                 //Set the Client Key
+AT+CSSLLOADCK                                //Load the CA/certificate/key files
+AT+CCHOPEN=0,"www.servername.com",<port#>,2" //Connect to the server, =session id, host, port, channel type (2=SSL v3.0/TLSv 1.0 client), bind port (local port for channel)
+AT+CIPSEND=0                                 //Setup sending to the server, 0 is the connection number, with length field empty just send data and end with (0x1A)
+//function to send data to the server
+0x1A                                         //required end of message tag
+AT+CCHSTOP                                   //Stop Common channel stack
 ```
    
 
@@ -198,6 +233,8 @@ AT+CGATT=1                              // Enable GPRS
 AT+CGPS=1                               // Enable GPS
 AT+CSQ                                  // Check signal strength
 ```
+
+Refer to Adafruit_FONA.cpp for more specific commands on GPS.
 
 ## Working with the Zedboard 
 
