@@ -414,7 +414,7 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 >[These](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/downloads) are the datasheets for the cell module on the FONA 3G along with schematics etc.
 
->[Fourums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
+>[Forums](https://forums.adafruit.com/viewforum.php?f=54&sid=a2ecaa5139090339faaa5e9ae34945a8) for working with the FONA units.
 
 >[Here](https://learn.adafruit.com/adafruit-fona-3g-cellular-gps-breakout/faqs) are the FAQ's for this unit.
 
