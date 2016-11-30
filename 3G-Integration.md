@@ -1,16 +1,16 @@
 # Table of Contents
 
-1. [Overview](#Overview)
+1. [Overview](#overview)
 
-2. [Adafruit Fona](3G-Integration#Adafruit-Fona)
- 3. [Important Notes](3G-Integration#Important-Notes)
- 4. [Pinout Explanations](3G-Integration#Pinout-Explanations)
+2. [Adafruit Fona](3G-Integration#adafruit-fona)
+ 3. [Important Notes](3G-Integration#important-notes)
+ 4. [Pinout Explanations](3G-Integration#pinout-explanations)
    5. [FONA Basics](3G-Integration#fona-basics)
  6. [SSL on FONA](3G-Integration#ssl-on-fona)
  7. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
  8. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
 
-3. [ATT IOT](3G-Integration#ATT-IOT)
+3. [ATT IOT](3G-Integration#att-iot)
   4. [Kit Contents](3G-Integration#kit-contents)
   5. [Working with the Kit](3G-Integration#working-with-the-kit)
      6. [The Basics](3G-Integration#the-basics)
@@ -19,11 +19,11 @@
 
 4. [SSL and HTTP](3G-Integration#ssl-and-http)
 
-5. [References and Downloads](3G-Integration#References-and-Downloads)
-  6. [FONA](3G-Integration#References-and-Downloads-FONA)
-  7. [ATT IOT](3G-Integration#References-and-Downloads-att-iot-&-arty)
-  8. [SSL](3G-Integration#References-and-Downloads-ssl)
-  9. [HTTP](3G-Integration#References-and-Downloads-http)
+5. [References and Downloads](3G-Integration#references-and-downloads)
+  6. [FONA](3G-Integration#references-and-downloads-fona)
+  7. [ATT IOT](3G-Integration#references-and-downloads-att-iot-&-arty)
+  8. [SSL](3G-Integration#references-and-downloads-ssl)
+  9. [HTTP](3G-Integration#references-and-downloads-http)
 
 # Overview
 
