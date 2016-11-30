@@ -33,6 +33,7 @@ After it is finished, the Vivado license manager should pop up. Just close it, a
 `vivado &`
 
 Don't worry if the petalinux command doesn't work. It will after you actually install petalinux -- tutorial is in [General Design Setup Instructions](https://github.gatech.edu/llerner3/vip/wiki/General-Design-Setup-Instructions#installing-petalinux)
+
 **You must be connected to the Georgia Tech Network.** The first two commands point Vivado to licensing files that are on the GT network, which is why you need to be on campus internet or use the GT VPN. If you don't know how to do this, follow [this](https://faq.oit.gatech.edu/content/how-do-i-install-campus-vpn) guide.
 
 After running those commands in the terminal, Vivado should start and be fully licensed. You'll need to run all 4 of these commands every time you want to run Vivado.
