@@ -426,7 +426,7 @@ Data transferred from the network level goes to the transport layer (TCP/UDP). T
 
 > [Tutorial](https://learn.adafruit.com/geofencing-with-the-fona-808-and-adafruit-io/) which current geo fencing scheme is mostly implemented from. 
 
-### Resources and Downloads ATT IOT
+### References and Downloads ATT IOT
 
 > [Avnet Documentation](http://cloudconnectkits.org/product/att-cellular-iot-starter-kit) - contains all manuals and getting started guides.
 
