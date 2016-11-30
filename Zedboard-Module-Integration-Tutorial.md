@@ -1,6 +1,7 @@
 _**IN PROGRESS**_
 
 ## Introduction
+(Warning - this is a pretty thick tutorial and assumes some minimal hardware/FPGA/2031 knowledge.)
 
 The Zedboard Zynq-7000 FPGA has the capability to interface with many technologies and formats of data transfer, including HDMI, VGA, XADC (analog to digital, digital to analog modules), and many more as detailed in this block diagram:
 
