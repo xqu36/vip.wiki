@@ -33,7 +33,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ![harriscorner_result](https://github.gatech.edu/storage/user/11408/files/8528bb4a-b73e-11e6-893c-2c058a2c5ab2)
 
 
-**Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.) Can be helpful for Head Counting.
+**Frequency of RGB values in a dense crowd image (histColor.cpp):** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.) Can be helpful for Head Counting.
 
 Test image:
 
