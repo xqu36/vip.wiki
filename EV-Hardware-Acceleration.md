@@ -8,7 +8,7 @@ This image breaks down the steps of the HoG algorithm into three separate stages
 ![pieChart](images/EV/HoG_timeConsumption_pieChart.png)
 The biggest bottleneck lies with computing the block histograms, followed by running the Linear Support Vector Machine, then computing the various gradients. Despite taking up the least amount of time of the three, the gradient portion is the first to run on each of our image frames. Because of this, it's the easiest place to start seeing as we wouldn't have to worry about how to transfer partially processed images from the processor to the fabric then back to the processor.
 ###Sobel Filtering#
-A sobel filter computes gradients in a particular direction to detect edges. This is done with a sliding window mechanism, in this case a 3X3 matrix. In short, if the product of this 3X3 matrix and a portion of our image is a non-zero value, then we've found an edge.
+A sobel filter computes gradients in a particular direction to detect edges. This is done with a sliding window mechanism, in this case a 3X3 matrix. In short, if the product of this 3X3 matrix and a portion of our image is a non-zero value, then we've found an edge. The following two images show the 3X3 matrices needed for edge detection in the X and Y direction and the result of an image that has gone through the filter.
 ![filter](images/EV/sobel_filter_XY.png)
 ![pre and post filter](images/EV/edge_detection.png)
 
