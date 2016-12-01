@@ -219,3 +219,4 @@ It is apparent, when looking at the two examples of optical flow, that dense opt
 
 Optical flow has many uses, including video stabilization, movement tracking, and video compression. For our purposes, optical flow can be quintessential when looking at traffic patterns. In the image above, you can see blue and green vectors. I have categorized the Optical flow vectors by  the four quadrants divided by the x- and y-axes:
 
+![2000px-cartesian-coordinate-system-with-quadrant svg](https://github.gatech.edu/storage/user/9632/files/e86b6572-b766-11e6-8a03-a1df64c5e8fd)
