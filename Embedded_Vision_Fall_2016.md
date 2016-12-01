@@ -17,6 +17,7 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
  * Determine the speed and general flow of car traffic for a given time frame.
 
 
+
 * [Tracking: Kalman Filter](Tracking_Kalman_Filter)
 * [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
 * [Optic Flow](Optic_Flow)
