@@ -172,7 +172,7 @@ Thus, I decided to take a new approach in detecting objects. Instead of faces, h
 
 ## Optical Flow (Issue #197)
 
-# Useful documentation
+### Useful documentation
 
 The OpenCV Library: Computing Optical Flow (http://robots.stanford.edu/cs223b05/notes/CS%20223-B%20T1%20stavens_opencv_optical_flow.pdf)
 
@@ -184,7 +184,7 @@ Optical flow is the pattern of motion of an object between two consecutive frame
 
 * Two types of Optical flow *
 
-Sparse Optical flow:
+**Sparse Optical flow:**
 * Only some pixels from the whole image are processed.
 * Much faster than dense optical flow because you only focus on the interesting points.
 * However, accuracy is compromised.
@@ -193,7 +193,7 @@ Sparse Optical flow implemented with the Lucas-Kanade method:
 
 ![selection_003](https://github.gatech.edu/storage/user/9632/files/4adb4a28-b763-11e6-993b-fd7302f8c8b5)
 
-Dense Optical flow:
+**Dense Optical flow:**
 * All pixels in an image are processed, and the vectors are plotted grid-wise 
 * Slower than sparse optical flow because all pixels are evaluated equally.
 * More accurate than sparse optical flow since 100% of the image is covered.
