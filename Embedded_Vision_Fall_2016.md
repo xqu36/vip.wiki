@@ -62,9 +62,9 @@ Because we are tracking multiple targets, all the trackers and targets will be k
 
 **Assignment Algorithm(In a Nutshell)**:
 
-For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
-If the target has not been assigned after traversing through all the trackers, then create new tracker.
-If the number of trackers is greater than number of targets, remove all unassigned trackers.
+* For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
+* If the target has not been assigned after traversing through all the trackers, then create new tracker.
+* If the number of trackers is greater than number of targets, remove all unassigned trackers.
 
 
 
