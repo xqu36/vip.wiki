@@ -39,8 +39,11 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ### In progress:
 ***
 ### Detection using Fourier Analysis, Head detection and Interest point based counts:
+The following image show the process of Dense Crowd Counting procedure
 
-To approach this method, we split the image into even sub-sections.
+![vip_track](https://github.gatech.edu/storage/user/11408/files/cb3c47a4-b744-11e6-9c6f-baae94b576ca)
+
+To approach this method, we also split the image into even sub-sections (patches).
 
 **Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
 
