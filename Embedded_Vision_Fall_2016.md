@@ -57,6 +57,7 @@ Detected/Measure Point:
 * Other attributes*
 
 "*" denotes attributes that are not included in the simulation code.
+
 The attributes of each object will aid us in providing the correct assignment.
 
 
