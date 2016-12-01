@@ -13,6 +13,10 @@ The 2-step process of the algorithm can be shown in the flow chart below:
 Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem.
 
 ### Hungarian Algorithm
+***
+Combinatorial optimization algorithm that solves the asslignment problem in polynomial time using the lowest cost approach.
+
+There are existing working implementation of the algorithm that can be used towards multi-target tracking. 
 
 
 
