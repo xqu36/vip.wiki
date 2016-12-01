@@ -39,6 +39,9 @@ In this example both trackers will be correctly assigned to the corresponding de
 
 ### Tracking: Kalman Filter Simulation
 ***
+The structure of the tracking feature of the simulation can be translated into the application.
+
+
 
 Tracker:
 * Kalman Filter
