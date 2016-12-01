@@ -10,9 +10,12 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 ***
 **Face Detection using HAAR Cascade:** Work properly on 4 or fewer people detection, but for large scale it does not work properly for detecting people's faces
 
-![](http://i58.photobucket.com/albums/g245/traitran/frame1_zps8yftwdbf.jpg)
 
-Some other images using HAAR Cascade detection:
+![frame2](https://github.gatech.edu/storage/user/11408/files/b211824a-b73e-11e6-9f41-bfab4550ed7c)
+
+![frame3](https://github.gatech.edu/storage/user/11408/files/b5917f56-b73e-11e6-986a-6a2140b8a38f)
+![frame5](https://github.gatech.edu/storage/user/11408/files/bd917b7a-b73e-11e6-8bb3-ac0735c31699)
+![frame11](https://github.gatech.edu/storage/user/11408/files/c3732890-b73e-11e6-9a03-739ee898ad44)
 
 ![](http://i58.photobucket.com/albums/g245/traitran/frame2_zpsn1khjbl7.jpg)
 
