@@ -188,7 +188,7 @@ This is the optical flow vector of a moving object in a video sequence consistin
 
 ***
 
-**Two types of Optical flow**
+### Two types of Optical flow
 
 **Sparse Optical flow:**
 
