@@ -5,6 +5,7 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ### Semester Goals
 ***
 - Pedestrian/Car Counting
+
 Determine the number of pedestrians/cars that have crossed through the intersection within the given time slot.
 * 
 
