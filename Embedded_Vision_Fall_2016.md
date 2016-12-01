@@ -27,7 +27,7 @@ The time complexity of this algorithm is O(n^3), which is too computationally ex
 * Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
 * Use a combination of shortest distance and closest average angle, calculated from previous measurement, accurately assign the trackers to the measure points.
 
-![screenshot from 2016-12-01 02 18 46](https://github.gatech.edu/storage/user/3272/files/8eb7a33c-b76c-11e6-9741-df93f9267cef)
+![foru](https://github.gatech.edu/storage/user/3272/files/c3eb3820-b76c-11e6-8d00-7a6f4d7870af)
 
 * The tracker with the lowest calculated weight will be assigned to the measure point.
 
