@@ -52,7 +52,8 @@ This is after applying Sobel filter
 
 
 The following image is being marked with peaks being detected through the sample image, where the blue dots represent the peaks. There is an error where the peak detection stop at the middle of the image instead of going all the way to the edge of the image.(Still need to be fixed)
-![](http://i58.photobucket.com/albums/g245/traitran/markMaxLocation_zpsypveiyo7.png)
+![markmaxlocation](https://github.gatech.edu/storage/user/11408/files/0484ec50-b740-11e6-99fd-4694dab5eb46)
+
 
 **Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty whether the crowd exists in the sub-section.
 
