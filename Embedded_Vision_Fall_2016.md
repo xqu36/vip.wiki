@@ -18,6 +18,12 @@ Combinatorial optimization algorithm that solves the asslignment problem in poly
 
 There are existing working implementation of the algorithm that can be used towards multi-target tracking. 
 
+The time complexity of this algorithm is O(n^3), which is too computationally expensive for our application.
+
+### Tracking and Assignment Scheme
+Idea:
+* Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
+* Use a combination of shortest distance and closest average angle, calculated from previous measurement, accurately assign the trackers to the measure points.
 
 
 
