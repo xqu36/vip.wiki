@@ -5,20 +5,23 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ### Initial Semester Goal
 ***
 - Pedestrian/Car Counting
- * [Tracking: Kalman Filter](Tracking_Kalman_Filter)
- * [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
  * Determine the number of pedestrians/cars that have crossed through the intersection within the given time slot.
 
-- [Dense Crowd Counting](Dense_Crowd_Counting)
+- Dense Crowd Counting
  * Determine a close estimation of the number of people present in a dense area within a given frame.
 
-- [High Level Synthesis](EV Hardware Acceleration)
+- High Level Synthesis
  * Hardware accelerate portions of existing code within the application without translating to a lower level language, such as VHDL.
 
-- [Optic Flow](Optic_Flow)
+- Optic Flow
  * Determine the speed and general flow of car traffic for a given time frame.
 
 
+## [Tracking: Kalman Filter](Tracking_Kalman_Filter)
+## [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
+## [Dense Crowd Counting](Dense_Crowd_Counting)
+## [High Level Synthesis](EV Hardware Acceleration)
+## [Optic Flow](Optic_Flow)
 
 
 
