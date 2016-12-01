@@ -60,7 +60,7 @@ Detected/Measure Point:
 
 Because we are tracking multiple targets, all the trackers and targets will be kept in their corresponding arrays.
 
-**Assignment Algorithm(In a Nutshell):
+**Assignment Algorithm(In a Nutshell)**:
 
 For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
 If the target has not been assigned after traversing through all the trackers, then create new tracker.
