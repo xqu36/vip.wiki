@@ -1,3 +1,6 @@
+##Tracking: Kalman Filter (Issue #167)
+
+
 ## Dense crowd counting (Issues #170)
 
 ### Research papers of interest:
