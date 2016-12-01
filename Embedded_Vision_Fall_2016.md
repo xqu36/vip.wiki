@@ -21,6 +21,8 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
 ## [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
 ## [Dense Crowd Counting](Dense_Crowd_Counting)
 ## [High Level Synthesis](EV Hardware Acceleration)
+- [Issue #: Configuring DMA to Read From A Specific SD Card Folder](https://github.gatech.edu/llerner3/vip/issues/206)
+-[Issue #181: Dynamic Code Analysis](https://github.gatech.edu/llerner3/vip/issues/181)
 ## [Optic Flow](Optic_Flow)
 
 
