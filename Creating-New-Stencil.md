@@ -4,4 +4,4 @@ Image of the 2.5D mill cutting the stencil holder:
 ![](https://github.gatech.edu/storage/user/8162/files/759684c4-b77e-11e6-84fc-0b190a8ec625)
 
 First attempt not using 1/4" thick acrylic:
-https://github.gatech.edu/storage/user/8162/files/cdc0bf66-b77e-11e6-9357-b2ea74afe7db 
+![](https://github.gatech.edu/storage/user/8162/files/cdc0bf66-b77e-11e6-9357-b2ea74afe7db)
