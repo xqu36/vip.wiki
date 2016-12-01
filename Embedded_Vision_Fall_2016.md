@@ -24,11 +24,12 @@ Some other images using HAAR Cascade detection:
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
 
-![](http://i58.photobucket.com/albums/g245/traitran/canny_result_zpsrt5dthcu.jpg)
+![canny_result](https://github.gatech.edu/storage/user/11408/files/76af59e8-b73e-11e6-8ae3-dee4d4db0ce0)
 
 **Harris Corner:** Detect corners or intersection of lines in an image
 
-![](http://i58.photobucket.com/albums/g245/traitran/harrisCorner_result_zpsmpq0em0n.jpg)
+![harriscorner_result](https://github.gatech.edu/storage/user/11408/files/8528bb4a-b73e-11e6-893c-2c058a2c5ab2)
+
 
 **Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
 
