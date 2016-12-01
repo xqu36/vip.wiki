@@ -1,9 +1,9 @@
 ##Tracking: Kalman Filter (Issue #167)
 ### Kalman Filter
 ***
-Algorithm that uses a series of measurements observed over time containing  statistical noise to predict future steps.
+This is an algorithm that uses a series of measurements observed over time containing  statistical noise to predict future steps.
 Common applications of the algorithm include guidance, navigation, and control of vehicles, typically aircraft, as well as trajectory optimization.
-Algorithm works in a 2-step process:
+The algorithm works in a 2-step process:
 * 1. Kalman filter provides a predicted estimate of the next step based on its prior knowledge of the state.
 * 2. Once the outcome of the next step is observed, the estimates are updated with the observed outcome.
 
@@ -11,11 +11,11 @@ The 2-step process of the algorithm can be shown in the flow chart below:
 
 ![kalman](https://github.gatech.edu/storage/user/3272/files/a294c098-b76b-11e6-830f-0452d1bce237)
 
-Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem.
+Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem which can best be described as how not to mix up the different objects should they cross paths.
 
 ### Hungarian Algorithm
 ***
-Combinatorial optimization algorithm that solves the asslignment problem in polynomial time using the lowest cost approach.
+A combinatorial optimization algorithm that solves the assignment problem in polynomial time using the lowest cost approach.
 
 There are existing working implementation of the algorithm that can be used towards multi-target tracking. 
 
