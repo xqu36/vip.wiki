@@ -52,6 +52,8 @@ Histogram method is particular useful for reprensting data of other methods in t
 ### Detection using Fourier Analysis, Head detection and Interest point based counts(fourier_analysis.cpp, sobelFilter.cpp, and all of the files being mentioned above section):
 The following image show the process of Dense Crowd Counting procedure (this image is taken from a research paper of interest)
 
+![patchimage](https://github.gatech.edu/storage/user/11408/files/6bb2a06a-b74b-11e6-8655-2ccab3cb79f9)
+
 ![vip_track](https://github.gatech.edu/storage/user/11408/files/cb3c47a4-b744-11e6-9c6f-baae94b576ca)
 
 To approach this method, we also split the image into even sub-sections (patches).
@@ -97,3 +99,8 @@ The final count will be computed from the results of all of above methods (an eq
 
 **Data Collection:** Extensive amount of data will need to be collected and analyzed after all of the above being implemented. This will contribute to improving the algorithm and methods in the future once being analyzed properly.
 * A sample collection of data to be tested on is inside the **Data folder** in crowdcounting
+
+Following is the result/goal that we want to achieve at the end:
+
+
+![dataexample](https://github.gatech.edu/storage/user/11408/files/6d44cab6-b74b-11e6-8dd7-2bc4030a9afd)
