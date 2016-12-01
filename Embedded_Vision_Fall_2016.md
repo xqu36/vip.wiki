@@ -43,9 +43,15 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 To approach this method, we split the image into even sub-sections.
 
 **Fourier Analysis:** Apply low pass filter and high pass filter on image to get show the frequency of certain objects. In dense crowd, it is the human body and heads that we are looking at.
-![](http://i58.photobucket.com/albums/g245/traitran/sobelFiler_result_zpsztd1grlv.jpg)
 
-The following image is being marked with peaks being detected through the sample image, where the blue dots represent the peaks. There is an error where the peak detection stop at the middle of the image instead of going all the way to the edge of the image.(Will be fixed soon)
+This is Fourier Analysis onto a crowd image before applying Sobel filter
+![fourier_without_sobel](https://github.gatech.edu/storage/user/11408/files/94caa396-b73f-11e6-8bdd-b248a579a52d)
+
+This is after applying Sobel filter
+![sobelfiler_result](https://github.gatech.edu/storage/user/11408/files/c963ba5c-b73f-11e6-8f1a-a3fe7998629f)
+
+
+The following image is being marked with peaks being detected through the sample image, where the blue dots represent the peaks. There is an error where the peak detection stop at the middle of the image instead of going all the way to the edge of the image.(Still need to be fixed)
 ![](http://i58.photobucket.com/albums/g245/traitran/markMaxLocation_zpsypveiyo7.png)
 
 **Interest Point Based Counts:** Looking for the confidence level for the existence of crowd and assign it a level of certainty whether the crowd exists in the sub-section.
