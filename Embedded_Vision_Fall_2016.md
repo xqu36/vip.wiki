@@ -61,7 +61,7 @@ This is useful for saving computational power and increase the accuracy of dense
 
 For example, if a sub-part of image does not have crowd then we do not have to compute there and can move on to different part of the image for further analysis.
 
-* **SIFT:** Apply SIFT feature detector onto an image to obtain features for object identification. This will be used for identifying crowd per sub-section of an image and assign the confidence level to the sub-section.
+* **SIFT:** Apply SIFT feature detector onto an image to obtain features for crowd identification. This will be used for identifying crowd per sub-section of an image and assign the confidence level to the sub-section.
 
 SIFT feature onto an image after processed with Fourier Analysis without Sobel filter:
 ![fourier_sift_no_sobel](https://github.gatech.edu/storage/user/11408/files/5a2dd5d0-b741-11e6-9f19-f7a126b0cfc2)
@@ -71,10 +71,11 @@ SIFT feature onto an image after processed with Fourier Analysis with Sobel filt
 
 **Head Counting:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
 
-+Considering using Face Detection HAAR Cascade
-+Circular object identification using Edge detection,and probably other object identification methods.
++Considering using Face Detection HAAR Cascade.
 
-The final count will be computed from the results of all of above methods.
++Circular object identification using Edge detection,and probably other object identification methods (Corner detection and SIFT).
+
+The final count will be computed from the results of all of above methods (an equation will need to be derived once enough data being collected and processed).
 
 **Markov Random Field:** Final step before producing final count and will be investigated in the future.
 
