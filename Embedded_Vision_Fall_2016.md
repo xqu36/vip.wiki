@@ -213,3 +213,9 @@ Dense Optical flow implemented with the Farneback method:
 
 ![selection_015](https://github.gatech.edu/storage/user/9632/files/9bd27104-b763-11e6-93a4-90700ef19041)
 
+It is apparent, when looking at the two examples of optical flow, that dense optical flow is much more accurate than sparse optical flow. Thus, I feel that dense optical flow, while taking more computing power, is the way to go.
+
+**Okay... but what's the point?**
+
+Optical flow has many uses, including video stabilization, movement tracking, and video compression. For our purposes, optical flow can be quintessential when looking at traffic patterns. In the image above, you can see blue and green vectors. I have categorized the Optical flow vectors by  the four quadrants divided by the x- and y-axes:
+
