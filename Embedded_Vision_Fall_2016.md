@@ -155,4 +155,6 @@ Thus, I decided to take a new approach in detecting objects. Instead of faces, h
 
 ## Optical Flow (Issue #197)
 
+# Useful documentation
 
+The OpenCV Library: Computing Optical Flow (http://robots.stanford.edu/cs223b05/notes/CS%20223-B%20T1%20stavens_opencv_optical_flow.pdf)
