@@ -112,6 +112,8 @@ Following is the result/goal that we want to achieve at the end:
 
 **How Meanshift works:**
 Let's say you have a set of points. You are given a small window, such a circle or square, and you have to move that window to the area of maximum pixel density. The maximum pixel density is at the area where the maximum number of points reside.
-![circle_meanshift_example](http://docs.opencv.org/3.1.0/meanshift_basics.jpg)
+
+![meanshift_basics](https://github.gatech.edu/storage/user/9632/files/b6fbb05c-b755-11e6-933b-cc7ede1789c2)
+
 In the image above, you start out with the blue circle, which is placed randomly on the screen. The center of the blue circle is marked with a blue rectangle. The green circle, whose center is marked with the green rectangle, illustrates the window with maximum pixel density.
 **How do you get to the green circle?** First, you find the centroid of the points inside the blue circle. The centroid in format (x, y) is the mean of all the x-values and the mean of all the y-values. After calculating the centroid, you move the blue circle so that the centroid marks the center of the circle. That completed one iteration. Again, you find the centroid of all the points in the blue circle, and you move the circle accordingly. You do so until the center of the circle and the centroid that you calculate are the same value. That, in essence, is Meanshift.
