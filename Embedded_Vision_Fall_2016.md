@@ -8,7 +8,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 ### Methods used but still not suffice:
 ***
-**Face Detection using HAAR Cascade:** Work properly on 7 or fewer people detection, but for large scale it does not work properly for detecting people's faces. It also depends on the direction of the face toward camera. Need a good training HAAR xml for better detection. This can contribute to Head Counting method.
+**Face Detection using HAAR Cascade:** Work properly on 7 or fewer people detection, but for large scale it does not work properly for detecting people's faces. It also depends on the direction of the face toward camera, and also need a good training HAAR xml for better detection. This can contribute to Head Counting method.
 
 ![frame2](https://github.gatech.edu/storage/user/11408/files/b211824a-b73e-11e6-9f41-bfab4550ed7c)
 
