@@ -96,4 +96,4 @@ The final count will be computed from the results of all of above methods (an eq
 **Markov Random Field:** Final step before producing final count and will be investigated in the future.
 
 **Data Collection:** Extensive amount of data will need to be collected and analyzed after all of the above being implemented. This will contribute to improving the algorithm and methods in the future once being analyzed properly.
-* A sample collection of data has been collected inside the **Data folder** in crowdcounting
+* A sample collection of data to be tested on is inside the **Data folder** in crowdcounting
