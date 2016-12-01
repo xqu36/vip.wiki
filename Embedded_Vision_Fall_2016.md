@@ -1,9 +1,9 @@
 ##Tracking: Kalman Filter (Issue #167)
 ### Kalman Filter
 ***
-- Algorithm that uses a series of measurements observed over time containing  statistical noise to predict future steps.
-- Common applications of the algorithm include guidance, navigation, and control of vehicles, typically aircraft, as well as trajectory optimization.
-- Algorithm works in a 2-step process:
+Algorithm that uses a series of measurements observed over time containing  statistical noise to predict future steps.
+Common applications of the algorithm include guidance, navigation, and control of vehicles, typically aircraft, as well as trajectory optimization.
+Algorithm works in a 2-step process:
 * 1. Kalman filter provides a predicted estimate of the next step based on its prior knowledge of the state.
 * 2. Once the outcome of the next step is observed, the estimates are updated with the observed outcome.
 
