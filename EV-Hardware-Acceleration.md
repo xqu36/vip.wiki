@@ -1,5 +1,5 @@
 #Determining Which Portions to Accelerate#
-##Issue 181 Dynamic Code Analysis of HoG#
+##Issue \#181 Dynamic Code Analysis of HoG#
 The first step for hardware acceleration is a thorough analysis of your algorithm. The following is a breakdown of the Histogram of Oriented Gradients algorithm and how we decided which portions to accelerate. This algorithm is one of the standard object detection techniques. For a (very long) more in depth description, please refer to [this paper](http://homepages.ed.ac.uk/cblair2/papers/2014BlairEngD.pdf), in particular section 5.
 ###Components of HoG#
 ![stages](images/EV/HoG algorithm stages.png)
@@ -23,5 +23,5 @@ Often times, there are sample apps in the Xilinx documentation that can be used 
 ![success](images/EV/sobel.jpg)
 A few things to note, however, is that this starter code assumes the usage of a few ip cores in the TRD pipeline, most notable a VDMA core. Currently, we do not have a functioning VDMA core implemented.
 
-##Future Work##
-In it's current state, the custom sobel filter block we've created accelerates the gradient computation. However, the input and output AXI Streams are not setup to be used with the DMA plus FIFO structure that we have implemented. Because of the way the data is expected by the block, the entire image needs to be passed in along with info about the dimensions of the image. This cannot be done with our current structure without intense modification to how out data is passed around.
+##Issue \#206 and Future Work##
+In it's current state, the custom sobel filter block we've created accelerates the gradient computation. However, the input and output AXI Streams are not setup to be used with the DMA plus FIFO structure that we have implemented. Because of the way the data is expected by the block, the entire image needs to be passed in along with info about the dimensions of the image. This cannot be done with our current structure without intense modification to how out data is passed around. In addition to the HLS IP core, a linux module called ezdma and a peta-linux app called ezdma_speed_test were created to test the functionality of our setup. It is not our intention to use these but they will remain in the repo for future reference.
