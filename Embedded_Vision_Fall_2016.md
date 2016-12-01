@@ -20,13 +20,6 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 
 
-* [Tracking: Kalman Filter](Tracking_Kalman_Filter)
-* [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
-* [Optic Flow](Optic_Flow)
-* [High Level Synthesis](EV Hardware Acceleration)
-* [Dense Crowd Counting](Dense_Crowd_Counting)
-
-
 
 
 
