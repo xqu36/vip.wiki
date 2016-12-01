@@ -32,7 +32,10 @@ The time complexity of this algorithm is O(n^3), which is too computationally ex
 * The tracker with the lowest calculated weight will be assigned to the measure point.
 
 This approach will correctly assign the tracker to the detected point when paths cross
-![extrack](https://github.gatech.edu/storage/user/3272/files/a7ef0d70-b76e-11e6-9e14-76a49895cc63)
+![inter](https://github.gatech.edu/storage/user/3272/files/9241e206-b771-11e6-8f71-f46374233e14)
+
+In this example both trackers will be correctly assigned to the corresponding detected points
+
 
 ### Tracking: Kalman Filter Simulation
 ***
