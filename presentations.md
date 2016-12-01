@@ -49,7 +49,7 @@
 
 [Week 12](doc/presentations/2016_fall/2016_fall_week_12_security_trust.pptx)
 
-[Week 15](doc/presentations/2016_fall/2016_fall_week_15_security_trust.pptx)
+[Week 15](doc/presentations/2016_fall/2016_fall_week_15_security_trust.pdf)
 
 
 ## Previous Semesters
