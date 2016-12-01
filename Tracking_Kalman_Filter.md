@@ -39,7 +39,7 @@ In this example both trackers will be correctly assigned to the corresponding de
 
 ### Tracking: Kalman Filter Simulation
 ***
-The structure of the tracking feature of the simulation can be translated into the application.
+The structure of the tracking feature of the simulation can be directly translated into tracking in our application.
 
 Multi-target tracking requires a Kalman filter per target as well as a way to correctly assign the tracker to it's corresponding target. The tracker and target(measured point) are presented as objects along with attributes that will aid us in providing the correct assignment.
 
