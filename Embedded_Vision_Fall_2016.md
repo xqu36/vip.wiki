@@ -35,7 +35,12 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 **Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
 
+Test image:
+![8](https://github.gatech.edu/storage/user/11408/files/8e6f8824-b747-11e6-9c52-099e8dd19ac7)
+
+Result:
 ![rgbfreq](https://github.gatech.edu/storage/user/11408/files/55838cea-b747-11e6-8a7e-83c7e40d25c6)
+
 
 Histogram method is particular useful for reprensting data of other methods in the future not only for RGB frequency.
 
