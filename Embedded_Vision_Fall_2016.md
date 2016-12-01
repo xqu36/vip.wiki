@@ -1,4 +1,9 @@
-##
+### Previous Semesters
+***
+Created an embedded vision algorithm to detect pedestrians in a cross-walk and loiter areas as they prepare to enter the cross-walk.
+
+### Semester Goals
+***
 
 
 * [Tracking: Kalman Filter](Tracking_Kalman_Filter)
