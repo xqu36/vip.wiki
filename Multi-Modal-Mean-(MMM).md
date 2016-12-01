@@ -47,3 +47,6 @@ In terms of finishing up the implementation for use as a finl product, there are
 Next, the decimation of the BGM has to be incorporated. This can be done by creating a simple counter and decimating the BGM after a certain number of frames have been processed.
 
 Lastly, to display a temporarily static field of interest, MMM has to run for a set time to collect data and determine the number of modes of each pixel. Then, based on a determined threshold, a mask can be created to apply to all successive frames.
+
+### Dr. Linda Wills' Research
+http://www2.ece.gatech.edu/research/pica/MMBG.html (source of info and images)
