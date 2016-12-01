@@ -87,7 +87,7 @@ SIFT feature onto an image after processed with Fourier Analysis with Sobel filt
 
 * **Calculate confidence level:** an equation will be developed from the above method to estimate the confidence level of crowd identification.
 
-**Head Counting:** determines the number of head in an image, this might be the least accurate counting from all three but it is necessary to give an estimate over of the image
+**Head Counting:** determines the number of head/body in an image
 
 * Considering using Face Detection HAAR Cascade.
 
