@@ -1,5 +1,5 @@
 * [Tracking: Kalman Filter](Tracking_Kalman_Filter)
-* [[Tracking: Meanshift/CAMShift](Tracking_Meanshift/CAMShift)
+* [Tracking: Meanshift/CAMShift](Tracking_Meanshift/CAMShift)
 * [Dense Crowd Counting](Dense_Crowd_Counting)
 
 
