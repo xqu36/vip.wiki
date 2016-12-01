@@ -124,6 +124,7 @@ Following is the result/goal that we want to achieve at the end:
 
 
 ***
+***
 
 ## Tracking: Meanshift/CAMShift (Issue #168)
 
@@ -182,6 +183,10 @@ The OpenCV Library: Computing Optical Flow (http://robots.stanford.edu/cs223b05/
 Optical flow is the pattern of motion of an object between two consecutive frames. Basically, it's the path that an object follows as time goes on. Optical flow is typically measured by vectors that measure the speed and direction of an object. You basically take two frames, and you look at a pixel from the previous frame to see if moved in the next frame. If it did, it must've had some sort of velocity; you illustrate this velocity with a vector at that pixel. 
 
 ![optical_flow_basic1](https://github.gatech.edu/storage/user/9632/files/0f41c1f6-b761-11e6-9a07-98516a5919ac)
+
+This is the optical flow vector of a moving object in a video sequence consisting of 5 frames.
+
+***
 
 **Two types of Optical flow**
 
