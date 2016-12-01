@@ -104,3 +104,8 @@ Following is the result/goal that we want to achieve at the end:
 
 
 ![dataexample](https://github.gatech.edu/storage/user/11408/files/6d44cab6-b74b-11e6-8dd7-2bc4030a9afd)
+
+
+***
+
+## Tracking: Meanshift/CAMShift (Issue #168)
