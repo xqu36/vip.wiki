@@ -10,7 +10,9 @@ Algorithm works in a 2-step process:
 The 2-step process of the algorithm can be shown in the flow chart below:
 //insert pic here
 
-** Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem.
+Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem.
+
+### Hungarian Algorithm
 
 
 
