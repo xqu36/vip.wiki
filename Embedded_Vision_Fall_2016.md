@@ -32,11 +32,13 @@ Tracker:
 * Average Angle
 * Predicted Point
 * Assignment Boolean Value
+
 Detected/Measure Point:
 * Point
 * Size*
 * Color*
 * Other attributes*
+
 "*" denotes attributes that are not included in the simulation code.
 
 
