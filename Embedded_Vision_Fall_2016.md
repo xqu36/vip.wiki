@@ -125,3 +125,19 @@ In the image above, you start out with the blue circle, which is placed randomly
 
 What's the difference between the left and right images?
 
+On the left (Meanshift), the square stays the same size whether the car is close or far away.
+On the right, (CAMShift), the square changes as the car gets closer.
+
+CAMShift stands for Continuously Adapted Meanshift. In essence, it's the same as Meanshift, but the size of the window updates based on the subject.
+
+**Implementation:**
+
+I have been successful in implementing both the Meanshift and CAMShift algorithms for faces that take in a video source.
+
+Example of CAMShift:
+The mask:
+![selection_013](https://github.gatech.edu/storage/user/9632/files/88431462-b75f-11e6-992c-c725e295d2f7)
+The back projection:
+![selection_014](https://github.gatech.edu/storage/user/9632/files/8d335798-b75f-11e6-839c-c880ab15f5c6)
+The final product:
+![selection_012](https://github.gatech.edu/storage/user/9632/files/8ae42b3e-b75f-11e6-89fb-91a0c0619120)
