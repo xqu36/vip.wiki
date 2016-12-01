@@ -135,9 +135,24 @@ CAMShift stands for Continuously Adapted Meanshift. In essence, it's the same as
 I have been successful in implementing both the Meanshift and CAMShift algorithms for faces that take in a video source.
 
 Example of CAMShift:
+
 The mask:
 ![selection_013](https://github.gatech.edu/storage/user/9632/files/88431462-b75f-11e6-992c-c725e295d2f7)
 The back projection:
 ![selection_014](https://github.gatech.edu/storage/user/9632/files/8d335798-b75f-11e6-839c-c880ab15f5c6)
 The final product:
 ![selection_012](https://github.gatech.edu/storage/user/9632/files/8ae42b3e-b75f-11e6-89fb-91a0c0619120)
+
+**Problems**
+
+* Not successful in detecting all types of faces.
+* Only useful for detecting faces that the classifier can easily identify (AKA upclose).
+* Multi-face detection is very difficult to implement.
+
+Thus, I decided to take a new approach in detecting objects. Instead of faces, however, I researched into what it took to detect cars.
+
+***
+
+## Optical Flow (Issue #197)
+
+
