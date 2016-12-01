@@ -41,7 +41,7 @@ In this example both trackers will be correctly assigned to the corresponding de
 ***
 The structure of the tracking feature of the simulation can be translated into the application.
 
-Multi-target tracking requires a Kalman filter per target as well as a way to correctly assign the tracker to it's corresponding target.
+Multi-target tracking requires a Kalman filter per target as well as a way to correctly assign the tracker to it's corresponding target. The tracker and target(measured point) are presented as objects along with attributes that will aid us in providing the correct assignment.
 
 Tracker:
 * Kalman Filter
@@ -58,7 +58,16 @@ Detected/Measure Point:
 
 "*" denotes attributes that are not included in the simulation code.
 
-The attributes of each object will aid us in providing the correct assignment.
+Because we are tracking multiple targets, all the trackers and targets will be kept in their corresponding arrays.
+
+**Assignment Algorithm(In a Nutshell):
+
+For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
+If the target has not been assigned after traversing through all the trackers, then create new tracker.
+If the number of trackers is greater than number of targets, remove all unassigned trackers.
+
+
+
 
 
 ## Dense crowd counting (Issues #170)
