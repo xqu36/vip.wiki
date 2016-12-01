@@ -8,7 +8,7 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 ### Methods used but still not suffice:
 ***
-**Face Detection using HAAR Cascade:** Work properly on 7 or fewer people detection, but for large scale it does not work properly for detecting people's faces. It also depends on the direction of the face toward camera, and also need a good training HAAR xml for better detection. This can contribute to Head Counting method.
+**Face Detection using HAAR Cascade(face_detect.cpp):** Work properly on 7 or fewer people detection, but for large scale it does not work properly for detecting people's faces. It also depends on the direction of the face toward camera, and also need a good training HAAR xml for better detection. This can contribute to Head Counting method.
 
 ![frame2](https://github.gatech.edu/storage/user/11408/files/b211824a-b73e-11e6-9f41-bfab4550ed7c)
 
@@ -20,20 +20,20 @@ http://crcv.ucf.edu/papers/cvpr2013/Counting_V3o.pdf
 
 ![](http://i58.photobucket.com/albums/g245/traitran/frame10_zpsyktjryqy.jpg)
 
-**Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction (Useful for using parallel with Fourier Analysis see section Fourier Analysis below)
+**Sobel filter(sobelFilter.cpp):** Getting the edge of objects in an image by calculating the derivative in the x and y direction (Useful for using parallel with Fourier Analysis see section Fourier Analysis below)
 
 ![sobelfiler_result](https://github.gatech.edu/storage/user/11408/files/57f2cee0-b73e-11e6-982f-574cd8006e5e)
 
-**Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
+**Canny Edge(cannyEdge.cpp):** Detect edges like Sobel Filter using multi-stage algorithm. Can be helpful for Head Counting.
 
 ![canny_result](https://github.gatech.edu/storage/user/11408/files/76af59e8-b73e-11e6-8ae3-dee4d4db0ce0)
 
-**Harris Corner:** Detect corners or intersection of lines in an image
+**Harris Corner(harrisCorner.cpp):** Detect corners or intersection of lines in an image. Can be helpful for Head Counting.
 
 ![harriscorner_result](https://github.gatech.edu/storage/user/11408/files/8528bb4a-b73e-11e6-893c-2c058a2c5ab2)
 
 
-**Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.)
+**Frequency of RGB values in a dense crowd image:** show the frequency of a color inside an image, particularly in a dense crowd image where color is repetitive (hair colors, shirts, etc.) Can be helpful for Head Counting.
 
 Test image:
 
@@ -49,8 +49,8 @@ Histogram method is particular useful for reprensting data of other methods in t
 
 ### In progress:
 ***
-### Detection using Fourier Analysis, Head detection and Interest point based counts:
-The following image show the process of Dense Crowd Counting procedure
+### Detection using Fourier Analysis, Head detection and Interest point based counts(fourier_analysis.cpp, sobelFilter.cpp, and all of the files being mentioned above section):
+The following image show the process of Dense Crowd Counting procedure (this image is taken from a research paper of interest)
 
 ![vip_track](https://github.gatech.edu/storage/user/11408/files/cb3c47a4-b744-11e6-9c6f-baae94b576ca)
 
