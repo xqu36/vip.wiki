@@ -18,12 +18,21 @@ Created an embedded vision algorithm to detect pedestrians in a cross-walk and l
 
 
 ## [Tracking: Kalman Filter](Tracking_Kalman_Filter)
+- [Issue 167: Kalman Filter](https://github.gatech.edu/llerner3/vip/issues/167)
+
 ## [Tracking: Meanshift/CAMShift](Tracking_MeanshiftCAMShift)
+- [Issue 167: Meanshift/CAMShift](https://github.gatech.edu/llerner3/vip/issues/168)
+
 ## [Dense Crowd Counting](Dense_Crowd_Counting)
+- [Issue 170: Dense Crowd Counting](https://github.gatech.edu/llerner3/vip/issues/170)
+
 ## [High Level Synthesis](EV Hardware Acceleration)
 - [Issue #: Configuring DMA to Read From A Specific SD Card Folder](https://github.gatech.edu/llerner3/vip/issues/206)
--[Issue #181: Dynamic Code Analysis](https://github.gatech.edu/llerner3/vip/issues/181)
+
+- [Issue #181: Dynamic Code Analysis](https://github.gatech.edu/llerner3/vip/issues/181)
+
 ## [Optic Flow](Optic_Flow)
+- [Optic Flow](https://github.gatech.edu/llerner3/vip/issues/197)
 
 
 
