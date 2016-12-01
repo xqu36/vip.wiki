@@ -1,0 +1,1 @@
+The stencil's purpose is to be reused as many times as possible with the least amount of wear and tear. This is why we use 1/4" thick acrylic to create it.

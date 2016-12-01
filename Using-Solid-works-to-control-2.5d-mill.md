@@ -1,1 +1,0 @@
-This is a tutorial posted with the intention of demonstrating the process of using a mill to create shapes from 3d modeling  program. The mill used in this example will be the 2.5D mill located in Van Leer Senior Design Labs. The shape will be the holder of a stencil. The file can be found here
