@@ -11,7 +11,8 @@ The biggest bottleneck lies with computing the block histograms, followed by run
 #Creating a Custom Hardware Block#
 ##Vivado HLS##
 High-Level Synthesis is a method through which code, in this case C code, can be used synthesized down into a hardware block much like code written in verilog and VHDL. This makes it easier for developers to prototype their own custom hardware in fewer lines of code. To run Vivado HLS type in the following two lines in a terminal:
-    `setup_xilinx`
-    `vivado_hls`
+
+    `setup_xilinx
+    vivado_hls`
 
 Often times, there 
