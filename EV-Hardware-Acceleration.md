@@ -6,7 +6,7 @@ The first step for hardware acceleration is a thorough analysis of your algorith
 This image breaks down the steps of the HoG algorithm into three separate stages, pixel, feature, and object, depending on what the algorithm is operating on. The abstraction increases with each stage. 
 ###Time Consumption of Each Component#
 ![pieChart](images/EV/HoG_timeConsumption_pieChart.png)
-
+The biggest bottleneck lies with computing the block histograms, followed by running the Linear Support Vector Machine, then computing the various gradients. Despite taking up the least amount of time of the three, the gradient portion is the first to run on each of our image frames. Because of this, it's the easiest place to start seeing as we wouldn't have to worry about how to transfer partially processed images from the processor to the fabric then back to the processor.
 
 #Creating a Custom Hardware Block#
 ##Vivado HLS##
