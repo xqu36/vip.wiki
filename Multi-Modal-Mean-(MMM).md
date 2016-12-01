@@ -7,18 +7,19 @@ At the highest level, MMM analyzes each pixel in a single frame and compares it 
 
 The following figures describe this process.
 The frame is loaded. For the purposes of this example, a single pixel is observed to highlight the functionality of MMM.
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Slide2.JPG)
 The pixel is read in the first frame.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Slide3.JPG)
 Another frame is loaded. Notice the pixel color has changed.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Slide4.JPG)
 The last frame for this example is loaded. The pixel has returned back to its original color.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Slide5.JPG)
 The next image shows how the data is allocated into frames based on the colors of the pixel. Before the individual walks in front of the building, the bush occasionally comes in front of the building, resulting in the pixel becoming green. When the individual walks in front, a new mode is created to account for the purple person. Eventually, the person leaves the region occupied by the pixel, and the color of the building is read and allocated into the first mode of the pixel. In total, there are 3 modes the pixel takes on.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Slide6.JPG)
 
 ## Real-World Data
 The next image shows four frames inputted and ouputted by MMM functions. The top left is the original frame inputted into the program, the top right is the foreground frame, the bottom left is the background frame, and the bottom right is the predominance map.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/00543%20(from%20klaus_high).jpg)
 
 ### Description of Frames
 Original Frame: This is the unaltered frame inputted into the MMM program. This frame comes directly from the camera and is processed by the various MMM functions.
@@ -28,10 +29,10 @@ Predominance Map: The predominance map shows how many modes each pixel has using
 
 ## Comparison of MMM to other Background Subtraction Methods
 The comparison of MMM to other background subtraction methods is shown below.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/Comparison.PNG)
 
 In terms of performance, the below table outlines how MMM compares to other popular methods.
-[image]
+![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2016/fpga/sw/apps/ev/mmm/ComparisonData.PNG)
 
 ## Current Implementation
 The current implementation was created for the purpose of demoing MMM's functionality. As a result, a webcam is utilized to provide frames, and the C functions and data are properly handled in the C++ main code. To handle the change in language, "FrameBuffer" data is transferred into a "Mat" object to utilize the "imshow" function.
