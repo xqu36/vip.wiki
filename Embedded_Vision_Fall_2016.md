@@ -169,6 +169,7 @@ The final product:
 Thus, I decided to take a new approach in detecting objects. Instead of faces, however, I researched into what it took to detect cars.
 
 ***
+***
 
 ## Optical Flow (Issue #197)
 
@@ -176,15 +177,16 @@ Thus, I decided to take a new approach in detecting objects. Instead of faces, h
 
 The OpenCV Library: Computing Optical Flow (http://robots.stanford.edu/cs223b05/notes/CS%20223-B%20T1%20stavens_opencv_optical_flow.pdf)
 
-** What is Optical Flow? **
+**What is Optical Flow?**
 
 Optical flow is the pattern of motion of an object between two consecutive frames. Basically, it's the path that an object follows as time goes on. Optical flow is typically measured by vectors that measure the speed and direction of an object. You basically take two frames, and you look at a pixel from the previous frame to see if moved in the next frame. If it did, it must've had some sort of velocity; you illustrate this velocity with a vector at that pixel. 
 
 ![optical_flow_basic1](https://github.gatech.edu/storage/user/9632/files/0f41c1f6-b761-11e6-9a07-98516a5919ac)
 
-* Two types of Optical flow *
+**Two types of Optical flow**
 
 **Sparse Optical flow:**
+
 * Only some pixels from the whole image are processed.
 * Much faster than dense optical flow because you only focus on the interesting points.
 * However, accuracy is compromised.
@@ -193,7 +195,10 @@ Sparse Optical flow implemented with the Lucas-Kanade method:
 
 ![selection_003](https://github.gatech.edu/storage/user/9632/files/4adb4a28-b763-11e6-993b-fd7302f8c8b5)
 
+***
+
 **Dense Optical flow:**
+
 * All pixels in an image are processed, and the vectors are plotted grid-wise 
 * Slower than sparse optical flow because all pixels are evaluated equally.
 * More accurate than sparse optical flow since 100% of the image is covered.
