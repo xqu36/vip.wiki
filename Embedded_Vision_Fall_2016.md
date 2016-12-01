@@ -20,7 +20,7 @@ Some other images using HAAR Cascade detection:
 
 **Sobel filter:** Getting the edge of objects in an image by calculating the derivative in the x and y direction (Useful for using parallel with Fourier Analysis see section Fourier Analysis below)
 
-![](http://i58.photobucket.com/albums/g245/traitran/sobelFilter_result_zps3fk714ua.jpg)
+![sobelfiler_result](https://github.gatech.edu/storage/user/11408/files/57f2cee0-b73e-11e6-982f-574cd8006e5e)
 
 **Canny Edge:** Detect edges like Sobel Filter using multi-stage algorithm
 
