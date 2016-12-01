@@ -24,7 +24,8 @@ The time complexity of this algorithm is O(n^3), which is too computationally ex
 Idea:
 * Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
 * Use a combination of shortest distance and closest average angle, calculated from previous measurement, accurately assign the trackers to the measure points.
-
+//insert formula here
+* The tracker with the lowest calculated weight will be assigned to the measure point.
 
 
 ## Dense crowd counting (Issues #170)
