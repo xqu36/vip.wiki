@@ -66,4 +66,7 @@ Because we are tracking multiple targets, all the trackers and targets will be k
 * If the target has not been assigned after traversing through all the trackers, then create new tracker.
 * If the number of trackers is greater than number of targets, remove all unassigned trackers.
 
+### Problems
+- Current approach for assignment does not ensure fairness for assignment. The order in which the weights are being calculated can effect the result assignment.
+- Ensuring fairness to the current assignment algorithm requires is O(n^3).
 
