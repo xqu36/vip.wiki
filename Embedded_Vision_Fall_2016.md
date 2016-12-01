@@ -21,11 +21,22 @@ There are existing working implementation of the algorithm that can be used towa
 The time complexity of this algorithm is O(n^3), which is too computationally expensive for our application.
 
 ### Tracking and Assignment Scheme
-Idea:
 * Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
 * Use a combination of shortest distance and closest average angle, calculated from previous measurement, accurately assign the trackers to the measure points.
 //insert formula here
 * The tracker with the lowest calculated weight will be assigned to the measure point.
+### Tracking: Kalman Filter Simulation
+Tracker:
+* Kalman Filter
+* Average Angle
+* Predicted Point
+* Assignment Boolean Value
+Detected/Measure Point:
+* Point
+* Size*
+* Color*
+* Other attributes*
+"*" denotes attributes that are not included in the simulation code.
 
 
 ## Dense crowd counting (Issues #170)
