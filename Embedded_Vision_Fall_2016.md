@@ -41,7 +41,7 @@ In this example both trackers will be correctly assigned to the corresponding de
 ***
 The structure of the tracking feature of the simulation can be translated into the application.
 
-
+Multi-target tracking requires a Kalman filter per target as well as a way to correctly assign the tracker to it's corresponding target.
 
 Tracker:
 * Kalman Filter
@@ -51,11 +51,13 @@ Tracker:
 
 Detected/Measure Point:
 * Point
+* Assignment Boolean Value
 * Size*
 * Color*
 * Other attributes*
 
 "*" denotes attributes that are not included in the simulation code.
+The attributes of each object will aid us in providing the correct assignment.
 
 
 ## Dense crowd counting (Issues #170)
