@@ -8,7 +8,8 @@ Algorithm works in a 2-step process:
 * 2. Once the outcome of the next step is observed, the estimates are updated with the observed outcome.
 
 The 2-step process of the algorithm can be shown in the flow chart below:
-//insert pic here
+
+![kalman](https://github.gatech.edu/storage/user/3272/files/a294c098-b76b-11e6-830f-0452d1bce237)
 
 Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem.
 
