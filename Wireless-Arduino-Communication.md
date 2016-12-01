@@ -4,3 +4,5 @@ The 24L01 transmitter/receiver is well suited for this application because it is
 
 The following pin wire diagram was used:
 https://github.gatech.edu/storage/user/8162/files/4e336c86-b782-11e6-9f9f-69dcea973482 
+
+The sensor used for the example code is the ______
