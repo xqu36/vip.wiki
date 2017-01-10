@@ -54,7 +54,9 @@ Inexpensive Option: [City Tech](http://www.citytech.com/index.html) - [A3OZ Envi
 
 1. Life expectancy is 2 years.
 2. Up to 90% humidity and 122 degrees
-3. Can be used to measure Ozone or Nitrogen Dioxide
+3. Measures Ozone or Nitrogen Dioxide (Nitrogen Dioxide = full reading - Ozone)
+
+This sensor senses both Nitrogen Dioxide and Ozone. If we want just Nitrogen Dioxide count, we would have to subtract the ozone count provided from another sensor.
 
 ##Carbon Monoxide##
 
