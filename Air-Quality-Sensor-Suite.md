@@ -34,6 +34,8 @@ Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.
 
 Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
 
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+
 ##Nitrogen Dioxide##
 
 Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ EnviroceL](http://www.citytech.com/PDF-Datasheets/a3oz.pdf)
@@ -45,6 +47,8 @@ Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ Enviroce
 The main benefit of using this sensor is that we can cross reference the values we get from our main ozone detector with the values we get from this ozone/ nitrogen dioxide detector. This would make our data more accurate and we would know if one sensor begins to break.
 
 Other Option: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
+
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
 
 ##Carbon Monoxide##
 
