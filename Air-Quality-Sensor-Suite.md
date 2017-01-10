@@ -16,7 +16,7 @@ Recommendation: [OPC-N2 Particle Monitor from AlphaSense](http://www.alphasense.
 
 This particle monitor is especially useful because there are no user adjustable parts. It is calibrated once at the AlphaSense labs, sealed and sent off. It is one of the most expensive sensors (most recent estimate of $380) not because of the technology used but because of AlphaSense's calibration. From The World Air Quality Project:
 
->The Alpha Sense OPCN2 is expensive, and the the price you pay is for the traceable calibration (done using Polystyrene >Spherical Latex Particles). Otherwise, from a technology side, it does not include anything better than what the $20 >sensors can do, except from an IC. 
+>The Alpha Sense OPCN2 is expensive, and the the price you pay is for the traceable calibration (done using Polystyrene Spherical Latex Particles). Otherwise, from a technology side, it does not include anything better than what the $20 sensors can do, except from an IC. 
 
 Because we are looking to put something out quickly, we should use this sensor. In the future, however, we should look into more inexpensive options and calibrating the equipment in house. This will be important once we start launching sensor boxes on a grand scale.
 
