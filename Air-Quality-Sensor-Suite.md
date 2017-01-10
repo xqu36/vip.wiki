@@ -44,6 +44,8 @@ Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ Enviroce
 
 The main benefit of using this sensor is that we can cross reference the values we get from our main ozone detector with the values we get from this ozone/ nitrogen dioxide detector. This would make our data more accurate and we would know if one sensor begins to break.
 
+Other Option: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
+
 ##Carbon Monoxide##
 
 ##Sulfur Dioxide##
