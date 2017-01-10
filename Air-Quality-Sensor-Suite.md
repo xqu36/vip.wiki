@@ -26,20 +26,20 @@ Unlike other particle sensors, we will not have to replace the fan pump filter.
 
 ##Ozone##
 
-Quick Setup: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
-
-1. up to 90% humidity and 122 degrees
-2. easy to set up if we buy the integrated chip meant for this sensor.
-
-If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
-
-Inexpensive Option: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
+Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
 
 1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
 2. Compact design
 3. Inexpensive (only $8)
 
-If we get this we would need to buy some additional (very cheap) parts. See second page of data sheet for details.
+This part only requires two resistors to get running
+
+Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
+
+1. up to 90% humidity and 122 degrees
+2. easy to set up if we buy the integrated chip meant for this sensor.
+
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
 
 ##Nitrogen Dioxide##
 
