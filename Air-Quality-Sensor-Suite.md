@@ -32,6 +32,8 @@ Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.
 2. Compact design
 3. Inexpensive (only $8)
 
+Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
+
 ##Nitrogen Dioxide##
 
 Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ EnviroceL](http://www.citytech.com/PDF-Datasheets/a3oz.pdf)
