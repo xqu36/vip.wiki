@@ -30,7 +30,7 @@ Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.
 
 1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
 2. Compact design
-3. Inexpensive
+3. Inexpensive (only $8)
 
 ##Nitrogen Dioxide##
 
