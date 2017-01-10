@@ -26,11 +26,21 @@ Unlike other particle sensors, we will not have to replace the fan pump filter.
 
 ##Ozone##
 
-Options:
+Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
 
-1. [City Tech](http://www.citytech.com/index.html)
+1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
+2. Compact design
+3. Inexpensive
 
 ##Nitrogen Dioxide##
+
+Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ EnviroceL](http://www.citytech.com/PDF-Datasheets/a3oz.pdf)
+
+1. Life expectancy is 2 years.
+2. Up to 90% humidity and 122 degrees
+3. Can be used to measure Ozone or Nitrogen Dioxide
+
+The main benefit of using this sensor is that we can cross reference the values we get from our main ozone detector with the values we get from this ozone/ nitrogen dioxide detector. This would make our data more accurate and we would know if one sensor begins to break.
 
 ##Carbon Monoxide##
 
