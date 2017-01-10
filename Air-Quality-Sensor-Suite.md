@@ -26,29 +26,35 @@ Unlike other particle sensors, we will not have to replace the fan pump filter.
 
 ##Ozone##
 
-Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
+Quick Setup: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
+
+1. up to 90% humidity and 122 degrees
+2. easy to set up if we buy the integrated chip meant for this sensor.
+
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+
+Inexpensive Option: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
 
 1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
 2. Compact design
 3. Inexpensive (only $8)
 
-Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/04/OX-B431.pdf)
-
-If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+If we get this we would need to buy some additional (very cheap) parts. See second page of data sheet for details.
 
 ##Nitrogen Dioxide##
 
-Recommendation: [City Tech](http://www.citytech.com/index.html) - [A3OZ EnviroceL](http://www.citytech.com/PDF-Datasheets/a3oz.pdf)
+Quick Setup: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
+
+1. up to 90% humidity and 122 degrees
+2. easy to set up if we buy the integrated chip meant for this sensor.
+
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+
+Inexpensive Option: [City Tech](http://www.citytech.com/index.html) - [A3OZ EnviroceL](http://www.citytech.com/PDF-Datasheets/a3oz.pdf)
 
 1. Life expectancy is 2 years.
 2. Up to 90% humidity and 122 degrees
 3. Can be used to measure Ozone or Nitrogen Dioxide
-
-The main benefit of using this sensor is that we can cross reference the values we get from our main ozone detector with the values we get from this ozone/ nitrogen dioxide detector. This would make our data more accurate and we would know if one sensor begins to break.
-
-Other Option: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
-
-If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
 
 ##Carbon Monoxide##
 
