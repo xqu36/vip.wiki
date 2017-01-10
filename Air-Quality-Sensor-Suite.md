@@ -68,7 +68,6 @@ Inexpensive Option: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datas
 
 1. Life expectancy is 2 years.
 2. Up to 90% humidity and 122 degrees
-3. Can be used to measure Ozone or Nitrogen Dioxide
 
 
 
