@@ -28,7 +28,7 @@ Unlike other particle sensors, we will not have to replace the fan pump filter.
 
 Options:
 
-1. [City Tech](citytech.com)
+1. [City Tech](http://www.citytech.com/index.html)
 
 ##Nitrogen Dioxide##
 
