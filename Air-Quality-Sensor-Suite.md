@@ -64,4 +64,4 @@ If we go with this option we would need to order an additional chip to support t
 
 ##Sulfur Dioxide##
 
-All of the Sulfur Dioxide sensors are for ranges much greater than what we expect (only considered harmful at .075ppm). The closest range found was 0 - 100 ppm sensitivity. Also, I couldn't find any continuously changing data for Sulfur Dioxide like I was able to find for the other sensors hinting that such a product does not exist yet.
+All of the Sulfur Dioxide sensors are for ranges much greater than what we expect (only considered harmful at .075ppm). The closest range found was 0 - 100 ppm sensitivity.
