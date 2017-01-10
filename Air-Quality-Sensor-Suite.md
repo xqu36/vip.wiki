@@ -52,4 +52,15 @@ If we go with this option we would need to order an additional chip to support t
 
 ##Carbon Monoxide##
 
+Recommendation: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datasheets/a3co.pdf)
+
+1. Life expectancy is 2 years.
+2. Up to 90% humidity and 122 degrees
+3. Can be used to measure Ozone or Nitrogen Dioxide
+
+Other Option: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
+
+If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+
 ##Sulfur Dioxide##
+
