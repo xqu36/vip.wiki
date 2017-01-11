@@ -38,6 +38,7 @@ Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/
 
 1. up to 90% humidity and 122 degrees
 2. easy to set up if we buy the integrated chip meant for this sensor.
+3. _senses ozone + nitrogen dioxide._ If we go with this, we need a dedicated nitrogen dioxide sensor. reading - nitrogen dioxide = ozone in atmosphere 
 
 If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
 
