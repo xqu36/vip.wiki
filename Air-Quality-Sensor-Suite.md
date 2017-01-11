@@ -71,6 +71,16 @@ Inexpensive Option: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datas
 2. Up to 90% humidity and 122 degrees
 
 
+##Carbon Dioxide
+
+Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/products/k-33-elg-co2-sensor-development-kit) with [CO2Meter's Sensor Pump Kit](http://www.co2meter.com/collections/co2-sensors/products/gas-sensor-micro-pump)
+
+1. Can reach 100% humidity
+2. Includes a humidity sensor and temperature sensor
+3. Sensor is specifically meant for measuring CO2 in the environment (up to 1% CO2)
+4. Data logging can be turned off
+
+In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/collections/co2-sensors/products/k33-environmental-logger-co2-sensor) without the development kit as we will already have one.
 
 ##Sulfur Dioxide##
 
