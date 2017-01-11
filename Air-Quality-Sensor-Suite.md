@@ -1,4 +1,4 @@
-#Introduction#
+****************#Introduction#
 
 This page is intended to be updated frequently to provide a running record of research into the air quality sensors. The sensor suite should be able to detect the following items (gasses / particulate matter)
 
@@ -18,7 +18,7 @@ This particle monitor is especially useful because there are no user adjustable 
 
 >The Alpha Sense OPCN2 is expensive, and the the price you pay is for the traceable calibration (done using Polystyrene Spherical Latex Particles). Otherwise, from a technology side, it does not include anything better than what the $20 sensors can do, except from an IC. 
 
-Because we are looking to put something out quickly, we should use this sensor. In the future, however, we should look into more inexpensive options and calibrating the equipment in house. This will be important once we start launching sensor boxes on a grand scale.
+Because we are looking to put something out quickly, we should use this sensor. **In the future, however, we should look into more inexpensive options and calibrating the equipment in house.** This will be important once we start launching sensor boxes on a grand scale.
 
 This sensor is able to withstand humidity ranges up to 95% and temperatures up to 122 degrees. The device will become less accurate over time with dust buildup but less so than other devices according to the user manual (the user manual specifies over one year without maintenance but does not specify the conditions the sensor was in)
 
