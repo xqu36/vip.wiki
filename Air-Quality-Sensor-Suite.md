@@ -38,12 +38,14 @@ From the user manual:
 
 >If an SPI connection is not found the OPC-N2 will switch to “SD card mode”, This will create a new file on the SD card (.csv format) and continue to log data. A new data file will be created every 24 hrs. When in SD card mode the SPI is still active, if SPI command “SPIShutDownDAC” (0x03) is sent, the OPC will close the current SD card log file and exit SD card mode.
 
-This sensor has a 16GB micro S card built in (not accessible from the outside)
+This sensor has a 16GB micro SD card built in (not accessible from the outside). There is also an external SD card reader.
 
 A [Python Library](https://github.com/dhhagan/py-opc) for communicating with this device has been made for the raspberry pi with complete documentation [here](http://py-opc.readthedocs.io/en/latest/). There are two options for connecting the sensor to the Zedboard:
 
 1. GPIO pins using the [py-spidev](https://github.com/doceme/py-spidev) library.
 2. USB using the [pyusbiss](https://github.com/DancingQuanta/pyusbiss) library.
+
+It is recommended that we first connect this sensor to AlphaSense's supplied Windows 8 program. An SPI to USB adapter should be included in the package. Instructions can be found in the [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf)
 
 ##Ozone##
 
