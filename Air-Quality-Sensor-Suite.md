@@ -57,7 +57,7 @@ It is recommended that we first connect this sensor to AlphaSense's supplied Win
 
 ###About###
 
-Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
+Recommendation: [Sensortech Mics 2614](http://microcontrollershop.com/product_info.php?products_id=6791)
 
 1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
 2. Compact design
