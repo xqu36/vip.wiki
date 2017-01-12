@@ -120,7 +120,9 @@ This sensor senses both Nitrogen Dioxide and Ozone. If we want just Nitrogen Dio
 
 This circuit will be supported by AlphaSense's Individual Sensor Board (ISB). This board does DSP on the output of the actual sensor and isolates the signals corresponding to the gas we are looking to measure.
 
-The output of this devise is a potentiostat reading. It is a reference voltage with an 
+The output of this devise is two voltages. One voltage output from the working electrode and another from the auxiliary electrode. The idea is that the baseline (zero current) can fluctuate significantly enough to be a problem when measuring such low concentrations of gas. To make up for this, AlphaSense included two electrodes with one exposed to the environment and the other sealed off. The difference between the working electrode voltage and the auxiliary voltage is the actual reading from the device. More information can be found [here](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/C.%20Gas%20Sensors%20Specifications/C.3%20Application%20Notes/Alphasense%20Application%20Note.pdf). Make sure to look in  the conclusion section.
+
+From this final output current (Vworking - Vaux), the concentration of gas can be found by referencing the table in the sensor's data sheet.
 
 ##Carbon Monoxide##
 
