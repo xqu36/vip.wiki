@@ -99,6 +99,8 @@ Notice that the y axis references R100ppb. When calibrating the sensor, measure 
 
 ##Nitrogen Dioxide##
 
+###About###
+
 Quick Setup: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
 
 1. up to 90% humidity and 122 degrees
@@ -114,7 +116,15 @@ Inexpensive Option: [City Tech](http://www.citytech.com/index.html) - [A3OZ Envi
 
 This sensor senses both Nitrogen Dioxide and Ozone. If we want just Nitrogen Dioxide count, we would have to subtract the ozone count provided from another sensor.
 
+###How###
+
+This circuit will be supported by AlphaSense's Individual Sensor Board (ISB). This board does DSP on the output of the actual sensor and isolates the signals corresponding to the gas we are looking to measure.
+
+The output of this devise is a potentiostat reading. It is a reference voltage with an 
+
 ##Carbon Monoxide##
+
+###About###
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
 
@@ -124,6 +134,10 @@ Inexpensive Option: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datas
 
 1. Life expectancy is 2 years.
 2. Up to 90% humidity and 122 degrees
+
+###How###
+
+see Nitrogen Dioxide's how section (above)
 
 
 ##Carbon Dioxide
