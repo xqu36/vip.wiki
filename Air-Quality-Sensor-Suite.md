@@ -12,6 +12,8 @@ This page is intended to be updated frequently to provide a running record of re
 
 ##Particulate Matter Sensor##
 
+###About###
+
 Recommendation: [OPC-N2 Particle Monitor from AlphaSense](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/11/OPC-N2.pdf) : [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf)
 
 This particle monitor is especially useful because there are no user adjustable parts. It is calibrated once at the AlphaSense labs, sealed and sent off. It is one of the most expensive sensors (most recent estimate of $380) not because of the technology used but because of AlphaSense's calibration. From The World Air Quality Project:
@@ -23,6 +25,17 @@ Because we are looking to put something out quickly, we should use this sensor. 
 This sensor is able to withstand humidity ranges up to 95% and temperatures up to 122 degrees. The device will become less accurate over time with dust buildup but less so than other devices according to the user manual (the user manual specifies over one year without maintenance but does not specify the conditions the sensor was in)
 
 Unlike other particle sensors, we will not have to replace the fan pump filter.
+
+###How###
+
+From the user manual:
+
+//If a SD card is found, the OPC will check for a USB connection. The OPC-N2 comes equipped with a micro USB port.
+If a USB connection is found the device will switch to “USB mode”. This makes the OPC-N2 behave like an external storage device (pen-drive) until the USB is disconnected.
+If a USB connection is not found then it will check for the SPI master connection (SCLK). The OPC will wait up to 60 seconds for an SPI connection to be established.
+If an SPI connection is not found the OPC-N2 will switch to “SD card mode”, This will create a new file on the SD card (.csv format) and continue to log data. A new data file will be created every 24 hrs. When in SD card mode the SPI is still active, if SPI command “SPIShutDownDAC” (0x03) is sent, the OPC will close the current SD card log file and exit SD card mode.
+
+
 
 ##Ozone##
 
