@@ -40,7 +40,10 @@ From the user manual:
 
 This sensor has a 16GB micro S card built in (not accessible from the outside)
 
-A [Python Library](https://github.com/dhhagan/py-opc) for communicating with this device has been made for the raspberry pi with complete documentation [here](http://py-opc.readthedocs.io/en/latest/). [py-spidev](https://github.com/doceme/py-spidev) is a dependency for this library.
+A [Python Library](https://github.com/dhhagan/py-opc) for communicating with this device has been made for the raspberry pi with complete documentation [here](http://py-opc.readthedocs.io/en/latest/). There are two options for connecting the sensor to the Zedboard:
+
+1. GPIO pins using the [py-spidev](https://github.com/doceme/py-spidev) library.
+2. USB using the [pyusbiss](https://github.com/DancingQuanta/pyusbiss) library.
 
 ##Ozone##
 
