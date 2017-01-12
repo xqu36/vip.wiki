@@ -49,6 +49,8 @@ It is recommended that we first connect this sensor to AlphaSense's supplied Win
 
 ##Ozone##
 
+###About###
+
 Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
 
 1. Survives harsh environments (up to 95% humidity and up to 158 degrees)
@@ -64,6 +66,10 @@ Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/
 3. _senses ozone + nitrogen dioxide._ If we go with this, we need a dedicated nitrogen dioxide sensor. reading - nitrogen dioxide = ozone in atmosphere 
 
 If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
+
+###How###
+
+This is a resistive sensor.
 
 ##Nitrogen Dioxide##
 
