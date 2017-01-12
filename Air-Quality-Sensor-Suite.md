@@ -30,7 +30,7 @@ Unlike other particle sensors, we will not have to replace the fan pump filter.
 
 From the user manual:
 
-//If a SD card is found, the OPC will check for a USB connection. The OPC-N2 comes equipped with a micro USB port.
+>If a SD card is found, the OPC will check for a USB connection. The OPC-N2 comes equipped with a micro USB port.
 If a USB connection is found the device will switch to “USB mode”. This makes the OPC-N2 behave like an external storage device (pen-drive) until the USB is disconnected.
 If a USB connection is not found then it will check for the SPI master connection (SCLK). The OPC will wait up to 60 seconds for an SPI connection to be established.
 If an SPI connection is not found the OPC-N2 will switch to “SD card mode”, This will create a new file on the SD card (.csv format) and continue to log data. A new data file will be created every 24 hrs. When in SD card mode the SPI is still active, if SPI command “SPIShutDownDAC” (0x03) is sent, the OPC will close the current SD card log file and exit SD card mode.
