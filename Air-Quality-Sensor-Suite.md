@@ -45,7 +45,7 @@ A [Python Library](https://github.com/dhhagan/py-opc) for communicating with thi
 1. GPIO pins using the [py-spidev](https://github.com/doceme/py-spidev) library.
 2. USB using the [pyusbiss](https://github.com/DancingQuanta/pyusbiss) library.
 
-It is recommended that we first connect this sensor to AlphaSense's supplied Windows 8 program. An SPI to USB adapter should be included in the package. Instructions can be found in the [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf)
+It is recommended that we first connect this sensor to AlphaSense's supplied Windows 8 program. An SPI to USB adapter should be included in the package. Instructions can be found in the [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf).
 
 ##Ozone##
 
