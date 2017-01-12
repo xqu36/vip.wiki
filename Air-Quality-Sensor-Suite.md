@@ -73,7 +73,11 @@ If we go with this option we would need to order an additional chip to support t
 
 ###How###
 
-This is a resistive sensor.
+[public lab link](https://publiclab.org/notes/filimon_k/12-14-2015/mics-2614-ozone-sensor-schematic)
+
+This is a resistive sensor. The circuit used is below:
+
+![](Air_Quality_Sensor_Suite/Ozone/circuit)
 
 ##Nitrogen Dioxide##
 
