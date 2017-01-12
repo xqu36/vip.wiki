@@ -12,7 +12,7 @@ This page is intended to be updated frequently to provide a running record of re
 
 ##Particulate Matter Sensor##
 
-![](Air_Quality_Sensor_Suite/Particulant/"Screen Shot 2017-01-12 at 12.50.47 PM.png")
+![](Air_Quality_Sensor_Suite/Particulant/Screen\ Shot\ 2017-01-12\ at\ 12.50.47\ PM.png)
 
 ###About###
 
