@@ -77,7 +77,21 @@ If we go with this option we would need to order an additional chip to support t
 
 This is a resistive sensor. The circuit used is below:
 
-![](Air_Quality_Sensor_Suite/Ozone/circuit)
+![](Air_Quality_Sensor_Suite/Ozone/circuit.png)
+
+There are two circuits going on 1) heating element and 2) measurement circuit. The output from this will be an analog value: "VS". To calculate the resistance of the circuit we will use this equation:
+
+>RS = (RL /(VCC - VS)) x VS
+
+with filled in values this becomes
+
+>RS = (820 /(5 - VS)) X VS
+
+From here, to calculate the ppb of O3 in the atmosphere, refer to the following graph:
+
+![](Air_Quality_Sensor_Suite/Ozone/graph.png)
+
+Notice that the y axis references R100ppb. When calibrating the sensor, measure RS when the sensor is exposed to air with ~100ppb O3 in the environment. Note being exposed to 100ppb O3 is detrimental to the lungs.
 
 ##Nitrogen Dioxide##
 
