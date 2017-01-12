@@ -53,6 +53,8 @@ It is recommended that we first connect this sensor to AlphaSense's supplied Win
 
 ##Ozone##
 
+![](Air_Quality_Sensor_Suite/Ozone/Picture1.png)
+
 ###About###
 
 Recommendation: [Sensortech Mics 2614](http://aqicn.org/air/view/sensor/spec/o3.sgx-mics2614.pdf)
@@ -78,6 +80,8 @@ If we go with this option we would need to order an additional chip to support t
 This is a resistive sensor. The circuit used is below:
 
 ![](Air_Quality_Sensor_Suite/Ozone/circuit.png)
+
+![](Air_Quality_Sensor_Suite/Ozone/Picture2.png)
 
 There are two circuits going on 1) heating element and 2) measurement circuit. The output from this will be an analog value: "VS". To calculate the resistance of the circuit we will use this equation:
 
