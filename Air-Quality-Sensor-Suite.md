@@ -148,7 +148,9 @@ Inexpensive Option: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datas
 see Nitrogen Dioxide's how section (above)
 
 
-##Carbon Dioxide
+##Carbon Dioxide##
+
+###About###
 
 Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/products/k-33-elg-co2-sensor-development-kit) with [CO2Meter's Sensor Pump Kit](http://www.co2meter.com/collections/co2-sensors/products/gas-sensor-micro-pump)
 
@@ -158,6 +160,10 @@ Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter
 4. Data logging can be turned off
 
 In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/collections/co2-sensors/products/k33-environmental-logger-co2-sensor) without the development kit as we will already have one.
+
+###How###
+
+
 
 ##Sulfur Dioxide##
 
