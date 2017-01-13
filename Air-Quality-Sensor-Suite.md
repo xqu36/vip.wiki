@@ -189,7 +189,7 @@ To take readings, connect to I2C lines:
 
 ![](Air_Quality_Sensor_Suite/Carbon Dioxide/schematic2.png)
 
-_IMPORTANT: This sensor takes 6V to run while we only have 3.3V, 5V and 12V available on the box. A voltage boost circuit will be necessary_
+_IMPORTANT: This sensor takes 6V to run while we only have 3.3V, 5V and 12V available on the box. A buck regulator may be necessary_
 
 _IMPORTANT: I2C communication at 3.3V_
 
