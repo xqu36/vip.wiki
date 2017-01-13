@@ -162,12 +162,31 @@ Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter
 2. Includes a humidity sensor and temperature sensor
 3. Sensor is specifically meant for measuring CO2 in the environment (up to 1% CO2)
 4. Data logging can be turned off
+5. Described as "basically maintenance free"
+6. I2C and Uart
+7. Good documentation
 
 In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/collections/co2-sensors/products/k33-environmental-logger-co2-sensor) without the development kit as we will already have one.
 
 ###How###
 
 ![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo2.jpg)
+
+This sensor can be accessed via C02 meter's provided [software](http://www.co2meter.com/pages/downloads). In addition to this there are three ways to access readings.
+
+1. Jumper (set AnIn1 high) - wakes up, takes a reading, sleeps, repeats
+
+2. Commands "Force start measurement" and “Force Stop Measurements” - commands sent via I2C or UART
+
+3. Command “Single measurement” - command sent via I2C or UART
+
+To calibrate the sensor, provide power to the connections labeled zero calibration below at 0ppm C02 for 10 sec (G0 and Din2). Then, power the pins labeled background calibration at 400ppm (G0 and Din1).
+
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/schematic1.png)
+
+To take readings, connect to I2C lines:
+
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/schematic2.png)
 
 ##Sulfur Dioxide##
 
