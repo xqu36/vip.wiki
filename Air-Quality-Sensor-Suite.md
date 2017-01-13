@@ -132,6 +132,8 @@ From this final output current (Vworking - Vaux), the concentration of gas can b
 
 ##Carbon Monoxide##
 
+![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
+
 ###About###
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
@@ -149,6 +151,8 @@ see Nitrogen Dioxide's how section (above)
 
 
 ##Carbon Dioxide##
+
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo1.jpg)
 
 ###About###
 
