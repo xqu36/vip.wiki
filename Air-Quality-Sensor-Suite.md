@@ -10,7 +10,8 @@ This page is intended to be updated frequently to provide a running record of re
 2. O3 - Ozone
 3. NO2 - Nitrogen Dioxide
 4. CO - Carbon Monoxide
-5. S02 - Sulfur Dioxide
+5. CO2 - Carbon Dioxide
+6. S02 - Sulfur Dioxide
 
 ##Particulate Matter Sensor##
 
