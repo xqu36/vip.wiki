@@ -167,7 +167,7 @@ In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logg
 
 ###How###
 
-
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo2.jpg)
 
 ##Sulfur Dioxide##
 
