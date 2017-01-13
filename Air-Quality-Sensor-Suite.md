@@ -132,6 +132,8 @@ From this final output current (Vworking - Vaux), the concentration of gas can b
 
 ##Carbon Monoxide##
 
+![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
+
 ###About###
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
@@ -150,6 +152,8 @@ see Nitrogen Dioxide's how section (above)
 
 ##Carbon Dioxide##
 
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo1.jpg)
+
 ###About###
 
 Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/products/k-33-elg-co2-sensor-development-kit) with [CO2Meter's Sensor Pump Kit](http://www.co2meter.com/collections/co2-sensors/products/gas-sensor-micro-pump)
@@ -163,7 +167,7 @@ In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logg
 
 ###How###
 
-
+![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo2.jpg)
 
 ##Sulfur Dioxide##
 
