@@ -7,6 +7,7 @@ This page is intended to be updated frequently to provide a running record of re
 1. Moisture
 2. PH
 3. Cation Exchange Capacity - how well the soil retains nutrients
+4. Visible light detection
 
 ###Major Elements:###
 
