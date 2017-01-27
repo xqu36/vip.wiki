@@ -196,3 +196,15 @@ _IMPORTANT: I2C communication at 3.3V_
 ##Sulfur Dioxide##
 
 All of the Sulfur Dioxide sensors are for ranges much greater than what we expect (only considered harmful at .075ppm). The closest range found was 0 - 100 ppm sensitivity.
+
+#Enclosure#
+
+[YH-080604 YH Series Hinged Waterproof NEMA Electrical Enclosures](https://www.polycase.com/yh-080604) from Polycase
+
+We currently have these in stock and it is large enough to hold all of the sensors and their support circuits. It will be constructed like the Beef box but will included a wind tube powered by a small DC motor. The circuits will be mounted onto a base board which we cut just like the Beef box.
+
+[Data Sheet](Air_Quality_Sensor_Suite/Enclosure/lbsmanual.pdf)
+
+##Metal Base##
+
+![](Air_Quality_Sensor_Suite/Enclosure/LBS1.png)
