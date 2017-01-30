@@ -208,3 +208,4 @@ We currently have these in stock and it is large enough to hold all of the senso
 ##Metal Base##
 
 ![](Air_Quality_Sensor_Suite/Enclosure/LBS1.png)
+![](Air_Quality_Sensor_Suite/Enclosure/LBS.png)
