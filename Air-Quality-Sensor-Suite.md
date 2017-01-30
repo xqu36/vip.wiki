@@ -199,6 +199,10 @@ All of the Sulfur Dioxide sensors are for ranges much greater than what we expec
 
 #Enclosure#
 
+The overall goal of the enclosure is to house the electronics in a waterproof environment while creating tubes for which air can pass and be tested. There will be two tube systems in the final design: 1) gas testing and 2) particulate size testing. 
+
+**_The biggest concern of this box is keeping the tubes free of water build up_**
+
 [YH-080604 YH Series Hinged Waterproof NEMA Electrical Enclosures](https://www.polycase.com/yh-080604) from Polycase
 
 We currently have these in stock and it is large enough to hold all of the sensors and their support circuits. It will be constructed like the Beef box but will included a wind tube powered by a small DC motor. The circuits will be mounted onto a base board which we cut just like the Beef box.
@@ -207,5 +211,4 @@ We currently have these in stock and it is large enough to hold all of the senso
 
 ##Metal Base##
 
-![](Air_Quality_Sensor_Suite/Enclosure/LBS1.png)
 ![](Air_Quality_Sensor_Suite/Enclosure/LBS.png)
