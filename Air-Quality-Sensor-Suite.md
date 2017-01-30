@@ -201,7 +201,11 @@ All of the Sulfur Dioxide sensors are for ranges much greater than what we expec
 
 The overall goal of the enclosure is to house the electronics in a waterproof environment while creating tubes for which air can pass and be tested. There will be two tube systems in the final design: 1) gas testing and 2) particulate size testing. 
 
-**_The biggest concern of this box is keeping the tubes free of water build up_**
+**_The biggest concern of this box is keeping the tubes free of water build up OPTIONS:_**
+
+1) The air pump we ordered from CO2Meter.com comes with a hydrophobic filter and water trap.
+2) [Naflon Tubing](http://www.co2meter.com/collections/co2-sensors/products/nafion-gas-sample-drying-tubing) might prove to be a useful way of keeping humidity from reaching the sensors and staying in our box.
+3) The intake and exhaust should be placed on the bottom of the exclosure to prevent raindrops from entering.
 
 [YH-080604 YH Series Hinged Waterproof NEMA Electrical Enclosures](https://www.polycase.com/yh-080604) from Polycase
 
