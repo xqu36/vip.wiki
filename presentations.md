@@ -10,6 +10,9 @@
 ## Security and Trust
 [Week 4](doc/presentations/2017_spring/2017_spring_week_4_security_trust.pdf)
 
+## Software Development
+[Week 4](doc/presentations/2017_spring/2017_spring_week_4_software_development.pdf)
+
 ## Previous Semesters
 [Fall 2016](2016_fall_presentations)
 
