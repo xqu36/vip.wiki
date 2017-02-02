@@ -32,6 +32,8 @@ http://wisp.wikispaces.com/Home
 
 http://wisp5.wikispaces.com/Getting+Started
 
+http://www.digikey.com/en/articles/techzone/2011/dec/bluetooth-goes-ultra-low-power
+
 
 Parts Order Links
 
