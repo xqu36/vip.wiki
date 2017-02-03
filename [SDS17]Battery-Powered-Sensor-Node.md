@@ -38,3 +38,5 @@ http://www.digikey.com/en/articles/techzone/2011/dec/bluetooth-goes-ultra-low-po
 Parts Order Links
 
 http://www.digikey.com/product-detail/en/antenova/M10478-A1/627-1052-1-ND/3993158
+
+https://www.sparkfun.com/pages/wireless_guide
