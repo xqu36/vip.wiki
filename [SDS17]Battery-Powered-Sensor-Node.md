@@ -1,3 +1,18 @@
+> __Related pages:__
+
+> [Arduino Power Consumption](https://learn.sparkfun.com/tutorials/reducing-arduino-power-consumption)
+
+> [Atmega328p Power Reduction](http://www.home-automation-community.com/arduino-low-power-how-to-run-atmega328p-for-a-year-on-coin-cell-battery/)
+
+### Wireless Node 
+##### SD Card and File Structure
+
+> [Uses the SD Arduino Library](https://www.arduino.cc/en/reference/SD)
+
+> [Diagrams based on MicroSD Transflash BO](https://www.sparkfun.com/products/544)
+
+The current data collection state acquires data from the integrated sensors and saves the data into a CSV format text file on the Mico SD card. Using the micro SD card meets the 2 week collection period, as well as allows for future design based on larger collection periods, or for network/reader down periods in which the data can't be collected for an extensive set of time.
+
 Research page dump. Will be cleaned up later.
 
 Datasheets
