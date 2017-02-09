@@ -1,8 +1,3 @@
-> __Related pages:__
-
-> [Arduino Power Consumption](https://learn.sparkfun.com/tutorials/reducing-arduino-power-consumption)
-
-> [Atmega328p Power Reduction](http://www.home-automation-community.com/arduino-low-power-how-to-run-atmega328p-for-a-year-on-coin-cell-battery/)
 
 ### Wireless Node 
 ##### SD Card and File Structure
@@ -64,3 +59,7 @@ For Future Wiki Updates
 http://www.pighixxx.com/test/wp-content/uploads/2014/11/nano.png
 
 https://developer.mbed.org/cookbook/SD-Card-File-System
+
+> __Related Project Pages:__
+
+> [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
