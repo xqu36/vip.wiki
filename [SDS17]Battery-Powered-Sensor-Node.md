@@ -72,3 +72,5 @@ https://developer.mbed.org/cookbook/SD-Card-File-System
 > __Related Project Pages:__
 
 > [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
+
+> [Arduino Pin Out Diagram](http://www.pighixxx.com/test/wp-content/uploads/2014/11/nano.png)
