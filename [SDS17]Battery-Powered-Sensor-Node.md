@@ -8,8 +8,8 @@
 
 The current data collection state acquires data from the integrated sensors and saves the data into a CSV format text file on the Mico SD card. Using the micro SD card meets the 2 week collection period, as well as allows for future design based on larger collection periods, or for network/reader down periods in which the data can't be collected for an extensive set of time.
 
-Research page dump. Will be cleaned up later.
-
+##### Research page dump. Will be cleaned up later.
+'''
 Datasheets
 
 https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf
@@ -21,7 +21,7 @@ http://www.mouser.com/ds/2/360/S882Z_E-20950.pdf
 http://www.ti.com/product/BQ25570/datasheet
 
 http://wisp5.wikispaces.com/file/view/wisp-5-1.PDF/549782692/wisp-5-1.PDF
-
+'''
 
 Troubleshooting Resources
 
