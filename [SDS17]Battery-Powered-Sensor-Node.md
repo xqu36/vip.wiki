@@ -63,8 +63,6 @@ https://www.sparkfun.com/products/544
 ```
 For Future Wiki Updates
 
-http://www.pighixxx.com/test/wp-content/uploads/2014/11/nano.png
-
 https://developer.mbed.org/cookbook/SD-Card-File-System
 ```
 
