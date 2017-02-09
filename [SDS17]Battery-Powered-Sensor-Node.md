@@ -25,9 +25,11 @@ http://wisp5.wikispaces.com/file/view/wisp-5-1.PDF/549782692/wisp-5-1.PDF
 
 ```
 
+```
 Troubleshooting Resources
 
 https://github.com/wisp/wisp5-hw/issues/2
+```
 
 
 Research Material
