@@ -12,3 +12,6 @@
 | 1x Arty Board                   | Jude Nifong    |
 | 1x Zybo                         | Vic Nandala    |
 | 1x SD card                      | Vic Nandala    |
+| 1x FONA w/SD card & attachments | Jake Ashmore   |
+| 1x ADS1115                      | Jake Ashmore   |
+| 1x Microphone                   | Jake Ashmore   |
