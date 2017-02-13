@@ -1,15 +1,14 @@
-| Item                            | Full Name      | 
-|---------------------------------|----------------|
-| 1x ZedBoard                     | **Missing**    |
-| 1x IR sensor                    | Madeleyne Vaca |
-| 1x Ultrasonic sensor            | Ricky Acosta   |
-| 7x small proto-wires            | Ricky Acosta   |
+| Item                            | Date Out     | Date In     | Person Responsible | 
+|---------------------------------|--------------|-------------|--------------------|
+| 1x ZedBoard                     |Fall 2015?    | **Missing** | Unknown            |
+| 1x IR sensor                    |              |             | Madeleyne Vaca     |
+| 1x Ultrasonic sensor            | Ricky Acosta |             | 
+| 7x small proto-wires            | Ricky Acosta  ||
 | 1x raspberry pi                 | Ricky Acosta   |
 | 1x r-pi portable battery        | Ricky Acosta   |
 | 1x Arty Board                   | Thomas Hardt   |
 | 1x Carbon Monoxide Recorder     | Chris Turner   |
 | 1x Illuminance UV Recorder      | Chris Turner   |
-| 1x Arty Board                   | Jude Nifong    |
 | 1x Zybo                         | Vic Nandala    |
 | 1x SD card                      | Vic Nandala    |
 | 1x FONA w/SD card & attachments | Jake Ashmore   |
