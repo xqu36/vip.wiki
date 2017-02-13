@@ -15,3 +15,7 @@
 | 1x FONA w/SD card & attachments | Jake Ashmore   |
 | 1x ADS1115                      | Jake Ashmore   |
 | 1x Microphone                   | Jake Ashmore   |
+| 1x IR sensor                    | Arsalan Shah   |
+| 1X breadboard                   | Arsalan Shah   |
+| 1x micro controller             | Arsalan Shah   |
+| 1x 220 uF capacitor             | Arsalan Shah   |
