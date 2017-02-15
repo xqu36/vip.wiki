@@ -18,3 +18,6 @@
 | 1X breadboard                   |              |             | Arsalan Shah       |
 | 1x micro controller             |              |             | Arsalan Shah       |
 | 1x 220 uF capacitor             |              |             | Arsalan Shah       |
+| 1X breadboard                   |              |             | Bryan Bates        |
+| 1x micro controller & usb cable |              |             | Bryan Bates        |
+| 1x NO2 gas sensor               |              |             | Bryan Bates        |
