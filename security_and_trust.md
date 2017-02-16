@@ -12,6 +12,7 @@
 * [Xilinx SDK](Xilinx SDK)
 * [SerDes Integration into the Arty Baseline](SerDes Integration into the Arty Baseline)
 * [MongoDB Security Information](MongoDB Security Information)
+* [Health Monitoring and Status Updates](Health Monitoring and Status Updates)
 
 ### General Meeting Notes
 * [September 29, 2016](meeting_notes_9_29)
