@@ -22,4 +22,4 @@ These nodes are currently deployed on a street spanning several city blocks with
    * sent data is being accessed from network
    * video capture is no longer anonymous
 
-## Sudo Code
+## Pseudo Code
