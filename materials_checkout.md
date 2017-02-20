@@ -15,9 +15,12 @@
 | 1x ADS1115                      |              |             | Jake Ashmore       |
 | 1x Microphone                   |              |             | Jake Ashmore       |
 | 1x IR sensor                    |              |             | Arsalan Shah       |
-| 1X breadboard                   |              |             | Arsalan Shah       |
+| 1X mini breadboard                   |              |             | Arsalan Shah       |
 | 1x micro controller             |              |             | Arsalan Shah       |
 | 1x 220 uF capacitor             |              |             | Arsalan Shah       |
 | 1X breadboard                   |              |             | Bryan Bates        |
 | 1x micro controller & usb cable |              |             | Bryan Bates        |
 | 1x NO2 gas sensor               |              |             | Bryan Bates        |
+| 1x Raspberry pi 3               |              |             | Arsalan Shah       |
+| 1x breadboard                   |              |             | Arsalan Shah       |
+| 1x sd card and reader           |              |             | Arsalan Shah       |
