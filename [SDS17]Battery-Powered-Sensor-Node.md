@@ -1,5 +1,16 @@
-Research page dump. Will be cleaned up later.
 
+### Wireless Node 
+##### SD Card and File Structure
+
+> [Uses the SD Arduino Library](https://www.arduino.cc/en/reference/SD)
+
+> [Diagrams based on MicroSD Transflash BO](https://www.sparkfun.com/products/544)
+
+The current data collection state acquires data from the integrated sensors and saves the data into a CSV format text file on the Mico SD card. Using the micro SD card meets the 2 week collection period, as well as allows for future design based on larger collection periods, or for network/reader down periods in which the data can't be collected for an extensive set of time.
+
+##### Research page dump. Will be cleaned up later.
+
+```
 Datasheets
 
 https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf
@@ -12,12 +23,15 @@ http://www.ti.com/product/BQ25570/datasheet
 
 http://wisp5.wikispaces.com/file/view/wisp-5-1.PDF/549782692/wisp-5-1.PDF
 
+```
 
+```
 Troubleshooting Resources
 
 https://github.com/wisp/wisp5-hw/issues/2
+```
 
-
+```
 Research Material
 
 https://ben.ransford.org/papers/rfid15-wispcam.pdf
@@ -32,7 +46,31 @@ http://wisp.wikispaces.com/Home
 
 http://wisp5.wikispaces.com/Getting+Started
 
+http://www.digikey.com/en/articles/techzone/2011/dec/bluetooth-goes-ultra-low-power
 
+https://www.dorkbotpdx.org/blog/paul/measuring_microamps_milliamps_at_3_mhz_bandwidth
+```
+
+```
 Parts Order Links
 
 http://www.digikey.com/product-detail/en/antenova/M10478-A1/627-1052-1-ND/3993158
+
+https://www.sparkfun.com/pages/wireless_guide
+
+https://www.sparkfun.com/products/544
+```
+
+
+```
+For Future Wiki Updates
+
+https://developer.mbed.org/cookbook/SD-Card-File-System
+```
+
+
+> __Related Project Pages:__
+
+> [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
+
+> [Arduino Pin Out Diagram](http://www.pighixxx.com/test/wp-content/uploads/2014/11/nano.png)
