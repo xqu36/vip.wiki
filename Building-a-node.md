@@ -96,7 +96,7 @@ Communication with the Zedboard on the development level is through serial. [PuT
 
 To check if the node is sending data, follow these steps or just pave your own way million ways to skin the cat:
 
-1. ssh <your user name here>@techcities.vip.gatech.edu
+1. ssh <<your user name here>>@techcities.vip.gatech.edu
 
 2. cd ../mongodb
 
