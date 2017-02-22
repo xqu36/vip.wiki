@@ -1,4 +1,4 @@
-****###Mesh###
+###Mesh###
 ###of###
 ###Objects###
 ###Campus###
