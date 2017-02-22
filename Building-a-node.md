@@ -74,7 +74,7 @@ Connect the wifi dongle to the USB hub
 
 Communication with the Zedboard on the development level is through serial. [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/) is a helpful application for doing this. If using windows, plug the Zedboard in using USB and turn the device on. Open the Device manager to see which serial port you have connected. Once this is known, open PuTTY. Type the port into the serial line text box and "115200" into the speed box. After this information has been entered connect. The username will be ubuntu while the password will be something you chose earlier when building the rootfs.
 
-#Getting a node's software in order for deployment#
+#Deployment Software#
 
 1. programming QSPI: follow [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.1%5D-Firmware-Updates#how-to-prepare-boards) guide steps 1-3.
 
@@ -92,3 +92,18 @@ Communication with the Zedboard on the development level is through serial. [PuT
 
 5. reboot, log into mongodb and check for a new identity values
 
+#Checking Node Communication#
+
+To check if the node is sending data, follow these steps or just pave your own way million ways to skin the cat:
+
+1. ssh <your user name here>@techcities.vip.gatech.edu
+
+2. cd ../mongodb
+
+3. sudo ./start_mongo_logged_in_as_python_ssl_server.sh
+
+4. show collections #make sure you are using the right collection
+
+5. use incoming_sensor_data #or the current collection (see step 4)
+
+6. db.incoming_sensor_data.find().limit(10).sort({$natural:-1}) #return latest 10 entries
