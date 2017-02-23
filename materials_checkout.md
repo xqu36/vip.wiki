@@ -19,6 +19,7 @@
 | 1X breadboard                   |              |             | Bryan Bates        |
 | 1x micro controller & usb cable |              |             | Bryan Bates        |
 | 1x NO2 gas sensor               |              |             | Bryan Bates        |
+| 1x AlphaSense CO sensor         |              |             | Bryan Bates        |
 | 1x Raspberry pi 3               |              |             | Arsalan Shah       |
 | 1x breadboard                   |              |             | Arsalan Shah       |
 | 1x sd card and reader           |              |             | Arsalan Shah       |
