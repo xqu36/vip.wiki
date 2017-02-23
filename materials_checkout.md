@@ -22,3 +22,5 @@
 | 1x Raspberry pi 3               |              |             | Arsalan Shah       |
 | 1x breadboard                   |              |             | Arsalan Shah       |
 | 1x sd card and reader           |              |             | Arsalan Shah       |
+| 1x arduinio nano and USB Cable  |              |             | Justin Fricks      |
+| 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      | 
