@@ -11,11 +11,9 @@
 | 1x Illuminance UV Recorder      |              |             | Chris Turner       |
 | 1x Zybo                         |              |             | Vic Nandala        |
 | 1x SD card                      |              |             | Vic Nandala        |
-| 1x FONA w/SD card & attachments |              |             | Jake Ashmore       |
-| 1x ADS1115                      |              |             | Jake Ashmore       |
-| 1x Microphone                   |              |             | Jake Ashmore       |
+| 1x Breadboard/PI/Power cord/SD  |Spring 2017   |             | Jake Ashmore       |
 | 1x IR sensor                    |              |             | Arsalan Shah       |
-| 1X mini breadboard                   |              |             | Arsalan Shah       |
+| 1X mini breadboard              |              |             | Arsalan Shah       |
 | 1x micro controller             |              |             | Arsalan Shah       |
 | 1x 220 uF capacitor             |              |             | Arsalan Shah       |
 | 1X breadboard                   |              |             | Bryan Bates        |
