@@ -22,4 +22,11 @@ These nodes are currently deployed on a street spanning several city blocks with
    * sent data is being accessed from network
    * video capture is no longer anonymous
 
+## States
+Each of these events of intrest will signify that the node should be in one of three operating modes: Normal Operation, Fail Operational, and Fail Safe.
+### Normal Operation
+Normal Operation will occur when the node is operating under normal conditions. The data collected during this time will not be flagged. The 
+### Fail Operational
+### Fail Safe
+
 ## Pseudo Code
