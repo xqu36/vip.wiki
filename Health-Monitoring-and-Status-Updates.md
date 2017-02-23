@@ -24,10 +24,10 @@ These nodes are currently deployed on a street spanning several city blocks with
 
 ## States
 Each of these events of interest will signify that the node should be in one of three operating modes: Normal Operation, Fail Operational, and Fail Safe.
-### Normal Operation
-Normal Operation will occur when the node is operating under normal conditions. The data collected during this time will not be flagged. The health monitor display will indicate normal operation.
+### Nominal Operation
+Nominal Operation will occur when the node is operating under normal conditions. The data collected during this time will not be flagged. The health monitor display will indicate normal operation.
 ### Fail Operational
-Fail operational will occur whenthe node operating under less than optimal conditions. The data collected during this time will be flagged. The health monitor display will indicate less than optimal conditions.
+Fail operational will occur when the node operating under less than optimal conditions. The data collected during this time will be flagged and buffered if needed. The health monitor will indicate less than optimal conditions.
 ### Fail Safe
-Fail safe will occur when the node has encountered an event of interest that is deteremental to the operation of the node. All data transmission will stop. The health monitor display will indicate that the node is in Fail Safe mode and should be investigated.
+Fail safe will occur when the node has encountered an event of interest that is deteremental to the operation of the node. All data transmission will stop. The health monitor will indicate that the node is in Fail Safe mode and should be investigated.
 ## Pseudo Code
