@@ -9,6 +9,7 @@
  6. [SSL on FONA](3G-Integration#ssl-on-fona)
  7. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
  8. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
+ 9. [FONA and Raspberry PI](3G-Integration#fona-and-raspberry-pi)
 
 3. [ATT IOT](3G-Integration#att-iot)
   4. [Kit Contents](3G-Integration#kit-contents)
@@ -247,6 +248,75 @@ The Zedboard currently has UART set up on the MIO pins 14 and 15. Those correspo
 Since the FONA models that we have contain onboard GPS units, it can replace the GPS module that is currently on the board. The MIO is directly connected to the processor on the zedboard, so when hooking up the RX and TX pins to the board correctly, the processor should automatically recognize it as a serial connection and act accordingly. 
 
 Libraries for the FONA should be added to the baseline design under vip/fpga/sw/apps. After adding the files to the design and then running the [build script](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script) it should automatically include them or you can manually copy them to the correct location on an already built project. 
+
+## FONA and Raspberry PI
+
+[This](https://learn.adafruit.com/fona-tethering-to-raspberry-pi-or-beaglebone-black/overview) tutorial is good for understanding how to connect the two, but has some errors currently. The wiring is the same.
+
+**Note that this wiring will force FONA to stay active all the time the Raspberry Pi has power.**
+
+* FONA GND to Raspberry Pi ground.
+* FONA Vio to Raspberry Pi 3.3 volt power.
+* FONA GND to FONA Key.
+* FONA TX to Raspberry Pi RXD.
+* FONA RX to Raspberry Pi TXD.
+
+<img src="https://cdn-learn.adafruit.com/assets/assets/000/017/881/original/adafruit_products_RaspberryPi_bb.png?1404844595">
+
+The linked library on github no longer works to disable the serial connection on the PI. This can now be done using:
+
+```
+sudo raspi-config
+```
+
+and selecting to turn off the serial connection at boot. However, this does not appear to completely solve the issue and the solution varies by model. 
+
+**Raspberry PI 2**
+
+For this you need to stop the serial service to the kernel so the FONA can use the connection. Thus:
+
+```
+sudo systemctl stop serial-getty@ttyAMA0.service     //This stops the serial service from running right now
+sudo systemctl disable serial-getty@ttyAMA0.service  //Stops the serial service from coming on at boot
+```
+
+You should now be able to connect to the FONA using minicom and send it AT commands. If this does not work you can also try deleting "console=serial10, 115200" from cmdline.txt.
+
+After this is done follow the tutorial through to completion using the ppp chat script. Change the APN to "wholesale". After you run the commands
+
+```
+sudo pon fona      //to set up the connection
+sudo ifconfig      //to check that it has been initialized properly
+```
+You should see a connection established like this:
+
+![ppp connection](https://github.gatech.edu/storage/user/5026/files/9caa7152-f3aa-11e6-8998-428d436b44c6)
+
+If you are still getting errors, check the linked tutorial for troubleshooting the chat scripts. If you get an error of (No Carrier) it is likely a billing issue. 
+
+To check that you can get data through it use:
+
+```
+sudo route add default gw <ip address from ifconfig> ppp0
+```
+
+Make sure to remove it as the default connection after testing. 
+
+
+**Raspberry PI 3**
+
+The only difference here is the commands that you will type in to stop the serial service.
+
+```
+sudo systemctl stop serial-getty@ttyS0     //This stops the serial service from running right now
+sudo systemctl disable serial-getty@ttyS0  //Stops the serial service from coming on at boot
+```
+
+This change is because the serial is mapped to the bluetooth on the RPI3 which is a different device.
+
+You should now be able to connect to the FONA using minicom and send it AT commands. If this does not work you can also try deleting "console=serial10, 115200" from cmdline.txt.
+
+You can now follow the tutorial from the Rasperry PI 2 section. 
 
 # ATT IOT
 
