@@ -344,7 +344,12 @@ Make sure to remove it as the default connection after testing.
 
 To speed test the connection you can use:
 
-Finish the tutorial to set up the ppp script to initialize on boot. 
+```
+wget -O /dev/null http://speedtest.wdc01.softlayer.com/downloads/test10.zip
+```
+This will give you a rough approximation of what kind of speeds to expect. 
+
+Finish the tutorial to set up the ppp script to initialize on boot and you are done. 
 
 # ATT IOT
 
