@@ -271,6 +271,42 @@ sudo raspi-config
 
 and selecting to turn off the serial connection at boot. However, this does not appear to completely solve the issue and the solution varies by model. 
 
+**Raspberry PI 3**
+
+For this you need to stop the serial service to the kernel so the FONA can use the connection. Thus:
+
+The only difference here is the commands that you will type in to stop the serial service.
+
+```
+sudo systemctl stop serial-getty@ttyS0     //This stops the serial service from running right now
+sudo systemctl disable serial-getty@ttyS0  //Stops the serial service from coming on at boot
+```
+
+This change is because the serial is mapped to the bluetooth on the RPI3 which is a different device.
+
+You should now be able to connect to the FONA using minicom and send it AT commands. 
+```
+minicom -D /dev/ttyS0
+```
+When issuing the commands 
+
+```
+sudo -i
+cd /etc/ppp/peers/
+wget https://raw.githubusercontent.com/adafruit/FONA_PPP/master/fona
+nano fona
+```
+When editing the fona file, instead of uncommenting just the raspi line, change:
+
+```
+/dev/ttyAMA0     //old
+``` 
+To
+```
+/dev/ttyS0       //new
+``` 
+You can now follow the tutorial from the Rasperry PI 2 section. 
+
 **Raspberry PI 2**
 
 For this you need to stop the serial service to the kernel so the FONA can use the connection. Thus:
@@ -280,7 +316,11 @@ sudo systemctl stop serial-getty@ttyAMA0.service     //This stops the serial ser
 sudo systemctl disable serial-getty@ttyAMA0.service  //Stops the serial service from coming on at boot
 ```
 
-You should now be able to connect to the FONA using minicom and send it AT commands. If this does not work you can also try deleting "console=serial10, 115200" from cmdline.txt.
+You should now be able to connect to the FONA using minicom and send it AT commands.
+
+```
+minicom -D /dev/ttyAMA0
+```
 
 After this is done follow the tutorial through to completion using the ppp chat script. Change the APN to "wholesale". After you run the commands
 
@@ -302,21 +342,9 @@ sudo route add default gw <ip address from ifconfig> ppp0
 
 Make sure to remove it as the default connection after testing. 
 
+To speed test the connection you can use:
 
-**Raspberry PI 3**
-
-The only difference here is the commands that you will type in to stop the serial service.
-
-```
-sudo systemctl stop serial-getty@ttyS0     //This stops the serial service from running right now
-sudo systemctl disable serial-getty@ttyS0  //Stops the serial service from coming on at boot
-```
-
-This change is because the serial is mapped to the bluetooth on the RPI3 which is a different device.
-
-You should now be able to connect to the FONA using minicom and send it AT commands. If this does not work you can also try deleting "console=serial10, 115200" from cmdline.txt.
-
-You can now follow the tutorial from the Rasperry PI 2 section. 
+Finish the tutorial to set up the ppp script to initialize on boot. 
 
 # ATT IOT
 
