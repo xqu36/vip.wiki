@@ -27,7 +27,23 @@ Each of these events of interest will signify that the node should be in one of 
 ### Nominal Operation
 Nominal Operation will occur when the node is operating under normal conditions. The data collected during this time will not be flagged. The external health monitor display will indicate normal operation.
 ### Fail Operational
-Fail operational will occur when the node operating under less than optimal conditions. The data collected during this time will be flagged and buffered if needed. The health monitor will indicate less than optimal conditions.
+Fail operational will occur when the node operating under less than optimal conditions. The data collected during this time will be flagged and buffered if needed. The health monitor display will indicate less than optimal conditions. Events that would send node into fail op state would be:
+* sensors data collection rate below certain threshold
+* power consumption above/below certain threshold
+* network communication slow/laggy/lost
+* data from node is corrupt/incomplete
+* loss of power to sensor
+* sensor doesn't respond to command
+* total power loss/unexpected reboot
+
+Once the node enters the fail op state, it will remain until nominal conditions are met again. This might last for a single clock cycle or may continue for an indeterminate amount of time. Specific events of interest (i.e. unexpected reboot/power cycle, corrupt data transmission), when occurring for a specified amount of time or a specific number of times, may send the node into fail safe state. 
 ### Fail Safe
-Fail safe will occur when the node has encountered an event of interest that is deteremental to the operation of the node. All data transmission will stop. The health monitor display will indicate that the node is in Fail Safe mode and should be investigated.
+Fail safe will occur when the node has encountered an event of interest that is detrimental to the operation of the node. All data transmission will stop. The health monitor display will indicate that the node is in Fail Safe state and should be investigated. Events that would send node into fail op mode would be:
+* phycial attack
+* data received from a node not on whitelist
+* sent data is being accessed from network
+* video capture is no longer anonymous
+
+Once the node enters fail safe state, it will remain until the node is serviced. 
+
 ## Pseudo Code
