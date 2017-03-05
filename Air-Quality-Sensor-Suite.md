@@ -218,3 +218,34 @@ We currently have these in stock and it is large enough to hold all of the senso
 ##Metal Base##
 
 ![](Air_Quality_Sensor_Suite/Enclosure/LBS.png)
+
+
+#Maintenance#
+
+##Sensor Sensitivity##
+
+Each sensor's sensitivity drifts downward overtime, about 0.5%-2% per month, reducing the accuracy and precision of the readings. Calibrating the sensors periodically is important so that they can re-establish a reference point (usually 1ppm at a specific resistance) and give correct results. The following table lists out the sensors' sensitivity drifts:
+
+| Sensor | Zero Drift    | Sensitivity Drift | Operating Life |
+| ------ | ------------- | ----------------- | -------------- |
+| CO     | < +/- 100 ppb | < 10%/yr          | > 36 months    |
+| NO2    | 0 to 20 ppb   | -20% to -40%/yr   | > 24 months    |
+| O3     | 0 to 20 ppb   | < -20% to -40%/yr | > 24 months    |
+
+The suggested recalibration period for these sensors is one year. 
+
+Definitions:
+- Zero Drift: ppb equivalent change per year in lab air
+- Sensitivity Drift: % change per year in lab air
+- Operating Life: months until 50% original signal 
+
+##Sensor Operating Life##
+
+To prolong the operating life of the sensors, the following key environment specifications are recommended for each sensor:
+
+| Sensor | Temperature Range | Pressure Range | Humidity Range | Storage Period   |
+| ------ | ----------------- | -------------- | -------------- | ---------------- |
+| CO     | -30 to 50ºC       | 80 to 120 kPa  | 15 to 90 % rh  | 6 months @ 3-20ºC|
+| NO2    | -30 to 40ºC       | 80 to 120 kPa  | 15 to 85 % rh  | 6 months @ 3-20ºC|
+| O3     | -30 to 40ºC       | 80 to 120 kPa  | 15 to 85 % rh  | 6 months @ 3-20ºC|
+| PM     | -10 to 50ºC       |        -       | 0 to 99 % rh   |         -        |
