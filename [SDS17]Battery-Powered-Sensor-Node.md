@@ -49,6 +49,8 @@ http://wisp5.wikispaces.com/Getting+Started
 http://www.digikey.com/en/articles/techzone/2011/dec/bluetooth-goes-ultra-low-power
 
 https://www.dorkbotpdx.org/blog/paul/measuring_microamps_milliamps_at_3_mhz_bandwidth
+
+http://www.es.ewi.tudelft.nl/msc-theses/2014-Huo.pdf
 ```
 
 ```
