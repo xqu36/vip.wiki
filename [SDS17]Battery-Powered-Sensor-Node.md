@@ -74,6 +74,10 @@ https://learn.sparkfun.com/tutorials/9dof-sensor-stick-hookup-guide/all
 https://learn.adafruit.com/adafruit-ultimate-gps/arduino-wiring
 ```
 
+```
+ALTERNATIVE WURX OPTIONS:
+http://www.silabs.com/documents/public/data-sheets/TS12011-12.pdf
+```
 
 > __Related Project Pages:__
 
