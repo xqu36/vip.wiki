@@ -24,4 +24,5 @@
 | 1x breadboard                   |              |             | Arsalan Shah       |
 | 1x sd card and reader           |              |             | Arsalan Shah       |
 | 1x arduinio nano and USB Cable  |              |             | Justin Fricks      |
-| 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      | 
+| 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      |
+| 1x ZedBoard                     | 3/7/2017     |             | Jude Nifong        |
