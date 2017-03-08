@@ -86,7 +86,30 @@ https://learn.adafruit.com/adafruit-ultimate-gps/arduino-wiring
 
 ```
 ALTERNATIVE WURX OPTIONS:
+
 http://www.silabs.com/documents/public/data-sheets/TS12011-12.pdf
+```
+
+```
+RedBear BLE Nano:
+
+http://redbearlab.com/blenano
+
+http://redbearlab.com/getting-started-nrf51822
+```
+
+```
+Lattice FPGA Diamond:
+
+http://www.latticesemi.com/latticediamond
+
+sudo apt-get install alien dpkg-dev debhelper
+
+To convert the .rpm to .deb format.
+alien -k -v --scripts <diamond.rpm>
+
+To install the .deb package using debian.
+sudo dpkg -i <diamond.deb>
 ```
 
 > __Related Project Pages:__
