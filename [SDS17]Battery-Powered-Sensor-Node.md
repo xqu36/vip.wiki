@@ -23,6 +23,8 @@ http://www.ti.com/product/BQ25570/datasheet
 
 http://wisp5.wikispaces.com/file/view/wisp-5-1.PDF/549782692/wisp-5-1.PDF
 
+http://www.silabs.com/documents/public/data-sheets/TS12011-12.pdf
+
 ```
 
 ```
@@ -49,6 +51,16 @@ http://wisp5.wikispaces.com/Getting+Started
 http://www.digikey.com/en/articles/techzone/2011/dec/bluetooth-goes-ultra-low-power
 
 https://www.dorkbotpdx.org/blog/paul/measuring_microamps_milliamps_at_3_mhz_bandwidth
+
+http://www.es.ewi.tudelft.nl/msc-theses/2014-Huo.pdf
+
+http://www.digikey.com/en/pdf/t/touchstone-semiconductor/unique-ultra-low-power-rf-wakeup-applications
+
+http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=5210945
+
+http://digitalassets.lib.berkeley.edu/techreports/ucb/text/EECS-2008-59.pdf
+
+https://support.impinj.com/hc/en-us/articles/202759138-Indy-R500-R1000-R2000-Development-Kit-Files
 ```
 
 ```
@@ -72,6 +84,33 @@ https://learn.sparkfun.com/tutorials/9dof-sensor-stick-hookup-guide/all
 https://learn.adafruit.com/adafruit-ultimate-gps/arduino-wiring
 ```
 
+```
+ALTERNATIVE WURX OPTIONS:
+
+http://www.silabs.com/documents/public/data-sheets/TS12011-12.pdf
+```
+
+```
+RedBear BLE Nano:
+
+http://redbearlab.com/blenano
+
+http://redbearlab.com/getting-started-nrf51822
+```
+
+```
+Lattice FPGA Diamond:
+
+http://www.latticesemi.com/latticediamond
+
+sudo apt-get install alien dpkg-dev debhelper
+
+To convert the .rpm to .deb format.
+alien -k -v --scripts <diamond.rpm>
+
+To install the .deb package using debian.
+sudo dpkg -i <diamond.deb>
+```
 
 > __Related Project Pages:__
 
