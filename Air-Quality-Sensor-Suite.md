@@ -199,6 +199,8 @@ All of the Sulfur Dioxide sensors are for ranges much greater than what we expec
 
 #Enclosure#
 
+![](Air_Quality_Sensor_Suite/Enclosure/cap.jpg)
+
 The overall goal of the enclosure is to house the electronics in a waterproof environment while creating tubes for which air can pass and be tested. There will be two tube systems in the final design: 1) gas testing and 2) particulate size testing. 
 
 **_The biggest concern of this box is keeping the tubes free of water build up OPTIONS:_**
