@@ -12,10 +12,6 @@
 | 1x Zybo                         |              |             | Vic Nandala        |
 | 1x SD card                      |              |             | Vic Nandala        |
 | 1x Breadboard/PI/Power cord/SD  |Spring 2017   |             | Jake Ashmore       |
-| 1X breadboard                   |              |             | Bryan Bates        |
-| 1x micro controller & usb cable |              |             | Bryan Bates        |
-| 1x NO2 gas sensor               |              |             | Bryan Bates        |
-| 1x AlphaSense CO sensor         |              |             | Bryan Bates        |
 | 1x arduinio nano and USB Cable  |              |             | Justin Fricks      |
 | 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      |
 | 1x ZedBoard                     | 3/7/2017     |             | Jude Nifong        |
