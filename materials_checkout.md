@@ -15,3 +15,4 @@
 | 1x arduinio nano and USB Cable  |              |             | Justin Fricks      |
 | 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      |
 | 1x ZedBoard                     | 3/7/2017     |             | Jude Nifong        |
+| 1x adafruit adc ads1115         | 4/3/17       |             | Justin Fricks      |
