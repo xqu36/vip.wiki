@@ -52,7 +52,10 @@ Includes hardware and software setup for pre-build script packages. Outdated as 
 > [New Sensor Integration Ideas](Ideas-for-New-Sensor-Integration)
 
 > [3G Integration](3G-Integration)
+Setup instructions for FONA unit with Linux. 
 
+> [Train Detection](Train-Detection)
+Covers the development of a custom node to detect trains.
 ---
 
 
