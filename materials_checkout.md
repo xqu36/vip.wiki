@@ -16,3 +16,6 @@
 | 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      |
 | 1x ZedBoard                     | 3/7/2017     |             | Jude Nifong        |
 | 1x adafruit adc ads1115         | 4/3/17       |             | Justin Fricks      |
+| 1x adafruit hum sensor          | 4/6/17       |             | Justin Fricks      |
+| small enclosure box             | 4/6/17       |             | Justin Fricks      |
+| 1x adafruit sd card breakout    | 4/6/17       |             | Justin Fricks      |
