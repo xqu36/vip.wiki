@@ -2,9 +2,11 @@
 
 1. [Overview](#overview)
 
-2. [Setting up SD card](getting_started_raspberry_pi_3#setting-up-sd-card)
-3. [Enabling the FONA](getting_started_raspberry_pi_3#enabling-the-fona)
-4. [Microphone](getting_started_raspberry_pi_3#microphone)
+2. [Setting up SD card](#setting-up-sd-card)
+
+3. [Enabling the FONA](#enabling-the-fona)
+
+4. [Microphone](#microphone)
 
 # Overview
 
