@@ -42,7 +42,7 @@ The latest code for this project is located [here](https://github.gatech.edu/lle
 
 The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
 
-When getting a new RPI to work with it is important that you do not forget to enable i2c, serial, ssh, etc. All of this can be done under:
+When getting a new RPI to work with it is important that you do not forget to enable i2c, serial, ssh, etc. Also it is important to put the pi operating in headless mode. All of this can be done under:
 
 ```
 sudo raspi-config
