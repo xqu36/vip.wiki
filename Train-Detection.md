@@ -2,11 +2,14 @@
 
 1. [Overview](#overview)
 
-2. [Setting up SD card](#setting-up-sd-card)
+2. [Setting up PI](#setting-up-pi)
 
 3. [Enabling the FONA](#enabling-the-fona)
 
-4. [Microphone](#microphone)
+4. [Setting up the ADC](#setting-up-the-adc)
+
+5. [Microphone](#microphone)
+    1.  [Audio Privacy](#audio-privacy)
 
 # Overview
 
@@ -24,10 +27,26 @@ The train track in Decatur is a CSX line that runs at a variable time. The goal 
 For the final Spring 2017 design, only Lidar, Sonar and a Microphone are used for the actual detection of a train passage. To speed up prototyping Raspberry PI 3's were used, but this will change in future iterations of the design.
 
 At the Decatur sites we are planning to place the nodes, there will not be an internet connection provided. This required us to enable a mobile data connection from a [FONA](3G-Integration). 
- 
-# Setting up SD card
+
+To work remotely with a raspberry pi in the lab, you need to have the pi connected to the Ethernet switch on the wall. This will enable you to ssh into the configlab machine and from there ssh into the raspberry pi. The commands to do so are:
+
+```
+ssh <username>@configlab2.vip.gatech.edu
+ssh pi@raspberrypi.local
+```
+The password should either be raspberry or general design. 
+
+The latest code for this project is located [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
+
+# Setting up PI
 
 The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
+
+When getting a new RPI to work with it is important that you do not forget to enable i2c, serial, ssh, etc. All of this can be done under:
+
+```
+sudo raspi-config
+``` 
 
 # Enabling the FONA
 
@@ -133,9 +152,43 @@ This will give you a rough approximation of what kind of speeds to expect.
 
 Finish the tutorial to set up the ppp script to initialize on boot and you are done. 
 
+#Setting up the ADC
+
+[This](https://www.adafruit.com/product/1085) is the ADC that we are using. The ADs1115 is a 16 bit ADC that does 860 samples/sec over I2C and can run on 2v to 5v power/logic. Configuring it with the Raspberry Pi, downloading and installing the libraries, can be done by following [this tutorial](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/ads1015-slash-ads1115).
+
+Using the ADC in comparator mode should be investigated for future work on the node. 
+
+Also useful for working with the ADC is i2c tools. You can install them via:
+
+```
+sudo apt install i2c-tools
+```
+
+To locate what i2c devices you have connected, run:
+
+```
+i2cdetect -y -r 1
+```
+You can then take the address given by the previous command and dump the contents to the terminal with:
+
+```
+i2cdump -y 1 <address of device (eg 0x48) b
+```
+
 # Microphone
 
 [Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) is the link to the previous work on the microphone for this class. Please note that the connection in the diagram is incorrect. 
+
+To find what device you are using you can type
+
+```
+lsusb
+
+or
+
+cat /proc/asound/cards
+```
+This will give you a list of the audio devices that you have plugged in. The device id number is located by the entry in cards. Most tutorials have you changing your /usr/share/alsa/alsa.conf to match the number, but a far easier method is to get the PI to assign a device id of 0 to the USB mic. This is usually done automatically, but can be manually done by following [this guide](http://raspberrypi.stackexchange.com/questions/40831/how-do-i-configure-my-sound-for-jasper-on-raspbian-jessie).
 
 When you first use PyAudio there will be a bunch of warning messages and errors about the audio connection. These can be removed by placing "defaults." in front of every line that is generating an error. For example change:
 
@@ -151,3 +204,9 @@ the file to change is located here:
 /usr/share/alsa/alsa.conf
 ```
 This should get rid of the Alsa error messages when you attempt to open the audio connection. 
+
+After successfully connecting the mic, the audio processing was done using sci-py and numpy libraries. The audio train detection event has not been completely determined due to a lack of data from the site, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton). 
+
+## Audio Privacy
+
+Even though we do not store audio files, it is a concern for most people when they hear that we do audio measurements. Therefore, some preliminary research has been done to identify ways that we can remove voices from any audio data even if we are just streaming and discarding it. The most interesting approach, that has been discovered thus far, is presented in [this paper](https://www.fxpal.com/publications/audio-privacy-reducing-speech-intelligibility-while-preserving-environmental-sounds.pdf). In future semesters, we may choose to implement this or some other protective measure. The author of the paper responded to an email we sent her about the project and provided us with [some implementation examples](https://github.gatech.edu/llerner3/vip/files/190/audio.samples.zip)
