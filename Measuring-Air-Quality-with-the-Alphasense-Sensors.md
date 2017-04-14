@@ -81,9 +81,8 @@ To calculate the gas concentration:
 1. Measure the WE and AE voltages from the OP1 and OP2 outputs. These will be the WE_raw_output and AE_raw_output respectively.
 2. Subtract the WE electronic offset from the raw WE output. Similarly, subtract the AE electronic offset from the raw AE output. 
 3. Determine the coefficient n using the table from above.
-4.  Use equation (3.) to get the corrected WE output.
+4. Use equation (3.) to get the corrected WE output.
 5. Divide the WE corrected output by the sensitivity to acquire the gas concentration.
-
 
 ## Correcting for Data Skews for the NO2 sensor
 
@@ -101,3 +100,9 @@ If the results differ from the expected value, several factors may be skewing th
 As stated previously, the sensor's zero current is temperature dependent. This is already accounted for in Equation 3. with the n coefficient. But the sensor's sensitivity is also affected, and its relationship with temperature can be viewed in the figure below.
 
 ![NO2 Sensitivity Temp Dependence](images/general_design/AirQuality/NO2_Sensitivity_Temp_Dependence.png)
+
+The graph shows how the sensitivity tends to increase as the temperature increases, and vice-versa. Thus Equation 4. becomes:
+
+4b. gas_concentration = WEc / (WE_sensitivity*output_percent_correction)
+
+For instance, if the ambient temperature is 30ºC, the sensitivity would be multiplied by roughly 1.05 to get a new sensitivity value.
