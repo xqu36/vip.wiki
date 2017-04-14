@@ -32,6 +32,20 @@ The fourth electrode, the auxiliary electrode (AE), is used to correct for zero 
 
 In addition to the WE current generated from the oxidation/reduction of the target gas, electrochemical amperometric gas sensors produce a background current called the zero current. Sources of this current can include anodization or cathodic reduction of the WE, electrochemical oxidation or reduction of the sensor electrolyte, or electrolyte contaminants by the WE and reduction of oxygen in the sampled air. Zero currents thus provide an incorrect WE current measurement and should be accounted for when calculating the gas concentration. They are measured using the AE that’s buried within the gas sensors and are subtracted from the raw WE output that’s read from the sensor. 
 
+## Temperature Dependence
+
+If you remember from chemistry class, the average kinetic energy of a molecule varies proportional to the ambient temperature. As such, the gas concentration will be affected by the sensitivity and zero current of the sensor according to the temperature. 
+
+Note: While it is important to correct the data for temperature dependence, it is unnecessary to calibrate each individual sensor to find its percent dependence. Alphasense has ensured that a typical batch of sensors respond within a 95% confidence interval range and so a worst case error between the sensors is (+/-) 0.1 %/K. 
+
+## Humidity Transients
+
+Humidity changes in the environment can cause current spikes in the readings from the sensor. As the humidity decreases, there will first be a positive spike and then a negative spike. With a humidity increase, there will be a negative spike followed by a positive spike. These current spikes decay in about 10 minutes. 
+
+Below is an example graph showing the current spikes as the humidity changes across an NO2 sensor.
+
+![Humidity Transients](images/general_design/AirQuality/NO2_Humidity_Response.png)
+
 # Calculating Gas Concentration
 
 The sensors have been purchased with an ISB (Individual Sensor Board), a support circuit board that converts the current output of the sensor to a voltage reading with noise reduction for better resolution at low ppb levels. They require a 3.5 - 6.4 VDC input and consume less than 1.5mA. These boards are preconfigured for the type of sensor and are provided with the following parameters:
@@ -70,26 +84,20 @@ To calculate the gas concentration:
 4.  Use equation (3.) to get the corrected WE output.
 5. Divide the WE corrected output by the sensitivity to acquire the gas concentration.
 
+
+## Correcting for Data Skews for the NO2 sensor
+
+The typical output voltage values for different concentration values of the Alphasense NO2 sensor can be viewed in the figure below. 
+
+![NO2 Response](images/general_design/AirQuality/NO2_Response.png)
+
+When no gas is applied to the sensor, there is an output voltage in the ~200mV range. This non-zero voltage is due to the electronic offsets of the ISB and is done so that the AE can be read as a positive value. Equations 1. and 2. show how the electronic offsets are subtracted from the output readings so that the result is based on the oxidation/reduction processes on the sensor. 
+
 If the results differ from the expected value, several factors may be skewing the data:
 - thermal transients can destabilize temporarily the sensor signal.
 - humidity changes can also be destabilizing the sensor signal.
 - diurnal and seasonal temperature/humidity patterns can shift calibration. 
 
+As stated previously, the sensor's zero current is temperature dependent. This is already accounted for in Equation 3. with the n coefficient. But the sensor's sensitivity is also affected, and its relationship with temperature can be viewed in the figure below.
 
-# Correcting for Data Skews
-
-## Temperature Dependence
-
-If you remember from chemistry class, the average kinetic energy of a molecule varies proportional to the ambient temperature. As such, the sensitivity and zero current of the sensor will change according to the temperature. 
-
-While it is important to correct the data for temperature dependence, it is unnecessary to calibrate each individual sensor to find its percent dependence. Alphasense has ensured that a typical batch of sensors respond within a 95% confidence interval range and so a worst case error between the sensors is (+/-) 0.1 %/K. 
-
-## Humidity Transients
-
-Humidity changes in the environment can cause current spikes in the readings from the sensor. As the humidity decreases, there will first be a positive spike and then a negative spike. With a humidity increase, there will be a negative spike followed by a positive spike. These current spikes decay in about 10 minutes. 
-
-Below is an example graph showing the current spikes as the humidity changes across an NO2 sensor.
-
-![Humidity Transients](images/general_design/AirQuality/NO2_Humidity_Response.png)
-
-
+![NO2 Sensitivity Temp Dependence](images/general_design/AirQuality/NO2_Sensitivity_Temp_Dependence.png)
