@@ -8,5 +8,5 @@
 * Hardware Acceleration and Parallelization
 ## Semester Progress
 ### MMM: Zone Detection
-[Issue #231: MMM Zone Detection](https://github.gatech.edu/llerner3/vip/issues/231#issuecomment-19085)
+[Issue #231: MMM Zone Detection](https://github.gatech.edu/llerner3/vip/issues/231)
 
