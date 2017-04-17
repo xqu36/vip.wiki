@@ -11,7 +11,7 @@
 5. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
 
-6. [Relevant Issues)(#relevant-issues)
+6. [Relevant Issues](#relevant-issues)
 
 # Overview
 
