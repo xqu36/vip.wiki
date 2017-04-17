@@ -11,6 +11,8 @@
 5. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
 
+6. [Relevant Issues)(#relevant-issues)
+
 # Overview
 
 The city of Decatur has requested that we build nodes capable of detecting when trains pass through the city as well as the detection of atmospheric chlorine. This page aims to detail the processes the team took on thisissue. We are currently using raspberry pi's to develop the basis for the project. For some references to older work using pi's refer to [this page](https://github.gatech.edu/llerner3/vip/wiki/getting_started_testing_sensors). 
@@ -212,3 +214,13 @@ After successfully connecting the mic, the audio processing was done using sci-p
 ## Audio Privacy
 
 Even though we do not store audio files, it is a concern for most people when they hear that we do audio measurements. Therefore, some preliminary research has been done to identify ways that we can remove voices from any audio data even if we are just streaming and discarding it. The most interesting approach, that has been discovered thus far, is presented in [this paper](https://www.fxpal.com/publications/audio-privacy-reducing-speech-intelligibility-while-preserving-environmental-sounds.pdf). In future semesters, we may choose to implement this or some other protective measure. The author of the paper responded to an email we sent her about the project and provided us with [some implementation examples](https://github.gatech.edu/llerner3/vip/files/190/audio.samples.zip)
+
+# Relevant Issues
+***
+## [Issue 226: Train Detection](https://github.gatech.edu/llerner3/vip/issues/226)
+
+## [Issue 262: PyAudio Issues](https://github.gatech.edu/llerner3/vip/issues/262)
+
+## [Issue 171: New Sensor Integration](https://github.gatech.edu/llerner3/vip/issues/171)
+
+## [Issue 239: Chlorine Gas Sensor](https://github.gatech.edu/llerner3/vip/issues/239)
