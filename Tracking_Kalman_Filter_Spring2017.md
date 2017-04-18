@@ -19,46 +19,24 @@ Kalman filter provides the solution in solving the problem of tracking a single 
 * Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
 * Use the shortest distance calculated from previous measurement and accurately assign the trackers to the detected pedestrians.
 
-![foru](https://github.gatech.edu/storage/user/3272/files/c3eb3820-b76c-11e6-8d00-7a6f4d7870af)
-
 * The tracker with the lowest calculated weight will be assigned to the measure point.
 
 This approach will correctly assign the tracker to the detected point when paths cross
-![inter](https://github.gatech.edu/storage/user/3272/files/9241e206-b771-11e6-8f71-f46374233e14)
 
-In this example both trackers will be correctly assigned to the corresponding detected points
+In this example all the trackers will be correctly assigned to the corresponding detected points and if one tracker is not assigned in a frame then that tracker is removed and the pedestrian count increases by one, indicating that one pedestrian walked out of the frame.
 
+### Extra pedestrian count due to fluctuating detection.
 
-### Tracking: Kalman Filter Simulation
-***
-The structure of the tracking feature of the simulation can be directly translated into tracking in our application.
+* One major problem with this assignment method is that detected points are not highly reliable and sometimes pedestrians keep switching from being detected to not detected every couple of frames. So this causes our algorithm to erase and create more trackers and hence adding to the pedestrian count when it should not. One solution to this problem was to keep the tracker alive for longer and keep it following the same path so that in case in future the detected points come up again then it will be assigned again and no false pedestrian will be counted. 
 
-Multi-target tracking requires a Kalman filter per target as well as a way to correctly assign the tracker to it's corresponding target. The tracker and target(measured point) are presented as objects along with attributes that will aid us in providing the correct assignment.
-
-Tracker:
-* Kalman Filter
-* Average Angle
-* Predicted Point
-* Assignment Boolean Value
-
-Detected/Measure Point:
-* Point
-* Assignment Boolean Value
-* Size*
-* Color*
-* Other attributes*
-
-"*" denotes attributes that are not included in the simulation code.
-
-Because we are tracking multiple targets, all the trackers and targets will be kept in their corresponding arrays.
 
 **Assignment Algorithm(In a Nutshell)**:
 
 * For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
-* If the target has not been assigned after traversing through all the trackers, then create new tracker.
-* If the number of trackers is greater than number of targets, remove all unassigned trackers.
+* If the detected point has not been assigned after traversing through all the trackers, then create new tracker.
+* If the number of trackers is greater than number of targets or if a tracker is not assigned to a detected point then keep it alive for some frames(15 currently) and make it follow the old path that the detection it was assigned to was following and if after certain frames it still remains unassigned then remove that tracker.
 
 ### Problems
-- Current approach for assignment does not ensure fairness for assignment. The order in which the weights are being calculated can effect the result assignment.
-- Ensuring fairness to the current assignment algorithm requires is O(n^3).
+- Current approach for assignment is not 100% accurate but more parameters can be added to make it even more robust.
+- Using Kalman Filter on the tracker to keep it following its older path by calling the kalman prediction on the tracker itself didn't work. One workaround to this problem was calculating the delta x and y values for the detection the tracker was assigned to and then using that to increment the tracker's position, since the detection's velocity should not change significantly over a few frames, this method seems to work fine.
 
