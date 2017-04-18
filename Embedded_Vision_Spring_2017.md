@@ -7,6 +7,8 @@
 * Develop Zone Detection Algorithm from MMM
 * Hardware Acceleration and Parallelization
 ## Semester Progress
+### [Tracking: Kalman Filter](Tracking_Kalman_Filter)
+[Issue #167: Tracking: Kalman Filter](https://github.gatech.edu/llerner3/vip/issues/167)
 ### [MMM: Zone Detection](MMM_Zone_Detection)
 [Issue #231: MMM Zone Detection](https://github.gatech.edu/llerner3/vip/issues/231)
 
