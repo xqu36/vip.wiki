@@ -11,21 +11,13 @@ The 2-step process of the algorithm can be shown in the flow chart below:
 
 ![kalman](https://github.gatech.edu/storage/user/3272/files/a294c098-b76b-11e6-830f-0452d1bce237)
 
-Kalman filter provides the solution in solving the problem of tracking a single target. However, when implementing this algorithm for muli-target tracking, we run into the assignment problem which can best be described as how not to mix up the different objects should they cross paths.
-
-### Hungarian Algorithm
-***
-A combinatorial optimization algorithm that solves the assignment problem in polynomial time using the lowest cost approach.
-
-There are existing working implementation of the algorithm that can be used towards multi-target tracking. 
-
-The time complexity of this algorithm is O(n^3), which is too computationally expensive for our application.
+Kalman filter provides the solution in solving the problem of tracking a single target. When implementing this algorithm for muli-target tracking, we are using nearest neighbor to assign the existing trackers to the new detection list so that we can accurately count the number of pedestrian in the frame over some duration rather than just counting the number of detection in each frame which is not an accurate means of counting the pedestrians. We can easily add more parameters to the assignment process such as major color output of each detection or the velocity of the detection(since the velocity is usually constant over a couple of frames).
 
 ### Tracking and Assignment Scheme
 ***
 
 * Use Kalman filter as our "tracker" to track the measured target and predict the next step/next location of when the target may be in the following frame.
-* Use a combination of shortest distance and closest average angle, calculated from previous measurement, accurately assign the trackers to the measure points.
+* Use the shortest distance calculated from previous measurement and accurately assign the trackers to the detected pedestrians.
 
 ![foru](https://github.gatech.edu/storage/user/3272/files/c3eb3820-b76c-11e6-8d00-7a6f4d7870af)
 
