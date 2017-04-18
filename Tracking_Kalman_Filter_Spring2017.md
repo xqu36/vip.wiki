@@ -20,11 +20,11 @@ Kalman filter provides the solution in solving the problem of tracking a single 
 
 * The tracker with the lowest calculated weight will be assigned to the measure point.
 
-![Kalman](https://github.gatech.edu/llerner3/vip/wiki/images/EV/Kalman.png)
+![Kalman](https://github.gatech.edu/llerner3/vip/wiki/images/EV/Assignment.png)
 
 This approach will correctly assign each tracker to the detected points and return the number of trackers erased as an increment in pedestrian count.
 
-In this example all the trackers will be correctly assigned to the corresponding detected points and if one tracker is not assigned in a frame then that tracker is removed and the pedestrian count increases by one, indicating that one pedestrian walked out of the frame.
+In this example all the trackers will be correctly assigned to the corresponding detected points and if one tracker is not assigned in a frame or if the number of trackers are greater than the number of detected points then that tracker is removed and the pedestrian count increases by one, indicating that one pedestrian walked out of the frame.
 
 ### Extra pedestrian count due to fluctuating detection.
 
@@ -35,7 +35,7 @@ In this example all the trackers will be correctly assigned to the corresponding
 
 * For each target/detected point, traverse through all trackers to find an unassigned tracker that provides the minimum weight and assign that tracker to the target.
 * If the detected point has not been assigned after traversing through all the trackers, then create new tracker.
-* If the number of trackers is greater than number of targets or if a tracker is not assigned to a detected point then keep it alive for some frames(15 currently) and make it follow the old path that the detection it was assigned to was following and if after certain frames it still remains unassigned then remove that tracker.
+* If the number of trackers is greater than number of targets or if a tracker is not assigned to a detected point then keep it alive for some frames(15 currently) and make it follow the old path that the detection it was assigned to was following and if after certain frames it still remains unassigned then remove that tracker and pedestrian count is incremented.
 
 ### Problems
 - Current approach for assignment is not 100% accurate but more parameters can be added to make it even more robust.
