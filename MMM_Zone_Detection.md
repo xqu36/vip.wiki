@@ -5,7 +5,7 @@ An algorithm that will be able to automatically determine the zone of most foreg
 ## MMM/Predominance Rate
 In the initial implementation of the Multi-Modal Mean algorithm, a predominance map was created using a metric known as the PDRate. The PDRate, in essence, calculated how many times a pixel was not a background pixel, and thus derived it's status as an overall foreground or background pixel. The actual formula is as follows:
 
-`PDRate = ((TotalCount - Result->Count) * 100)/(TotalCount)`
+`PDRate = ((TotalCount - Result->Count) * 100)/(TotalCount);`
 
 Where TotalCount = Total Freq. Count of all Cells,
       Result->Count = Frequency Count of most Predominant Cell
@@ -44,3 +44,16 @@ As with the PDRate implementation, a mask had to be created, and thus a threshol
 This implementation was able to produce a "paintbrush" effect where foreground objects would leave a track of white as they moved across the field of view. Since this implementation counted foreground objects and any value above the threshold would show up as white on the mask, it was necessary to open the mask to reduce the amount of white-pixel noise on the perimeter of the intended zone. After opening, this implementation produced very continuous, static, and conservative zones, but its adaptability had yet to be determined.
 
 ## Otsu's Method
+Otsu's method is a cluster-based image thresholding algorithm that analyzes the histogram of an image and determines a threshold based on the distribution of the pixels. It takes in a greyscale image as an input and assumes that the image has a relatively bimodal image histogram distribution. Based on these values, it divides pixels into white or black, and creates a black and white images based on this. The hope of this method was to be able to create an adaptive threshold instead of setting a constant one.
+
+Since the input image had to be greyscale, a pseudo-greyscaling of the foreground count Frame Buffer was conducted. All the foreground counts were multiplied by a set multiplier, and limit to 255 as the maximum.
+
+Implementing Otsu on this image produced slightly worse results compared to the Foreground Counter mask, even after opening Otsu. Compared directly, there was some additional noise in the Otsu mask, and there was a sizeable hole in the middle of the zone that was not present in the Foreground Count mask.
+
+# Conclusion
+In the end, it seemed that the Foreground Counter Mask produced the best results. After testing other video feeds, an optimum threshold was determined and applied to a separate video feed. The results obtained from this saparate video feed showed promising results for this specific zone detection algorithm.
+
+# Future Work
+As always, there are still some improvements that can be made to this algorithm
+* More test cases have to be analyzed to ensure that having a constant threshold satisfied the needs of the algorithm. If that is not the case, some sort of adaptability has to be integrated into the Foreground Count implementation, taking into account that the opening element size, the decimation factor, and the threshold can all be manipulated and produce different results.
+* Additionally, Otsu can be re-assessed on a foreground count image that is properly grey-scaled to see if it improves its functionality. It could add the adaptability aspect of the zone.
