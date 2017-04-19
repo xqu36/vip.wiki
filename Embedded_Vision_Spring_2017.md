@@ -11,6 +11,6 @@
 [Issue #167: Tracking: Kalman Filter](https://github.gatech.edu/llerner3/vip/issues/167)
 ### [MMM: Zone Detection](MMM_Zone_Detection)
 [Issue #231: MMM Zone Detection](https://github.gatech.edu/llerner3/vip/issues/231)
-### [Train Detection (in progress)](MMM_Zone_Detection)
+### [Train track estimation (in progress)](MMM_Zone_Detection)
 [Issue #259: Train track estimation using Hough Lines](https://github.gatech.edu/llerner3/vip/issues/259)
 
