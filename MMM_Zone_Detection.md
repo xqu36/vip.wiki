@@ -62,7 +62,10 @@ Changing the multiplier from 5 (used in the above image) to 20 yielded:
 Implementing Otsu on this image produced slightly worse results compared to the Foreground Counter mask, even after changing the multiplier. Compared directly, there was some additional noise in the Otsu mask, and there was a sizeable hole in the middle of the zone that was not present in the Foreground Count mask.
 
 # Conclusion
-In the end, it seemed that the Foreground Counter Mask produced the best results. After testing other video feeds, an optimum threshold was determined and applied to a separate video feed. The results obtained from this saparate video feed showed promising results for this specific zone detection algorithm.
+In the end, it seemed that the Foreground Counter Mask produced the best results. There a few tweaks to the opening of the foreground counter mask that yielded cleaner results.
+![](https://github.gatech.edu/storage/user/6204/files/8196a3de-252f-11e7-857a-7aa19905080c)
+
+After testing other video feeds, an optimum threshold was determined and applied to a separate video feed. The results obtained from this separate video feed showed promising results for this specific zone detection algorithm.
 
 # Future Work
 As always, there are still some improvements that can be made to this algorithm
