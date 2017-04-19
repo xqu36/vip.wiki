@@ -19,6 +19,8 @@ MCDTH, CTH, and DecRate are variables used in the MMM to determine the how cells
 
 These values were manipulated so that there would be a better zone created using the PDRate, however, despite changes, no zone was able to satisfy the conditions of a good zone in equilibrium.
 
+![](https://github.gatech.edu/storage/user/6204/files/52c92ce6-09ca-11e7-8a60-5f2a69be27f4)
+
 ## Foreground Counter
 The foreground counter implementation of the zone detection algorithm required the most changes to the code, both within MMM and within ghr main C++ file used to test. In order to create this implementation, a separate FrmBuf (Frame Buffer) structure was created for the exclusive use of counting the number of foreground objects. Foreground object were kept track in the FrmBuf by incrementing the R, G, and B values of a pixel if it represented a foreground object for the particular frame. This was done using code similar to this:
 
