@@ -13,4 +13,7 @@
 [Issue #231: MMM Zone Detection](https://github.gatech.edu/llerner3/vip/issues/231)
 ### [Train track estimation (in progress)](Train-Track-Estimation)
 [Issue #259: Train track estimation using Hough Lines](https://github.gatech.edu/llerner3/vip/issues/259)
+### [Partial Calibration](Train-Track-Estimation)
+[Issue #244: Partial Calibration - Integration with Sensors](https://github.gatech.edu/llerner3/vip/issues/244)
+
 
