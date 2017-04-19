@@ -19,4 +19,5 @@
 [Issue #230: Plug MMM into Background Subtraction](https://github.gatech.edu/llerner3/vip/issues/230)
 ### [Hardware Acceleration and Parallelization](https://github.gatech.edu/llerner3/vip/wiki/Hardware-Acceleration-and-Parallelization)
 [Issue #245: Improve Frame-queue system for laggy detections](https://github.gatech.edu/llerner3/vip/issues/245)
+
 [Issue #181: Dynamic Code Analysis](https://github.gatech.edu/llerner3/vip/issues/181)
