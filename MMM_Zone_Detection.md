@@ -43,14 +43,23 @@ This ensured that the foreground count did not exceed 255.
 
 As with the PDRate implementation, a mask had to be created, and thus a threshold had to be determined. After multiple tests, it was determined that the optimum threshold was 15.
 
+![](https://github.gatech.edu/storage/user/6204/files/1df4b312-0a5d-11e7-820a-bca44922e00e)
+
 This implementation was able to produce a "paintbrush" effect where foreground objects would leave a track of white as they moved across the field of view. Since this implementation counted foreground objects and any value above the threshold would show up as white on the mask, it was necessary to open the mask to reduce the amount of white-pixel noise on the perimeter of the intended zone. After opening, this implementation produced very continuous, static, and conservative zones, but its adaptability had yet to be determined.
+
+![](https://github.gatech.edu/storage/user/6204/files/5ea2c8a4-0a5d-11e7-8d1a-d933cc772ef7)
 
 ## Otsu's Method
 Otsu's method is a cluster-based image thresholding algorithm that analyzes the histogram of an image and determines a threshold based on the distribution of the pixels. It takes in a greyscale image as an input and assumes that the image has a relatively bimodal image histogram distribution. Based on these values, it divides pixels into white or black, and creates a black and white images based on this. The hope of this method was to be able to create an adaptive threshold instead of setting a constant one.
 
 Since the input image had to be greyscale, a pseudo-greyscaling of the foreground count Frame Buffer was conducted. All the foreground counts were multiplied by a set multiplier, and limit to 255 as the maximum.
 
-Implementing Otsu on this image produced slightly worse results compared to the Foreground Counter mask, even after opening Otsu. Compared directly, there was some additional noise in the Otsu mask, and there was a sizeable hole in the middle of the zone that was not present in the Foreground Count mask.
+![](https://github.gatech.edu/storage/user/6204/files/71483d46-1619-11e7-946d-1bf07e244529)
+
+Changing the multiplier from 5 (used in the above image) to 20 yielded:
+![](https://github.gatech.edu/storage/user/6204/files/f7d5f16e-1619-11e7-90a2-f33d25be088c)
+
+Implementing Otsu on this image produced slightly worse results compared to the Foreground Counter mask, even after changing the multiplier. Compared directly, there was some additional noise in the Otsu mask, and there was a sizeable hole in the middle of the zone that was not present in the Foreground Count mask.
 
 # Conclusion
 In the end, it seemed that the Foreground Counter Mask produced the best results. After testing other video feeds, an optimum threshold was determined and applied to a separate video feed. The results obtained from this saparate video feed showed promising results for this specific zone detection algorithm.
