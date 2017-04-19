@@ -12,6 +12,8 @@ Currently, the Bash script below performs the whitelist comparison.
 
 ## Next Steps
 
-The end goal is to perform the whitelist comparison within the hardware on the FPGA:
-1.) Rather than having the whitelist in a file, put it in the block RAM on the Zedboard
+The end goal is to perform the whitelist comparison within the hardware on the FPGA:    
+
+1.) Rather than having the whitelist in a file, put it in the block RAM on the Zedboard    
+
 2.) Design a state machine that will iterate through the list in the BRAM and compare it to the ID of the current node in hardware
