@@ -56,4 +56,4 @@ In the end, it seemed that the Foreground Counter Mask produced the best results
 # Future Work
 As always, there are still some improvements that can be made to this algorithm
 * More test cases have to be analyzed to ensure that having a constant threshold satisfied the needs of the algorithm. If that is not the case, some sort of adaptability has to be integrated into the Foreground Count implementation, taking into account that the opening element size, the decimation factor, and the threshold can all be manipulated and produce different results.
-* Additionally, Otsu can be re-assessed on a foreground count image that is properly grey-scaled to see if it improves its functionality. It could add the adaptability aspect of the zone.
+* Additionally, Otsu can be re-assessed on a foreground count image that is properly greyscaled to see if it improves its functionality. It could add the adaptability aspect of the zone.
