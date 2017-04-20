@@ -200,7 +200,7 @@ Finish the tutorial to set up the ppp script to initialize on boot and you are d
 
 The next step for this part of the project is to get the GPS working with the PPP connection. This involves turning the PPP on and off, while checking the GPS data in between. [This code](https://github.com/initialstate/fona-pi-zero/blob/master/fonagps.py) is a good place to start working on this issue. 
 
-#Setting up the ADC
+# Setting up the ADC
 
 [This](https://www.adafruit.com/product/1085) is the ADC that we are using. The ADs1115 is a 16 bit ADC that does 860 samples/sec over I2C and can run on 2v to 5v power/logic. Configuring it with the Raspberry Pi, downloading and installing the libraries, can be done by following [this tutorial](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/ads1015-slash-ads1115).
 
