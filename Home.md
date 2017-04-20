@@ -25,6 +25,7 @@
   * [Embedded Vision](Embedded_Vision_landing_page)
   * [General Design](general_design)
   * [Security and Trust](security_and_trust)
+  * [Software Development] (software_development)
 
 ### Member Notes Pages:
 
