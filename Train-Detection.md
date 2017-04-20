@@ -1,6 +1,7 @@
 # Table of Contents
 
 1. [Overview](#overview)
+    1.  [Prototype](#prototype)
 
 2. [Setting up PI](#setting-up-pi)
 
@@ -14,6 +15,8 @@
 6. [Relevant Issues](#relevant-issues)
 
 # Overview
+
+<img src = "https://github.gatech.edu/storage/user/5026/files/d8065582-2563-11e7-8ce4-31be249fb592">
 
 The city of Decatur has requested that we build nodes capable of detecting when trains pass through the city as well as the detection of atmospheric chlorine. This page aims to detail the processes the team took on thisissue. We are currently using raspberry pi's to develop the basis for the project. For some references to older work using pi's refer to [this page](https://github.gatech.edu/llerner3/vip/wiki/getting_started_testing_sensors). 
 
@@ -39,6 +42,47 @@ ssh pi@raspberrypi.local
 The password should either be raspberry or general design. 
 
 The latest code for this project is located [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
+
+## Prototype
+
+Due to the variable nature of the train schedule in Decatur, and the need for audio data of a train event, we built a node to record audio data over the course of a day at the Decatur location for future analysis. The node is powered by the 12v waterproof PSU and has a 5v Buck Converter to power the PI and FONA. Aside from the raspberry pi, there is a FONA for a potential (yet currently unused) data connection, and a waterproof mic to continuously record data. The pi has a script to record audio using the mic for a user specified amount of time. An example to run it is:
+
+```
+./record_audio.py 3600 #Records audio for one hour
+```
+
+The bash script is:
+
+```
+FILENAME=$(date +"%Y%m%d_%H%M")
+
+#record with sudo since arecord seems to want root privledges
+sudo arecord -f dat -D plughw:0,0 -d $1 ./record/${FILENAME}.wav
+[ $? -eq 0 ] || exit $?
+```
+In order not the generate large files, there is a cronjob to run the script every hour. To setup a cronjob (in this case hourly), create a .txt file with the syntax:
+
+```
+0 * * * * ~/record_audio.sh 3600
+```
+
+Save this in a location as crontab.txt. To schedule the job use:
+
+```
+crontab crontab.txt
+```
+This command should give you no feedback if successful. To check the schedule run:
+```
+crontab -l
+
+#pi@raspberrypi:~/record $ crontab -l
+#0 * * * * ~/record_audio.sh 3600
+```
+To remove a job:
+```
+crontab -r
+```
+Each file is around 650,000 KB or .675 GB. With the SD card having 19.4 GB free, this should give us approximately 29-30 hours of recording.  
 
 # Setting up PI
 
