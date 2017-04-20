@@ -293,6 +293,14 @@ The ultrasonic sensor also outputs its reading through serial protocol on a diff
 
 ## LIDAR Sensor
 
+The LIDAR (Light Imaging, Detecting, And Ranging) works in a similar manner to the ultrasonic sensor, except instead of emitting a sound wave, it emits a concentrated beam of light. It finds the distance by measuring how long it takes for the light to be reflected, using the known speed of light.
+
+ 
+Figure 3. Garmin LIDAR-Lite v3 Sensor
+
+The LIDAR module used in this study is the [Garmin LIDAR-Lite v3](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=garmin+lidar+lite+v3). It can detect objects up to a maximum range of 40m (4,000cm) and simply outputs its reading in centimeters through the I2C protocol. As mentioned before, the Raspberry Pi did not have an open source library to interface with the LIDAR but the Arduino did. Therefore, the Arduino Nano handles the LIDAR readings, calculates the exponential moving average (see section 3A), and sends it to the Raspberry Pi using serial protocol over a mini-USB to USB Type A cable. The default data transfer rate of the LIDAR is 100kbits/sec, and the baud rate of the serial USB connection is 115200 bits/sec, which assures that data will be transferred on time to the Raspberry Pi. 
+
+
 # Relevant Issues
 ***
 ## [Issue 226: Train Detection](https://github.gatech.edu/llerner3/vip/issues/226)
