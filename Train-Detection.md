@@ -225,7 +225,7 @@ i2cdump -y 1 <address of device (eg 0x48) b
 
 # Microphone
 
-[Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) is the link to the previous work on the microphone for this class. Please note that the connection in the diagram is incorrect. 
+[Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) and [Here](https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor) are the links to the previous work on the microphone for this class. Please note that the connection in the first link diagram is incorrect. 
 
 To find what device you are using you can type
 
