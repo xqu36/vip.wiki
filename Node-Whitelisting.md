@@ -8,7 +8,55 @@ As one of the sensor nodes boots up, it will go through the secure boot process 
 
 ## Current Implementation
 
-Currently, the Bash script below performs the whitelist comparison. 
+Currently, the Bash script below performs the whitelist comparison.
+
+     #!/bin/bash
+     set -x
+     
+     #whitelist address start/end
+     START=1107296256 
+     END=1107300351  
+     HEX_INDEX=
+     HEX_WORD=""
+     HEX_CHARACTER=""
+     
+     for ((i=$START; i<=${END}; i=${i}+4))
+     do
+       #Converts from binary to hex
+       printf -v HEX_INDEX '%x\n' "$i" 
+       HEX_WORD="$(/etc/init.d/peek 0x${HEX_INDEX})"
+       for j in {2..8..2}
+       do
+  	     #Swithches the hexadecimal word from little endian into big endia
+         HEX_CHARACTER=${HEX_WORD:((10 - $j)):2} 
+       done
+       #writes the unique IDs from the whitelist to CURRENT_NODE_ID
+       echo "${i}: ${HEX_WORD}" >> CURRENT_NODE_ID
+     done
+
+     FLAG=0
+     BOOTING_NODE_ID=$(cat /etc/uniqsysidentity.conf)
+     WHITELIST_LINES=$(cat $CURRENT_NODE_ID)
+     BOOTING_NODE_LINES=$(cat $BOOTING_NODE_ID)
+
+     for line in $WHITELIST_LINES             
+     do
+	  WHITELIST_ID=$line
+	  for curr_line in $BOOTING_NODE_LINES
+	  do
+		BOOTING_ID=$curr_line
+		if[[${WHITELIST_ID:13}==*"BOOTING_ID"*]] ; then
+			FLAG=1
+		fi
+	  done
+     done
+
+     if [[$FLAG==1]] ; then
+	  echo "Node DeviceDNA is a match! Script finished executing."
+     else 
+	  echo "Node DeviceDNA is NOT a match! Terminating boot process..."
+	  shutdown now
+     fi
 
 ## Next Steps
 
