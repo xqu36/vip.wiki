@@ -14,7 +14,9 @@
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-6. [Relevant Issues](#relevant-issues)
+6. [Distance Sensors](#distance-sensors)
+
+7. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -278,6 +280,18 @@ Network](https://pdfs.semanticscholar.org/cd34/eaa0029ba9f6cfc4a1ed64722e05a4760
 Identifying Train Events](http://cs229.stanford.edu/proj2012/McKennaMcLaren-AcousticEventDetectionUsingMachineLearningIdentifyingTrainEvents.pdf)
 * [PREDICTION OF GROUND VIBRATION FROM
 RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al.pdf)
+
+# Distance sensors
+*insert block diagram*
+
+## Ultrasonic sensor
+At the basic level, the ultrasonic sensor detects objects by sending a sound wave out and waiting for it to be reflected back to the unit. The ultrasonic sensor used in this study is the MaxBotix MB7363 HRXL-MaxSonar-WRLS Outdoor sensor found [here](http://www.maxbotix.com/Ultrasonic_Sensors/MB7363.htm). It can detect objects up to a maximum range of 10m (10,000mm), and has an analog output on pin 3 which outputs a voltage from 0 to Vdd, which in our case is 5V. 
+
+The analog voltage from the sensor goes into the 16-bit ADS1115 analog-to-digital converter (ADC). The ADC outputs a number through I2C between ~1,100 and 26,667, where 26,667 corresponds to 5V or 10,000mm, which is the max distance that the MB7363 can detect. Therefore, dividing the output of the ADC by 26,667/10,000 = 2.67 converts the counts of the ADC into a millimeter value. 
+
+The ultrasonic sensor also outputs its reading through serial protocol on a different pin, but this pin is not used because the RX/TX pins are used to SSH into the Raspberry Pi with a computer when no network is available.
+
+## LIDAR Sensor
 
 # Relevant Issues
 ***
