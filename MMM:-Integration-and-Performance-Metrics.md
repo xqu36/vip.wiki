@@ -10,20 +10,25 @@ To compare if MMM and MoG detected the same foreground objects, made the followi
 •	Removed shadow removal and erosion/dilation from MoG, as MMM does not do these.
 
 This ensured that the feed shown from MMM and MoG were only doing background detection, to be able to make a fairer comparison between the two.
+
 To compare actual foreground object detection, made a new feed show the XOR (XOR shows white when pixels are different) of MMM and MoG video feeds. This is so that differences between the two could be easily detected. Tested on several videos, some have a lot of noise due to lower quality of the video. All major foreground objects were successfully detected by both algorithms.
+
 Left to right: MMM, XOR, MoG.
  
 # Performance Metrics
 ## Comparison of efficiency of each software
+
 Next step was to compare how MMM and MoG ran on configlab2 relative to each other, to see if MMM is faster in terms of processing time. For this, timed (in clock ticks) background calculations for both MMM and MoG and extracted these and plotted them against each other. These tests were done on different video running for exactly one loop.
  
 
 Results showed that the average frame (one without a noticeable spike) would processed by MMM ~15-20% faster.  
 There was an issue found where MMM would shoot up for the last several frames of a video (as can be seen in the above plot), independent of video running time, which would bring the average of MMM up slightly above MOG by ~5%.  Two major differences in processing time were that MMM sometimes shoots up on a certain frame that MoG doesn’t, while the reverse happens more less often. Also, the MMM average increasing to about two to three times the processing time for the last ~15 frames of any given video.
+
 MMM increasing threefold near the end of the video was most likely a problem with the encoding of the video, as this stopped happening when videos were concatenated with themselves. This meant that this is likely something that would not be a problem with a live video feed. An example of Spring High Angle 5 concatenated twice:
  
 Further testing is needed on an actual box with a live feed to determine if MMM spikes up for extended periods of time.
 Further testing was done with concatenated videos to try to determine a likely cause for the spikes in MMM. Testing after this was done with concatenated videos. What I found next was that the smaller spikes on a video were not consistent. This suggest that the spikes may not stem from the video itself or something that has to do with background detection. Further testing on an actual box will be needed to determine the cause of these spikes in MMM and MoG.
+
 Testing was also done to determine if there was a correlation between the spikes in MMM and the number of cells added per frame. From the graph below we can see that there is no real correlation between number of cells added/total number of cells per frame and the processing time for MMM, which suggests that this is not the leading factor for the spikes.
 In the graph below the yellow line shows the number of cells added in total per reading, while the grey line (right y-axis) shows total number of cells. Note: Left y-axis is shared by MMM & MoG using clock ticks and the yellow line using cell difference. This was done for convenience.
  
