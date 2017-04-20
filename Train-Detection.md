@@ -7,10 +7,12 @@
 
 3. [Enabling the FONA](#enabling-the-fona)
 
-4. [Microphone](#microphone)
+4. [Setting up the ADC](#setting-up-the-adc)
+
+5. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
 
-5. [Relevant Issues](#relevant-issues)
+6. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -61,7 +63,7 @@ sudo arecord -f dat -D plughw:0,0 -d $1 ./record/${FILENAME}.wav
 In order not the generate large files, there is a cronjob to run the script every hour. To setup a cronjob (in this case hourly), create a .txt file with the syntax:
 
 ```
-0 * * * * ~/record_audio.sh 3600
+0 * * * * ~/record_audio.sh 3559
 ```
 
 Save this in a location as crontab.txt. To schedule the job use:
@@ -74,7 +76,7 @@ This command should give you no feedback if successful. To check the schedule ru
 crontab -l
 
 #pi@raspberrypi:~/record $ crontab -l
-#0 * * * * ~/record_audio.sh 3600
+#0 * * * * ~/record_audio.sh 3559
 ```
 To remove a job:
 ```
