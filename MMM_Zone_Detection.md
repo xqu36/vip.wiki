@@ -67,6 +67,12 @@ In the end, it seemed that the Foreground Counter Mask produced the best results
 
 After testing other video feeds, an optimum threshold was determined and applied to a separate video feed. The results obtained from this separate video feed showed promising results for this specific zone detection algorithm.
 
+Pedxing_Seq video files Were tested using the final implementation a yielded the results below:
+
+![](https://github.gatech.edu/storage/user/6204/files/8e8a18f2-25c3-11e7-8f54-498b6c28f216)
+![](https://github.gatech.edu/storage/user/6204/files/91b7ed60-25c3-11e7-8d58-ce8f57a2d854)
+![](https://github.gatech.edu/storage/user/6204/files/94d33342-25c3-11e7-9099-f14b0d301ac2)
+
 # Future Work
 As always, there are still some improvements that can be made to this algorithm
 * More test cases have to be analyzed to ensure that having a constant threshold satisfied the needs of the algorithm. If that is not the case, some sort of adaptability has to be integrated into the Foreground Count implementation, taking into account that the opening element size, the decimation factor, and the threshold can all be manipulated and produce different results.
