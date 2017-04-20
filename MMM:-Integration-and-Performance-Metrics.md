@@ -14,7 +14,7 @@ This ensured that the feed shown from MMM and MoG were only doing background det
 To compare actual foreground object detection, made a new feed show the XOR (XOR shows white when pixels are different) of MMM and MoG video feeds. This is so that differences between the two could be easily detected. Tested on several videos, some have a lot of noise due to lower quality of the video. All major foreground objects were successfully detected by both algorithms.
 
 Left to right: MMM, XOR, MoG.
- [](https://github.gatech.edu/storage/user/10792/files/791e55c6-25de-11e7-88bc-5e44d840a7e3)
+[](https://github.gatech.edu/storage/user/10792/files/791e55c6-25de-11e7-88bc-5e44d840a7e3)
 # Performance Metrics
 ## Comparison of efficiency of each software
 
