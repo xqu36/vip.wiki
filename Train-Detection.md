@@ -45,7 +45,7 @@ The latest code for this project is located [here](https://github.gatech.edu/lle
 
 ## Prototype
 
-Due to the variable nature of the train schedule in Decatur, and the need for audio data of a train event, we built a node to record audio data over the course of a day at the Decatur location for future analysis. The node is powered by the 12v waterproof PSU and has a 5v Buck Converter to power the PI and FONA. Aside from the raspberry pi, there is a FONA for a potential (yet currently unused) data connection, and a waterproof mic to continuously record data. The pi has a script to record audio using the mic for a user specified amount of time. An example to run it is:
+Due to the variable nature of the train schedule in Decatur, and the need for audio data of a train event, we built a node to record audio data over the course of a day at the Decatur location for future analysis. The node is powered by the 12v waterproof PSU and has a 5v Buck Converter to power a USB hub, which powers the PI and FONA. Aside from the raspberry pi, there is a FONA for a potential (yet currently unused) data connection, and a waterproof mic to continuously record data. The pi has a script to record audio using the mic for a user specified amount of time. An example to run it is:
 
 ```
 ./record_audio.py 3600 #Records audio for one hour
