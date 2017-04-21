@@ -46,4 +46,8 @@ Fail safe will occur when the node has encountered an event of interest that is 
 * video capture is no longer anonymous
 
 Once the node enters fail safe state, it will remain in that state until the node is serviced. The fail safe state causes the node to stop receiving data from the sensors, and to wipe any sensitive information (white-list, SSH keys, etc.) from the node. The node will then remain in a low power state while sending a distress signal to the server indicating fail safe state.
-## Pseudo Code
+## Arty Health Monitor and Power Control
+The ARTIX-7 35T FPGA (Arty) development board is used to send and receive a response signal to the Zed board to check if the Zed board is functional. Once every hour, the Arty will send a signal (0 or 1) to the Zed and wait 1 minute for it to respond. If the Zed is functional, it will send back the same signal. If the Zed is hung up in a process or has crashed (i.e. doesn't send back the signal), the Arty will turn off the power relay, cutting power to the Zed. After 5 seconds, the Arty will re-power the Zed. Also, once a day, the Arty will completely reboot the system, allowing the Zed to reset for the next 24 hour period.
+
+### VHDL Implementation of State Machine
+The Arty uses a VHDL implementation of a simple state machine
