@@ -106,3 +106,14 @@ The graph shows how the sensitivity tends to increase as the temperature increas
 4b. gas_concentration = WEc / (WE_sensitivity*output_percent_correction)
 
 For instance, if the ambient temperature is 30ºC, the sensitivity would be multiplied by roughly 1.05 to get a new sensitivity value.
+
+
+#References
+
+For further information regarding Alphasense sensors, check out their Application Notes:
+
+- [Design Considerations in Gas Detector Sampling](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_010.pdf)
+- [How Electrochemical Gas Sensors Work](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_104.pdf)
+- [Environmental Changes: Temperature, Pressure, Humidity](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_110.pdf)
+- [Correcting for Background Currents](Air_Quality_Sensor_Suite/zero_current2.pdf)
+- [ISB User Manual](Air_Quality_Sensor_Suite/ISB_User_Manual.pdf)
