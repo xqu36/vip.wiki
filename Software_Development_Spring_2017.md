@@ -8,6 +8,7 @@
 [Issue #235: Database Integration for Webpage](https://github.gatech.edu/llerner3/vip/issues/235)
 ### [Webpage Development and Data Presentation](Webpage_Development)
 [Issue #236: Webpage Development](https://github.gatech.edu/llerner3/vip/issues/236)
+
 [Issue #237: Data Presentation](https://github.gatech.edu/llerner3/vip/issues/237)
 
 
