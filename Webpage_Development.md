@@ -82,4 +82,7 @@ The above code generates a graph for Temperature. The x-axis is displaying only 
 
 #### Improvements and Future Works:
 
-* 1. 
+* 1. In the location where the table of data is displayed, the user should be given an option of selecting the date and time range of data and also the number of rows they want to see. 
+* 2. Instead of displaying the data in the small container location, a pop-up box would be better to display large data. 
+* 3. For graphs, not all the information is useful. So maybe the webpage should only show relevant and useful graphs.
+* 4. Maybe a different MySQL query can be used for the graphs. A query that is hard coded, rather then giving options to the user.  
