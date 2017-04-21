@@ -80,9 +80,44 @@ The same query that was used to display data in the table was used to generate t
 
 The above code generates a graph for Temperature. The x-axis is displaying only the date while the y-axis displays the temperature. The same approach was used in creating the other graphs as well.
 
+
+***
+The MySQL query and the javascript code that was used to generate the graphs is as follows:
+
+    app.get('/node1', function (req, res) {
+		connection.query("SELECT DATE_FORMAT(Timestamp,\'%m-%d-%Y\') as D, Timestamp, Temp, Pressure, Altitude, vis, Pedestrians, CameraStatus FROM nodes_list WHERE Identity like '0010354e60daf05c' ORDER BY Timestamp DESC limit 100",
+		    function (err, rows, fields) {
+		        if (err) {
+		            console.log(err);
+		        }
+			else {
+			    var idArray = [];
+		            rows.forEach(function (row) {
+		                idArray.push({
+					date: row.D,
+					time: row.Timestamp,
+					temp: row.Temp,
+					pre: row.Pressure,
+					alt: row.Altitude,
+					visu: row.vis,
+					ped: row.Pedestrians,
+					camera: row.CameraStatus			
+				});
+		            });
+		            res.render('ind_nodes/node1.ejs', {data: idArray, myMap: linksManager});
+			}
+		    }
+		);
+	});
+
+In the code above, each row of the function is added to an array with a mapped variable. This array is rendered to the ejs file where the elements of the array can be accessed by just typing: `arrayName[i].variable`
+
+***
+
 #### Improvements and Future Works:
 
 * 1. In the location where the table of data is displayed, the user should be given an option of selecting the date and time range of data and also the number of rows they want to see. 
 * 2. Instead of displaying the data in the small container location, a pop-up box would be better to display large data. 
 * 3. For graphs, not all the information is useful. So maybe the webpage should only show relevant and useful graphs.
 * 4. Maybe a different MySQL query can be used for the graphs. A query that is hard coded, rather then giving options to the user.  
+* 5. Format the table to display the data neatly, such that only date is displayed or just time or anything relevant. 
