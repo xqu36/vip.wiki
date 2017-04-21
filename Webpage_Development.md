@@ -19,9 +19,7 @@ On the top right corner of the Welcome page, is an icon - About. This dashboard 
 
 #### Contact:
 
-This is a Contact form for the user to fill out in case they have any questions or concerns they want to ask the us.
-
-![Contact](https://github.gatech.edu/storage/user/8182/files/0d31d348-20a1-11e7-92c2-0a72761e6cff)
+There is a Contact form for the user to fill out in case they have any questions or concerns they want to ask the us.
 
 #### List of Nodes:
 
