@@ -115,5 +115,5 @@ For further information regarding Alphasense sensors, check out their Applicatio
 - [Design Considerations in Gas Detector Sampling](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_010.pdf)
 - [How Electrochemical Gas Sensors Work](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_104.pdf)
 - [Environmental Changes: Temperature, Pressure, Humidity](http://www.alphasense.com/WEB1213/wp-content/uploads/2013/07/AAN_110.pdf)
-- [Correcting for Background Currents](Air_Quality_Sensor_Suite/zero_current2.pdf)
-- [ISB User Manual](Air_Quality_Sensor_Suite/ISB_User_Manual.pdf)
+- [Correcting for Background Currents](Air_Quality_Sensor_Suite/ISB/zero_current2.pdf)
+- [ISB User Manual](Air_Quality_Sensor_Suite/ISB/ISB_User_Manual.pdf)
