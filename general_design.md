@@ -59,7 +59,9 @@ Covers the development of a custom node to detect trains.
 
 > [Measuring Air Quality with the Alphasense Sensors](Measuring-Air-Quality-with-the-Alphasense-Sensors)
 
-> [Air Quality Sensor Suite](Air-Quality-Sensor-Suite)
+> [Air Quality Sensor Suite](Air-Quality-Sensor-Suite)  
+
+> [NOST (NO2 Sensing Terminal)](NO2-Sensing-Terminal-(NOST))
 
 ---
 
