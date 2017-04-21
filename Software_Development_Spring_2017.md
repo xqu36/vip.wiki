@@ -1,4 +1,6 @@
 # Software Development Spring 2017
+## Installation Instructions
+### [How to Install Node.js](Nodejs_Installation)
 ## Semester Goals
 * Prototype of the website with at-least one fully functional page about 1 node
 * A fully functional website with the details of the nodes
