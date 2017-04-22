@@ -298,8 +298,15 @@ If you don't know how to set up the ADC with the Pi (ADS1115) scroll up to that 
 
 Basically, an ADC will convert an analog voltage that goes into it to a digital number of counts that it will spit out on its I2C bus. Based on what voltage input you tell the ADC, it will output a count corresponding to it. The max count that the ADC will send out is just 2^(number of bits) or 2^(number of bits-1) if it's going to be used in signed mode. The ADS1115 will be used in signed mode, so its max count is 2^15 = 32768.
 
-These counts are directly proportional to the max input voltage that the ADS is expecting. For example, if the max input voltage is 4.096V, then a reading of 32768 on the I2C bus means 4.096V is being read on the ADC, and 32768/4.096 = 8 counts will be outputted for each 1mV, or 1 count per 0.125mV. You can set this max gain in the Raspberry Pi python code that imports the ADS1115 library. A basic example can be seen [here](https://github.com/adafruit/Adafruit_Python_ADS1x15/blob/master/examples/simpletest.py) and full use is also seen in the [control script] for the Train Detection under the ultrasonic thread. 
- 
+These counts are directly proportional to the max input voltage that the ADS is expecting. For example, if the max input voltage is 4.096V, then a reading of 32768 on the I2C bus means 4.096V is being read on the ADC, and 32768/4.096 = 8 counts will be outputted for each 1mV, or 1 count per 0.125mV. You can set the max voltage to expect by changing the gain value in the Raspberry Pi python code that imports the ADS1115 library. A basic example can be seen [here](https://github.com/adafruit/Adafruit_Python_ADS1x15/blob/master/examples/simpletest.py) and full use is also seen in the [control script (https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) for the Train Detection under the ultrasonic thread. 
+
+In our case, we will use a gain parameter of 2/3, which corresponds to a max input voltage of 6.144V. A gain parameter of 1 will not be enough, since the max voltage for that is 4.096, and the max output voltage of the ultrasonic sensor is going to be very close to its supply voltage (5V) to correspond to a distance of 10,000mm.
+
+Now, the math is simple. Since we are ever only going to get 5V instead of 6.144V from the ultrasonic, the max count we can expect from the ADS1115 is (5/6.144)*32768 = 26667 counts. And since 5V = 26667 counts = 10,000mm =>
+the conversion factor from counts to mm is 26667/10000 = 2.6667. So now all we have  to do is divide the counts we read on the Pi and divide by 2.6667, and we will get the millimeter reading on the ultrasonic sensor!
+
+The MB7363 sensor datasheet used this same logic for a 10-bit unsigned ADC, so their conversion factor is (2^10)/10000 = divide by 0.1024, or multiply by about 10, which is what they write.  The code to implement all this is linked in the repo and the above paragraphs.
+
 The ultrasonic sensor also outputs its reading through serial protocol on a different pin, but this pin is not used because the RX/TX pins are used to gain access into the Raspberry Pi with a computer when no network is available. More information on how to do this is below. 
 
 ## LIDAR Sensor
