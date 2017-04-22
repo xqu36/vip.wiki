@@ -283,6 +283,10 @@ RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al
 
 # Distance sensors
 *insert block diagram*
+*insert image*
+## Basic Setup
+
+The experimental setup is shown in the block diagram above.  Each  block  in  the  setup  is  powered from 5V that is stepped down from a 12V power supply (except the ADS1115, which is powered from the 3.3V pin from the Pi). The    ultrasonic    sensor    outputs    an    analog    voltage corresponding  to  the  distance  it  reads,  which  goes  into the  ADS1115  analog  to  digital  converter,  which  is  then connected to the Raspberry Pi through I2C protocol. The LIDAR  sensor  is  connected  first  to  an  Arduino  Nano through  I2C,  then  the  Nano   is   connected  to  the   Pi through  USB  cable  and  transmits  data  to  it  through serial.
 
 ## Ultrasonic sensor
 At the basic level, the ultrasonic sensor detects objects by sending a sound wave out and waiting for it to be reflected back to the unit. The ultrasonic sensor used in this study is the MaxBotix MB7363 HRXL-MaxSonar-WRLS Outdoor sensor found [here](http://www.maxbotix.com/Ultrasonic_Sensors/MB7363.htm). It can detect objects up to a maximum range of 10m (10,000mm), and has an analog output on pin 3 which outputs a voltage from 0 to Vdd, which in our case is 5V. 
