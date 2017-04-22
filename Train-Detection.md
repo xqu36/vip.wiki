@@ -291,9 +291,14 @@ The experimental setup is shown in the block diagram above.  Each  block  in  th
 ## Ultrasonic sensor
 At the basic level, the ultrasonic sensor detects objects by sending a sound wave out and waiting for it to be reflected back to the unit. The ultrasonic sensor used in this study is the MaxBotix MB7363 HRXL-MaxSonar-WRLS Outdoor sensor found [here](http://www.maxbotix.com/Ultrasonic_Sensors/MB7363.htm). It can detect objects up to a maximum range of 10m (10,000mm), and has an analog output on pin 3 which outputs a voltage from 0 to Vdd, which in our case is 5V. 
 
-So to use it, simply connect pin 6 to the Vdd (5V) rail and pin 7 to the GND rail. Then connect pin 3 to you ADC module. In this implementation, an [Adafruit ADS1115](https://www.adafruit.com/product/1085) 16-bit ADC is used, but in the datasheet, it assumes a 10-bit ADC.
+So to use it, simply connect pin 6 to the Vdd (5V) rail and pin 7 to the GND rail. Then connect pin 3 to your analog to digital converter module. You need to do this because Raspberry Pis don't have an analog input (ADC) built in. In this implementation, an [Adafruit ADS1115](https://www.adafruit.com/product/1085) 16-bit ADC is used. Before being able to interpret the ADCs readings, you need to know how an ADC works.
 
-Basically, an ADC will convert an analog voltage that goes into it to a digital number of counts that it will spit out on its I2C bus. Based on what voltage input you tell the ADC, it will output a count corresponding to it. The max count that the ADC will send out is just 2^(number of bits) or 2
+### ADC Usage
+If you don't know how to set up the ADC with the Pi (ADS1115) scroll up to that section. 
+
+Basically, an ADC will convert an analog voltage that goes into it to a digital number of counts that it will spit out on its I2C bus. Based on what voltage input you tell the ADC, it will output a count corresponding to it. The max count that the ADC will send out is just 2^(number of bits) or 2^(number of bits-1) if it's going to be used in signed mode. The ADS1115 will be used in signed mode, so its max count is 2^15 = 32768.
+
+These counts are directly proportional to the max input voltage that the ADS is expecting. For example, if the max input voltage is 4.096V, then a reading of 32768 on the I2C bus means 4.096V is being read on the ADC, and 32768/4.096 = 8 counts will be outputted for each 1mV, or 1 count per 0.125mV. You can set this max gain in the Raspberry Pi python code that imports the ADS1115 library. A basic example can be seen [here](https://github.com/adafruit/Adafruit_Python_ADS1x15/blob/master/examples/simpletest.py) and full use is also seen in the [control script] for the Train Detection under the ultrasonic thread. 
  
 The ultrasonic sensor also outputs its reading through serial protocol on a different pin, but this pin is not used because the RX/TX pins are used to gain access into the Raspberry Pi with a computer when no network is available. More information on how to do this is below. 
 
