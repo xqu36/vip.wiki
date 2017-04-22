@@ -14,9 +14,7 @@
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-6. [Distance Sensors](#distance-sensors)
-
-7. [Relevant Issues](#relevant-issues)
+6. [Relevant Issues](#relevant-issues)
 
 # Overview
 
