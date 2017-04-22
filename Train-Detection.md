@@ -315,10 +315,9 @@ The ultrasonic sensor also outputs its reading through serial protocol on a diff
 
 The LIDAR (Light Imaging, Detecting, And Ranging) works in a similar manner to the ultrasonic sensor, except instead of emitting a sound wave, it emits a concentrated beam of light. It finds the distance by measuring how long it takes for the light to be reflected, using the known speed of light.
 
- 
-Figure 3. Garmin LIDAR-Lite v3 Sensor
-
 The LIDAR module used in this study is the [Garmin LIDAR-Lite v3](https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=garmin+lidar+lite+v3). It can detect objects up to a maximum range of 40m (4,000cm) and simply outputs its reading in centimeters through the I2C protocol. As mentioned before, the Raspberry Pi did not have an open source library to interface with the LIDAR but the Arduino did. Therefore, the Arduino Nano handles the LIDAR readings, calculates the exponential moving average (see section 3A), and sends it to the Raspberry Pi using serial protocol over a mini-USB to USB Type A cable. The default data transfer rate of the LIDAR is 100kbits/sec, and the baud rate of the serial USB connection is 115200 bits/sec, which assures that data will be transferred on time to the Raspberry Pi. 
+
+The way to use the LIDAR is to connect its red wire to 5V, the black wire to GND, the green wire to A5 on the Arduino Nano (SCL) and the blue wire to A4 on the Arduino (SDA). Then simply download [this](https://github.com/garmin/LIDARLite_v3_Arduino_Library) library and follow [this](https://github.com/garmin/LIDARLite_v3_Arduino_Library/bob/master/examples/GetDistanceI2c/GetDistanceI2c.ino) example to get readings from the LIDAR. 
 
 ## Exponential Moving Average (EMA)
 The exponential moving average is a of moving average, very similar to a simple moving average, which is usually the first moving average that most think to implement. The difference is that each value is weighted equally in a  simple moving average, whereas in an EMA more recent values are given a higher weight in the exponential moving average.  
