@@ -286,14 +286,16 @@ RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al
 *insert image*
 ## Basic Setup
 
-The experimental setup is shown in the block diagram above.  Each  block  in  the  setup  is  powered from 5V that is stepped down from a 12V power supply (except the ADS1115, which is powered from the 3.3V pin from the Pi). The    ultrasonic    sensor    outputs    an    analog    voltage corresponding  to  the  distance  it  reads,  which  goes  into the  ADS1115  analog  to  digital  converter,  which  is  then connected to the Raspberry Pi through I2C protocol. The LIDAR  sensor  is  connected  first  to  an  Arduino  Nano through  I2C,  then  the  Nano   is   connected  to  the   Pi through  USB  cable  and  transmits  data  to  it  through serial.
+The experimental setup is shown in the block diagram above.  Each  block  in  the  setup (including the Arduino and the Pi)  is  powered from 5V that is stepped down from a 12V power supply (except the ADS1115, which is powered from the 3.3V pin from the Pi). The    ultrasonic    sensor    outputs    an    analog    voltage corresponding  to  the  distance  it  reads,  which  goes  into the  ADS1115  analog  to  digital  converter,  which  is  then connected to the Raspberry Pi through I2C protocol. The LIDAR  sensor  is  connected  first  to  an  Arduino  Nano through  I2C,  then  the  Nano   is   connected  to  the   Pi through  USB  cable  and  transmits  data  to  it  through serial.
 
 ## Ultrasonic sensor
 At the basic level, the ultrasonic sensor detects objects by sending a sound wave out and waiting for it to be reflected back to the unit. The ultrasonic sensor used in this study is the MaxBotix MB7363 HRXL-MaxSonar-WRLS Outdoor sensor found [here](http://www.maxbotix.com/Ultrasonic_Sensors/MB7363.htm). It can detect objects up to a maximum range of 10m (10,000mm), and has an analog output on pin 3 which outputs a voltage from 0 to Vdd, which in our case is 5V. 
 
-The analog voltage from the sensor goes into the 16-bit ADS1115 analog-to-digital converter (ADC). The ADC outputs a number through I2C between ~1,100 and 26,667, where 26,667 corresponds to 5V or 10,000mm, which is the max distance that the MB7363 can detect. Therefore, dividing the output of the ADC by 26,667/10,000 = 2.67 converts the counts of the ADC into a millimeter value. 
+So to use it, simply connect pin 6 to the Vdd (5V) rail and pin 7 to the GND rail. Then connect pin 3 to you ADC module. In this implementation, an [Adafruit ADS1115](https://www.adafruit.com/product/1085) 16-bit ADC is used, but in the datasheet, it assumes a 10-bit ADC.
 
-The ultrasonic sensor also outputs its reading through serial protocol on a different pin, but this pin is not used because the RX/TX pins are used to SSH into the Raspberry Pi with a computer when no network is available.
+Basically, an ADC will convert an analog voltage that goes into it to a digital number of counts that it will spit out on its I2C bus. Based on what voltage input you tell the ADC, it will output a count corresponding to it. The max count that the ADC will send out is just 2^(number of bits) or 2
+ 
+The ultrasonic sensor also outputs its reading through serial protocol on a different pin, but this pin is not used because the RX/TX pins are used to gain access into the Raspberry Pi with a computer when no network is available. More information on how to do this is below. 
 
 ## LIDAR Sensor
 
