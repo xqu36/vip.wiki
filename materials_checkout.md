@@ -9,8 +9,6 @@
 | 1x Arty Board                   |              |             | Thomas Hardt       |
 | 1x Carbon Monoxide Recorder     |              |             | Chris Turner       |
 | 1x Illuminance UV Recorder      |              |             | Chris Turner       |
-| 1x Zybo                         |              |             | Vic Nandala        |
-| 1x SD card                      |              |             | Vic Nandala        |
 | 1x Breadboard/PI/Power cord/SD  |Spring 2017   |4/17/17      | Jake Ashmore       |
 | 1x arduinio nano and USB Cable  |              |             | Justin Fricks      |
 | 1x AlphaSense NO2 Sensor        |              |             | Justin Fricks      |
