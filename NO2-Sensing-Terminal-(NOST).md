@@ -73,11 +73,179 @@ Micro Sd Card
 # Algorithm
 
 ***
- 
+
+The Alphasense NO2 sensor uses both a working electrode and an auxilary electrode. The auxilary electrode is used to compensate for zero current. In the current code we take auxilary+ to pin A0 and WE+ to pin A1 on the ADS. The tables below expand on how the algorithm in the code works. Essentailly we just apply offsets and level shift. The offsets can be found in the packaging for the sensor.  
+
+![](https://github.gatech.edu/storage/user/11400/files/ed2bc794-2824-11e7-9691-10727aba02d3)  
+NO2 Sensor Molex Connector  
+
+Detailed table on how to calculate particle counts from Mv inputs.  
+![](https://github.gatech.edu/storage/user/11400/files/14fe8008-282b-11e7-8987-f60f8c8fa0e1  )
+
+Typical Offset Values
+![](https://github.gatech.edu/storage/user/11400/files/1b29825c-282b-11e7-80c6-f4cf9c2e1044  )
+
 # Code
 
 ***
 
+~~~~
+// This script runs the NO2 Sensor Node (NON)
+// Created April 9 2017
+// Author: Justin Fricks
+
+#include <SPI.h>
+#include <SD.h>
+#include <Wire.h>
+#include <Adafruit_ADS1015.h>
+Adafruit_ADS1115 ads; 
+
+//Initialize Pins
+  int PinA6 = A6;       //Auxilary Electrode
+  int PinA7 = A7;       //Working Electrode
+
+//Initialize Variables
+  float OP1;
+  float OP2;
+  float Vo = 0.309;
+  float WeV = 0.221;
+  float AuxV = 0.227;
+  float WeVo;
+  float sens = .00227; //specified by packaging mV / ppb
+  float AuxVo;
+  float ppm1;
+  float ppm2;
+  float WeAux;
+  unsigned long time;
+  unsigned long properTime;
+  unsigned long timeLimit = 43200; // time limit in secs
+  bool closeFiles = 0;
+const int CS = 4; // Sets chipSelect on SD breakout to pin D4 nano
+
+File NO2SensorDataAux;
+File NO2SensorDataWe;
+File NO2SensorDataTime;
+File NO2SensorDataAuxRaw;
+File NO2SensorDataWeRaw;
+
+void setup() {
+
+  Serial.begin(9600); // Set buade rate to 9600
+  Serial.println("Locating SD card");
+
+   if(!SD.begin(CS)){
+    Serial.println("SD Card not found or not valid!");
+    return;
+   }
+
+  Serial.println("SD Card valid");
+  ads.setGain(GAIN_SIXTEEN); 
+  ads.begin();
+  
+  //Open all relevant files to write data to
+  //Your SD card should have blank files with these names ready
+  NO2SensorDataAux = SD.open("dataAux.txt", FILE_WRITE);
+  NO2SensorDataWe = SD.open("dataWe.txt", FILE_WRITE);
+  NO2SensorDataTime = SD.open("dataTime.txt", FILE_WRITE);
+  NO2SensorDataAuxRaw = SD.open("dataAuxRaw.txt", FILE_WRITE);
+  NO2SensorDataWeRaw = SD.open("dataWeRaw.txt", FILE_WRITE);
+
+  //Write relevant titles on files
+  NO2SensorDataAux.println("Uncorrected PPM Values: ");
+  NO2SensorDataWe.println("Corrected PPM Values: ");
+  NO2SensorDataTime.println("Time (s): ");
+  NO2SensorDataAuxRaw.println("Raw Auxilary Electrode Values: ");
+  NO2SensorDataWeRaw.println("Raw Working Electrode Values: ");
+  
+  delay(120); //Wait 2 minuits for sensors to warm up 
+
+}
+
+void loop() {
+
+  delay(1000);    //Take 1 sample per sec
+
+  //Fetch Auxilary and Working Electrode Values
+    readADS();
+  Serial.println(OP1);
+  Serial.println(OP2);
+  //Fetch time parameters
+  time = millis();
+  properTime = time / 1000; //get time in seconds
+
+  calculation(OP1, OP2); //Calculate ppm counts
+
+  writeSdData(OP1, OP2, ppm1, ppm2); //Store calculations to sd card
+
+  
+
+
+if(properTime > timeLimit){
+  closeFiles = 1;
+  closeSdCardFiles( closeFiles ); 
+  Serial.println("Data Collection Complete");
+  while(1){
+    //wait
+    //readData();
+  }
+}
+  
+}
+
+float readADS(){
+  OP1 = ads.readADC_SingleEnded(0) * (0.256/32768);
+  OP2 = ads.readADC_SingleEnded(1) * (0.256/32768);
+  Serial.println("Raw Readings");
+//  OP1 = OP1 * 1000;
+//  OP2 = OP2 * 1000;
+  return OP1, OP2;
+}
+
+void closeSdCardFiles( bool closeFiles ){
+  NO2SensorDataTime.close();
+  NO2SensorDataAux.close();
+  NO2SensorDataWe.close();
+  return;
+}
+
+void readData(){
+  Serial.println(NO2SensorDataTime.read());
+  Serial.println(NO2SensorDataAux.read());
+  Serial.println(NO2SensorDataWe.read());
+  return;
+}
+
+float calculation(float OP1, float OP2){
+  //Processing
+  WeVo = OP1 - WeV;     //corrects reading with the offset voltage found in the second column of table 2 in doc 085-2217
+  AuxVo = OP2 - AuxV;     //corrects aux reading with the same offset voltage
+  ppm1 = WeVo/sens;     //non aux electrod ppm measurement, sensibility measurment found on bag of sensor
+  WeAux = WeVo - AuxVo;  //corrects for drift in Aux and We probes ie OP1 and OP2
+  ppm2 = abs(WeAux/sens);    //aux corrected ppm reading
+  Serial.println("Calibrated PPB Reading");
+  Serial.println(ppm2);
+  return OP1, OP2, ppm1, ppm2;  
+}
+
+void writeSdData(float OP1,float OP2 ,float ppm1, float ppm2){
+  NO2SensorDataTime.println(properTime);
+  Serial.println("Time: ");
+  Serial.println(properTime);
+  NO2SensorDataAuxRaw.println(OP1);
+  Serial.println("Raw Aux Value");
+  Serial.println(OP1);
+  NO2SensorDataAux.println(ppm1);
+  Serial.println("Uncalibrated PPM: ");
+  Serial.println(ppm1);
+  NO2SensorDataWeRaw.println(OP2);
+  Serial.println("Raw We Values: ");
+  Serial.println(OP2);
+  NO2SensorDataWe.println(ppm2);
+  Serial.println("Calibrated PPM: ");
+  Serial.println(ppm2);
+  return;
+}
+~~~~
 # Data
 
 ***
