@@ -2,7 +2,7 @@ This page will detail implementation of two distance sensors - the MaxBotix MB73
 
 # ToC
 
-1. [Setup](#Setup)
+1. [Setup](#setup)
 
 2. [Ultrasonic](#Ultrasonic)
 
