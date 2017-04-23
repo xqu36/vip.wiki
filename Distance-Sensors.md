@@ -4,16 +4,16 @@ This page will detail implementation of two distance sensors - the MaxBotix MB73
 
 1. [Setup](#setup)
 
-2. [Ultrasonic](#Ultrasonic)
+2. [Ultrasonic](#ultrasonic)
 
-3. [LIDAR](#LIDAR)
+3. [LIDAR](#lidar)
 
-4. [Exponential Moving Average](#Exponential-Moving-Average)
+4. [Exponential Moving Average](#exponential-moving-average)
 
-5. [Testing](#Testing)
-    1.  [Phase 1](#Phase-1)
-    2.  [Phase 2](#Phase-2)
-
+5. [Testing](#testing)
+    1.  [Phase 1](#phase-1)
+    2.  [Phase 2](#phase-2)
+    3.  [Analysis](#analysis)
 
 6. [Relevant Issues](#relevant-issues)
 
