@@ -250,10 +250,31 @@ void writeSdData(float OP1,float OP2 ,float ppm1, float ppm2){
 
 ***
 
+For the first trials of the we are looking for specific trends. The particle horizon lowers in the atmosphere at night. When transitioning from day to night we expect to see an increase in the concentration of NO2. For the first trial I did a 6 minute reading with no analog digital converter or gain.  
+
+![](https://github.gatech.edu/storage/user/11400/files/ed6986c4-282e-11e7-84d3-1637ca07b7be)  
+
+The noise in the firs readings is large. The bottom line shows the same signal decouples with a 100nF and 10nF capacitor. It did reduce some noise but not enough to be a solution. To further reduce the noise I added a 16-bit ADS to amplify the signal. Below is a two minute trial with the ADS.  
+
+![NOST](https://github.gatech.edu/storage/user/11400/files/f65be128-282e-11e7-8bc0-f2bd6702f1f4)  
+
+The ADS did reduce the noise enough to identify the trends mentioned above. I took a six hour reading from 3 AM to 9 PM. No general trend is apparent. I took a six interval running average to smooth out the data.  
+
+![](https://github.gatech.edu/storage/user/11400/files/fce0204a-282e-11e7-9f60-f8eab0652d66)  
+
+![](https://github.gatech.edu/storage/user/11400/files/03153f40-282f-11e7-8d57-8af97b9d56a3)  
+
+Below are reading taken from 6 PM to 12 AM. As in the previous data no increase or decrease in concentration appears.  
+
+![](https://github.gatech.edu/storage/user/11400/files/0b20efea-282f-11e7-8758-de0eae534733)  
+
+After analyzing the data I have come to the conclusion that I have run the node in a failed environment. The AC in residental house does not filter air from the outside. In the next round of test I will take readings from outside.
+
 # Future Work
 
-***
+* Battery operated feature for board, sensor, and pump.
+* External ON/OFF switch with state indicating LED bulb.
+* Solar panel for battery recharging.
+* Custom PCB design or FPGA implementation.
+* Implementation of humidity and temperature sensors with offset correcting algorithms. 
 
-# Troubleshooting
-
-***
