@@ -36,22 +36,19 @@ Currently, the Bash script below performs the whitelist comparison.
 
      FLAG=0
      BOOTING_NODE_ID=$(cat /etc/uniqsysidentity.conf)
+     BOOTING_NODE_ID=
      WHITELIST_LINES=$(cat $CURRENT_NODE_ID)
-     BOOTING_NODE_LINES=$(cat $BOOTING_NODE_ID)
 
      for line in $WHITELIST_LINES             
      do
 	  WHITELIST_ID=$line
-	  for curr_line in $BOOTING_NODE_LINES
-	  do
-		BOOTING_ID=$curr_line
-		if[[${WHITELIST_ID:13}==*"BOOTING_ID"*]] ; then
-			FLAG=1
-		fi
-	  done
+          
+	  if[ ${WHITELIST_ID:13} -eq $BOOTING_NODE_ID ]; then
+		FLAG=1
+	  fi
      done
 
-     if [[$FLAG==1]] ; then
+     if [ $FLAG -eq 1 ]; then
 	  echo "Node DeviceDNA is a match! Script finished executing."
      else 
 	  echo "Node DeviceDNA is NOT a match! Terminating boot process..."
