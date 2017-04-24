@@ -14,6 +14,7 @@
 * [MongoDB Security Information](MongoDB Security Information)
 * [[Health Monitoring and Status Updates]]
 * [[ARTY Health Monitor and Power Control]]
+* [[Node Whitelisting]]
 
 ### General Meeting Notes
 * [September 29, 2016](meeting_notes_9_29)
