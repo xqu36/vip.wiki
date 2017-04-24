@@ -1,5 +1,5 @@
 ## THIS IS A DOCUMENTATION ON HOW TO EXECUTE THE NODE.js FILES
-                                    (These steps are for Ubuntu 16.04 only)
+                      (These steps are for Ubuntu 16.04 only)
 ______________________________________________________________
       Login as superuser by typing the command - `sudo su`
       cd into the location where you will be using the application.
