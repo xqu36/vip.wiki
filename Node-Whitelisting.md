@@ -10,6 +10,7 @@ As one of the sensor nodes boots up, it will go through the secure boot process 
 ## Current Implementation
 
 Currently, the Bash script below performs the whitelist comparison.
+However, it still has a few issues: it does not correctly get the whitelist IDs from CURRENT_NODE_IDS, so the whitelist IDs cannot be compared to the booting node's ID. 
 
      #!/bin/bash
      set -x
