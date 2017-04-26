@@ -131,4 +131,6 @@ sudo dpkg -i <diamond.deb>
 
 > [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
 
+>[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
+
 
