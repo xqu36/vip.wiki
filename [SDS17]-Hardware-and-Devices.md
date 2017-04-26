@@ -24,6 +24,12 @@ CO | OPEN | NOT CONNECTED
 
 ***
 
-## ACCELEROMETER
+## Acceleromter
+
+> [LIS3DH Sparkfun Triple Axis Accelerometer Breakout](https://www.sparkfun.com/products/13963)
+
+> [Acceleromter Arduino Library](https://github.com/sparkfun/SparkFun_LIS3DH_Arduino_Library)
+
+The LIS3DH accelerometer provides enough sensitivity to allow for quick motion detection, as well as offers multiple analog out and interrupt pins, while still remaining I2C compatible. 
 
 ***
