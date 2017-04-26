@@ -3,16 +3,6 @@
 
 
 
-> __Related Issues:__
-
-> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
-
-> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
-
-> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
-
-
-
 ##### Research page dump. Will be cleaned up later.
 
 ```
@@ -124,6 +114,15 @@ sudo dpkg -i <diamond.deb>
 > [Wireless Node Project Report]()
 
 > [Node Presentation]()
+
+
+> __Related Issues:__
+
+> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
+
+> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
+
+> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
 
 
 > __Related Project Pages:__
