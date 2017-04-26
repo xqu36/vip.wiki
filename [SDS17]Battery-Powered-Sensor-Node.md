@@ -112,10 +112,19 @@ To install the .deb package using debian.
 sudo dpkg -i <diamond.deb>
 ```
 
+> __Related Documents:__
+
+> [2017 Project Summary]()
+
+> [Wireless Node Project Report]()
+
+> [Node Presentation]()
+
+
 > __Related Project Pages:__
 
 > [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
 
-> [Arduino Pin Out Diagram](http://www.pighixxx.com/test/wp-content/uploads/2014/11/nano.png)
+> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
 
 
