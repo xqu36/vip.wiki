@@ -58,10 +58,29 @@ GPS PIN | SAMD21 PIN | PIN SETTINGS
 --- | --- | ---
 Vin | Batt V+ | 3.3V
 GND | GND | GND
-RX | 1 | Sercom1 TX
-TX | 2 | Sercom1 RX
+RX | 1/TX | Sercom1 TX
+TX | 0/RX | Sercom1 RX
 
 > All pins not listed remain open.
 
+
+***
+
+## Bluetooth Low Energy
+
+The Adafruit Bluefruit device can connect to any BT 4.0 central capable device. The device must be able to act as the central, or master bluetooth device, as the BLE mobile device can only act as a peripheral. The switch on the bluefruit device can be placed in either position, as the board programming will control the mode of the device through the MOD pin. If the MOD pin is left open, the device must be placed into the UART mode.
+
+
+
+GPS PIN | SAMD21 PIN | PIN SETTINGS
+--- | --- | ---
+Vin | Batt V+ | 3.3V
+GND | GND | GND
+RXI | 2 | Sercom2 TX
+TXO | 5 | Sercom1 RX
+MOD | 6 | Digital Out
+CTS | GND | GND
+
+> All pins not listed remain open.
 
 ***
