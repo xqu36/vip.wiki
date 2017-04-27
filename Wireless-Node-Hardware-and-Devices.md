@@ -52,13 +52,15 @@ Options in the code exist to control the speed at which the device is deactivate
 
 The GPS device is polled while the wireless sensor node is mobile, and the SAMD21 on board RTC is set using the GPS RTC so that the time will remain consistent even after the GPS has been disabled. Likewise, if power is disconnected from the device the GPS will continue to save the most recently detected location information. In order to improve the signal an active antenna can be attached to the available u.fl port on the top of the device.
 
-All pins not listed remain open.
+
 GPS PIN | SAMD21 PIN | PIN SETTINGS
 --- | --- | ---
 Vin | Batt V+ | 3.3V
 GND | GND | GND
 RX | 1 | Sercom1 TX
 TX | 2 | Sercom1 RX
+
+> All pins not listed remain open.
 
 
 ***
