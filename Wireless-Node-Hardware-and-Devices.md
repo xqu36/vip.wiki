@@ -1,8 +1,6 @@
-# Devices Used in Prototype Design
+## Devices Used in Prototype Design
 
-[SD Card](Wireless-Node-Hardware-and-Devices#SD-Card)
-
-##SD Card
+### SD Card
 
 > [Uses the SD Arduino Library](https://www.arduino.cc/en/reference/SD)
 
@@ -47,3 +45,20 @@ SCL | Top Board SCL Pin | I2C SCL
 ***
 
 ## GPS
+
+The Adafruit Ultimate GPS breakout provides both GPS, and a battery backed RTC. With a battery attached, the device has a shorter "warm" boot, as long as the device fixes at least once every 24-48 hours. The GPS draws significant power in comparison to the rest of the board(30-40mA), so the GPS is kept off as much as possible, but is rebooted once per day to fix. 
+
+Options in the code exist to control the speed at which the device is deactivated both before, and after a fix is obtained. While the GPS is attempting a fix, the red LED light will blink once every couple of seconds. After obtaining a fix, the red LED will blink once per minute.
+
+The GPS device is polled while the wireless sensor node is mobile, and the SAMD21 on board RTC is set using the GPS RTC so that the time will remain consistent even after the GPS has been disabled. Likewise, if power is disconnected from the device the GPS will continue to save the most recently detected location information. In order to improve the signal an active antenna can be attached to the available u.fl port on the top of the device.
+
+All pins not listed remain open.
+GPS PIN | SAMD21 PIN | PIN SETTINGS
+--- | --- | ---
+Vin | Batt V+ | 3.3V
+GND | GND | GND
+RX | 1 | Sercom1 TX
+TX | 2 | Sercom1 RX
+
+
+***
