@@ -41,6 +41,7 @@ SDA | Top Board SDA Pin | I2C SDA
 GND | GND | GND
 SCL | Top Board SCL Pin | I2C SCL
 
+> All pins not listed remain open.
 
 ***
 
