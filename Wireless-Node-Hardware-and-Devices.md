@@ -57,7 +57,7 @@ The GPS device is polled while the wireless sensor node is mobile, and the SAMD2
 GPS PIN | SAMD21 PIN | PIN SETTINGS
 --- | --- | ---
 Vin | Batt V+ | 3.3V
-GND | GND | GND
+GND | 3904 Collector | GND
 RX | 1/TX | Sercom1 TX
 TX | 0/RX | Sercom1 RX
 
@@ -70,12 +70,14 @@ TX | 0/RX | Sercom1 RX
 
 The Adafruit Bluefruit device can connect to any BT 4.0 central capable device. The device must be able to act as the central, or master bluetooth device, as the BLE mobile device can only act as a peripheral. The switch on the bluefruit device can be placed in either position, as the board programming will control the mode of the device through the MOD pin. If the MOD pin is left open, the device must be placed into the UART mode.
 
+The power to the device is controlled through the use of a NPN BJT transistor controlling the ground connection of the unit. Power is turned off to the device whenever the unit goes into sleep mode, except for immediately following a transmission state, in which the BLE device is left on through the first sleep state to allow for a clean disconnect from the reader side script.
 
+According to the BT 4.0 standard, the unit should have a transmit distance of approximately 50 meters, and a transfer speed of 10kbps in real use. 
 
-GPS PIN | SAMD21 PIN | PIN SETTINGS
+BLE PIN | SAMD21 PIN | PIN SETTINGS
 --- | --- | ---
 Vin | Batt V+ | 3.3V
-GND | GND | GND
+GND | 3904 Collector | GND
 RXI | 2 | Sercom2 TX
 TXO | 5 | Sercom1 RX
 MOD | 6 | Digital Out
@@ -84,3 +86,11 @@ CTS | GND | GND
 > All pins not listed remain open.
 
 ***
+
+## Alternate and Other Devices
+
+### LSM9DS1 Accelerometer
+
+### RedBear BLE Nano
+
+### [3904 NPN BJT Datasheet](https://www.sparkfun.com/datasheets/Components/2N3904.pdf)
