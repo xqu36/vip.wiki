@@ -1,6 +1,6 @@
 ## Devices Used in Prototype Design
 
-[SD Card](SD-Card)
+[SD Card](#SD-Card)
 
 ### SD Card
 
