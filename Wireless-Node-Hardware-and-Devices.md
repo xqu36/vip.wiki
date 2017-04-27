@@ -30,6 +30,14 @@ CO | OPEN | NOT CONNECTED
 
 > [Acceleromter Arduino Library](https://github.com/sparkfun/SparkFun_LIS3DH_Arduino_Library)
 
-The LIS3DH accelerometer provides enough sensitivity to allow for quick motion detection, as well as offers multiple analog out and interrupt pins, while still remaining I2C compatible. 
+The LIS3DH accelerometer provides enough sensitivity to allow for quick motion detection, as well as offers multiple analog out and interrupt pins, while still remaining I2C compatible. The LIS3DH is a triple axis acceleomter which outputs float values for the x, y, and z axis. 
+
+LIS3DH PIN | SAMD21 PIN | PIN SETTINGS
+--- | --- | ---
+VCC | 4 | 3.3V GPIO Control
+SDA | Top Board SDA Pin | I2C SDA
+GND | GND | GND
+SCL | Top Board SCL Pin | I2C SCL
+
 
 ***
