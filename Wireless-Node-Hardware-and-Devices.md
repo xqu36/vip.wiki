@@ -1,5 +1,7 @@
 ## Devices Used in Prototype Design
 
+[SD Card](SD-Card)
+
 ### SD Card
 
 > [Uses the SD Arduino Library](https://www.arduino.cc/en/reference/SD)
@@ -32,6 +34,8 @@ CO | OPEN | NOT CONNECTED
 
 The LIS3DH accelerometer provides enough sensitivity to allow for quick motion detection, as well as offers multiple analog out and interrupt pins, while still remaining I2C compatible. The LIS3DH is a triple axis acceleomter which outputs float values for the x, y, and z axis. 
 
+Motion data is collected from the accelerometer and saved to the SD card. Motion data is used for state changes, and power saving by turning off the GPS during periods of inactivity. While the device does have interrupt, and analog out pins, all pins not listed below are left open.
+
 LIS3DH PIN | SAMD21 PIN | PIN SETTINGS
 --- | --- | ---
 VCC | 4 | 3.3V GPIO Control
@@ -41,3 +45,5 @@ SCL | Top Board SCL Pin | I2C SCL
 
 
 ***
+
+## GPS
