@@ -9,6 +9,18 @@
 
 >[MCU Software and Program States](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software)
 
+> [Collector Setup and Information](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script)
+
+***
+
+### Operating Specifications
+
+### Testing Information and Results
+
+### Known Issues
+
+### Future Progress
+
 
 ##### Research page dump. Will be cleaned up later.
 
@@ -137,7 +149,7 @@ sudo dpkg -i <diamond.deb>
 
 > [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
 
-> __Related Links:__
+> __Additional Links:__
 
 > [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
 
