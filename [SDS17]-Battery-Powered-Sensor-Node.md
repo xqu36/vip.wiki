@@ -5,8 +5,6 @@
 
 > [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
 
-> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
-
 >[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
 
 >[MCU Software and Program States](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software)
@@ -139,6 +137,9 @@ sudo dpkg -i <diamond.deb>
 
 > [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
 
+> __Related Links:__
+
+> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
 
 
 
