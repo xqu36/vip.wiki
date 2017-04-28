@@ -1,6 +1,8 @@
 
 ## Wireless Node General Information
 
+The goal of the wireless sensor node project was to design a battery powered sensor unit which can be mobile or stationary with a extended life expectancy with no maintenance. Through the use of a secondary BLE capable collection device, the unit data can be collected from the wireless node without direct access to the node, at a range of up to fifty meters.
+
 > __Related Project Pages:__
 
 > [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
@@ -15,6 +17,8 @@
 
 ***
 
+### Getting Started
+
 ### Operating Specifications
 
 ### Testing Information and Results
@@ -22,6 +26,8 @@
 ### Known Issues
 
 ### Future Progress
+
+
 
 
 ##### Research page dump. Will be cleaned up later.
