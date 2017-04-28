@@ -139,4 +139,5 @@ sudo dpkg -i <diamond.deb>
 
 >[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
 
+>[MCU Software and Program States](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software)
 
