@@ -109,17 +109,17 @@ sudo dpkg -i <diamond.deb>
 
 > __Related Documents:__
 
-> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
+> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
 
-> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
+> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
 
-> Final Written Report ( [pdf]() [docx]() )
+> Final Written Report ( [pdf]() | [docx]() )
 
-> Final Presentation ( [pptx]() [docx]() )
+> Final Presentation ( [pptx]() | [docx]() )
 
-> Final Presentation ( [pptx]() [docx]() )
+> Final Presentation ( [pptx]() | [docx]() )
 
-> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
+> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
 
 
 > __Related Issues:__
