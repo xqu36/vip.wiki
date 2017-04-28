@@ -109,7 +109,7 @@ sudo dpkg -i <diamond.deb>
 
 > __Related Documents:__
 
-> 2017 Project Summary ( [pdf](/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) )
+> 2017 Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) )
 
 > [Wireless Node Project Report]()
 
