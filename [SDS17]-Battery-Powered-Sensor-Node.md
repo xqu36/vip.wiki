@@ -109,11 +109,17 @@ sudo dpkg -i <diamond.deb>
 
 > __Related Documents:__
 
-> 2017 Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) )
+> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
 
-> [Wireless Node Project Report]()
+> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
 
-> [Node Presentation]()
+> Final Written Report ( [pdf]() [docx]() )
+
+> Final Presentation ( [pptx]() [docx]() )
+
+> Final Presentation ( [pptx]() [docx]() )
+
+> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
 
 
 > __Related Issues:__
