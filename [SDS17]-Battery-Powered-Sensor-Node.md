@@ -11,6 +11,8 @@
 
 > [Collector Setup and Information](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script)
 
+> [Low Power Wake Up Mechanisms](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Wake-Up)
+
 ***
 
 ### Operating Specifications
