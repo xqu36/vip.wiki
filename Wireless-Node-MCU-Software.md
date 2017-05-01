@@ -18,6 +18,18 @@ If the board has already been programmed with a sketch which disables the USB fu
 
 ### Program States 
 
+There are three main states in which the sensor will transition: sleep, collection, transmission. After the system initializes, the unit will enter the collection state with GPS active. After performing a collection cycle, the unit transitions into a sleep state waiting for a system interrupt. The final state is the transmission state which is activated once the blue tooth has a connection. After sending data, the unit falls back into the sleep state, and resumes the collection-sleep state cycle.
+
+#### Collection State
+
+Unless an outside interrupt occurs, the system RTC is programmed to interrupt the device at the chose polling rate, by default 60 seconds. During this collection phase, the GPS remains powered even through the sleep phase to allow for the device to obtain a satellite fix.
+
+Once the GPS has achieved a fix, the processor compares it's on-board RTC system time with the battery powered RTC, and begins to check for movement during each collection cycle. If motion is not detected for a given set of up cycles, the GPS will be powered down, and the data will be recorded into the RTC. Additionally, if the fix takes too long to obtain, the system will trigger the GPS timeout function, which will turn the GPS off for a set amount of time before attempting to obtain a fix again.
+
+The GPS off collection state preforms all of the same tasks except for polling the GPS unit. If a fix was obtained, the previously collected latitude and longitude is displayed and saved along side the new collection data during each polling period. 
+
+The 
+
 ***
 
 > [SAMD21 Controller INO Code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/wirelessLowPowerNode/samd21_setup_4_19_3mA_sleep/samd21_setup_4_19_3mA_sleep.ino)
