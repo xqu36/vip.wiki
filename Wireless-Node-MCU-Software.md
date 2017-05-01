@@ -22,13 +22,22 @@ There are three main states in which the sensor will transition: sleep, collecti
 
 #### Collection State
 
-Unless an outside interrupt occurs, the system RTC is programmed to interrupt the device at the chose polling rate, by default 60 seconds. During this collection phase, the GPS remains powered even through the sleep phase to allow for the device to obtain a satellite fix.
+The collection phase occurs in two sub-states. During the initial collection phase, the GPS remains powered even through the sleep phase to allow for the device to obtain a satellite fix. Incoming data is collected from the GPS device for approximately two seconds to allow for a full set of data to be buffered. After exiting the initial loop, the information is parsed, and the additional sensor data is collected.
 
-Once the GPS has achieved a fix, the processor compares it's on-board RTC system time with the battery powered RTC, and begins to check for movement during each collection cycle. If motion is not detected for a given set of up cycles, the GPS will be powered down, and the data will be recorded into the RTC. Additionally, if the fix takes too long to obtain, the system will trigger the GPS timeout function, which will turn the GPS off for a set amount of time before attempting to obtain a fix again.
+Once the GPS has achieved a fix, the processor compares it's on-board RTC system time with the battery powered RTC, and begins to check for movement during each collection cycle. If motion is not detected for a given set of up cycles, the GPS will be powered down, and the data will be recorded into the RTC. Additionally, if the fix takes too long to obtain, the system will trigger the GPS timeout function, which will turn the GPS off for a set amount of time before attempting to obtain a fix again. The time settings can be controlled by the definitions at the beginning of the code.
 
-The GPS off collection state preforms all of the same tasks except for polling the GPS unit. If a fix was obtained, the previously collected latitude and longitude is displayed and saved along side the new collection data during each polling period. 
+````
+HOLDING
+````
 
-The 
+The GPS off collection state preforms all of the same tasks except for polling the GPS unit. If a fix was obtained, the previously collected latitude and longitude is displayed and saved along side the new collection data during each polling period. The GPS off collection state saves on power by both disabling the GPS device, and taking less time to complete a collection cycle. However, a short half second delay is added to the beginning of the while loop to allow for all the devices to reactivate after powering on.
+
+After collecting all sensor data, the collection state saves the information onto the SD card in a text file format. Two modes of data organization is available. For easy transfer into the Tech Cities database, the default mode is to save in a comma separated value format, however in "verbose" mode the data is saved into a easier to read format with the data values labeled accordingly. 
+
+
+#### Sleep State
+
+While in the sleep state, unless an outside interrupt occurs, the system RTC is programmed to interrupt the device at the chosen polling rate, by default 60 seconds.
 
 ***
 
