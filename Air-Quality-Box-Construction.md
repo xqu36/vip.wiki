@@ -5,6 +5,7 @@
 5. Particle filter is placed outside the box to allow for quick swaps. The particle filter will be the first one to become jammed because it is the first filtering element.
 6. Every 6.5 seconds the box will send out a serial message in the following format: celsius [tab] humidity [tab] NO2 WE [tab] NO2 AUX [tab] NO2/O3 WE [tab] NO2/O3 AUX [new line]
 7. The temp and humidity sensor is located outside the air flow. The temperature reading is fairly accurate because of how quickly air adjusts to the surrounding temperature. The humidity sensor does not reflect the humidity of the air flow. It can be used, however, to detect leaks in the air line.
+8. As of now, there is a SD data card on each box. This element should be disabled before deployment, but it is useful for calibration (ex. supplying the box with +12V, letting it run wherever, and retrieving it later.)
 
 Wiring:
 
