@@ -1,3 +1,5 @@
+Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors) for details about the AlphaSense sensors. This page details how to construct a box, the intension of the design and future improvements.
+
 1. Design must be waterproof. Use silicon.
 2. Design must minimize the humidity of the air flowing through the sensors to improve longevity. There is a particle filter, water trap, and water filter.
 3. The bottom of the case is velcro allowing for swapping sensors or adding new components.
@@ -6,6 +8,7 @@
 6. Every 6.5 seconds the box will send out a serial message in the following format: celsius [tab] humidity [tab] NO2 WE [tab] NO2 AUX [tab] NO2/O3 WE [tab] NO2/O3 AUX [new line]
 7. The temp and humidity sensor is located outside the air flow. The temperature reading is fairly accurate because of how quickly air adjusts to the surrounding temperature. The humidity sensor does not reflect the humidity of the air flow. It can be used, however, to detect leaks in the air line.
 8. As of now, there is a SD data card on each box. This element should be disabled before deployment, but it is useful for calibration (ex. supplying the box with +12V, letting it run wherever, and retrieving it later.)
+9. As of now with all of the elements assembled together the air flow rate is .5L/min
 
 Wiring:
 
