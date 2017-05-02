@@ -3,6 +3,15 @@
 3. The bottom of the case is velcro allowing for swapping sensors or adding new components.
 4. The pump must be placed downstream (the air should hit the filters, sensors, then pump).
 5. Particle filter is placed outside the box to allow for quick swaps. The particle filter will be the first one to become jammed because it is the first filtering element.
+6. Every 6.5 seconds the box will send out a serial message in the following format: celsius [tab] humidity [tab] NO2 WE [tab] NO2 AUX [tab] NO2/O3 WE [tab] NO2/O3 AUX [new line]
+7. The temp and humidity sensor is located outside the air flow. The temperature reading is fairly accurate because of how quickly air adjusts to the surrounding temperature. The humidity sensor does not reflect the humidity of the air flow. It can be used, however, to detect leaks in the air line.
+
+Wiring:
+
+solid orange = +12V
+stripe orange = GND
+solid blue = RX (9600 baud)
+stripe green = TX (9600 baud)
 
 Improvements
 Originally, a temperature and humidity sensor was inserted in the flow of air through the box as depicted in the image below:
