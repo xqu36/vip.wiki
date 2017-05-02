@@ -21,6 +21,10 @@ solid blue = RX (9600 baud)
 
 stripe green = TX (9600 baud)
 
+
+![](Air_Quality_Sensor_Suite/Enclosure/maybox.jpg)
+
+
 Improvements
 Originally, a temperature and humidity sensor was inserted in the flow of air through the box as depicted in the image below:
 
