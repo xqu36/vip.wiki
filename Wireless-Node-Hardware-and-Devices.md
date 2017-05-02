@@ -1,3 +1,5 @@
+## Goals and Expectations
+
 ## Devices Used in Prototype Design
 
 ### SD Card
@@ -89,8 +91,16 @@ CTS | GND | GND
 
 ## Alternate and Other Devices
 
+### Lattice FPGA
+
 ### LSM9DS1 Accelerometer
 
 ### RedBear BLE Nano
 
 ### [3904 NPN BJT Datasheet](https://www.sparkfun.com/datasheets/Components/2N3904.pdf)
+
+***
+
+## Pinouts and Schematics
+
+## Prototype Design

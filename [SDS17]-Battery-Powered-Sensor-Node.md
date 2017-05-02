@@ -1,6 +1,33 @@
 
 ## Wireless Node General Information
 
+The goal of the wireless sensor node project was to design a battery powered sensor unit which can be mobile or stationary with a extended life expectancy with no maintenance. Through the use of a secondary BLE capable collection device, the unit data can be collected from the wireless node without direct access to the node, at a range of up to fifty meters.
+
+> __Related Project Pages:__
+
+> [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
+
+>[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
+
+>[MCU Software and Program States](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software)
+
+> [Collector Setup and Information](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script)
+
+> [Low Power Wake Up Mechanisms](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Wake-Up)
+
+***
+
+### Getting Started
+
+### Operating Specifications
+
+### Testing Information and Results
+
+### Known Issues
+
+### Future Progress
+
+
 
 
 ##### Research page dump. Will be cleaned up later.
@@ -109,11 +136,17 @@ sudo dpkg -i <diamond.deb>
 
 > __Related Documents:__
 
-> [2017 Project Summary]()
+> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
 
-> [Wireless Node Project Report]()
+> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
 
-> [Node Presentation]()
+> Final Written Report ( [pdf]() | [docx]() )
+
+> Final Presentation ( [pptx]() | [docx]() )
+
+> Final Presentation ( [pptx]() | [docx]() )
+
+> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
 
 
 > __Related Issues:__
@@ -124,13 +157,9 @@ sudo dpkg -i <diamond.deb>
 
 > [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
 
-
-> __Related Project Pages:__
-
-> [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
+> __Additional Links:__
 
 > [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
 
->[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
 
 
