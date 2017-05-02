@@ -13,8 +13,11 @@ Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-
 Wiring:
 
 solid orange = +12V
+
 stripe orange = GND
+
 solid blue = RX (9600 baud)
+
 stripe green = TX (9600 baud)
 
 Improvements
