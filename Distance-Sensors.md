@@ -1,4 +1,4 @@
-This page will detail implementation of two distance sensors - the MaxBotix MB7363 ultrasonic sensor and the Garmin LIDARLite v3 sensor. The ultrasonic sensor can detect objects up to 10,000mm away, while the LIDAR can detect objects up to 40cm away. The motivation behind using these sensors
+This page will detail implementation of two distance sensors - the MaxBotix MB7363 ultrasonic sensor and the Garmin LIDARLite v3 sensor. The ultrasonic sensor can detect objects up to 10,000mm away, while the LIDAR can detect objects up to 40cm away.
 
 # ToC
 
