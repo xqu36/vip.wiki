@@ -4,7 +4,7 @@
 
 ### Node Printout Options
 
-[[doc/seniorDesignSpring17/wirelessNodeVerbosteData.png]]
+[[doc/seniorDesignSpring17/wirelessNodeVerboseData.png]]
 
 [[doc/seniorDesignSpring17/wirelessNodeCSVData.png]]
 
