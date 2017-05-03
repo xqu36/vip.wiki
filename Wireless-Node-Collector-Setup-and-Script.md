@@ -4,9 +4,9 @@
 
 ### Node Printout Options
 
-[[doc/seniorDesignspring17/wirelessNodeVerbosteData.png]]
+[[doc/seniorDesignSpring17/wirelessNodeVerbosteData.png]]
 
-[[doc/seniorDesignspring17/wirelessNodeCSVData.png]]
+[[doc/seniorDesignSpring17/wirelessNodeCSVData.png]]
 
 ### Python Collection Script
 
