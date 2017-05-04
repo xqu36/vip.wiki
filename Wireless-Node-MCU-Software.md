@@ -103,6 +103,93 @@ the final two lines, ` SCB->SCR |= SCB_SCR_SLEEPDEEP_Msk; // Set sleep mode bit.
 Immediately after the interrupt is triggered, the wakeUp() function reactivated the BLE device, and USB port, then disables the alarm interrupt before the program reenters the main loop collection cycle.
 
 
+#### Transmission State
+
+The transmit state is entered if the system detects an active BLE connection. The code for the transmission state transition is placed at the bottom of both the main loop collection state code, as well as the GPS-off collection state loop.
+
+If the in GPS-on collection state, the unit checks for a BLE connection, and if one is found, the unit sets the state count to 1, which will place the device into transmission state. If a connection is not found, then the device enters sleep mode after disabling the BLE device power.
+
+```
+if (ble.isConnected()) 
+    {
+      SerialUSB.println("BLE Connection Detected.");
+      stateCount = 1;
+    } else {
+      digitalWrite(BLE_Power, LOW); // BLE off.
+      napTime(40);
+      delay(50);
+      timer = millis(); // reset the timer
+    }
+```
+
+In the GPS-off collection state, the unit checks for a BLE connection in similar fashion to the GPS-on state, and if detected will change the state to 1 to enter the transmission state code. The unit then exits the GPS-off loop with the break command.
+
+```
+if (ble.isConnected()) {
+      SerialUSB.println("BLE Connection Detected.");
+      stateCount = 1;
+      SerialUSB.println(stateCount);
+      break;
+    } else {
+      digitalWrite(BLE_Power, LOW); // BLE off.
+      // Check to see if a day has passed since the GPS has been on.
+      // The GPS needs to fix atleast once every 24 to stay in a 'warm' fix.
+      // If not, the GPS will take multiple minutes to fix.
+      if ( rtc.getDay() != dailyFix ) {
+        GPSOn = true;
+        //dataString = "REACTIVATING GPS FOR DAILY FIX.";
+        //saveData();
+      }
+      // If the GPS device was deactivated after not finding a fix, the device
+      // is reactivated after an hour of being powered off. 
+      if ( GPSreactivate == rtc.getHours() ) {
+        GPSOn = true;
+        GPSreactivate = 25;
+      }
+      napTime(40);
+      delay(50);
+      timer = millis(); // reset the timer
+    }
+  }
+```
+
+If there is no BLE connection detected, the unit checks to see if the system is in a new day, and if it is reactivates the GPS so that it can obtain its daily fix. Finally, before going to sleep the device also checks to see if the GPSreactivate tag matches the current time, if it does, then it will power on the GPS device as well.
+
+Once in the transmission state, the unit creates a new buffer, opens the SD card file, and then begins to transfer the data across the BLE device. After successfully transmitting the data, the unit sets the state count back to 0 to transition into the collection state, holds the BLE device on through the next sleep cycle to guarantee a complete transmission of data, then enters sleep mode.
+
+```
+else if (stateCount == 1) 
+   {
+    SerialUSB.println("Enetering transmit state.");
+    String output = "";
+    dataString = "END OF FILE.";
+    saveData();
+    delay(50);
+    File dataFile = SD.open(FILE_NAME);
+    delay(50);
+    SerialUSB.println("Data File Open.");
+    //delay(100);
+    while ( dataFile.available() ) 
+    {
+      ble.print((char)dataFile.read());
+    }
+    
+    SerialUSB.println("Closing Data File.");
+    dataFile.close();
+    SerialUSB.println("Deleting Current data file.");
+    if ( SD.exists(FILE_NAME) )
+    {
+      //SD.remove(FILE_NAME);
+    }
+    ble.print("Data transmission completed.");
+    delay(50);
+    stateCount = 0;
+    bleReset = true;
+    napTime(40);
+    delay(50);
+    timer = millis(); // reset the timer
+  }
+```
 
 ***
 
