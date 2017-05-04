@@ -11,7 +11,7 @@ Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-
 9. As of now with all of the elements assembled together the air flow rate is .5L/min
 10. The power source for each sensor is decoupled with a 10nF and 100nF caps close to the molex.
 
-###Wiring:###
+### Wiring:
 
 solid orange = +12V
 
@@ -25,7 +25,7 @@ stripe green = TX (9600 baud)
 ![](Air_Quality_Sensor_Suite/Enclosure/maybox.jpg)
 
 
-# ###Improvements###
+### Improvements
 
 Originally, a temperature and humidity sensor was inserted in the flow of air through the box as depicted in the image below:
 
