@@ -18,7 +18,7 @@ This page details how to construct a box, the intension of the design and future
 9. As of now with all of the elements assembled together the air flow rate is .5L/min
 10. The power source for each sensor is **decoupled with a 10nF and 100nF caps close to the molex.**
 
-### Parts:
+# Parts:
 
 1. [pump kit AND fittings filter tubing kit (same link)](https://www.co2meter.com/products/gas-sensor-micro-pump)
 
@@ -32,7 +32,30 @@ This page details how to construct a box, the intension of the design and future
 
 6. [Temp/Humidity sensor](https://www.adafruit.com/product/1603)
 
-### Wiring:
+# Wiring:
+
+## Circuit:
+
+### NO2 sensor:
+
+red - 5V
+black - GND
+orange - A0 (16bit ADC)
+green - GND
+yellow - A1 (16bit ADC)
+brown - GND
+
+### NO2/03 sensor:
+
+red - 5V
+black - GND
+orange - A2 (16bit ADC)
+green - GND
+yellow - A3 (16bit ADC)
+brown - GND
+
+
+## Communication:
 
 solid orange = +12V
 
