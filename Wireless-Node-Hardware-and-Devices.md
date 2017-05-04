@@ -101,12 +101,9 @@ CTS | GND | GND
 
 The NPN 3904 BJT's are used to control the power to the BLE and GPS devices. The devices draw too much current to be directly controlled from one of the MCU pins like the other devices, so must be connected to the 3.3v Vcc rail from the power source. In order to disable the devices, the 3904 is used to disconnect the ground pin of each device once activated by one of the MCU GPIO pins. Two of the 3904 devices are used, along with two 1k Ohm resistors to act as pull up resistors for the base connection.
 
-### Lattice FPGA
+### [Lattice FPGA](http://www.latticesemi.com/latticediamond)
 
-Lattice FPGA Diamond:
-
-http://www.latticesemi.com/latticediamond
-
+Setup instructions for the lattice FPGA can be found at the link above. After downloading the package, the commands below may be helpful in getting the package installed and working from the rpm file.
 
 ```
 sudo apt-get install alien dpkg-dev debhelper
@@ -121,6 +118,8 @@ To install the .deb package using debian.
 ```
 sudo dpkg -i <diamond.deb>
 ```
+
+Once the system is installed, follow the licensing instruction to download and save the license file in the right location for the software to work on a free or trial basis. Due to time constraints, the lattice FPGA was not used beyond setup and running a handful of the example projects to get more familiar with the software suite.
 
 ***
 
