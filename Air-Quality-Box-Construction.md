@@ -1,4 +1,7 @@
-Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors) for details about the AlphaSense sensors. This page details how to construct a box, the intension of the design and future improvements.
+This page details how to construct a box, the intension of the design and future improvements.
+
+[wiki page detailing AlphaSense sensors in use](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors)
+
 
 1. Design must be waterproof. Use silicon.
 2. Design must minimize the humidity of the air flowing through the sensors to improve longevity. There is a particle filter, water trap, and water filter.
