@@ -39,20 +39,64 @@ This page details how to construct a box, the intension of the design and future
 ### NO2 sensor:
 
 red - 5V
+
 black - GND
+
 orange - A0 (16bit ADC)
+
 green - GND
+
 yellow - A1 (16bit ADC)
+
 brown - GND
 
 ### NO2/03 sensor:
 
 red - 5V
+
 black - GND
+
 orange - A2 (16bit ADC)
+
 green - GND
+
 yellow - A3 (16bit ADC)
+
 brown - GND
+
+### SD card reader:
+
+5V - 5V
+
+GND - GND
+
+CS - D4 (arduino)
+
+DI - D11
+
+DO - D12
+
+CLK - D13
+
+###16 Bit ADC:
+
+VDD - 5V
+
+GND - GND
+
+SCL - A5
+
+SDA - A4
+
+###BMP180 Temp/humidity:
+
+Vin - 5V
+
+GND - GND
+
+SCL - A5
+
+SDA - A4
 
 
 ## Communication:
