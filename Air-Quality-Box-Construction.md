@@ -9,7 +9,7 @@ Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-
 7. The temp and humidity sensor is located outside the air flow. The temperature reading is fairly accurate because of how quickly air adjusts to the surrounding temperature. The humidity sensor does not reflect the humidity of the air flow. It can be used, however, to detect leaks in the air line.
 8. As of now, there is a SD data card on each box. This element should be disabled before deployment, but it is useful for calibration (ex. supplying the box with +12V, letting it run wherever, and retrieving it later.)
 9. As of now with all of the elements assembled together the air flow rate is .5L/min
-10. The power source for each sensor is decoupled with a 10nF and 100nF caps close to the molex.
+10. The power source for each sensor is **decoupled with a 10nF and 100nF caps close to the molex.**
 
 ### Parts:
 
