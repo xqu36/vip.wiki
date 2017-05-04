@@ -45,4 +45,4 @@ Originally, a temperature and humidity sensor was inserted in the flow of air th
 
 ![](Air_Quality_Sensor_Suite/Enclosure/airbox.JPG)
 
-The problem with this was that it was difficult to make the wiring completely air leak free. The wiring was necessary to communicate with the in-tube temp/humid sensor. This could be done by using a rj45 connector similar to the one already existing on the main box.
+The problem with this was that it was difficult to make the wiring completely leak free. The wiring was necessary to communicate with the in-tube temp/humid sensor. This could be done by using a rj45 connector similar to the one already existing on the main box.
