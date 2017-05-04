@@ -36,6 +36,32 @@ As of May 2017, the
 * [May 2017] BT transmission fails to connect and send data when multiple active BLE devices are present within the collection device range. The current collection script is written to find and connect to the first open BLE supported device it finds, causing the unit to attempt to connect to devices which are not setup for serial transmission, and error out. The connection method will need to be adjusted, or completely changed in order to allow for specific device connections.
 
 
+> __Related Documents:__
+
+> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
+
+> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
+
+> Final Written Report ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4012_Project_Report_CCandES.docx.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4012_Project_Report_CCandES.docx) )
+
+> Final Presentation ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/wireless_sensor_node_final.pdf) | [pptx](/llerner3/vip/wiki/doc/seniorDesignSpring17/wireless_sensor_node_final.pptx) )
+
+> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
+
+
+> __Related Issues:__
+
+> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
+
+> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
+
+> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
+
+> __Additional Links:__
+
+> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
+
+
 ```
 Datasheets
 
@@ -137,33 +163,3 @@ alien -k -v --scripts <diamond.rpm>
 To install the .deb package using debian.
 sudo dpkg -i <diamond.deb>
 ```
-
-> __Related Documents:__
-
-> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
-
-> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
-
-> Final Written Report ( [pdf]() | [docx]() )
-
-> Final Presentation ( [pptx]() | [docx]() )
-
-> Final Presentation ( [pptx]() | [docx]() )
-
-> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
-
-
-> __Related Issues:__
-
-> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
-
-> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
-
-> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
-
-> __Additional Links:__
-
-> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
-
-
-
