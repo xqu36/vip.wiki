@@ -78,7 +78,7 @@ DO - D12
 
 CLK - D13
 
-###16 Bit ADC:
+### 16 Bit ADC:
 
 VDD - 5V
 
@@ -88,7 +88,7 @@ SCL - A5
 
 SDA - A4
 
-###BMP180 Temp/humidity:
+### BMP180 Temp/humidity:
 
 Vin - 5V
 
