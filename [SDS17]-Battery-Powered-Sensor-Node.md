@@ -5,32 +5,62 @@ The goal of the wireless sensor node project was to design a battery powered sen
 
 > __Related Project Pages:__
 
-> [Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
+>[Power Reduction](https://github.gatech.edu/llerner3/vip/wiki/%5BSDS17%5D-Power-Reduction)
 
 >[Hardware, Schematics, and Devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices)
 
 >[MCU Software and Program States](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software)
 
-> [Collector Setup and Information](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script)
+>[Collector Setup and Information](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script)
 
-> [Low Power Wake Up Mechanisms](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Wake-Up)
+>[Low Power Wake Up Mechanisms](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Wake-Up)
 
 ***
 
 ### Getting Started
 
+If you are recreating the wireless sensor node project, or building a similar prototype, start by reading over and setting up the [hardware devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices). After completing the hardware setup, program the MCU with the latest [software release](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software), and prepare a [collection unit](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script).
+
+In order to make changes and program the board, review the setup section of the MCU and software programming page.
+
 ### Operating Specifications
+
+As of May 2017, the 
 
 ### Testing Information and Results
 
 ### Known Issues
 
-### Future Progress
+* [May 2017] The BT data transmission rate falls below the desired 10kbps, and well below the BLE standard maximum of 1Mbps. The current issue could be in the method in which the BLE is being used, which is as a UART pass through, which grabs individual bytes at a time. No analysis or testing has been performed on this issue.
+
+* [May 2017] BT transmission fails to connect and send data when multiple active BLE devices are present within the collection device range. The current collection script is written to find and connect to the first open BLE supported device it finds, causing the unit to attempt to connect to devices which are not setup for serial transmission, and error out. The connection method will need to be adjusted, or completely changed in order to allow for specific device connections.
 
 
+> __Related Documents:__
+
+> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
+
+> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
+
+> Final Written Report ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4012_Project_Report_CCandES.docx.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4012_Project_Report_CCandES.docx) )
+
+> Final Presentation ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/wireless_sensor_node_final.pdf) | [pptx](/llerner3/vip/wiki/doc/seniorDesignSpring17/wireless_sensor_node_final.pptx) )
+
+> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
 
 
-##### Research page dump. Will be cleaned up later.
+> __Related Issues:__
+
+> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
+
+> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
+
+> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
+
+> __Additional Links:__
+
+> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
+
 
 ```
 Datasheets
@@ -133,33 +163,3 @@ alien -k -v --scripts <diamond.rpm>
 To install the .deb package using debian.
 sudo dpkg -i <diamond.deb>
 ```
-
-> __Related Documents:__
-
-> Latest Project Summary ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.pdf) | [docx](/llerner3/vip/wiki/doc/seniorDesignSpring17/EmbeddedSystemsandConfigurableComputing-WSUSummaryFinal-S17Update.docx) )
-
-> Written Proposal ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ECE4011_Project_Proposal_RFID_Sensor_Node.pdf) | [docx](ECE4011_Project_Proposal_RFID_Sensor_Node.docx) )
-
-> Final Written Report ( [pdf]() | [docx]() )
-
-> Final Presentation ( [pptx]() | [docx]() )
-
-> Final Presentation ( [pptx]() | [docx]() )
-
-> Project Inventory and Budget ( [pdf](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.pdf) | [xlsx](/llerner3/vip/wiki/doc/seniorDesignSpring17/ES_CC_SDS17_Budget_Ordering_List.xlsx) )
-
-
-> __Related Issues:__
-
-> [TS12011 Breakout Board Purchasing](https://github.gatech.edu/llerner3/vip/issues/268)
-
-> [WISP Requirements](https://github.gatech.edu/llerner3/vip/issues/260)
-
-> [MCU Limitations and Replacement Suggestions](https://github.gatech.edu/llerner3/vip/issues/254)
-
-> __Additional Links:__
-
-> [SAMD21 Mini Breakout Setup Guide](https://learn.sparkfun.com/tutorials/samd21-minidev-breakout-hookup-guide)
-
-
-

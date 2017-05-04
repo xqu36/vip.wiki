@@ -1,4 +1,11 @@
-Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors) for details about the AlphaSense sensors. This page details how to construct a box, the intension of the design and future improvements.
+This page details how to construct a box, the intension of the design and future improvements.
+
+[wiki detailing research put into parts selection](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Research)
+
+[wiki detailing AlphaSense sensors](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors)
+
+[wiki detailing sensor calibration](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Calibration)
+
 
 1. Design must be waterproof. Use silicon.
 2. Design must minimize the humidity of the air flowing through the sensors to improve longevity. There is a particle filter, water trap, and water filter.
@@ -9,9 +16,46 @@ Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-
 7. The temp and humidity sensor is located outside the air flow. The temperature reading is fairly accurate because of how quickly air adjusts to the surrounding temperature. The humidity sensor does not reflect the humidity of the air flow. It can be used, however, to detect leaks in the air line.
 8. As of now, there is a SD data card on each box. This element should be disabled before deployment, but it is useful for calibration (ex. supplying the box with +12V, letting it run wherever, and retrieving it later.)
 9. As of now with all of the elements assembled together the air flow rate is .5L/min
-10. The power source for each sensor is decoupled with a 10nF and 100nF caps close to the molex.
+10. The power source for each sensor is **decoupled with a 10nF and 100nF caps close to the molex.**
 
-Wiring:
+# Parts:
+
+1. [pump kit AND fittings filter tubing kit (same link)](https://www.co2meter.com/products/gas-sensor-micro-pump)
+
+2. [AlphaSense B4 series NO2 sensor WITH ISB](http://www.alphasense.com/index.php/products/nitrogen-dioxide-2/)
+
+3. [AlphaSense B4 series NO2/O3 sensor WITH ISB](http://www.alphasense.com/index.php/products/ozone-2/)
+
+4. Arduino micro
+
+5. [16-bit ADC](https://www.adafruit.com/product/1085?gclid=Cj0KEQjwoqvIBRD6ls6og8qB77YBEiQAcqqHe0FbLOKZkg2DVM45kdwmYndPbe--AimYlwXgO7VPjf8aAkk-8P8HAQ)
+
+6. [Temp/Humidity sensor](https://www.adafruit.com/product/1603)
+
+# Wiring:
+
+## Circuit:
+
+### NO2 sensor:
+
+red - 5V
+black - GND
+orange - A0 (16bit ADC)
+green - GND
+yellow - A1 (16bit ADC)
+brown - GND
+
+### NO2/03 sensor:
+
+red - 5V
+black - GND
+orange - A2 (16bit ADC)
+green - GND
+yellow - A3 (16bit ADC)
+brown - GND
+
+
+## Communication:
 
 solid orange = +12V
 
@@ -24,8 +68,12 @@ stripe green = TX (9600 baud)
 
 ![](Air_Quality_Sensor_Suite/Enclosure/maybox.jpg)
 
+![](Air_Quality_Sensor_Suite/Enclosure/cap.JPG)
 
-Improvements
+### Improvements
+
 Originally, a temperature and humidity sensor was inserted in the flow of air through the box as depicted in the image below:
 
-The problem with this was that it was difficult to make the wiring completely air leak free. The wiring was necessary to communicate with the in-tube temp/humid sensor. This could be done by using a rj45 connector similar to the one already existing on the main box.
+![](Air_Quality_Sensor_Suite/Enclosure/airbox.JPG)
+
+The problem with this was that it was difficult to make the wiring completely leak free. The wiring was necessary to communicate with the in-tube temp/humid sensor. This could be done by using a rj45 connector similar to the one already existing on the main box.
