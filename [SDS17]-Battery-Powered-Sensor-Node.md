@@ -149,17 +149,3 @@ http://redbearlab.com/blenano
 
 http://redbearlab.com/getting-started-nrf51822
 ```
-
-```
-Lattice FPGA Diamond:
-
-http://www.latticesemi.com/latticediamond
-
-sudo apt-get install alien dpkg-dev debhelper
-
-To convert the .rpm to .deb format.
-alien -k -v --scripts <diamond.rpm>
-
-To install the .deb package using debian.
-sudo dpkg -i <diamond.deb>
-```
