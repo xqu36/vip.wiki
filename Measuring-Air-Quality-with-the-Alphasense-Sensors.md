@@ -4,7 +4,7 @@ This page reviews the Alphasense sensors and provides details on how they work a
 
 [wiki detailing research put into parts selection](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Research)
 
-[wiki detailing air quality box construction](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors)
+[wiki detailing air quality box construction](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Construction)
 
 [wiki detailing sensor calibration](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Calibration)
 
