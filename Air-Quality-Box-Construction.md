@@ -11,6 +11,20 @@ Also see this [wiki page](https://github.gatech.edu/llerner3/vip/wiki/Measuring-
 9. As of now with all of the elements assembled together the air flow rate is .5L/min
 10. The power source for each sensor is decoupled with a 10nF and 100nF caps close to the molex.
 
+### Parts:
+
+1. [pump kit AND fittings filter tubing kit (same link)](https://www.co2meter.com/products/gas-sensor-micro-pump)
+
+2. [AlphaSense B4 series NO2 sensor WITH ISB](http://www.alphasense.com/index.php/products/nitrogen-dioxide-2/)
+
+3. [AlphaSense B4 series NO2/O3 sensor WITH ISB](http://www.alphasense.com/index.php/products/ozone-2/)
+
+4. Arduino micro
+
+5. [16-bit ADC](https://www.adafruit.com/product/1085?gclid=Cj0KEQjwoqvIBRD6ls6og8qB77YBEiQAcqqHe0FbLOKZkg2DVM45kdwmYndPbe--AimYlwXgO7VPjf8aAkk-8P8HAQ)
+
+6. [Temp/Humidity sensor](https://www.adafruit.com/product/1603)
+
 ### Wiring:
 
 solid orange = +12V
