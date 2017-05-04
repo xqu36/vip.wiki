@@ -91,13 +91,36 @@ CTS | GND | GND
 
 ## Alternate and Other Devices
 
-### Lattice FPGA
+
 
 ### LSM9DS1 Accelerometer
 
 ### RedBear BLE Nano
 
 ### [3904 NPN BJT Datasheet](https://www.sparkfun.com/datasheets/Components/2N3904.pdf)
+
+The NPN 3904 BJT's are used to control the power to the BLE and GPS devices. The devices draw too much current to be directly controlled from one of the MCU pins like the other devices, so must be connected to the 3.3v Vcc rail from the power source. In order to disable the devices, the 3904 is used to disconnect the ground pin of each device once activated by one of the MCU GPIO pins. Two of the 3904 devices are used, along with two 1k Ohm resistors to act as pull up resistors for the base connection.
+
+### Lattice FPGA
+
+Lattice FPGA Diamond:
+
+http://www.latticesemi.com/latticediamond
+
+
+```
+sudo apt-get install alien dpkg-dev debhelper
+```
+
+To convert the .rpm to .deb format.
+```
+alien -k -v --scripts <diamond.rpm>
+```
+
+To install the .deb package using debian.
+```
+sudo dpkg -i <diamond.deb>
+```
 
 ***
 
