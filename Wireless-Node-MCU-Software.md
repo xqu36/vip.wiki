@@ -20,6 +20,12 @@ If the board has already been programmed with a sketch which disables the USB fu
 
 ### Program States 
 
+***
+
+> [SAMD21 Controller INO Code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/wirelessLowPowerNode/samd21_setup_4_19_3mA_sleep/samd21_setup_4_19_3mA_sleep.ino)
+
+> []()
+
 There are three main states in which the sensor will transition: sleep, collection, transmission. After the system initializes, the unit will enter the collection state with GPS active. After performing a collection cycle, the unit transitions into a sleep state waiting for a system interrupt. The final state is the transmission state which is activated once the blue tooth has a connection. After sending data, the unit falls back into the sleep state, and resumes the collection-sleep state cycle.
 
 #### Collection State
@@ -193,10 +199,6 @@ else if (stateCount == 1)
   }
 ```
 
-***
 
-> [SAMD21 Controller INO Code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/wirelessLowPowerNode/samd21_setup_4_19_3mA_sleep/samd21_setup_4_19_3mA_sleep.ino)
-
-> []()
 
 
