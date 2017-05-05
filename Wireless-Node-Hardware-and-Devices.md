@@ -1,5 +1,7 @@
 ## Devices Used in Prototype Design
 
+[[doc/seniorDesignSpring17/wireless_sensor_node_final.pptx.jpg]]
+
 ### SD Card
 
 > [Uses the SD Arduino Library](https://www.arduino.cc/en/reference/SD)
@@ -164,6 +166,6 @@ Once the system is installed, follow the licensing instruction to download and s
 
 [[doc/seniorDesignSpring17/wireless_sensor_node_block_diagram.jpg]]
 
-[[doc/seniorDesignSpring17/wireless_sensor_node_final.pptx.jpg]]
+
 
 ## Prototype Design
