@@ -22,7 +22,7 @@ Steps to calibrate:
 
 ![](Air_Quality_Sensor_Suite/Enclosure/notes.JPG)
 
-4. Create an equation for turning raw ADC values into voltages. As of now this is done by multiplying each reading by (0.256 / 32767). It depends on the gain setting of the ADC look at the first couple of lines in the code and it will be clear how to turn readings into voltages.
+4. Create an equation for turning raw ADC values into voltages. As of now this is done by multiplying each reading by (.512 / 32767). It depends on the gain setting of the ADC look at the first couple of lines in the code and it will be clear how to turn readings into voltages.
 
 5. Create a running average of ~3min of each reading to help smoothen out the graph. This is an example of a zero measurement, two concentrations, another zero reading then a bunch of different concentrations:
 
