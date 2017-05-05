@@ -21,13 +21,13 @@ The goal of the wireless sensor node project was to design a battery powered sen
 
 If you are recreating the wireless sensor node project, or building a similar prototype, start by reading over and setting up the [hardware devices](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Hardware-and-Devices). After completing the hardware setup, program the MCU with the latest [software release](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-MCU-Software), and prepare a [collection unit](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Node-Collector-Setup-and-Script).
 
-In order to make changes and program the board, review the setup section of the MCU and software programming page.
-
+In order to make changes and program the board, review the setup section of the MCU and software programming page. 
 ### Operating Specifications
 
-As of May 2017, the 
+As of May 2017, the current device operates at an average of 11.9mW per hour. Sensors collect location, data, time, pressure, temperature, and three axis accelerometer data. The system can use up to a 4gb SD card formatted with a fat16 file system, which will hold more than a month of data points.
 
-### Testing Information and Results
+The unit can collect and transmit data in CSV, or an easy to read parsed mode, and saves data in a .txt format. BLE data transmission allows for the device to transmit at distances greater than 10 meters, at an estimated speed of up to 10kbps.
+
 
 ### Known Issues
 
