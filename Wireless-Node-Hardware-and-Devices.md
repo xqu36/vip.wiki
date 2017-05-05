@@ -1,5 +1,3 @@
-## Goals and Expectations
-
 ## Devices Used in Prototype Design
 
 ### SD Card
