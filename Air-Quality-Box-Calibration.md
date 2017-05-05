@@ -39,3 +39,7 @@ Steps to calibrate:
 ![](Air_Quality_Sensor_Suite/Enclosure/graph.png)
 
 10. When concentration is zero there should be a zero reading but this can be fixed by making the linear line of best fit intercept y=0 at x=0. Use the equation for the line of best fit to transform voltage into concentration.
+
+### Improvements:
+
+There needs to be some testing to see what happens when we change the temperature of the box. From the data sheet it appears that this is taken into account by transforming the slope (sensitivity) but more research testing should be done.
