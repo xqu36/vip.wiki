@@ -16,7 +16,9 @@ If the board has already been programmed with a sketch which disables the USB fu
 
 ### Settings and Configuration Changes
 
-In order to setup the serial connection for the bluetooth device, one of the additional Sercom parts will need to be activated as a serial port. There are a total of five sercom ports, but only Sercom2 will need to be activated for the prototype project. Activating the ports requires the variants configuration files to be edited which are located in the `arduino-1.8.2/hardware/arduino/avr/variants/modulo_samd21/` folder. This folder is setup after installing the arduino SAMD core boards in the IDE. The location of the arduino folder, and the current software version may be different, so it may take some digging to find the location of the variants folder depending on the file system.
+In order to setup the serial connection for the bluetooth device, one of the additional Sercom parts will need to be activated as a serial port. There are a total of five sercom ports, but only Sercom2 will need to be activated for the prototype project. Activating the ports requires the variants configuration files to be edited which are located in the `arduino-1.8.2/hardware/arduino/avr/variants/modulo_samd21/` folder. This folder is setup after installing the arduino SAMD core boards in the IDE. The location of the arduino folder, and the current software version may be different, so it may take some digging to find the location of the variants folder depending on the file system. 
+
+**If you would like to skip the rest of the steps, replace the default variant.cpp and variant.h with the files provided in the VIP_Spring2017 repository.**
 
 To setup the port, the sercom device needs to be added in the variant.cpp file.
 
