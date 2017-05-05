@@ -164,7 +164,7 @@ Once the system is installed, follow the licensing instruction to download and s
 
 ## Pinouts and Schematics
 
-[[doc/seniorDesignSpring17/wireless_sensor_node_block_diagram.jpg]]
+[[doc/seniorDesignSpring17/block_diagram_clean.jpg]]
 
 
 
