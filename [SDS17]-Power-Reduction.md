@@ -65,6 +65,10 @@ The SD card, BLE, and GPS devices are all connected directly to the 3.3v rail, a
 
 The BLE and GPS draw too much current to be powered directly from one of the GPIO pins, and therefore must be powered directly from the power source. To deactivate these devices, a output pin is connected to the base of a NPN BJT, which disconnects the device from the power source. More information and setup diagrams can be found on the hardware and devices page. 
 
+##### Voltage Reduction
+
+Reducing the input voltage of the system from 5v to 3.3v saves on total power consumption, and allows the 3.3v devices to be connected directly into the power source without the use of a voltage regulator in the prototype design. In order to run the SAMD21 on 3.3v the Vcc pin should be used as an input pin. This requires no setup, just that the Vcc pin be connected to the power source. However, **any voltage over 3.63v connected to the Vcc pin will damage the MCU.**
+
 ##### Current Testing
 
 Current testing has been successful in using the sleep mode to reduce the power consumption to 3mA while powered down for the mcu board only. This measurement was taken using tools that are accurate only to 1mA. This power draw includes disconnecting the power LED, as well shutting off most of the pin power pads.
