@@ -16,6 +16,26 @@ If the board has already been programmed with a sketch which disables the USB fu
 
 ### Settings and Configuration Changes
 
+In order to setup the serial connection for the bluetooth device, one of the additional Sercom parts will need to be activated as a serial port. There are a total of five sercom ports, but only Sercom2 will need to be activated for the prototype project. Activating the ports requires the variants configuration files to be edited which are located in the `arduino-1.8.2/hardware/arduino/avr/variants/modulo_samd21/` folder. This folder is setup after installing the arduino SAMD core boards in the IDE. The location of the arduino folder, and the current software version may be different, so it may take some digging to find the location of the variants folder depending on the file system.
+
+To setup the port, the sercom device needs to be added in the variant.cpp file.
+
+```
+Uart Serial3(&sercom2, PIN_SERIAL3_RX, PIN_SERIAL3_TX, PAD_SERIAL3_RX, PAD_SERIAL3_TX);
+```
+
+Depending on the version of the board installation, this may already be setup in the cpp file. This code indicates that the Serial3 port uses sercom2, and then sets the pins and power pads to be used to control the port. These options are setup in the variant.h file. The following will need to be added to the file to activate pins 5 and 2 for the sercom2.
+
+```
+// Serial3
+#define PIN_SERIAL3_RX       (45ul)               // Pin description number for PIO_SERCOM on D5
+#define PIN_SERIAL3_TX       (44ul)               // Pin description number for PIO_SERCOM on D2
+#define PAD_SERIAL3_TX       (UART_TX_PAD_2)      // SERCOM pad 2
+#define PAD_SERIAL3_RX       (SERCOM_RX_PAD_3)    // SERCOM pad 3
+```
+
+This will set the RX to pin 5, and the TX to pin 2. The power pads are determined from the datasheet of the SAMD21 board. Once this setup is complete, the port can be accessed in the arduino ide by setting up the Serial3 port as any other serial port using the serial begin function. The device can be used similarly using the Serial3.xx commands.
+
 [[doc/seniorDesignSpring17/state_diagram.jpg]]
 
 ### Program States 
