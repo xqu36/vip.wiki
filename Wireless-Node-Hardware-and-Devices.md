@@ -93,9 +93,48 @@ CTS | GND | GND
 
 
 
-### LSM9DS1 Accelerometer
+### [LSM9DS1 Accelerometer](https://www.sparkfun.com/products/13944)
 
-### RedBear BLE Nano
+The LSM9DS1 is used on the spark fun 9dof sensor stick. This unit can be easily used as an alternate accelerometer. The current code for the LSM device has been written but commented out in the current lower power node ino file.
+
+```
+/* Used for LSM9DS1 9dof Device.
+  motion.settings.device.commInterface = IMU_MODE_I2C;
+  motion.settings.device.mAddress = LSM9DS1_M;
+  motion.settings.device.agAddress = LSM9DS1_AG;
+  
+  // The above lines will only take effect AFTER calling
+  // motion.begin(), which verifies communication with the IMU
+  // and turns it on.
+  //Serial.println("Initializing IMU.");
+  if (!motion.begin())
+  {
+    SerialUSB.println("Failed to communicate with LSM9DS1.");
+    SerialUSB.println("Double-check wiring.");
+    SerialUSB.println("Default settings in this sketch will " \
+                  "work for an out of the box LSM9DS1 " \
+                  "Breakout, but may need to be modified " \
+                  "if the board jumpers are.");
+    while (1)
+      ;
+  }
+    
+    while ( !motion.accelAvailable() )
+    {
+      // To read from the accelerometer, first call the
+      // readAccel() function. When it exits, it'll update the
+      // ax, ay, and az variables with the most current data.
+      Serial.println("Waiting for accelerometer reading.");
+      Serial.println();
+      delay(100);
+    } 
+    motion.readAccel();
+    */
+```
+
+### [RedBear BLE Nano](http://redbearlab.com/blenano/)
+
+The redbear BLE nano uses the mBed developer suite to program the device through an attachable USB programmer. The nano uses a nordic NRF chip. Some sample programs, and wiring instructions can be found at the red bear website. To program the device create an account or log into the mBed developer compiler, and then change the programming device to the redbear nano. The code can then be imported as normal into the mbed compiler website and programmed to the board.
 
 ### [3904 NPN BJT Datasheet](https://www.sparkfun.com/datasheets/Components/2N3904.pdf)
 
