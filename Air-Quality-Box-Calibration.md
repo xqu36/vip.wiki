@@ -18,6 +18,22 @@ Steps to calibrate:
 
 2. For more stable readings, let the rig run for 6 hours with clean nitrogen. This will be your new zero offset.
 
-3. Change the flow rate for the NO2/Nitrogen tank to match desired NO2 concentration. A formula for finding NO2 flow rates based off desired concentration, NO2 concentration in the tank and the flow rate of the Nitrogen tank is given below.
+3. Change the flow rate for the NO2/Nitrogen tank to match desired NO2 concentration. A formula for finding NO2 flow rates based off desired concentration, NO2 concentration in the tank and the flow rate of the Nitrogen tank is given below. This formula can also be seen in any calibration excel sheet.
 
 ![](Air_Quality_Sensor_Suite/Enclosure/notes.JPG)
+
+4. Create an equation for turning raw ADC values into voltages. As of now this is done by multiplying each reading by (0.256 / 32767). It depends on the gain setting of the ADC look at the first couple of lines in the code and it will be clear how to turn readings into voltages.
+
+5. Create a running average of ~3min of each reading to help smoothen out the graph. This is an example of a zero measurement, two concentrations, another zero reading then a bunch of different concentrations:
+
+![](Air_Quality_Sensor_Suite/Enclosure/example.png)
+
+6. Determine where it would be best to measure average voltage output for each desired concentration. This is done by looking where the graph smoothens out after first coming into contact with the new concentration.
+
+7. Subtract the average zero working electrode voltage from each average WE concentration and subtract the average zero AUX voltage from each average AUX concentration.
+
+8. Subtract the Aux voltage from the Working Electrode reading.
+
+9. Plot concentration v. Average reading. An example of this can be found below:
+
+![](Air_Quality_Sensor_Suite/Enclosure/graph.png)
