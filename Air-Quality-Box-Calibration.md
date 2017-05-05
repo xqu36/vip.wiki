@@ -37,3 +37,5 @@ Steps to calibrate:
 9. Plot concentration v. Average reading. An example of this can be found below:
 
 ![](Air_Quality_Sensor_Suite/Enclosure/graph.png)
+
+10. When concentration is zero there should be a zero reading but this can be fixed by making the linear line of best fit intercept y=0 at x=0. Use the equation for the line of best fit to transform voltage into concentration.
