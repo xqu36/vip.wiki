@@ -16,6 +16,8 @@ If the board has already been programmed with a sketch which disables the USB fu
 
 ### Settings and Configuration Changes
 
+[[doc/seniorDesignSpring17/state_diagram.jpg]]
+
 ### Program States 
 
 There are three main states in which the sensor will transition: sleep, collection, transmission. After the system initializes, the unit will enter the collection state with GPS active. After performing a collection cycle, the unit transitions into a sleep state waiting for a system interrupt. The final state is the transmission state which is activated once the blue tooth has a connection. After sending data, the unit falls back into the sleep state, and resumes the collection-sleep state cycle.
