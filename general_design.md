@@ -9,7 +9,7 @@
 ---
 
 ### General Design Pages ###
-Pages setup by general design sub-team.
+Wiki pages created by GD subteam members:
 
 > [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
 
