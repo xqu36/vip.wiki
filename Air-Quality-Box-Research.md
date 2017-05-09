@@ -161,7 +161,7 @@ see Nitrogen Dioxide's how section (above)
 
 ## Carbon Dioxide
 
-![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo1.jpg)
+![](Air_Quality_Sensor_Suite/Carbon\ Dioxide/photo1.jpg)
 
 ### About
 
