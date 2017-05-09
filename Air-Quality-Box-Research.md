@@ -1,6 +1,6 @@
 ![](Air_Quality_Sensor_Suite/china-pollution-web.jpg)
 
-#Introduction
+# Introduction
 
 This page is intended to be updated frequently to provide a running record of research into the air quality sensors. 
 
@@ -21,11 +21,11 @@ The sensor suite should be able to detect the following items (gasses / particul
 5. CO2 - Carbon Dioxide
 6. S02 - Sulfur Dioxide
 
-##Particulate Matter Sensor
+## Particulate Matter Sensor
 
 ![](Air_Quality_Sensor_Suite/Particulant/Screen\ Shot\ 2017-01-12\ at\ 12.50.47\ PM.png)
 
-###About
+### About
 
 Recommendation: [OPC-N2 Particle Monitor from AlphaSense](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/11/OPC-N2.pdf) : [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf)
 
@@ -39,7 +39,7 @@ This sensor is able to withstand humidity ranges up to 95% and temperatures up t
 
 Unlike other particle sensors, we will not have to replace the fan pump filter.
 
-###How
+### How
 
 From the user manual:
 
@@ -60,11 +60,11 @@ A [Python Library](https://github.com/dhhagan/py-opc) for communicating with thi
 
 It is recommended that we first connect this sensor to AlphaSense's supplied Windows 8 program. An SPI to USB adapter should be included in the package. Instructions can be found in the [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf).
 
-##Ozone
+## Ozone
 
 ![](Air_Quality_Sensor_Suite/Ozone/Picture1.png)
 
-###About
+### About
 
 Recommendation: [Sensortech Mics 2614](http://microcontrollershop.com/product_info.php?products_id=6791)
 
@@ -82,7 +82,7 @@ Other Option: [AlphaSense OX-B431](http://www.alphasense.com/WEB1213/wp-content/
 
 If we go with this option we would need to order an additional chip to support the sensor. There are different chips so we would need to specify which one we need. More information can be found [here](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/10/ISB.pdf)
 
-###How
+### How
 
 [public lab link](https://publiclab.org/notes/filimon_k/12-14-2015/mics-2614-ozone-sensor-schematic)
 
@@ -106,11 +106,11 @@ From here, to calculate the ppb of O3 in the atmosphere, refer to the following 
 
 Notice that the y axis references R100ppb. When calibrating the sensor, measure RS when the sensor is exposed to air with ~100ppb O3 in the environment. Note being exposed to 100ppb O3 is detrimental to the lungs.
 
-##Nitrogen Dioxide
+## Nitrogen Dioxide
 
 ![](Air_Quality_Sensor_Suite/Nitrogen Dioxide/photo1.png)
 
-###About
+### About
 
 Quick Setup: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
 
@@ -127,7 +127,7 @@ Inexpensive Option: [City Tech](http://www.citytech.com/index.html) - [A3OZ Envi
 
 This sensor senses both Nitrogen Dioxide and Ozone. If we want just Nitrogen Dioxide count, we would have to subtract the ozone count provided from another sensor.
 
-###How
+### How
 
 ![](Air_Quality_Sensor_Suite/ISB/pic1.png)
 
@@ -139,11 +139,11 @@ The output of this devise is two voltages. One voltage output from the working e
 
 From this final output current (Vworking - Vaux), the concentration of gas can be found by referencing the table in the sensor's data sheet.
 
-##Carbon Monoxide
+## Carbon Monoxide
 
 ![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
 
-###About###
+### About###
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
 
@@ -154,16 +154,16 @@ Inexpensive Option: [City Tech A3CO EnviroceL](http://www.citytech.com/PDF-Datas
 1. Life expectancy is 2 years.
 2. Up to 90% humidity and 122 degrees
 
-###How
+### How
 
 see Nitrogen Dioxide's how section (above)
 
 
-##Carbon Dioxide
+## Carbon Dioxide
 
 ![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo1.jpg)
 
-###About
+### About
 
 Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/products/k-33-elg-co2-sensor-development-kit) with [CO2Meter's Sensor Pump Kit](http://www.co2meter.com/collections/co2-sensors/products/gas-sensor-micro-pump)
 
@@ -177,7 +177,7 @@ Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter
 
 In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/collections/co2-sensors/products/k33-environmental-logger-co2-sensor) without the development kit as we will already have one.
 
-###How
+### How
 
 ![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo2.jpg)
 
@@ -201,11 +201,11 @@ _IMPORTANT: This sensor takes 6V to run while we only have 3.3V, 5V and 12V avai
 
 _IMPORTANT: I2C communication at 3.3V_
 
-##Sulfur Dioxide
+## Sulfur Dioxide
 
 All of the Sulfur Dioxide sensors are for ranges much greater than what we expect (only considered harmful at .075ppm). The closest range found was 0 - 100 ppm sensitivity.
 
-#Enclosure
+# Enclosure
 
 ![](Air_Quality_Sensor_Suite/Enclosure/airbox.JPG)
 
@@ -227,14 +227,14 @@ We currently have these in stock and it is large enough to hold all of the senso
 
 [Data Sheet](Air_Quality_Sensor_Suite/Enclosure/lbsmanual.pdf)
 
-##Metal Base
+## Metal Base
 
 ![](Air_Quality_Sensor_Suite/Enclosure/LBS.png)
 
 
-#Maintenance
+# Maintenance
 
-##Sensor Sensitivity
+## Sensor Sensitivity
 
 Each sensor's sensitivity drifts downward overtime, about 0.5%-2% per month, reducing the accuracy and precision of the readings. Calibrating the sensors periodically is important so that they can re-establish a reference point (usually 1ppm at a specific resistance) and give correct results. The following table lists out the sensors' sensitivity drifts:
 
@@ -251,7 +251,7 @@ Definitions:
 - Sensitivity Drift: % change per year in lab air
 - Operating Life: months until 50% original signal 
 
-##Sensor Operating Life
+## Sensor Operating Life
 
 To prolong the operating life of the sensors, the following key environment specifications are recommended for each sensor:
 
