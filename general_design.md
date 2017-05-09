@@ -11,6 +11,14 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
+> [Air Quality Box Calibration](Air-Quality-Box-Calibration)
+
+> [Air Quality Box Construction](Air-Quality-Box-Construction)
+
+> [Air Quality Box Measurements](Air-Quality-Box-Measurements) 
+
+> [Air Quality Box Research](Air-Quality-Box-Research)
+
 > [PCB Design for v1.1](PCB-Design)
 
 > [Sensor Integration]([v1.0]-I2C-Sensors)
@@ -56,10 +64,6 @@ Setup instructions for FONA unit with Linux.
 
 > [Train Detection](Train-Detection)
 Covers the development of a custom node to detect trains.
-
-> [Measuring Air Quality with the Alphasense Sensors](Measuring-Air-Quality-with-the-Alphasense-Sensors)
-
-> [Air Quality Sensor Suite](Air-Quality-Sensor-Suite)  
 
 > [NOST (NO2 Sensing Terminal)](NO2-Sensing-Terminal-(NOST))
 
