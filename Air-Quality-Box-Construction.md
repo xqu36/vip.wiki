@@ -6,7 +6,7 @@ This page details how to construct a box, the intension of the design and future
 
 > [Air Quality Box Research](Air-Quality-Box-Research)
 
-
+Design Constraints:
 1. Design must be waterproof. Use silicon.
 2. Design must minimize the humidity of the air flowing through the sensors to improve longevity. There is a particle filter, water trap, and water filter.
 3. The bottom of the case is velcro allowing for swapping sensors or adding new components.
