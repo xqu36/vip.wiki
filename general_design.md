@@ -11,6 +11,8 @@
 ### General Design Pages ###
 Wiki pages created by GD subteam members:
 
+> [ADC Tutorial](ADC-Tutorial)
+
 > [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
 
 > [Air Quality Box Calibration](Air-Quality-Box-Calibration)
@@ -34,6 +36,8 @@ Initial implementation of microphone for vehicle detection.
 > [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
 
 > [Deployment Script]([v1.1]-Deployment-Script)
+
+> [Distance Sensors](Distance-Sensors)
 
 > [Feedback System](Feedback-System) Currently unused.
 
