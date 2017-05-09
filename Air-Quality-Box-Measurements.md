@@ -22,7 +22,7 @@ The working electrode (WE) is the surface where the electrochemical oxidation (C
 
 The counter electrode (CE) balances the reaction of the working electrode. For example, if the WE oxidizes the gas, then the CE must reduce some other molecule to generate an equivalent current. 
 
-- Working Electrode: CO + H2O —>CO2 + 2H+ + 2e- 
+- Working Electrode: CO + H2O —> CO2 + 2H+ + 2e- 
 - Counter Electrode: ½O2 + 2H+ + 2e- —> H2O
 - Overall Cell Reaction: CO + ½O2 —> CO2 
 
