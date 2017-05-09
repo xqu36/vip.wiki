@@ -108,7 +108,7 @@ Notice that the y axis references R100ppb. When calibrating the sensor, measure 
 
 ## Nitrogen Dioxide
 
-![](Air_Quality_Sensor_Suite/Nitrogen Dioxide/photo1.png)
+![](Air_Quality_Sensor_Suite/Nitrogen\ Dioxide/photo1.png)
 
 ### About
 
@@ -143,7 +143,7 @@ From this final output current (Vworking - Vaux), the concentration of gas can b
 
 ![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
 
-### About###
+### About
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
 
