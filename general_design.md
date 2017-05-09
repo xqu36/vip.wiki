@@ -11,6 +11,8 @@
 ### General Design Pages ###
 Pages setup by general design sub-team.
 
+> [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
+
 > [Air Quality Box Calibration](Air-Quality-Box-Calibration)
 
 > [Air Quality Box Construction](Air-Quality-Box-Construction)
@@ -19,53 +21,51 @@ Pages setup by general design sub-team.
 
 > [Air Quality Box Research](Air-Quality-Box-Research)
 
-> [PCB Design for v1.1](PCB-Design)
+> [Alpha Version Enclosure Design](General-Design-Sensor-Node)
+Includes the physical construction and diagrams for the Alpha node enclosures. See the [latest up-to-date version](!-Version-1) for accurate information.
 
-> [Sensor Integration]([v1.0]-I2C-Sensors)
-
-> [Microphone Integration]([v1.0]-Microphone)
-V1.0 Microphone installation guide.
-
-> [Deployment Script]([v1.1]-Deployment-Script)
-
-> [Human Orientated Observational Forensics System]([v1.1]-Ground-Level-AUX-Box)
+> [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
 
 > [Audio Sensor](Audio-Sensor)
 Initial implementation of microphone for vehicle detection.
 
 > [AXI Fifo Information](AXI-FIFO-Linux-Kernel-Driver-Development-Notes)
 
-> [Feedback System](Feedback-System) Currently unused.
-
-> [Adding a New Sensor to Node](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node)
-
-> [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
-
 > [Deployment Enclosure]([v1.0]-Deployment-Enclosure)
 
-> [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
+> [Deployment Script]([v1.1]-Deployment-Script)
 
-> [Arduino Dead Man Switch]([v1.0]-Dead-Man-Switch)
-
-> [Alpha Version Enclosure Design](General-Design-Sensor-Node)
-Includes the physical construction and diagrams for the Alpha node enclosures. See the [latest up-to-date version](!-Version-1) for accurate information.
-
-> [Raspberry Pi Pin-out](Raspberry-Pi-Pin-Diagrams)
+> [Feedback System](Feedback-System) Currently unused.
 
 > [General Design Setup](General-Design-Setup-Instructions)
 Includes hardware and software setup for pre-build script packages. Outdated as of Summer 2016.
 
-> [RFID Equipment Info and Initial Research](RFID-Equipment-and-Reference)
+> [Human Orientated Observational Forensics System]([v1.1]-Ground-Level-AUX-Box)
+
+> [Microphone Integration]([v1.0]-Microphone)
+V1.0 Microphone installation guide.
 
 > [New Sensor Integration Ideas](Ideas-for-New-Sensor-Integration)
 
-> [3G Integration](3G-Integration)
-Setup instructions for FONA unit with Linux. 
+> [NOST (NO2 Sensing Terminal)](NO2-Sensing-Terminal-(NOST))
+
+> [PCB Design for v1.1](PCB-Design)
+
+> [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
+
+> [Raspberry Pi Pin-out](Raspberry-Pi-Pin-Diagrams)
+
+> [RFID Equipment Info and Initial Research](RFID-Equipment-and-Reference)
+
+> [Sensor Integration]([v1.0]-I2C-Sensors)
+
+> [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
 
 > [Train Detection](Train-Detection)
 Covers the development of a custom node to detect trains.
 
-> [NOST (NO2 Sensing Terminal)](NO2-Sensing-Terminal-(NOST))
+> [3G Integration](3G-Integration)
+Setup instructions for FONA unit with Linux. 
 
 ---
 
