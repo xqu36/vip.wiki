@@ -1,10 +1,10 @@
 This page details how to construct a box, the intension of the design and future improvements.
 
-[wiki detailing research put into parts selection](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Research)
+> [Air Quality Box Calibration](Air-Quality-Box-Calibration)
 
-[wiki detailing AlphaSense sensors](https://github.gatech.edu/llerner3/vip/wiki/Measuring-Air-Quality-with-the-Alphasense-Sensors)
+> [Air Quality Box Measurements](Air-Quality-Box-Measurements) 
 
-[wiki detailing sensor calibration](https://github.gatech.edu/llerner3/vip/wiki/Air-Quality-Box-Calibration)
+> [Air Quality Box Research](Air-Quality-Box-Research)
 
 
 1. Design must be waterproof. Use silicon.
