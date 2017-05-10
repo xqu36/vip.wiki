@@ -14,18 +14,18 @@ The sensor suite should be able to detect the following items (gasses / particul
 
 [World Air Quality Index Project](http://aqicn.org/sensor/)
 
-1. PM2.5 and PM10
+1. PM2.5 and PM10 - Particulate Matter
 2. O3 - Ozone
 3. NO2 - Nitrogen Dioxide
 4. CO - Carbon Monoxide
 5. CO2 - Carbon Dioxide
 6. S02 - Sulfur Dioxide
 
-## Particulate Matter Sensor
+## Particulate Matter
 
 ![](Air_Quality_Sensor_Suite/Particulant/Screen\ Shot\ 2017-01-12\ at\ 12.50.47\ PM.png)
 
-### About
+### Options
 
 Recommendation: [OPC-N2 Particle Monitor from AlphaSense](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/11/OPC-N2.pdf) : [User Manual](http://staging1.unep.org/uneplive/media/docs/air_quality/aqm_document_v1/Blue%20Print/Components/Microcomputer%20and%20sensors/B.%20Dust%20Sensor%20Specifications/B.1%20Alphasense%20OPC%20N1/072-0300%20OPC-N2%20manual%20issue%203.pdf)
 
@@ -64,7 +64,7 @@ It is recommended that we first connect this sensor to AlphaSense's supplied Win
 
 ![](Air_Quality_Sensor_Suite/Ozone/Picture1.png)
 
-### About
+### Options
 
 Recommendation: [Sensortech Mics 2614](http://microcontrollershop.com/product_info.php?products_id=6791)
 
@@ -112,6 +112,12 @@ Notice that the y axis references R100ppb. When calibrating the sensor, measure 
 
 ### About
 
+Nitrogen dioxide (NO2) is a highly reactive toxic gas with a reddish-brown color. It forms from ground-level emissions such as from the burning of fossil fuels from vehicles, power plants, industrial sources, and lawn equipment. Specifically, NO2 is formed from the reaction of nitric oxide (NO) with ozone (O3). NO and NO2 together are referred to as nitrogen oxides (NOx) and contribute to environmental issues like acid rain, ozone depletion, and crop degradation. Short-term exposures to high concentrations of NO2 can cause respiratory effects such as airway inflammation and increased respiratory symptoms in people with asthma. 
+
+NO2 levels are higher in heavy traffic or on major freeways. Additionally, on average, NO2 concentrations are higher during the night when O3 reacts with volatile organic compounds. When a light source is present, NO2 reacts with oxygen (O2) to form O3 and NO; thus NO2 levels are generally lower during the day. 
+
+### Options
+
 Quick Setup: [AlphaSense NO2-B43F](http://www.alphasense.com/WEB1213/wp-content/uploads/2016/07/NO2-B43F.pdf)
 
 1. up to 90% humidity and 122 degrees
@@ -143,7 +149,7 @@ From this final output current (Vworking - Vaux), the concentration of gas can b
 
 ![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
 
-### About
+### Options
 
 Quick Setup: [AlphaSense CO-B4](http://www.alphasense.com/WEB1213/wp-content/uploads/2015/04/COB41.pdf)
 
@@ -163,7 +169,7 @@ see Nitrogen Dioxide's how section (above)
 
 ![](Air_Quality_Sensor_Suite/Carbon\ Dioxide/photo1.jpg)
 
-### About
+### Options
 
 Recommendation: [CO2Meter's K-33 ELG CO2 Data Logger Sensor](http://www.co2meter.com/products/k-33-elg-co2-sensor-development-kit) with [CO2Meter's Sensor Pump Kit](http://www.co2meter.com/collections/co2-sensors/products/gas-sensor-micro-pump)
 
