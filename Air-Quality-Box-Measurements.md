@@ -67,7 +67,7 @@ The Total WE/AE zero offset are the electronic offsets plus the sensor zeros (se
 To acquire the gas concentration, we will use the following equations:
 
 1. WEu = WE_raw_output - WE_electronic_offset
-2. AEu = AE_raw_reading - AE_electronic_offset
+2. AEu = AE_raw_output - AE_electronic_offset
 3. WEc = WEu - n*AEu
 4. gas_concentration = WEc / WE_sensitivity
 
