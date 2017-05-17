@@ -71,12 +71,16 @@ To acquire the gas concentration, we will use the following equations:
 3. WEc = WEu - n*AEu
 4. gas_concentration = WEc / WE_sensitivity
 
-where n is a coefficient factor of temperature dependence (refer to the table below).
+where n is a coefficient factor of temperature dependence (refer to the table below provided by Alphasense).
 
 | Temperature (ºC) | -30 | -20 | -10 | 0   | 10  | 20  | 30  | 40  | 50   |
 |   -----------    | --- | --- | --- | --- | --- | --- | --- | --- | ---- |
 | n_NO2            | 1.3 | 1.3 | 1.3 | 1.3 | 1.0 | 0.6 | 0.4 | 0.2 | -1.5 |
 | n_CO             | 0.7 | 0.7 | 0.7 | 0.7 | 1.0 | 3.0 | 3.5 | 4.0 | 4.5 |
+
+Taking the above values, a linear trendline can be found to estimate the coefficient factor. Below is an example of the linear trendline for the NO2 coefficient factor.
+
+![NO2 Temperature Dependence](images/general_design/AirQuality/Temp_Dependence.png)
 
 Each ISB provides three sets of wires (for a total of 6 connections):
 - OP1 corresponds to the WE output of the sensor (green is ground)
@@ -114,7 +118,7 @@ The graph shows how the sensitivity tends to increase as the temperature increas
 For instance, if the ambient temperature is 30ºC, the sensitivity would be multiplied by roughly 1.05 to get a new sensitivity value.
 
 
-#References
+# References
 
 For further information regarding Alphasense sensors, check out their Application Notes:
 
