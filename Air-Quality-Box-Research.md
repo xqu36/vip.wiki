@@ -23,7 +23,7 @@ The sensor suite should be able to detect the following items (gasses / particul
 
 ## Particulate Matter
 
-![](Air_Quality_Sensor_Suite/Particulant/Screen\ Shot\ 2017-01-12\ at\ 12.50.47\ PM.png)
+![](Air_Quality_Sensor_Suite/Particulant/PM_photo.png)
 
 ### Options
 
@@ -108,7 +108,7 @@ Notice that the y axis references R100ppb. When calibrating the sensor, measure 
 
 ## Nitrogen Dioxide
 
-![](Air_Quality_Sensor_Suite/Nitrogen\ Dioxide/photo1.png)
+![](Air_Quality_Sensor_Suite/Nitrogen_Dioxide/photo1.png)
 
 ### About
 
@@ -147,7 +147,7 @@ From this final output current (Vworking - Vaux), the concentration of gas can b
 
 ## Carbon Monoxide
 
-![](Air_Quality_Sensor_Suite/Carbon Monoxide/photo1.png)
+![](Air_Quality_Sensor_Suite/Carbon\ Monoxide/photo1.png)
 
 ### Options
 
@@ -185,7 +185,7 @@ In the future, if this works out, we should just buy the [K-33 ELG CO2 Data Logg
 
 ### How
 
-![](Air_Quality_Sensor_Suite/Carbon Dioxide/photo2.jpg)
+![](Air_Quality_Sensor_Suite/Carbon\ Dioxide/photo2.jpg)
 
 This sensor can be accessed via C02 meter's provided [software](http://www.co2meter.com/pages/downloads). In addition to this there are three ways to access readings.
 
@@ -197,11 +197,11 @@ This sensor can be accessed via C02 meter's provided [software](http://www.co2me
 
 To calibrate the sensor, provide power to the connections labeled zero calibration below at 0ppm C02 for 10 sec (G0 and Din2). Then, power the pins labeled background calibration at 400ppm (G0 and Din1).
 
-![](Air_Quality_Sensor_Suite/Carbon Dioxide/schematic1.png)
+![](Air_Quality_Sensor_Suite/Carbon\ Dioxide/schematic1.png)
 
 To take readings, connect to I2C lines:
 
-![](Air_Quality_Sensor_Suite/Carbon Dioxide/schematic2.png)
+![](Air_Quality_Sensor_Suite/Carbon\ Dioxide/schematic2.png)
 
 _IMPORTANT: This sensor takes 6V to run while we only have 3.3V, 5V and 12V available on the box. A buck regulator [such as this one](http://www.lightinthebox.com/12v-to-6v-dc-dc-buck-converter-step-down-module-power-supply-voltage-regulator_p4526254.html?currency=USD&litb_from=paid_adwords_shopping&utm_source=google_shopping&utm_medium=cpc&adword_mt=&adword_ct=153419675906&adword_kw=&adword_pos=1o1&adword_pl=&adword_net=g&adword_tar=&adw_src_id=2141113852_686948127_36907763273_pla-256324560386&gclid=CjwKEAiAkuLDBRCRguCgvITww0YSJAAHrpf-QUG8j0dQ4pkfVAIUe11ZKLzFbF562h971d01K8sKxhoCLtnw_wcB) may be necessary_
 
