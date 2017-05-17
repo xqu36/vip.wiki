@@ -42,7 +42,7 @@ Keep in mind that the total flow rate must be greater than the flow rate of the 
 
 # Updates
 
-The following graphs contain new calibration curves for NO2 and OX respectively. They include values up to 1ppm for each. 
+The following graphs contain new calibration curves for NO2 and OX, respectively, for node box 2. They include values up to 1ppm for each. 
 
 ![NO2 Calibration Curve](images/general_design/AirQuality/New_NO2_Calibration_Curve.png)
 ![OX Calibration Curve](images/general_design/AirQuality/New_OX_Calibration_Curve.png)
