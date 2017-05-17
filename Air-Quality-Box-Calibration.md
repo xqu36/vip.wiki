@@ -12,7 +12,7 @@ The rig to test the sensor supplies the sensor with NO2 and Nitrogen. It is comp
 
 Keep in mind that the total flow rate must be greater than the flow rate of the air quality box (~.5 L/min).
 
-Steps to calibrate:
+# Steps to calibrate:
 
 1. Set up the rig and choose a starting flow rate for the nitrogen tank. You should be able to reach other concentrations desired starting at this point. It is helpful to work from an already created calibration excel sheet this can be found in the calibration folder of the Air Quality folder.
 
@@ -39,6 +39,13 @@ Steps to calibrate:
 ![](Air_Quality_Sensor_Suite/Enclosure/graph.png)
 
 10. When concentration is zero there should be a zero reading but this can be fixed by making the linear line of best fit intercept y=0 at x=0. Use the equation for the line of best fit to transform voltage into concentration.
+
+# Updates
+
+The following graphs contain new calibration curves for NO2 and OX respectively. They include values up to 1ppm for each. 
+
+![NO2 Calibration Curve](images/general_design/AirQuality/New_NO2_Calibration_Curve.png)
+![OX Calibration Curve](images/general_design/AirQuality/New_OX_Calibration_Curve.png)
 
 ### Improvements:
 
