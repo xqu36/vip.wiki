@@ -22,7 +22,7 @@ In order to run an up-to-date version of the rootfs for deployment with v1.0, st
 Optional: To copy over any files to the rootfs, access the SD card through a personal, or lab computer and copy the files over into the usr/bin, or /lib folders to be accessible once the SD card is used to boot the zedboard.
 
 
-Ubuntu rootfs tar: [ubuntu-base-16.04-core-armhf](http://cdimage.ubuntu.com/ubuntu-base/releases/16.04/release/ubuntu-base-16.04-core-armhf.tar.gz)
+Ubuntu rootfs tar: [ubuntu-base-14.04.3-core-armhf](http://cdimage.ubuntu.com/ubuntu-base/releases/14.04.3/release/ubuntu-base-14.04.3-core-armhf.tar.gz)
 Download and then follow instructions in the Booting with Non Xilinx rootfs section.
 ANY SD CARD PREPARED BY GD-I HAS THE LOGIN INFORMATION ubuntu:root
 
@@ -199,7 +199,7 @@ Once the device tree is up-to-date, rebuild the kernel using the petalinux-build
 
 The current working build is posted at the top of this page. However if you want to use a different rootfs here are the steps that you will need to follow. This example is written for the ubuntu core, but there are other options such as linaro.
 
-[Ubuntu Core Releases](http://cdimage.ubuntu.com/ubuntu-core/releases/)
+[Ubuntu Core Releases](http://cdimage.ubuntu.com/ubuntu-base/releases/)
 
 [Linaro Downloads](http://www.linaro.org/downloads/)
 
