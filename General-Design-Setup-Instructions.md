@@ -22,7 +22,8 @@ In order to run an up-to-date version of the rootfs for deployment with v1.0, st
 Optional: To copy over any files to the rootfs, access the SD card through a personal, or lab computer and copy the files over into the usr/bin, or /lib folders to be accessible once the SD card is used to boot the zedboard.
 
 
-Ubuntu rootfs tar: [ubuntu-core-14.04.3-core-armhf](http://cdimage.ubuntu.com/ubuntu-core/releases/14.04.3/release/ubuntu-core-14.04.3-core-armhf.tar.gz) Download and then follow instructions in the Booting with Non Xilinx rootfs section.
+Ubuntu rootfs tar: [ubuntu-base-16.04-core-armhf](http://cdimage.ubuntu.com/ubuntu-base/releases/16.04/release/ubuntu-base-16.04-core-armhf.tar.gz)
+Download and then follow instructions in the Booting with Non Xilinx rootfs section.
 ANY SD CARD PREPARED BY GD-I HAS THE LOGIN INFORMATION ubuntu:root
 
 ## Table of Contents ##
