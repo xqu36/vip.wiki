@@ -14,7 +14,9 @@
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-6. [Relevant Issues](#relevant-issues)
+6. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
+
+7. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -278,6 +280,10 @@ Network](https://pdfs.semanticscholar.org/cd34/eaa0029ba9f6cfc4a1ed64722e05a4760
 Identifying Train Events](http://cs229.stanford.edu/proj2012/McKennaMcLaren-AcousticEventDetectionUsingMachineLearningIdentifyingTrainEvents.pdf)
 * [PREDICTION OF GROUND VIBRATION FROM
 RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al.pdf)
+
+# Distance Sensors
+
+For more information on the Distance Sensors, please read [this](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors).
 
 # Relevant Issues
 ***
