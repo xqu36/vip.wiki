@@ -206,6 +206,8 @@ The next step for this part of the project is to get the GPS working with the PP
 
 # Setting up the ADC
 
+Read [this](https://github.gatech.edu/llerner3/vip/wiki/ADC-Tutorial) for a tutorial on the ADC.
+
 [This](https://www.adafruit.com/product/1085) is the ADC that we are using. The ADs1115 is a 16 bit ADC that does 860 samples/sec over I2C and can run on 2v to 5v power/logic. Configuring it with the Raspberry Pi, downloading and installing the libraries, can be done by following [this tutorial](https://learn.adafruit.com/raspberry-pi-analog-to-digital-converters/ads1015-slash-ads1115).
 
 Using the ADC in comparator mode should be investigated for future work on the node. 
