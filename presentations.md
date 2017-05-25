@@ -3,18 +3,22 @@
 
 ## Embedded Vision
 [Week 4](doc/presentations/2017_spring/2017_spring_week_4_embedded_vision.pdf)
+
 [Week 6](doc/presentations/2017_spring/2017_spring_week_6_embedded_vision.pdf)
 
 ## General Design
 [Week 4](doc/presentations/2017_spring/2017_spring_week_4_general_design.pdf)
+
 [Week 6](doc/presentations/2017_spring/2017_spring_week_6_general_design.pdf)
 
 ## Security and Trust
 [Week 4](doc/presentations/2017_spring/2017_spring_week_4_security_trust.pdf)
+
 [Week 6](doc/presentations/2017_spring/2017_spring_week_6_security_trust.pdf)
 
 ## Software Development
 [Week 4](doc/presentations/2017_spring/2017_spring_week_4_software_development.pdf)
+
 [Week 6](doc/presentations/2017_spring/2017_spring_week_6_software_development.pdf)
 
 ## Previous Semesters
