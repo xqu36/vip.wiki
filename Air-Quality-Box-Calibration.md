@@ -22,6 +22,13 @@ Keep in mind that the total flow rate must be greater than the flow rate of the 
 
 ![](Air_Quality_Sensor_Suite/Enclosure/notes.JPG)
 
+Here is the formula for determining the flow required to achieve a target NO2 concentration:
+![](Air_Quality_Sensor_Suite/Enclosure/Eq1.gif)
+
+For example, at the time of writing, we used an NO2 tank with a total concentration of 98500ppb. Arbitrarily choosing a value the flow of the N2 tank and with a 200ppb NO2 value in mind, the above equation produces the desired NO2 flow rate:
+
+![](Air_Quality_Sensor_Suite/Enclosure/Eq2.gif)
+
 4. Create an equation for turning raw ADC values into voltages. As of now this is done by multiplying each reading by (.512 / 32767). It depends on the gain setting of the ADC look at the first couple of lines in the code and it will be clear how to turn readings into voltages.
 
 5. Create a running average of ~3min of each reading to help smoothen out the graph. This is an example of a zero measurement, two concentrations, another zero reading then a bunch of different concentrations:
