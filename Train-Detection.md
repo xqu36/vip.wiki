@@ -173,7 +173,9 @@ When editing the fona file, instead of uncommenting just the raspi line, change:
 ``` 
 To
 ```
-/dev/ttyS0       //new
+/dev/ttyS0       //new direct connection
+or
+/dev/fona        //If udev rule has been made with serial cable
 ``` 
 You can now follow the tutorial from the Rasperry PI 2 section. 
 
