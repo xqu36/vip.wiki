@@ -4,6 +4,7 @@
     1.  [Prototype](#prototype)
 
 2. [Setting up PI](#setting-up-pi)
+    2.  [Device Assignment](#device-assignment)
 
 3. [Enabling the FONA](#enabling-the-fona)
 
@@ -97,6 +98,24 @@ When getting a new RPI to work with it is important that you do not forget to en
 ```
 sudo raspi-config
 ``` 
+
+# Device Assignment
+
+One issue with using USB devices with the raspberry pi, is that they are assigned their /dev/ttyUSBx number in the order they are recognized. This creates issues where they can be assigned different ID's on boot. In order to get a persistent name for these USB devices we need to set up a udev rule for these. The following [link](https://www.element14.com/community/community/design-challenges/sci-fi-your-pi/blog/2015/07/15/persistent-names-for-usb-devices) gives the instructions on how to accomplish this. I followed these instructions, but at the end my udev rules were.
+
+```
+KERNEL=="1-1.3", SUBSYSTEMS=="usb", SYMLINK+="nano"
+KERNEL=="1-1.4", SUBSYSTEMS=="usb", SYMLINK+="fona"
+```
+In our python control script, that means that they can be accessed via:
+
+```
+/dev/fona
+/dev/nano
+```
+But, this also means that we are assigning aliases directly to the ports that these devices are being plugged into. Thus when assembling these nodes, care has to be taken during assembly. The following picture shows you the correct places to plug in the USB devices.
+
+[[images/trainDetection/pi3-usb_520.png]]
 
 # Enabling the FONA
 
