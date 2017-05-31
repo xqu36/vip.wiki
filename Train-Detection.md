@@ -267,14 +267,14 @@ You must call it 2 times in at least 2 seconds to wake the device up. It spends 
 Also, the i2c communication is non-standard and it does not store the information in user-accessible registers. More information can be found [here](http://sopwith.ismellsmoke.net/wp-content/uploads/2014/03/PI-How-To-AM2315.pdf).
 
 Wiring the sensor is fairly straightforward.
-
+```
 Aosong     |   RPI
 ___________|________   
 yellow     |   SDA (requires 10k ohm pull-up resistor connected to +5v)
 white      |   SCL (requires 10k ohm pull-up resistor connected to +5v)
 Black      |   GND
 Red        |   +5v
-
+```
 After that you need to install [this](https://github.com/roder/aosong). 
 
 This should now allow you to query the sensor in the control script. 
