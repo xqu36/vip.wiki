@@ -4,7 +4,7 @@
     1.  [Prototype](#prototype)
 
 2. [Setting up PI](#setting-up-pi)
-    2.  [Device Assignment](#device-assignment)
+    1. [Device Assignment](#device-assignment)
 
 3. [Enabling the FONA](#enabling-the-fona)
 
