@@ -257,7 +257,7 @@ i2cdump -y 1 <address of device (eg 0x48) b
 
 The internal box temperature/humidity in the train box is monitored by an [Am2315](https://www.adafruit.com/product/1293). This sensor has a few problems with it that you need to be aware of. The datasheet has the incorrect i2c device id listed. The correct one is 0x5c. This can be found by quickly calling the following command twice:
 
-[[images/trainDetection/finding aosong id.png]]
+[[images/trainDetection/finding_aosong_id.PNG]]
 
 ```
 sudo i2cdetect -y 1
