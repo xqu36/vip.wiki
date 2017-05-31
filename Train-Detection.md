@@ -10,16 +10,19 @@
 
 4. [Setting up the ADC](#setting-up-the-adc)
 
-5. [Microphone](#microphone)
+5. [Temperature/Humidity](#temperature-and-humidity)
+
+6. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-6. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
+7. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
 
-7. [Relevant Issues](#relevant-issues)
+8. [Relevant Issues](#relevant-issues)
 
 # Overview
+
 
 <img src = "https://github.gatech.edu/storage/user/5026/files/d8065582-2563-11e7-8ce4-31be249fb592">
 
@@ -98,6 +101,7 @@ When getting a new RPI to work with it is important that you do not forget to en
 ```
 sudo raspi-config
 ``` 
+Please note that the current hardware and control script only work with python3. 
 
 # Device Assignment
 
@@ -249,6 +253,29 @@ You can then take the address given by the previous command and dump the content
 ```
 i2cdump -y 1 <address of device (eg 0x48) b
 ```
+# Temperature and Humidity
+
+The internal box temperature/humidity in the train box is monitored by an [Am2315](https://www.adafruit.com/product/1293). This sensor has a few problems with it that you need to be aware of. The datasheet has the incorrect i2c device id listed. The correct one is 0x5c. This can be found by quickly calling the following command twice:
+
+```
+sudo i2cdetect -y 1
+```
+You must call it 2 times in at least 2 seconds to wake the device up. It spends most of its time in sleep mode and only wakes up upon request. This is to keep the circuitry from interfering with the humidity detection. 
+
+Also, the i2c communication is non-standard and it does not store the information in user-accessible registers. More information can be found [here](http://sopwith.ismellsmoke.net/wp-content/uploads/2014/03/PI-How-To-AM2315.pdf).
+
+Wiring the sensor is fairly straightforward.
+
+Aosong     |   RPI
+___________|________   
+yellow     |   SDA (requires 10k ohm pull-up resistor connected to +5v)
+white      |   SCL (requires 10k ohm pull-up resistor connected to +5v)
+Black      |   GND
+Red        |   +5v
+
+After that you need to install [this](https://github.com/roder/aosong). 
+
+This should now allow you to query the sensor in the control script. 
 
 # Microphone
 
