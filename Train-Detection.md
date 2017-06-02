@@ -12,14 +12,16 @@
 
 5. [Temperature/Humidity](#temperature-and-humidity)
 
-6. [Microphone](#microphone)
+6. [Accelerometer](#accelerometer)
+
+7. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-7. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
+8. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
 
-8. [Relevant Issues](#relevant-issues)
+9. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -277,7 +279,25 @@ Red        |   +5v
 ```
 After that you need to install [this](https://github.com/roder/aosong). 
 
-This should now allow you to query the sensor in the control script. 
+This should now allow you to query the sensor in the control script. There is currently an issue with the way that we are polling this sensor that means it is not always returning a value (6/2/2017). 
+
+# Accelerometer
+
+The [accelerometer](https://www.adafruit.com/product/2019) we are using is the MMA8451. It is a Triple-Axis Accelerometer with a 14-bit ADC. It is currently wired to and used by the Nano. Here is the wiring diagram:
+
+```
+MMA8451  |  Nano
+_________|________   
+SDA      |   SDA 
+SCL      |   SCL 
+GND      |   GND (Note this is on the Nano not the buck converter)
+VIN      |   +5v (Note this is on the Nano not the buck converter)
+```
+It currently is set up to operate via the [Lidar and Accelerometer code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/lidarAndAccel.ino). It currently only calculates and transmits acceleration data that has been normalized. We should expand this to velocity, displacement and then vibration later if necessary. It is possible to actually enable this in the hardware of the chip (ref: [here](http://cache.freescale.com/files/sensors/doc/app_note/AN4070.pdf)
+
+Some excellent resources for information on detecting vibration with accelerometers can be found [here](https://physics.stackexchange.com/questions/153159/calculate-speed-from-accelerometer) and [here](https://www.bksv.com/media/doc/br0094.pdf)
+
+After we have recorded what effect a train has on this sensor we will have a better idea of what we need to calculate to detect a train event. This mostly depends on how much displacement the train passage has on the sensor. 
 
 # Microphone
 
