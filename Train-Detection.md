@@ -162,6 +162,8 @@ For more information on the FONA, visit [this](https://github.gatech.edu/llerner
 
 <img src="https://cdn-learn.adafruit.com/assets/assets/000/017/881/original/adafruit_products_RaspberryPi_bb.png?1404844595">
 
+## Please Note that if you are using the USB to serial converter, you do not have to disable the system serial!!!!
+
 The linked library on github no longer works to disable the serial connection on the PI. This can now be done using:
 
 ```
