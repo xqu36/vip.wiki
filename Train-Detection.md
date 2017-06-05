@@ -1,7 +1,8 @@
 # Table of Contents
 
 1. [Overview](#overview)
-    1.  [Prototype](#prototype)
+    1.  [Alpha Prototype](#alpha-prototype)
+    2.  [Beta Prototype](#beta-prototype)
 
 2. [Setting up PI](#setting-up-pi)
     1. [Device Assignment](#device-assignment)
@@ -25,10 +26,7 @@
 
 # Overview
 
-
-<img src = "https://github.gatech.edu/storage/user/5026/files/d8065582-2563-11e7-8ce4-31be249fb592">
-
-The city of Decatur has requested that we build nodes capable of detecting when trains pass through the city as well as the detection of atmospheric chlorine. This page aims to detail the processes the team took on thisissue. We are currently using raspberry pi's to develop the basis for the project. For some references to older work using pi's refer to [this page](https://github.gatech.edu/llerner3/vip/wiki/getting_started_testing_sensors). 
+The city of Decatur has requested that we build nodes capable of detecting when trains pass through the city as well as the detection of atmospheric chlorine. This page aims to detail the processes the team took on this issue. We are currently using raspberry pi's to develop the basis for the project. For some references to older work using pi's refer to [this page](https://github.gatech.edu/llerner3/vip/wiki/getting_started_testing_sensors). 
 
 The train track in Decatur is a CSX line that runs at a variable time. The goal is to produce a detection node that can sense the trains before they come into the city and relay this information in a useful manner. The most widely used methods to detect if a train is on a given track involve physical interaction with the rails, however this is not available to us. With this in mind, the team considered many sensors and decided that the following are the most useful for this application:
 
@@ -38,8 +36,6 @@ The train track in Decatur is a CSX line that runs at a variable time. The goal 
 * Vibration 
 * Camera
 * Laser
-
-For the final Spring 2017 design, only Lidar, Sonar and a Microphone are used for the actual detection of a train passage. To speed up prototyping Raspberry PI 3's were used, but this will change in future iterations of the design.
 
 At the Decatur sites we are planning to place the nodes, there will not be an internet connection provided. This required us to enable a mobile data connection from a [FONA](3G-Integration). 
 
@@ -53,7 +49,9 @@ The password should either be raspberry or general design.
 
 The latest code for this project is located [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
 
-## Prototype
+## Alpha Prototype
+
+<img src = "https://github.gatech.edu/storage/user/5026/files/d8065582-2563-11e7-8ce4-31be249fb592">
 
 Due to the variable nature of the train schedule in Decatur, and the need for audio data of a train event, we built a node to record audio data over the course of a day at the Decatur location for future analysis. The node is powered by the 12v waterproof PSU and has a 5v Buck Converter to power a USB hub, which powers the PI and FONA. Aside from the raspberry pi, there is a FONA for a potential (yet currently unused) data connection, and a waterproof mic to continuously record data. The pi has a script to record audio using the mic for a user specified amount of time. An example to run it is:
 
@@ -67,6 +65,7 @@ The bash script is:
 FILENAME=$(date +"%Y%m%d_%H%M")
 
 #record with sudo since arecord seems to want root privledges
+
 sudo arecord -f dat -D plughw:0,0 -d $1 ./record/${FILENAME}.wav
 [ $? -eq 0 ] || exit $?
 ```
@@ -93,6 +92,30 @@ To remove a job:
 crontab -r
 ```
 Each file is around 650,000 KB or .675 GB. With the SD card having 19.4 GB free, this should give us approximately 29-30 hours of recording.  
+
+# Beta Prototype
+
+Continuing train node development in summer 2017, we have decided to build a new prototype. The alpha box never got deployed and instead is a backup if needed. 
+
+The Beta Box™ contains:
+
+* RPI 3
+* Arduino Nano
+* Power Stuff (waterproof 12v PSU and 5v Buck Converter)
+* Fona 808 (connected via usb to serial cable/breakout)
+* ADS1115 ADC
+* Lidar-Lite v3
+* Waterproof Sonar
+* AM2315 Temperature and Humidity sensor (internal)
+* MMA8451Q Accelerometer 
+* Waterproof mic + USB hookup
+
+### TO DO --- MAKE A Circuit Diagram
+
+```
++12v | Buck Converter | MIC | RPI | NANO | Lidar | Ultrasonic | ADC | MMA8451Q | FONA
+
+```
 
 # Setting up PI
 
@@ -255,6 +278,19 @@ You can then take the address given by the previous command and dump the content
 ```
 i2cdump -y 1 <address of device (eg 0x48) b
 ```
+
+Here is a wiring table for the ADC
+```
+ADC        |   RPI  | Ultrasonic | Buck Converter
+___________|________|____________|_______________   
+SDA        |   SDA  |            |
+SCL        |   SCL  |            |
+GND        |   GND  |   GND      |    GND
+VDD        |        |   V+       |    5v Out
+A0         |        |   3        |
+```
+
+
 # Temperature and Humidity
 
 The internal box temperature/humidity in the train box is monitored by an [Am2315](https://www.adafruit.com/product/1293). This sensor has a few problems with it that you need to be aware of. The datasheet has the incorrect i2c device id listed. The correct one is 0x5c. This can be found by quickly calling the following command twice:
@@ -328,6 +364,17 @@ the file to change is located here:
 /usr/share/alsa/alsa.conf
 ```
 This should get rid of the Alsa error messages when you attempt to open the audio connection. 
+
+Wiring the MIC is as follows:
+
+```
+MIC      |  Microphone Jack Converter |    PSU  |
+_________|____________________________|_________|   
+Red      |                            |  +12v   |
+Black    |   GND Wire                 |   GND   |
+Yellow   |   Red and Black            |         |
+```
+The microphone jack converter is then plugged into the purple port on the USB adapter, which is in turn plugged into a USB port on the RPI. Please refer to the picture under the UDEV rules for where to plug it into. 
 
 ## Audio Privacy
 
