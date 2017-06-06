@@ -159,6 +159,8 @@ For more information on the FONA, visit [this](https://github.gatech.edu/llerner
 * FONA GND to FONA Key.
 * FONA TX to Raspberry Pi RXD.
 * FONA RX to Raspberry Pi TXD.
+* FONA RST to GPIO18 (Optional and not pictured. Must do this to enable hardware reset in code)
+
 
 <img src="https://cdn-learn.adafruit.com/assets/assets/000/017/881/original/adafruit_products_RaspberryPi_bb.png?1404844595">
 
@@ -315,7 +317,7 @@ ___________|________
 yellow     |   SDA (requires 10k ohm pull-up resistor connected to +5v)
 white      |   SCL (requires 10k ohm pull-up resistor connected to +5v)
 Black      |   GND
-Red        |   +5v
+Red        |   +5v (Buck Converter)
 ```
 After that you need to install [this](https://github.com/roder/aosong). 
 
@@ -333,7 +335,7 @@ SCL      |   SCL
 GND      |   GND (Note this is on the Nano not the buck converter)
 VIN      |   +5v (Note this is on the Nano not the buck converter)
 ```
-It currently is set up to operate via the [Lidar and Accelerometer code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/lidarAndAccel.ino). It currently only calculates and transmits acceleration data that has been normalized. We should expand this to velocity, displacement and then vibration later if necessary. It is possible to actually enable this in the hardware of the chip (ref: [here](http://cache.freescale.com/files/sensors/doc/app_note/AN4070.pdf)
+It currently is set up to operate via the [Lidar and Accelerometer code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/lidarAndAccel.ino). It currently only calculates and transmits acceleration data that has been normalized. We should expand this to velocity, displacement and then vibration later if necessary. It is possible to actually enable this in the hardware of the chip (ref: [here](http://cache.freescale.com/files/sensors/doc/app_note/AN4070.pdf))
 
 Some excellent resources for information on detecting vibration with accelerometers can be found [here](https://physics.stackexchange.com/questions/153159/calculate-speed-from-accelerometer) and [here](https://www.bksv.com/media/doc/br0094.pdf)
 
@@ -407,6 +409,19 @@ RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al
 # Distance Sensors
 
 For more information on the Distance Sensors, please read [this](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors).
+
+Wiring Table for Lidar and Ultrasonic:
+
+```
+ADC        |   Nano | Ultrasonic |   Lidar
+___________|________|____________|_______________   
+A0         |        |     3      |
+           |   GND  |   GND      |    Black
+           |   +5v  |            |    Red
+           |    A4  |            |    Blue
+           |    A5  |            |    Green
+           |        |  V+ -> +5v |    
+```
 
 # Relevant Issues
 ***
