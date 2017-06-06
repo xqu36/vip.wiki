@@ -1,7 +1,7 @@
 ## Project Home
-* [Version 1 Release](! Version 1)
-    * [Version 1.1 Update](! Version 1.1)
-* [Version 2 Release](! Version 2)
+* [Version 1 Release](!-version-1)
+    * [Version 1.1 Update](!-version-1.1)
+* [Version 2 Release](!-version-2)
 
 ***
 
@@ -13,7 +13,7 @@
 * [Current Inventory and Purchase Order List](doc/general/tech_cities_inventory.xlsx)
 
 ### Getting Started Guides:
-* [Using the Class Repository](! - Class Logistics)
+* [Using the Class Repository](!-class-logistics)
 * [Using the Virtual Machine](getting_started_vm)
 * [Vivado](getting_started_vivado)
 * [Petalinux](getting_started_petalinux)
