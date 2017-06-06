@@ -119,12 +119,53 @@ The Beta Box™ contains:
 
 ```
 
-All of the scripts, libraries, and security certificates are located in /usr/. 
+All of the scripts, libraries, and security certificates are located in /usr/. For more information see Communicating with the Server at the end of the page. 
 
+Upon boot there is a cronjob to start the [TrainSensors.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) script. To set this up as a cronjob, make a textfile called cronjob.txt.
 
+```
+sudo nano cronjob.txt
 
-Upon boot there is a cronjob to start the [TrainSensors.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) script. To set this up as a cronjob, 
+and enter...
 
+@reboot sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
+```
+This tells the PI that upon boot it should wait 1 minute and then run the command 
+```
+sudo python3 TrainSensors.py >> log.txt 2>&1
+```
+
+The first part runs the Train sensor control script. The second logs all messages and errors to a file called log.txt that is located in /usr/train. Please note the use of absolute file paths. If there are any relative file paths in the cronjob it will cause an error. The files to run also have to be places in /usr/ or some other permanent location. Putting them in /home/pi will cause an error as it has not been mounted at boot. 
+
+To actually get the cronjob to run, type the following:
+
+```
+crontab cronjob.txt
+``` 
+If everything is correct, there should be no message as output. To check that you have a cronjob scheduled:
+
+```
+crontab -l
+```
+To remove a cronjob:
+```
+crontab -r
+```
+After the pi reboots, if you want to check if the script has been run correctly you can navigate to the log.txt file and cat the output to the terminal or use:
+```
+pgrep -af python
+```
+If the task is scheduled you will see
+```
+pi@raspberrypi:~$ pgrep -af python3
+583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
+
+if running you will see...
+
+pi@raspberrypi:~$ pgrep -af python3
+583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
+884 /usr/bin/python3 /usr/train/TrainSensors.py
+```
 # Setting up PI
 
 The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
