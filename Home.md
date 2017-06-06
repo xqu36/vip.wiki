@@ -13,7 +13,7 @@
 * [Current Inventory and Purchase Order List](doc/general/tech_cities_inventory.xlsx)
 
 ### Getting Started Guides:
-* [Using the Class Repository](!-class-logistics)
+* [Using the Class Repository](!---class-logistics)
 * [Using the Virtual Machine](getting_started_vm)
 * [Vivado](getting_started_vivado)
 * [Petalinux](getting_started_petalinux)
