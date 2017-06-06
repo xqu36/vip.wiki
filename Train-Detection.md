@@ -452,9 +452,12 @@ To access the MongoDB server you have to be on the school network or use the any
 anyc.vpn.gatech.edu
 ```
 
-after that use putty and connect via <username>@techcities.vip.gatech.edu. Note that to access the data, you have to have sudo privileges. 
+after that use putty and connect via 
 
-After login type:
+```
+<username>@techcities.vip.gatech.edu.
+```
+Note that to access the data, you have to have sudo privileges. After login type:
 
 ```
 su <username>
