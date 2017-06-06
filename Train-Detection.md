@@ -3,7 +3,7 @@
 1. [Overview](#overview)
     1.  [Alpha Prototype](#alpha-prototype)
     2.  [Beta Prototype](#beta-prototype)
-
+     
 2. [Setting up PI](#setting-up-pi)
     1. [Device Assignment](#device-assignment)
 
@@ -22,7 +22,9 @@
 
 8. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
 
-9. [Relevant Issues](#relevant-issues)
+9. [Communication With the Server](#communication-with-the-server)
+
+10. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -116,6 +118,12 @@ The Beta Box™ contains:
 +12v | Buck Converter | MIC | RPI | NANO | Lidar | Ultrasonic | ADC | MMA8451Q | FONA
 
 ```
+
+All of the scripts, libraries, and security certificates are located in /usr/. 
+
+
+
+Upon boot there is a cronjob to start the [TrainSensors.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) script. To set this up as a cronjob, 
 
 # Setting up PI
 
@@ -422,6 +430,58 @@ A0         |        |     3      |
            |    A5  |            |    Green
            |        |  V+ -> +5v |    
 ```
+
+# Communication With the Server
+
+For some background on the server read [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Accessing-Server-Data) and [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Node-to-Server-Communication). Some of this data is out of date. The mongoDb server is located at techcities.vip.gatech.edu. To get the node to communicate with the server you need the required security certificates. Information on how to generate new ones can be found [here](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts), but note that all nodes are currently using the same certificates to enable remote software updates.
+
+The security certificates that allow us to communicate with the server are located in /usr/security/ for the train node. For a fresh build you need to ask Jude or Jay for a copy of these. You can then use winSCP to transfer the files to the PI and extract the tar file. They should be located one directory above SSLClient.py. Please note that in order to get the cronjob to execute correctly, you can NOT use relative directory references. For example:
+
+```
+ca_certs="../security/cacert.crt",   #This will break things
+
+instead use...
+
+ca_certs="/usr/security/cacert.crt",
+```
+Repeat this for any file locations in your script. In the future we could rewrite the script to use os.path.join().
+
+To access the MongoDB server you have to be on the school network or use the anyconnect VPN to connect to:
+
+```
+anyc.vpn.gatech.edu
+```
+
+after that use putty and connect via <username>@techcities.vip.gatech.edu. Note that to access the data, you have to have sudo privileges. 
+
+After login type:
+
+```
+su <username>
+
+after successful login...
+
+cd /home/mongodb/
+./start_mongo_logged_in_as_python_ssl_server.sh
+```
+This will log you into the mongoDB server that has the data. To search for the most recent entries type:
+
+```
+db.incoming_sensor_data.find().sort({ "_id" : -1}).limit(5).pretty()
+```
+To find a node based on id use:
+```
+db.incoming_sensor_data.find({ "Identity" : "Train Node!").sort({ "_id" : -1}).limit(5).pretty()
+```
+If the server has crashed (right now happens very frequently), you can tell if there are no updates, exit mongoDB and refresh the server.
+
+```
+exit
+
+cd cronnScripts/
+sudo ./refreshServer.sh
+```
+This should restart the server and allow new data to be entered in. 
 
 # Relevant Issues
 ***
