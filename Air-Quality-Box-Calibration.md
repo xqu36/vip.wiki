@@ -56,4 +56,9 @@ The following graphs contain new calibration curves for NO2 and OX, respectively
 
 ### Improvements:
 
+A simple moving average (SMA) was added to help smooth out the data. Since the Alphasense sensors have a +/-15ppb accuracy, using an SMA shows more clearly the sensors' response. Below is an example of setting the window size of the SMA from 10 to 50 data points. The blue graph line shows the NO2_ppb values being outputted from the Arduino. The red graph line shows the SMA. The more data points, the more the history to base the SMA on and the smoother the data. NOTE: due to the limited amount of flash memory of the Arduino Nano the window size cannot be very large.
+
+![NO2 SMA](images/general_design/AirQuality/sma_n=10.png) 
+![NO2 SMA](images/general_design/AirQuality/sma_n=50.png) 
+
 There needs to be some testing to see what happens when we change the temperature of the box. From the data sheet it appears that this is taken into account by transforming the slope (sensitivity) but more research testing should be done.
