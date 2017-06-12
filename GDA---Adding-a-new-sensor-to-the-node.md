@@ -1,6 +1,6 @@
 This guide walks you through the process of adding a new sensor to an existing box.  The steps that follow take you from initial sensor testing to writing scripts that send data to the server. Included are the code and results from testing and integrating the MB7363 ultrasonic sensor, Sharp 47 2Y0A710 infrared, and "microphone". 
 
-##Table of Contents##
+## Table of Contents ##
 
 1. [Testing Sensors](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#testing-sensors)
 2. [Hardware Considerations](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#hardware-considerations)
@@ -9,7 +9,7 @@ This guide walks you through the process of adding a new sensor to an existing b
 5. [Future Work](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#future-work)
 5. [FAQ](https://github.gatech.edu/llerner3/vip/wiki/GDA:-Adding-a-new-sensor-to-the-node#faq)
 
-##Testing Sensors##
+## Testing Sensors ##
 
 TO USE THE R-PI, the guide for setting up and testing the sensor can be found [here](getting_started_testing_sensors).
 
@@ -17,7 +17,7 @@ Otherwise, the arduino uno is a microcontroller that allows fast prototyping for
 
 We used arduinos for initial field-testing due to its straightforward IDE that allows rapid prototyping. A drawback is that the scripts used on zedboard are written in python, so you would need to translate any scripts you found useful on the arduino into python. 
 
-##Hardware considerations##
+## Hardware considerations ##
 
 Depending on the sensor, you may need to construct additional hardware. For the initial release, the ultrasonic and infrared sensors work optimally when sensing around waist stomach/waist level.  As a result, an auxiliary box was constructed to house the ultrasonic and infrared sensor. the auxiliary box will be connected to the main box via ethernet.  
 
@@ -40,7 +40,7 @@ Here is the partially complete auxiliary box.  All that is left is to drill a ho
 
 <img src="https://github.gatech.edu/storage/user/8153/files/e4301246-07cb-11e6-9352-ba97675bbf60" width="400">
 
-##Writing python scripts##
+## Writing python scripts ##
 
 How you choose to filter data depends on the type of sensor as well as the data that the sensor sends.  For the initial release, a simple moving average was implemented to reduce noise from the ultrasonic and infrared sensors. Python scripts were used because the raspberry pi runs python out of the box. While many of the libraries are standard, the raspberry pi may not come installed with them. The ones used for the initial release were: 
 
@@ -94,8 +94,8 @@ If you want to run the script on the Zedboard, follow the General Design instruc
      sudo python name_of_file.py
 Sudo is necessary for the script to have access to the I2C bus.
 
-##Adding json##
-
+## Adding json ##
+  
 The easiest way to to create a JSON file is to convert it from a csv file. However, we don't want to keep too much data on the board, so we will be using StringIO instead of creating an actual csv file.
 
 The modules you'd need for this are:
@@ -142,16 +142,16 @@ All of this is written in one line. If you want to format it for human reading, 
 
     data = json.dumps(list(csv.DictReader(output,fields)), indent=4)
 
-##Future Work##
+## Future Work ##
 
 - Add the mic to master script
 - remove terminal interaction from script once debugging is done
 - begin work on pre-processing in vivado
 - enable XADC on FPGA
 
-##FAQ##
+## FAQ ##
 - If your code is crashing, like in the following image:
-![Name](images/general_design/errors/problem reading sensor on bus.png "Name")
+[[images/general_design/errors/problem reading sensor on bus.png]]
 
 add the following lines of code somewhere in your program:
 
@@ -164,12 +164,12 @@ This helps with some quick debugging.
 
 - If the terminal looks weird after you type in a particularly long command (such as scp) as in this picture:
 
-![Name](images/general_design/errors/terminal_weirdness.png "Name")
+[[images/general_design/errors/terminal_weirdness.png]]
 
 Just click enter a few times and keep typing. THis isn't actually a problem.
 
 - If a file is in the directory when you run ls but not recognized when you run your script:
 
-![Name](images/general_design/errors/madeleyne_I CAN SEE YOU.png "Name")
+[[images/general_design/errors/madeleyne_I CAN SEE YOU.png]]
 
 In this image Adafruit_I2C.py is the problem. Note how it appears bolded after the ls command is run. To fix this, scp a fresh copy of the file into the directory. 
