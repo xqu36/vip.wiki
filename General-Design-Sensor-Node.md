@@ -3,15 +3,15 @@
 This is an overview of the physical considerations for constructing a senor node
 
 1. [Box Considerations](General-Design-Sensor-Node#box-considerations)
- 2. [3D Printing](General-Design-Sensor-Node#3d-printing)
-  3. [Working in Solid works](General-Design-Sensor-Node#working-in-solid-works)
-  3. [Commercial Box](General-Design-Sensor-Node#commercial-box)
-   4. [Construction of Box](construction-of-box)
+    1. [3D Printing](General-Design-Sensor-Node#3d-printing)
+    2. [Working in Solid works](General-Design-Sensor-Node#working-in-solid-works)
+    3. [Commercial Box](General-Design-Sensor-Node#commercial-box)
+    4. [Construction of Box](construction-of-box)
 
 2. [Power Considerations](General-Design-Sensor-Node#power-systems)
-  2. [Power Supply](General-Design-Sensor-Node#power-supply)
-   3. [Power Regulator](General-Design-Sensor-Node#power-regulator)
-    4. [Power Relay](General-Design-Sensor-Node#power-relay)
+    1. [Power Supply](General-Design-Sensor-Node#power-supply)
+    2. [Power Regulator](General-Design-Sensor-Node#power-regulator)
+    3. [Power Relay](General-Design-Sensor-Node#power-relay)
 
 ## Box Considerations ##
 
