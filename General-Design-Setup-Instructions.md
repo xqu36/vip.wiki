@@ -30,24 +30,23 @@ ANY SD CARD PREPARED BY GD-I HAS THE LOGIN INFORMATION ubuntu:root
 ## Table of Contents ##
 
 1. [Software Setup](General-Design-Setup-Instructions#table-of-contents)
- 2. [Installing Petalinux](General-Design-Setup-Instructions#installing-petalinux)
- 3. [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation)
-   4. [Non Xilinx Kernel Options and Setup](General-Design-Setup-Instructions#non-xilinx-kernel)
-    5. [Non Xilinx Rootfs Options](General-Design-Setup-Instructions#non-xilinx-rootfs)
-     6. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
-      7. [Configuring Device Tree](General-Design-Setup-Instructions#configuring-device-tree)
+   1. [Installing Petalinux](General-Design-Setup-Instructions#installing-petalinux)
+   2. [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation)
+   3. [Non Xilinx Kernel Options and Setup](General-Design-Setup-Instructions#non-xilinx-kernel)
+   4. [Non Xilinx Rootfs Options](General-Design-Setup-Instructions#non-xilinx-rootfs)
+   5. [Configuring Projects](General-Design-Setup-Instructions#configuring-projects)
+   6. [Configuring Device Tree](General-Design-Setup-Instructions#configuring-device-tree)
 
 2. [Hardware Setup](General-Design-Setup-Instructions#sd-card-setup)
- 3. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
- 4. [Booting with a Non Xilinx Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
-   5. [Chrooting](General-Design-Setup-Instructions#chrooting)
-    6. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
+    1. [SD Card Setup](Basic-Board-SD-Boot-Setup#sd-card-setup)
+    2. [Booting with a Non Xilinx Rootfs](General-Design-Setup-Instructions#booting-with-non-xilinx-rootfs)
+    3. [Chrooting](General-Design-Setup-Instructions#chrooting)
+    4. [Adding Modules via FTP](General-Design-Setup-Instructions#adding-modules-via-ftp)
 
 3. [Interacting With the Board](General-Design-Setup-Instructions#interacting-with-the-board)
- 4. [Using Latest General Design Build](General-Design-Setup-Instructions#running-gen-des-ubuntu-rootfs)
-   5. [Download and Unpackage](General-Design-Setup-Instructions#download-and-unpackage)
-    6. [Connecting to a Network](General-Design-Setup-Instructions#using-dhcp)
-
+    1. [Using Latest General Design Build](General-Design-Setup-Instructions#running-gen-des-ubuntu-rootfs)
+    2. [Download and Unpackage](General-Design-Setup-Instructions#download-and-unpackage)
+    3. [Connecting to a Network](General-Design-Setup-Instructions#using-dhcp)
 
 4. [Issues and FAQ](General-Design-Setup-Instructions#issues-and-faq)
  
@@ -61,7 +60,7 @@ Here is where you can [Download Ubuntu](http://www.ubuntu.com/download).
 
 This is a guide to get you going on [Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/).
 
-![flowchart](images/general_design/projectcreationchart.png "Flowchart")
+[[images/general_design/projectcreationchart.png]]
 
 ## INSTALLING PETALINUX ##
 
@@ -128,10 +127,9 @@ To use a non-xilinx kernel, or to use an updated version, first download the des
 After creating the directory and loading your kernel files, open the configuration window.
 
     petalinux-config
-
-![petalinux-config](images/general_design/petalinux-config-screen.png "Configuration Screen")
-![petalinux-config](images/general_design/petalinux-config-linux-system.png "Linux System")
-![petalinux-config](images/general_design/petalinux-config-kernel-choice.png "Kernel Choice")
+[[images/general_design/petalinux-config-screen.png]]
+[[images/general_design/petalinux-config-linux-system.png]]
+[[images/general_design/petalinux-config-kernel-choice.png]]
 
 Navigate to 'Linux Components Selection -> Kernel ->' and select the kernel version that you want to use. Exit and save from the configuration tool. In order to use the new kernel, the project will have to be rebuilt and packaged following [Petalinux Project Creation](General-Design-Setup-Instructions#petalinux-project-creation) steps.
 
@@ -196,7 +194,7 @@ Once the device tree is up-to-date, rebuild the kernel using the petalinux-build
 
 ## Booting With Non-Xilinx rootfs ##
 
-**NOTE** If you just want a fresh build, GD-I will be uploading a tar file to the shares drive. Alternatively, you can just get the working BOOT.BIN and image.ub along with the 14.04.03 ubuntu rootfs.
+**NOTE** If you just want a fresh build, you can just get the working BOOT.BIN and image.ub along with the 14.04.03 ubuntu rootfs.
 
 The current working build is posted at the top of this page. However if you want to use a different rootfs here are the steps that you will need to follow. This example is written for the ubuntu core, but there are other options such as linaro.
 
@@ -357,7 +355,7 @@ A list of recent activity of your USB ports will appear. Look for the most recen
 
 If this is your first time you may need to change where minicom looks for the device. Choose the third option, "Serial Port Setup" to access the port settings. Hit 'A' to alter the serial device line, and change the entry to match the port which you are using. Use the 'Enter' key to confirm your changes. All of the other settings should match the following:
 
-![minicomsettings](images/general_design/minicom-settings.png "Minicom -s Settings Scren")    
+[[images/general_design/minicom-settings.png]]
 
 Now that you have minicom setup correctly. Chose 'Exit', which should exit you into minicom accessing the Zynq board through the serial device. If you don't see activity in the terminal indicating a booting device, reset the Zynq board and allow the power to cycle off and on again. Once the device displays a command line, enter the boot command to start booting the device.
 
@@ -420,7 +418,7 @@ Currently being resolved.
 
 ### CPU Freq Error Using Ubuntu ###
 
-![cpufrequency](images/general_design/cpufreqerr.png "CPU Frequency Error")
+[[images/general_design/cpufreqerr.png]]
 
 There is a current bug for the Ubuntu core version that we are using that causes a CPU clock frequency error. To solve this you currently have to enter the following:
 
@@ -428,7 +426,7 @@ There is a current bug for the Ubuntu core version that we are using that causes
 
 ### INVALID MAGIC ###
 
-![themagiczarerealz](images/general_design/invalidmagic.png "Linux Runs on Magic.")
+[[images/general_design/invalidmagic.png]]
 
 Your flux capacitor has drained to a recent electrical storm, and your laptop must be placed in the magnetron on Van Leer 6th floor.
 
