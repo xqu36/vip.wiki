@@ -3,28 +3,29 @@
 1. [Overview](#overview)
 
 2. [Adafruit Fona](3G-Integration#adafruit-fona)
- 3. [Important Notes](3G-Integration#important-notes)
- 4. [Pinout Explanations](3G-Integration#pinout-explanations)
-   5. [FONA Basics](3G-Integration#fona-basics)
- 6. [SSL on FONA](3G-Integration#ssl-on-fona)
- 7. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
- 8. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
- 9. [FONA and Raspberry PI](3G-Integration#fona-and-raspberry-pi)
+    1. [Important Notes](3G-Integration#important-notes)
+    2. [Pinout Explanations](3G-Integration#pinout-explanations)
+    3. [FONA Basics](3G-Integration#fona-basics)
+    4. [SSL on FONA](3G-Integration#ssl-on-fona)
+    5. [GPS and Geo Fencing](3G-Integration#gps-and-geo-fencing)
+    6. [Working with the Zedboard](3G-Integration#working-with-the-zedboard)
+    7. [FONA and Raspberry PI](3G-Integration#fona-and-raspberry-pi)
 
 3. [ATT IOT](3G-Integration#att-iot)
-  4. [Kit Contents](3G-Integration#kit-contents)
-  5. [Working with the Kit](3G-Integration#working-with-the-kit)
-     6. [The Basics](3G-Integration#the-basics)
-     7. [Sending Data to the Server](3G-Integration#sending-data-to-the-server)
-  5. [ARTY Baseline](3G-Integration#arty-baseline)
+    1. [Kit Contents](3G-Integration#kit-contents)
+    2. [Working with the Kit](3G-Integration#working-with-the-kit)
+    3. [The Basics](3G-Integration#the-basics)
+    4. [Sending Data to the Server](3G-Integration#sending-data-to-the-server)
 
-4. [SSL and HTTP](3G-Integration#ssl-and-http)
+5. [ARTY Baseline](3G-Integration#arty-baseline)
 
-5. [References and Downloads](3G-Integration#references)
-  6. [FONA](3G-Integration#references-and-downloads-fona)
-  7. [ATT IOT & Arty](3G-Integration#references-and-downloads-att-iot)
-  8. [SSL](3G-Integration#references-and-downloads-ssl)
-  9. [HTTP](3G-Integration#references-and-downloads-http)
+6. [SSL and HTTP](3G-Integration#ssl-and-http)
+
+7. [References and Downloads](3G-Integration#references)
+    1. [FONA](3G-Integration#references-and-downloads-fona)
+    2. [ATT IOT & Arty](3G-Integration#references-and-downloads-att-iot)
+    3. [SSL](3G-Integration#references-and-downloads-ssl)
+    4. [HTTP](3G-Integration#references-and-downloads-http)
 
 # Overview
 
