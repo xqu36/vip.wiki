@@ -1,14 +1,14 @@
-###Mesh###
-###of###
-###Objects###
-###Campus###
-###Array###
-###Node###
-
+### Mesh ###
+### of ###
+### Objects ###
+### Campus ###
+### Array ###
+### Node ###
+ 
 
 After reading this document, you should have the tools to build a developable or deployable board.
 
-#Using Linux#
+# Using Linux #
 
 
 If you're new to Linux, it may benefit you to do some research and either dual boot your computer or set up a virtual machine with Ubuntu. This is the same OS the project is currently working off of. This is not completely necessary, but it will make your work in this class much more convenient for you. In addition to your own  computer, the class has a computer called configlab. You should get a username for this soon if you haven't already.
@@ -20,7 +20,7 @@ Here is where you can [Download Ubuntu](http://www.ubuntu.com/download).
 
 This is a guide to get you going on [Installing a VM](http://www.gtrirobolab.gtri.gatech.edu/index.php/installing-linux-in-a-virtual-machine/).
 
-#Using git#
+# Using git #
 
 The first step to start developing is to get a copy of the VIP folder. But, to do that you must have an SSH key set up on your git account and computer:
 
@@ -46,7 +46,7 @@ The typical flow of git is as follows (note: you must be in the VIP folder for t
 
 4.	Git push
 
-#Format the SD card#
+# Format the SD card #
 
 The next step would be to configure the SD card to load on the zedboard. Information on this can be found at this [link](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup#sd-card-setup ).
 
@@ -54,7 +54,7 @@ After configuring your SD card, you now want to put the BOOT packages onto your 
 
 To build the root fs, cd to the folder vip/fpga/sw and run the command “./build_rootfs.sh –t=path to rootfs on sd card”. Note that this step will ask for a password to use for the default user "ubuntu". Pick something easy to type in, because you will enter it a lot. You can always change to something harder later (and you will when you run the deployment script.)
 
-#Physical Setup#
+# Physical Setup #
 
 Make sure the board is set up correctly by going through [this document](https://github.gatech.edu/llerner3/vip/wiki/Basic-Board-SD-Boot-Setup#board-setup)
 
@@ -70,11 +70,11 @@ Connect the USB camera to the USB hub.
 
 Connect the wifi dongle to the USB hub
 
-#Communication#
+# Communication #
 
 Communication with the Zedboard on the development level is through serial. [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/) is a helpful application for doing this. If using windows, plug the Zedboard in using USB and turn the device on. Open the Device manager to see which serial port you have connected. Once this is known, open PuTTY. Type the port into the serial line text box and "115200" into the speed box. After this information has been entered connect. The username will be ubuntu while the password will be something you chose earlier when building the rootfs.
 
-#Deployment Software#
+# Deployment Software #
 
 1. programming QSPI: follow [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.1%5D-Firmware-Updates#how-to-prepare-boards) guide steps 1-3.
 
@@ -92,7 +92,7 @@ Communication with the Zedboard on the development level is through serial. [PuT
 
 5. reboot, log into mongodb and check for a new identity values
 
-#Checking Node Communication#
+# Checking Node Communication #
 
 To check if the node is sending data, follow these steps or just pave your own way million ways to skin the cat:
 
