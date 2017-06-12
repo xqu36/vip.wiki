@@ -335,16 +335,14 @@ i2cdump -y 1 <address of device (eg 0x48) b
 ```
 
 Here is a wiring table for the ADC
-```
-ADC        |   RPI  | Ultrasonic | Buck Converter
-___________|________|____________|_______________   
-SDA        |   SDA  |            |
-SCL        |   SCL  |            |
-GND        |   GND  |   GND      |    GND
-VDD        |        |   V+       |    5v Out
-A0         |        |   3        |
-```
 
+|ADC   |  RPI  | Ultrasonic | Buck Converter|
+|------|-------|------------|---------------|   
+|SDA   |  SDA  |            |               |
+|SCL   |  SCL  |            |               |
+|GND   |  GND  |   GND      |    GND        |
+|VDD   |       |   V+       |    5v Out     |
+|A0    |       |   3        |               |
 
 # Temperature and Humidity
 
@@ -359,15 +357,15 @@ You must call it 2 times in at least 2 seconds to wake the device up. It spends 
 
 Also, the i2c communication is non-standard and it does not store the information in user-accessible registers. More information can be found [here](http://sopwith.ismellsmoke.net/wp-content/uploads/2014/03/PI-How-To-AM2315.pdf).
 
-Wiring the sensor is fairly straightforward.
-```
-Aosong     |   RPI
-___________|________   
-yellow     |   SDA (requires 10k ohm pull-up resistor connected to +5v)
-white      |   SCL (requires 10k ohm pull-up resistor connected to +5v)
-Black      |   GND
-Red        |   +5v (Buck Converter)
-```
+Wiring the sensor is fairly straightforward. **Note that SDA and SCL requires 10k ohm pull-up resistor connected to +5v**
+
+|  Aosong |   RPI  |
+|---------|--------|   
+|  yellow |   SDA  |
+|  white  |   SCL  |
+|  Black  |   GND  |
+|  Red    |   +5v  |
+
 After that you need to install [this](https://github.com/roder/aosong). 
 
 This should now allow you to query the sensor in the control script. There is currently an issue with the way that we are polling this sensor that means it is not always returning a value (6/2/2017). 
@@ -376,14 +374,15 @@ This should now allow you to query the sensor in the control script. There is cu
 
 The [accelerometer](https://www.adafruit.com/product/2019) we are using is the MMA8451. It is a Triple-Axis Accelerometer with a 14-bit ADC. It is currently wired to and used by the Nano. Here is the wiring diagram:
 
-```
-MMA8451  |  Nano
-_________|________   
-SDA      |   SDA 
-SCL      |   SCL 
-GND      |   GND (Note this is on the Nano not the buck converter)
-VIN      |   +5v (Note this is on the Nano not the buck converter)
-```
+**Note GND and VIN are on the Nano not the buck converter**
+
+|MMA8451  |  Nano |
+|---------|-------|   
+|SDA      |   SDA |
+|SCL      |   SCL |
+|GND      |   GND |
+|VIN      |   +5v |
+
 It currently is set up to operate via the [Lidar and Accelerometer code](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/lidarAndAccel.ino). It currently only calculates and transmits acceleration data that has been normalized. We should expand this to velocity, displacement and then vibration later if necessary. It is possible to actually enable this in the hardware of the chip (ref: [here](http://cache.freescale.com/files/sensors/doc/app_note/AN4070.pdf))
 
 Some excellent resources for information on detecting vibration with accelerometers can be found [here](https://physics.stackexchange.com/questions/153159/calculate-speed-from-accelerometer) and [here](https://www.bksv.com/media/doc/br0094.pdf)
@@ -422,13 +421,13 @@ This should get rid of the Alsa error messages when you attempt to open the audi
 
 Wiring the MIC is as follows:
 
-```
-MIC      |  Microphone Jack Converter |    PSU  |
-_________|____________________________|_________|   
-Red      |                            |  +12v   |
-Black    |   GND Wire                 |   GND   |
-Yellow   |   Red and Black            |         |
-```
+
+|MIC      |  Microphone Jack Converter |    PSU  |
+|---------|----------------------------|---------|   
+|Red      |                            |  +12v   |
+|Black    |   GND Wire                 |   GND   |
+|Yellow   |   Red and Black            |         |
+
 The microphone jack converter is then plugged into the purple port on the USB adapter, which is in turn plugged into a USB port on the RPI. Please refer to the picture under the UDEV rules for where to plug it into. 
 
 ## Audio Privacy
@@ -461,16 +460,14 @@ For more information on the Distance Sensors, please read [this](https://github.
 
 Wiring Table for Lidar and Ultrasonic:
 
-```
-ADC        |   Nano | Ultrasonic |   Lidar
-___________|________|____________|_______________   
-A0         |        |     3      |
-           |   GND  |   GND      |    Black
-           |   +5v  |            |    Red
-           |    A4  |            |    Blue
-           |    A5  |            |    Green
-           |        |  V+ -> +5v |    
-```
+|ADC        |   Nano | Ultrasonic |   Lidar    |
+|-----------|--------|------------|------------|   
+|A0         |        |     3      |            |
+|           |   GND  |   GND      |    Black   |
+|           |   +5v  |            |    Red     | 
+|           |    A4  |            |    Blue    |
+|           |    A5  |            |    Green   |
+|           |        |  V+ -> +5v |            |
 
 # Communication With the Server
 
