@@ -20,14 +20,14 @@ The canonical resource for Linux Kernel Driver development is the LDD3 book. Alt
 https://lwn.net/Kernel/LDD3/
 
 
-###As an exercise:###
+### As an exercise: ###
 
 http://derekmolloy.ie/writing-a-linux-kernel-module-part-1-introduction/
 
 http://derekmolloy.ie/writing-a-linux-kernel-module-part-2-a-character-device/
 
-###Xilinx Training for Linux Device Driver###
-
+### Xilinx Training for Linux Device Driver ###
+ 
 Here is a slide deck given during Xilinx Training specifically for Linux Device Driver development. It specifically discusses Driver Development within Petalinux (which is the Operating System we are using). It also discusses character device files which is the type of driver we will want to implement.
 
 
@@ -39,24 +39,24 @@ https://forums.xilinx.com/xlnx/attachments/xlnx/ELINUX/11786/2/drivers-sessions1
 http://www.xilinx.com/support/documentation/ip_documentation/axi_fifo_mm_s/v4_1/pg080-axi-fifo-mm-s.pdf
 
 
-###How to understand the user manual?###
-
-####Understand the Design Flow####
+### How to understand the user manual? ###
+ 
+#### Understand the Design Flow ####
 
 It’s important for you to understand the general design flow before developing the driver. The entire design flow is specified in the "Programming Sequence" section, starting on page 36 in the user manual. It's provided as pseudo code that goes through "Power-up", "Transmit a Packet" and "Receive a Packet". The pseudo code looks at FIFO functionalities from a high-level and can then be implemented by the functions written to access low-level addresses in the FIFO module. 
 
-####Understand the Register Space####
+#### Understand the Register Space ####
 
 A list of register names and descriptions are listed in "Register Space" section, on page 20 of the user manual. Each register is 32 bit long and each bit serves different functionalities. Individual register's bit definition and access right are defined and explained on the following pages.
 
-##Structure of the Existing Code##
+## Structure of the Existing Code ##
 
-###Streaming FIFO Declaration and Initialization###
+### Streaming FIFO Declaration and Initialization ###
 
 strfifo_local is the structure that contains important properties such as device base memory location, device pointer, data length, FIFO depth and etc. To make the driver more versatile, user can add in the functionalities like linked list, spin lock, miscdevice and etc. In the current version of driver, these extra functionalities are included in the strififo structure, but have not yet been implemented successfully.
 
 
-###File Operation Setup and Definition(open, read, release, write and etc.)###
+### File Operation Setup and Definition(open, read, release, write and etc.) ###
 Definition is near the bottom of the code.
 
 1. Device opening and closing
@@ -124,12 +124,12 @@ Reference: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fif
 
 
 
-###IRQ Functions ###
+### IRQ Functions ###
 
 * These functions can be used to read from or write to specific bits in IRQ register.
 * “printIRQmask” can be later on used to print specific register values for debugging purposes.
 
-###TX Functions###
+### TX Functions ###
 
 * “fill_tx_fifo” checks whether TDFD has enough memory. If TDFD does have enough memory, the function writes to TDFD. Otherwise, only write the amount of data that can be fit into the space available.
 * “strfifo_write_buffer” function is created based on the “programming sequence” in the user manual. Basically, the function ensures that data can be transferred to the data buffer in FIFO driver before initiating the transmission process.
@@ -155,23 +155,23 @@ else
 spin_unlock_irqrestore(&strfifo->mlock, flags);
 ```
 
-###RX Functions###
+### RX Functions ###
 * "read_rx_fifo" reads the data in the received data register. Improvement has to be made to make sure that the received packet size matches the transmitted packet size
 * "strfifo_read_buffer" implemented the pseudo-code in the "programming sequence" section of the user manual. In summary, this function checks whether there is a "receive complete" irq. If there is, it then checks the data length, data destination and ensures that there's no other irq request received. It then fetches the data in the receive-data memory location and ensures that all the data has been fetched at the end of the function.
 
-###Platform Driver Setup###
+### Platform Driver Setup ###
 * Probe function initializes the Streaming FIFO module by assigning a major number for the device driver, registering the device class. In addition, the function gets iospace and IRQ for the driver, which has been implemented by Xilinx by default.
 * Remove function deallocates the IRQ, kernel memory space allocated for the device driver.
 
 
-###Init & Exit###
+### Init & Exit ###
 * Init function prints kernel statement on terminal upon successful initiation of the driver. 
 * Exit function removes the device, unregister the device class, remove the device class, and unregister the major number.
 
 ## AXI FIFO Driver Testing ##
 TBA
 
-## Current Stage and Future Work##
+## Current Stage and Future Work ##
 The general structure for the Streaming FIFO has been created, but the existing code has not been successfully compiled and tested on a machine. A lot of the functions are not completed (or are omitted)and some contain only pseudo code due to time constraint. 
 
 The existing code was developed based on the the example here: https://github.com/guillaumeWBres/axi_fifo/blob/master/kernel/axi_fifo.c
