@@ -1,10 +1,10 @@
 # Xilinx SDK: Hello World Tutorial [Completed]
 
-####Tutorial
+#### Tutorial
 - [Vivado Hello World Tutorial](http://ece-research.unm.edu/jimp/codesign/Vivado/VivadoHelloWorldTutorial.pdf)
 - [Hello World in 5 Minutes](http://www.xilinx.com/training/zynq/hello-world-in-5-minutes-using-xilinx-sdk.htm) (Not recommended, although may be used as a reference)
 
-####References
+#### References
 - [Zynq Design from Scratch: Part 11](http://svenand.blogdrive.com/archive/170.html#.Vl_u9WwVhBc)
 - [Zynq Design from Scratch: Part 10](http://svenand.blogdrive.com/archive/169.html#.Vl_vWWwVhBc)
 - [Zedboard Hardware User Guide](http://zedboard.org/sites/default/files/ZedBoard_HW_UG_v1_1.pdf)
@@ -50,7 +50,7 @@ Once the JTAG port is configured, notice that under **Console** "Process STDIO n
 
 ![hello_world](https://github.gatech.edu/github-enterprise-assets/0000/3272/0000/0763/ddedbd9e-9a88-11e5-8d33-889a43e1fe1e.png)
 
-####Next Step
+#### Next Step
 After completing this tutorial, the next step is to complete:
 
 [System Memory Run Time Integrity and Authentication Check(Not Started)](http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
