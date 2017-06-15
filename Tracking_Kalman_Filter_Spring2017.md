@@ -1,4 +1,4 @@
-##Tracking: Kalman Filter (Issue #167)
+## Tracking: Kalman Filter (Issue #167)
 ### Kalman Filter
 ***
 This is an algorithm that uses a series of measurements observed over time containing  statistical noise to predict future steps.
