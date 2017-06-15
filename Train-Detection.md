@@ -3,6 +3,8 @@
 1. [Overview](#overview)
     1.  [Alpha Prototype](#alpha-prototype)
     2.  [Beta Prototype](#beta-prototype)
+        1.  [Construction](#construction)
+        2.  [Logging and Graphing the Data](#logging-and-graphing-the-data)
      
 2. [Setting up PI](#setting-up-pi)
     1. [Device Assignment](#device-assignment)
@@ -114,10 +116,22 @@ The Beta Box™ contains:
 
 ### TO DO --- MAKE A Circuit Diagram
 
-```
-+12v | Buck Converter | MIC | RPI | NANO | Lidar | Ultrasonic | ADC | MMA8451Q | FONA
 
-```
+| +12v | Buck Converter |   MIC |  MIC to USB Cable | USB PWR |RPI  | FONA  | Lidar| Ultrasonic | ADC | MMA8451Q | NANO | 
+|------|----------------|-------|-------------------|---------|-----|-------|------|------------|-----|----------|------|
+| +12v |     VIN        | Red   |                   |   RED   |     |       |      |            |     |          |      |
+| GND  |     GND        | Black |        GND        |   GND   | GND |GND/KEY|  BLK |   GND      | GND |    GND   |  GND |
+|      |     VOUT       | Yellow|   Red and Black   |         |     |       |      |   V+       | VDD |          |      |
+|      |                |       |                   |         | SDA |       |      |            | SDA |   SDA    |      | 
+|      |                |       |                   |         | SCL |       |      |            | SCL |   SCL    |      | 
+|      |                |       |                   |         | +5v | VIO   |      |            |     |          |      | 
+|      |                |       |                   |         | p18 | Reset |      |            |     |          |      | 
+|      |                |       |                   |         | TXD | TX    |      |            |     |          |      | 
+|      |                |       |                   |         | RXD | RX    |      |            |     |          |      | 
+|      |                |       |                   |         |     |       |  Red |            |     |   Vin    | +5V  | 
+|      |                |       |                   |         |     |       |  Blue|            |     |          |  A4  | 
+|      |                |       |                   |         |     |       |  GRN |            |     |          |  A5  | 
+|      |                |       |                   |         |     |       |      |    3       |  A0 |          |      | 
 
 All of the scripts, libraries, and security certificates are located in /usr/. For more information see Communicating with the Server at the end of the page. 
 
@@ -166,6 +180,43 @@ pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 884 /usr/bin/python3 /usr/train/TrainSensors.py
 ```
+## Construction
+
+For information on general construction of a node, please refer to the following:
+
+* [First Node](https://github.gatech.edu/llerner3/vip/wiki/General-Design-Sensor-Node)
+* [Aux Box](https://github.gatech.edu/llerner3/vip/wiki/%5BV1.0%5D-I2C-Sensors)
+* [Current Node](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Deployment-Enclosure)
+* [Power Circuit](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Power-Circuit-and-Arduino-Controls)
+
+After reading the previous documents, there is not too much to add in the case of the main train node. Things mounted/connected to the outside are: 1 PSU, 5 cable glands, 1 Ethernet connector, and one vent. The only thing different from previous builds is the connection to the aux box. Items specific for this connection are:
+
+* 2 x [Waterproof Cables](https://www.adafruit.com/product/744) 
+* 1 x [C Bracket Set](http://www.robotshop.com/en/lynxmotion-servo-bracket-asb-09.html)
+* 1 x [L Bracket](http://www.robotshop.com/en/aluminum-l-connector-bracket-asb-06.html?product-code=RB-Lyn-83)
+* Various washers, bolts and nuts that are laying around. 
+
+For the aux box mounting, drill and connect a regular NEMA cable gland per the instructions above, and either 2 more cable glands for the waterproof cables or a waterproof Ethernet connector. Put a washer on a longish bolt and place it through the cable gland. Then put the C-bracket on the bolt from the outside and attach it with another washer and a bolt. Pictures of this connection are below. 
+**Insert Pictures**
+
+To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
+**Insert Pictures**
+
+## Logging and Graphing the Data
+
+Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called turn_log_data_on. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. Here is an example output
+
+```
+# Timestamp,<sensor>_flag,<sensor reading> ... 
+2017-06-15 09:26:43,True,1984.4109724858279
+2017-06-15 09:26:46,True,1984.6565439711126
+2017-06-15 09:26:49,True,1983.6234941206567
+2017-06-15 09:26:52,True,1983.5977704032266
+```
+
+Using these outputted logs should allow you to easily graph the output data. In the TrainDetection folder of the code base, there is a script called [graphLogs.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/sensorScripts/graphLogsPi.py) that will take the data from the sensors and generate graphs for you. Run the script in the same folder as the log files (on the PI) and it should output graphs of the data. Use WinSCP to transfer the images to your computer. 
+**Insert some graphs**
+
 # Setting up PI
 
 The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
