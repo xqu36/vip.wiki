@@ -1,7 +1,7 @@
-#How to model threat/risk:
+# How to model threat/risk:
 Post information regarding risk/threat models. This will give us a better understanding of how to visualize possible attack vectors and mitigate attacks.
 
-##OWASP Threat Modeling Information:
+## OWASP Threat Modeling Information:
 
 OWASP wiki page that outlines a variety of risk models:
 
