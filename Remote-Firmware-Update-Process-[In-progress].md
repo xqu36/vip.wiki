@@ -16,48 +16,48 @@ on any Unix computer with openSSL installed. The script creates a .nky file in t
 
 The remaining portion of this document will outline the fine technical details, the team’s stated assumptions, the possible attack vectors, and the logic that led the security team to make this selection in each step of the firmware update process. Ideally, the openness of this policy will allow for any individual to scrutinize the policy, which will result in the team to refine and develop the "best" solution for the Array of Things project. 
 
-##Visual Diagram
-![alt text](images/security_images/remote_firmware_upgrade/Remote_Firmware_Update.png "Remote Firmware Update Figure")
+## Visual Diagram
+[[images/security_images/remote_firmware_upgrade/Remote_Firmware_Update.png]]
 
-##Manufacturing Center
-#####Key Generation
+## Manufacturing Center
+##### Key Generation
 Xilinx's encryption features describe specifically what types of keys are to be generated and in what format they should be stored. In brief, a generated key useful for secure boot consists of an AES key to decrypt the bistream and an HMAC key to authenticate the decrypted bitstream stored in a ".nky" file.
-####Assumptions
-####Attack Vectors
-####Reasoning
+#### Assumptions
+#### Attack Vectors
+#### Reasoning
 
-##Update Server
+## Update Server
 The update server will store the public keys generated from the boards during the manufacturing process. To handle the key management, an LDAP system would be implemented on the server to verify the authenticity of the board before sending data to the board. These keys will be used to authenticate the client as well as establish an SSH tunnel. With the ssh tunnel established, the client will download the new image using rsync over SSH.  
-####Assumptions
+#### Assumptions
 * It is always assumed that the Update Server will be compromised
 
-####Attack Vectors
+#### Attack Vectors
 * With the public facing website, the server could be easily compromised with common attack strategies such as injection flaws, cross-site scripting, etc.
 * DOS/DDOS could take down the server.
 
-####Reasoning
+#### Reasoning
 * This approach ensures that the entire communication session is secure and prevent attacks from eavesdropping as well as man in the middle attacks. It ensures data integrity and confidentiality while maintaining accessibility of the firmware update.   
 
-####Issues
+#### Issues
 * Key management and ensuring that no one is able to forge and put public keys onto the server.
 
-##Session Authentication
+## Session Authentication
 To establish a new connection, the client will contact the Update server and go through the typical SSH session initiation process of exchanging their public keys and encrypting a test message to ensure the authenticity of the client.
 
-####Assumptions
+#### Assumptions
 * The SSH session protects against sniffing and well as man in the middle attacks
 
-####Attack Vectors
+#### Attack Vectors
 * Denial of service the board to prevent authentication
 
-####Reasoning
+#### Reasoning
 * SSH is an established protocol for initiating standard communication.
 
-##Hardware Configuration
-#####BBRAM
+## Hardware Configuration
+##### BBRAM
 Keys will primarily be stored in the onboard Battery-Backup RAM. This secure key-storage location was chosen over the eFUSE array because power to the BBRAM can be shorted in the event of tampering, clearing the stored key and effectively locking down the sensor node.
-#####Anti-tamper
-####Assumptions
-####Attack Vectors
-####Reasoning
+##### Anti-tamper
+#### Assumptions
+#### Attack Vectors
+#### Reasoning
 
