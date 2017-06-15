@@ -8,10 +8,10 @@
 * [Multiboot](security_and_trust_multiboot)
 * [Remote Firmware Update](Remote-Firmware-Update-Process-%5BIn-progress%5D)
 * [Secure Boot](security_and_trust_secure_boot)
-* [Progress on the Milestones](Progress on the Milestones)
-* [Xilinx SDK](Xilinx SDK)
-* [SerDes Integration into the Arty Baseline](SerDes Integration into the Arty Baseline)
-* [MongoDB Security Information](MongoDB Security Information)
+* [Progress on the Milestones](Progress-on-the-Milestones)
+* [Xilinx SDK](Xilinx-SDK)
+* [SerDes Integration into the Arty Baseline](SerDes-Integration-into-the-Arty-Baseline)
+* [MongoDB Security Information](MongoDB-Security-Information)
 * [[Health Monitoring and Status Updates]]
 * [[ARTY Health Monitor and Power Control]]
 * [[Node Whitelisting]]
