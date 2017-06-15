@@ -1,4 +1,4 @@
-#Research Documents
+# Research Documents
 ### *Please place links to research that you used in presentations or background research*
 ------------------------------------------------------------------------------------------
 Research paper that documents a firmware attack against HP printers:
@@ -17,21 +17,17 @@ Xilinx- Design Security Concerns and Solutions
 - [Solving Today's Design Security Concerns](http://www.xilinx.com/support/documentation/white_papers/wp365_Solving_Security_Concerns.pdf)
 
 Dr. Lerner's TAIGA Paper
-- [Isolating Trust in an Industrial Control SoC Architecture]
-(http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
+- [Isolating Trust in an Industrial Control SoC Architecture](http://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=6900096)
 
 Research paper that discusses about host-base defense mechanism called Symbiotic Embedded Machines
 - [Defending Embedded Systems with Software Symbiotes](http://ids.cs.columbia.edu/sites/default/files/paper_2.pdf)
 
 Tutorial taken from Cal Berkeley's lab for accessing DRAM using coprocessors and MicroBlaze 
-- [Sharing DRAM between Modules Using MPMC]
-(http://www-inst.eecs.berkeley.edu/~cs150/sp13/tutorials/tut1.pdf)
+- [Sharing DRAM between Modules Using MPMC](http://www-inst.eecs.berkeley.edu/~cs150/sp13/tutorials/tut1.pdf)
 
 Tutorial on Run time integrity checker (RTIC) for the Zynq®-7000 All
 Programmable SoC
-- [Run Time Integrity and Authentication Check of Zynq-7000 AP SoC System Memory]
-(http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
+- [Run Time Integrity and Authentication Check of Zynq-7000 AP SoC System Memory](http://www.xilinx.com/support/documentation/application_notes/xapp1225-rtic.pdf)
 
 Simple Xilinx SDK Hello World Tutorial 
-- [Xilinx SDK Hello World Tutorial]
-(http://embdev.net/attachment/266773/VivadoHelloWorldTutorial.pdf)
+- [Xilinx SDK Hello World Tutorial](http://embdev.net/attachment/266773/VivadoHelloWorldTutorial.pdf)
