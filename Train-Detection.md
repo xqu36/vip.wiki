@@ -200,13 +200,9 @@ After reading the previous documents, there is not too much to add in the case o
 
 For the aux box mounting, drill and connect a regular NEMA cable gland per the instructions above, and either 2 more cable glands for the waterproof cables or a waterproof Ethernet connector. Put a washer on a longish bolt and place it through the cable gland. Then put the C-bracket on the bolt from the outside and attach it with another washer and a bolt. Pictures of this connection are below. 
 
-<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_105750.jpg" height=450 width=450> 
-<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_110150.jpg" height=450 width=450>
-<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_111336.jpg" height=450 width=450>
-<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_123101.jpg" height=450 width=450>
+<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_123101.jpg">
 
 To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
-**Insert Pictures**
 
 ## Logging and Graphing the Data
 
