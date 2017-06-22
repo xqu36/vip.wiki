@@ -24,9 +24,11 @@
 
 8. [Distance Sensors](#distance-sensors)
 
-9. [Communication With the Server](#communication-with-the-server)
+9. [Connection to AQ Node](#connection-to-aq-node)
 
-10. [Relevant Issues](#relevant-issues)
+10. [Communication With the Server](#communication-with-the-server)
+
+11. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -217,8 +219,11 @@ Normally, we would only report data via the connection with the server. However 
 ```
 
 Using these outputted logs should allow you to easily graph the output data. In the TrainDetection folder of the code base, there is a script called [graphLogs.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/sensorScripts/graphLogsPi.py) that will take the data from the sensors and generate graphs for you. Run the script in the same folder as the log files (on the PI) and it should output graphs of the data. Use WinSCP to transfer the images to your computer. 
-**Insert some graphs**
 
+[[/images/trainDetection/ultrasonicLidar.png]]
+
+
+[[/images/trainDetection/decibels.png]]
 # Setting up PI
 
 The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
@@ -237,12 +242,14 @@ One issue with using USB devices with the raspberry pi, is that they are assigne
 ```
 KERNEL=="1-1.3", SUBSYSTEMS=="usb", SYMLINK+="nano"
 KERNEL=="1-1.4", SUBSYSTEMS=="usb", SYMLINK+="fona"
+KERNEL=="1-1.5", SUBSYSTEMS=="usb", SYMLINK+="airquality"
 ```
 In our python control script, that means that they can be accessed via:
 
 ```
 /dev/fona
 /dev/nano
+/dev/airquality
 ```
 But, this also means that we are assigning aliases directly to the ports that these devices are being plugged into. Thus when assembling these nodes, care has to be taken during assembly. The following picture shows you the correct places to plug in the USB devices.
 
@@ -521,6 +528,24 @@ Wiring Table for Lidar and Ultrasonic:
 |           |    A4  |            |    Blue    |
 |           |    A5  |            |    Green   |
 |           |        |  V+ -> +5v |            |
+
+# Connection to AQ Node
+
+We have two methods of connection an air quality node to a train node. The first is through a direct USB connection. This requires setting up the proper [alias](#device-assignment). The second is through a NRF24L01+ radio link. The N02 and 03 data is continually transmitted to the train node and updated in the data dictionary. 
+
+For more information regarding this link please refer to [Wireless Communication](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Communication). Here is the wiring table from the RPI to the NRF device:
+
+|    RPI     |     NRF24L01     | 
+|------------|------------------|
+|    3.3v    |      VCC         | 
+|    GND     |      GND         |
+|   GPIO8    |      CSN         |
+|   GPIO17   |      CE          |
+|   GPIO10   |      MOSI        | 
+|   GPIO11   |      SCK         | 
+|   GPIO9    |      MISO        | 
+|            |      IRQ         |
+
 
 # Communication With the Server
 
