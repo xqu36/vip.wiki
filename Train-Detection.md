@@ -22,7 +22,7 @@
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
 
-8. [Distance Sensors](https://github.gatech.edu/llerner3/vip/wiki/Distance-Sensors)
+8. [Distance Sensors](#distance-sensors)
 
 9. [Communication With the Server](#communication-with-the-server)
 
