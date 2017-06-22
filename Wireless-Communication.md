@@ -6,6 +6,8 @@ The NRF24L01 transmitter/receiver is well suited for this application because it
 
 The latest code for wireless transmission of the Air Quality box sensor data can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/AirQuality/Software/NO2_Node2) and the [datasheet can be found here](https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf)
 
+A [reference](https://sandervandevelde.wordpress.com/2016/05/30/cheap-arduino-mesh-using-rf24-radio-modules/) for future work that can be done with these devices.
+
 The following pin wire diagram was used [with an arduino UNO](https://github.gatech.edu/storage/user/8162/files/4e336c86-b782-11e6-9f9f-69dcea973482). Here is the wiring table for use with an RPI and a NANO:
 
 **Note that you use two different NRF's. One for each device**
