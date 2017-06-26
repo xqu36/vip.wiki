@@ -208,7 +208,7 @@ To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~
 
 ## Logging and Graphing the Data
 
-Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called turn_log_data_on. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. Here is an example output
+Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called turn_log_data_on. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. [Here](https://www.raspberrypi.org/learning/astro-pi-flight-data-analysis/graphing/) is a very similar example of what we are doing. Here is an example output
 
 ```
 # Timestamp,<sensor>_flag,<sensor reading> ... 
