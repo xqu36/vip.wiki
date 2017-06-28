@@ -602,6 +602,13 @@ sudo ./refreshServer.sh
 ```
 This should restart the server and allow new data to be entered in. 
 
+If you would like to watch the server fail in real time, a script has been added for your convenience! Simply run:
+
+```
+sudo ./start_mongostat.sh
+``` 
+When the insert numbers all start becoming *0, then your server has froze and needs to be restarted per above instructions.
+
 # Relevant Issues
 ***
 ## [Issue 226: Train Detection](https://github.gatech.edu/llerner3/vip/issues/226)
