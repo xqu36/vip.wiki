@@ -166,3 +166,12 @@ The radio channel, the pipe you chose, and enabling dynamic payloads have to be 
   strcat(outstr, sensor2);
   radio.write(&outstr, sizeof(outstr));
 ```
+
+# Mesh Network
+
+In the future, we can use a collection of these NRF units to make a [mesh network](https://en.wikipedia.org/wiki/Wireless_mesh_network). This would allow us to form a self-organizing network that could potentially transmit information from the nodes to the servers. The basic NRF with the onboard antenna has an advertised range of 100m, with [actual reported ranges](https://hallard.me/nrf24l01-real-life-range-test/) of 30-50 meters. The NRF modules with an on board SMA antenna have advertised ranges of 1000 meters, with [actual reported ranges](http://blog.blackoise.de/2016/02/fixing-your-cheap-nrf24l01-palna-module/) of 900 meters. For more information on implementing a mesh network with these devices, please refer to the following references:
+
+>https://github.com/nRF24 - code base
+>https://tmrh20.github.io/RF24Mesh/ - code explanation 
+>https://github.com/joernesdohr/RF24Mesh/tree/master/pyRF24Mesh - python wrapper for mesh network
+>https://sandervandevelde.wordpress.com/2016/05/30/cheap-arduino-mesh-using-rf24-radio-modules/ - example using arduinos
