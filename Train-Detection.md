@@ -4,31 +4,22 @@
     1.  [Alpha Prototype](#alpha-prototype)
     2.  [Beta Prototype](#beta-prototype)
         1.  [Construction](#construction)
-        2.  [Logging and Graphing the Data](#logging-and-graphing-the-data)
-     
+        2.  [Logging and Graphing the Data](#logging-and-graphing-the-data)   
 2. [Setting up PI](#setting-up-pi)
     1. [Device Assignment](#device-assignment)
-
 3. [Enabling the FONA](#enabling-the-fona)
-
 4. [Setting up the ADC](#setting-up-the-adc)
-
 5. [Temperature/Humidity](#temperature-and-humidity)
-
 6. [Accelerometer](#accelerometer)
-
 7. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
     2.  [Detecting an Audio Event](#detecting-an-audio-event)
     3.  [Papers on Audio Events](#papers-on-audio-events)
-
 8. [Distance Sensors](#distance-sensors)
-
-9. [Connection to AQ Node](#connection-to-aq-node)
-
-10. [Communication With the Server](#communication-with-the-server)
-
-11. [Relevant Issues](#relevant-issues)
+9. [RGB LED](#rgb-led)
+10. [Connection to AQ Node](#connection-to-aq-node)
+11. [Communication With the Server](#communication-with-the-server)
+12. [Relevant Issues](#relevant-issues)
 
 # Overview
 
@@ -528,6 +519,38 @@ Wiring Table for Lidar and Ultrasonic:
 |           |    A4  |            |    Blue    |
 |           |    A5  |            |    Green   |
 |           |        |  V+ -> +5v |            |
+
+# RGB Led
+
+We wanted to implement an RGB Led in the train node, as we desired to transmit more information than the fact the box was receiving power. This should help with diagnosing issues during deployments. 
+
+The only [RGB LED](https://www.adafruit.com/product/1260) that we have is one that does not work with the raspberry pi due to timing requirements, but will work with the Nano. Therefore, we have implemented it in a rather naive fashion. Three of the Raspberry Pi's GPIO's are connected to three of the digital in pins on the arduino nano. Depending on the binary combinations of the pins being high and low the color of the LED changes to reflect the current state of the control script.
+
+Here is the wiring table for the LED. **Note the upward arrow points to the LED**:
+
+| RPI  | RGB LED | NANO |
+|------|---------|------|
+|  GND |    -    | GND  |
+|      |    +    | +5v  |
+|      |    ↑    |  D2  |
+|GPIO16|         |  D3  |
+|GPIO20|         |  D4  |
+|GPIO21|         |  D5  |
+
+Here is the state table representing what the lights mean:
+
+| 16 |  20  | 21  | Output |
+|----|------|-----|--------|
+|  0 |  0   |  0  |  OFF   |
+|  0 |  0   |  1  |  RED (Script Started)|
+|  0 |  1   |  0  |  GREEN (Data Send Success)|
+|  0 |  1   |  1  |  BLUE (All Fields in Dictionary)|
+|  1 |  0   |  0  |  YELLOW (Not Implemented)|
+|  1 |  0   |  1  |  Orange (Not Implemented)|
+|  1 |  1   |  0  |  PURPLE (Data Send Fail)|
+|  1 |  1   |  1  |  CYAN (Fields Missing in Dictionary)|
+
+The yellow and orange states are not implemented, because in the case of yellow it did not work well and in the case of orange did not illuminate at all. However, until we determine more states that we want to express, this should be sufficient for our purposes. 
 
 # Connection to AQ Node
 
