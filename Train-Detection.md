@@ -13,8 +13,6 @@
 6. [Accelerometer](#accelerometer)
 7. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
-    2.  [Detecting an Audio Event](#detecting-an-audio-event)
-    3.  [Papers on Audio Events](#papers-on-audio-events)
 8. [Distance Sensors](#distance-sensors)
 9. [RGB LED](#rgb-led)
 10. [Connection to AQ Node](#connection-to-aq-node)
@@ -442,6 +440,8 @@ After we have recorded what effect a train has on this sensor we will have a bet
 
 # Microphone
 
+Here is a page outlining the basics of [audio event detection]. The train detection event has not been completely determined yet, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
+
 [Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) and [Here](https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor) are the links to the previous work on the microphone for this class. Please note that the connection in the first link diagram is incorrect. 
 
 To find what device you are using you can type
@@ -484,26 +484,6 @@ The microphone jack converter is then plugged into the purple port on the USB ad
 ## Audio Privacy
 
 Even though we do not store audio files, it is a concern for most people when they hear that we do audio measurements. Therefore, some preliminary research has been done to identify ways that we can remove voices from any audio data even if we are just streaming and discarding it. The most interesting approach, that has been discovered thus far, is presented in [this paper](https://www.fxpal.com/publications/audio-privacy-reducing-speech-intelligibility-while-preserving-environmental-sounds.pdf). In future semesters, we may choose to implement this or some other protective measure. The author of the paper responded to an email we sent her about the project and provided us with [some implementation examples](https://github.gatech.edu/llerner3/vip/files/190/audio.samples.zip)
-
-## Detecting an Audio Event
-
-After successfully connecting the mic, the audio processing was done using sci-py and numpy libraries. The audio train detection event has not been completely determined due to a lack of data from the site, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton). 
-
-Depending on the location of the node and the behaviour of the train as it passes, we should be able to identify the place in the audio data where the train is present. There are a variety of methods for determining this, but some of the most probable are: The identification of a specific frequency or frequency band, via an fft, that is unique to the train, calculating the root mean square of the audio sample and comparing it to previous samples to see if an increase indicates a train detection event, or determining an increase in the amplitude that indicates train presence.
-
-The current code takes in a sample of audio data, performs a fft of the data, returns the frequency components of the audio, and identifies frequencies of interest. As a testing measure, it also plots the signal and fft of the audio data. 
-
-Future work on the code should include the storage of previous values of relevant analysis (RMS, Frequency, etc.) to determine changes over time. 
-
-## Papers on Audio Events
-
-* [Listening to Caltrain: Analyzing Train Whistles with Data Science](https://svds.com/listening-caltrain/)
-* [Towards Event Detection in an Audio-Based Sensor
-Network](https://pdfs.semanticscholar.org/cd34/eaa0029ba9f6cfc4a1ed64722e05a476079f.pdf)
-* [Acoustic Event Detection Using Machine Learning: 
-Identifying Train Events](http://cs229.stanford.edu/proj2012/McKennaMcLaren-AcousticEventDetectionUsingMachineLearningIdentifyingTrainEvents.pdf)
-* [PREDICTION OF GROUND VIBRATION FROM
-RAILWAYS](http://doutoramento.schiu.com/referencias/outras/Suhairy,%20Sinan%20al.pdf)
 
 # Distance Sensors
 
