@@ -3,7 +3,9 @@
 This wiki page will go over various methods of detecting audio events and links to helpful references. For previous work with the microphone and audio event detection, please refer to the following pages
 
 > https://github.gatech.edu/llerner3/vip/wiki/Train-Detection#microphone - What this page is built from
+
 > https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone - Working with the mic and zedboard
+
 > https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor - Same topic, but can't find the code it references
 
 The primary event that we were concerned about when writing this page was train detection, but with the right detection values any event that generates unique audio can be found.
@@ -25,13 +27,17 @@ This can be helpful when attempting to verify that your python code is returning
 Before you proceed to the next sections, you should be somewhat familiar with the content in the following links:
 
 > http://samcarcagno.altervista.org/blog/basic-sound-processing-python/ - Basics of working with audio in python
+
 > https://pdfs.semanticscholar.org/cd34/eaa0029ba9f6cfc4a1ed64722e05a476079f.pdf - What the train detection code is based on
+
 > https://stackoverflow.com/questions/4160175/detect-tap-with-pyaudio-from-live-mic - Related Work
+
 > https://en.wikipedia.org/wiki/Decibel 
 
 Additionally, you can read some of the following for more information:
 
 > http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0144610 - A reference for where future work should head
+
 > http://greenteapress.com/thinkdsp/thinkdsp.pdf - A reference 
 
 # Manipulating Audio in Python
