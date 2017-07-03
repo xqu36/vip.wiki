@@ -40,6 +40,11 @@ Additionally, you can read some of the following for more information:
 
 > http://greenteapress.com/thinkdsp/thinkdsp.pdf - A reference 
 
+> [Listening to Caltrain: Analyzing Train Whistles with Data Science](https://svds.com/listening-caltrain/)
+
+> [Acoustic Event Detection Using Machine Learning: 
+Identifying Train Events](http://cs229.stanford.edu/proj2012/McKennaMcLaren-AcousticEventDetectionUsingMachineLearningIdentifyingTrainEvents.pdf)
+
 # Manipulating Audio in Python
 
 ### Turning Wav files into Samples
