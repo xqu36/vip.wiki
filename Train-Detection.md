@@ -107,8 +107,7 @@ The Beta Box™ contains:
 * MMA8451Q Accelerometer 
 * Waterproof mic + USB hookup
 
-### TO DO --- MAKE A Circuit Diagram
-
+**Please note that the following table is not complete.**
 
 | +12v | Buck Converter |   MIC |  MIC to USB Cable | USB PWR |RPI  | FONA  | Lidar| Ultrasonic | ADC | MMA8451Q | NANO | 
 |------|----------------|-------|-------------------|---------|-----|-------|------|------------|-----|----------|------|
@@ -440,7 +439,7 @@ After we have recorded what effect a train has on this sensor we will have a bet
 
 # Microphone
 
-Here is a page outlining the basics of [audio event detection]. The train detection event has not been completely determined yet, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
+Here is a page outlining the basics of [audio event detection](https://github.gatech.edu/llerner3/vip/wiki/Audio-Event-Detection). The train detection event has not been completely determined yet, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
 
 [Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) and [Here](https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor) are the links to the previous work on the microphone for this class. Please note that the connection in the first link diagram is incorrect. 
 
