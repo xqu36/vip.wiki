@@ -18,7 +18,7 @@ The python code we are using with the microphone records audio in 16 bit mono. Y
 
 After you have recorded samples of an event you are trying to detect, you can do some preliminary analysis with the plugins that you just downloaded. Highlight a section of audio and go to Analyze->ACX Check. This will return something similar to this image:
 
-**Insert ACX pic**
+[[images/trainDetection/acx_capture.png]]
 
 This can be helpful when attempting to verify that your python code is returning correct dB and RMS values. 
 
