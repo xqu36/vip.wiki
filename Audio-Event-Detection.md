@@ -146,6 +146,47 @@ def getPeak(frames, rate=44100):
     return peakFreqInHertz
 ```
 
+# Recording and Analyzing Data
+
+The next step is to now get data live from the microphone and perform an analysis on it. In python, this necessitates the use of [pyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/). The basic template to get data from the microphone is as follows:
+
+```python
+import pyaudio
+
+def getAudio():
+    CHUNK = 512  # Changing the recording seconds might require a change to this value
+    FORMAT = pyaudio.paInt16
+    CHANNELS = 1
+    RATE = 44100
+    RECORD_SECONDS = 5  
+    CHUNKS_TO_RECORD = int(RATE / CHUNK * RECORD_SECONDS)
+
+    p = pyaudio.PyAudio()
+
+    stream = p.open(format=FORMAT,
+                    channels=CHANNELS,
+                    rate=RATE,
+                    input=True,
+                    frames_per_buffer=CHUNK)
+
+    print("* Recording audio...")
+
+    frames = np.empty((CHUNKS_TO_RECORD * CHUNK), dtype="int16")
+
+    for i in range(0, CHUNKS_TO_RECORD):
+        audioString = stream.read(CHUNK)
+        frames[i * CHUNK:(i + 1) * CHUNK] = np.fromstring(audioString, dtype="int16")
+
+    print(frames)
+    print("* done recording\n")
+
+    print("closing stream")
+    stream.stop_stream()
+    stream.close()
+    p.terminate()
+    return frames
+```
+
 # Future Audio Analysis 
 
 In the future, using the [pyAudioAnalysis](https://github.com/tyiannak/pyAudioAnalysis) library would be a good choice. It already implements many of the detection features that we are looking into and adds additional capacity. 
