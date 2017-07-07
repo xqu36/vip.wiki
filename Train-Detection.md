@@ -20,6 +20,9 @@
 12. [Relevant Issues](#relevant-issues)
 
 # Overview
+<p align="center">
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/techcities.jpg">
+</p>
 
 The city of Decatur has requested that we build nodes capable of detecting when trains pass through the city as well as the detection of atmospheric chlorine. This page aims to detail the processes the team took on this issue. We are currently using raspberry pi's to develop the basis for the project. For some references to older work using pi's refer to [this page](https://github.gatech.edu/llerner3/vip/wiki/getting_started_testing_sensors). 
 
@@ -89,8 +92,10 @@ crontab -r
 Each file is around 650,000 KB or .675 GB. With the SD card having 19.4 GB free, this should give us approximately 29-30 hours of recording.  
 
 # Beta Prototype
-
-[[images/trainDetection/20170608_153601.jpg]]
+<p align="center">
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/blockDiagram.jpg">
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170608_153601.jpg">
+</p>
 
 Continuing train node development in summer 2017, we have decided to build a new prototype. The alpha box never got deployed and instead is a backup if needed. 
 
@@ -190,7 +195,11 @@ After reading the previous documents, there is not too much to add in the case o
 
 For the aux box mounting, drill and connect a regular NEMA cable gland per the instructions above, and either 2 more cable glands for the waterproof cables or a waterproof Ethernet connector. Put a washer on a longish bolt and place it through the cable gland. Then put the C-bracket on the bolt from the outside and attach it with another washer and a bolt. Pictures of this connection are below. 
 
-<img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_123101.jpg">
+<p align="center">
+  <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_123101.jpg">
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/bracket.jpg">
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/bracket1.jpg">
+</p>
 
 To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
 
