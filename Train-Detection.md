@@ -11,13 +11,14 @@
 4. [Setting up the ADC](#setting-up-the-adc)
 5. [Temperature/Humidity](#temperature-and-humidity)
 6. [Accelerometer](#accelerometer)
-7. [Microphone](#microphone)
+7. [Vibration Sensors](#vibration-sensors)
+8. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
-8. [Distance Sensors](#distance-sensors)
-9. [RGB LED](#rgb-led)
-10. [Connection to AQ Node](#connection-to-aq-node)
-11. [Communication With the Server](#communication-with-the-server)
-12. [Relevant Issues](#relevant-issues)
+9. [Distance Sensors](#distance-sensors)
+10. [RGB LED](#rgb-led)
+11. [Connection to AQ Node](#connection-to-aq-node)
+12. [Communication With the Server](#communication-with-the-server)
+13. [Relevant Issues](#relevant-issues)
 
 # Overview
 <p align="center">
@@ -445,6 +446,88 @@ It currently is set up to operate via the [Lidar and Accelerometer code](https:/
 Some excellent resources for information on detecting vibration with accelerometers can be found [here](https://physics.stackexchange.com/questions/153159/calculate-speed-from-accelerometer) and [here](https://www.bksv.com/media/doc/br0094.pdf)
 
 After we have recorded what effect a train has on this sensor we will have a better idea of what we need to calculate to detect a train event. This mostly depends on how much displacement the train passage has on the sensor. 
+
+# Vibration Sensors
+
+[Here](https://www.adafruit.com/product/1766), [here](https://www.adafruit.com/product/2384) and [here](https://www.adafruit.com/product/1767) are the vibration sensors that we are using. The idea is that the train's vibration will displace the spring inside the sensors as it passes thus giving us another idea of when the train passes. These sensors act as a normally open switch, causing a connection when vibration has displaced the spring inside of them. By using the RPI's interrupt system, we can capture when the springs make a connection. [Here](http://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio-part-3) is a tutorial for working with interrupts on the RPI. 
+
+These sensors are inside the NEMA box, and thus may not be impacted by the passage of the train. We decided to put all three inside to test and see which level of spring stiffness is correct. When putting the springs in your design, it is ideal to solder wires to the end of them and then use heat shrink tubing to support the sensor + wire as shown in this [tutorial](https://learn.adafruit.com/gemma-led-sneakers/solder-gemma-and-sensor). Unfortunately, these sensors are extremely delicate, so take your time and be careful. They also look the same, so it is necessary to pay careful attention to the color of tubing you give them. In the beta box design, its:
+
+* Fast - 18010P - Green 
+* Medium - 18020P - Blue
+* Slow - 18030P - Red
+
+The sensors are not polarized, so it does not matter which way you connect them to the RPI. Simply connect one side to GND and the other to the GPIO on the RPI. Here is the wiring table:
+
+| Fast | Medium | Slow | RPI  |
+|------|--------|------|------|
+| Red  |        |      |GPIO13|
+|      |  Red   |      |GPIO19|
+|      |        | Red  |GPIO26|
+| BLK  |  BLK   | BLK  | GND  |
+
+In the control script, we set these sensors as interrupts on their respective GPIO's. We set the internal resistors to be pull up's, so that when a connection is made on the inside of the spring, it will pull the GPIO's reading down to 0. We set the trigger of these sensors on the falling edge, assign them to their interrupt handlers, and add a debounce time. 
+
+```python
+#Setup for the gpio interrupts
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(13, GPIO.IN, pull_up_down=GPIO.PUD_UP)   #fast
+GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)   #medium
+GPIO.setup(26, GPIO.IN, pull_up_down=GPIO.PUD_UP)   #slow
+    
+GPIO.add_event_detect(13, GPIO.FALLING, callback=fastVibration, bouncetime=3000)
+GPIO.add_event_detect(19, GPIO.FALLING, callback=mediumVibration, bouncetime=3000)
+GPIO.add_event_detect(26, GPIO.FALLING, callback=slowVibration, bouncetime=3000)
+```
+When they trigger, a thread will spawn and go to the interrupt handler that has been specified. Note that the channel argument is required. 
+
+```python
+def fastVibration(channel):
+    logging.info('Fast Triggered')
+    global fast_vibration_flag
+    fast_vibration_flag=True
+        
+def mediumVibration(channel):
+    logging.info('Medium Triggered')
+    global medium_vibration_flag
+    medium_vibration_flag=True
+                
+def slowVibration(channel):
+    logging.info('Slow Triggered')
+    global slow_vibration_flag
+    slow_vibration_flag=True
+```
+We only change the status of the global flag associated with each sensor in their interrupt handlers. We do this, because we want to tell the main loop that they have been triggered. If we tried to change the global data dictionary and then reset the flag to false in the interrupt handlers, it would lead to issues with transmitting that these sensors had been triggered. Thus, in the main loop we check the flags to see if they have been triggered since the last transmission, if so we update the dictionary, and then after we attempt a transmission we set the flags back to false. Here is the code:
+
+```python
+#Check if vibration sensors have been triggered
+mutex.acquire()
+try:
+if fast_vibration_flag is True:
+    data['Fast Vibration Flag'] = True
+    fast_vibration_flag = False
+if medium_vibration_flag is True:
+    data['Medium Vibration Flag'] = True
+    medium_vibration_flag = False
+if slow_vibration_flag is True:
+    data['Slow Vibration Flag'] = True
+    slow_vibration_flag = False
+finally:
+    mutex.release()
+
+# Here we would attempt to transmit the information to the server
+
+#Set vibration sensor flags back
+mutex.acquire()
+try:
+    data['Fast Vibration Flag'] = False
+    data['Medium Vibration Flag'] = False
+    data['Slow Vibration Flag'] = False
+finally:
+    mutex.release()
+```
+
 
 # Microphone
 
