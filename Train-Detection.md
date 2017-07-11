@@ -113,6 +113,8 @@ The Beta Box™ contains:
 * MMA8451Q Accelerometer 
 * Waterproof mic + USB hookup
 
+[[images/trainDetection/diagram.png]]
+
 **Please note that the following table is not complete.**
 
 | +12v | Buck Converter |   MIC |  MIC to USB Cable | USB PWR |RPI  | FONA  | Lidar| Ultrasonic | ADC | MMA8451Q | NANO | 
@@ -178,6 +180,10 @@ pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 884 /usr/bin/python3 /usr/train/TrainSensors.py
 ```
+Here is a poster produced for the work that was done in the summer of 2017.
+
+> [Train Poster](https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/Train_Poster_edited.pptx)
+
 ## Construction
 
 For information on general construction of a node, please refer to the following:
