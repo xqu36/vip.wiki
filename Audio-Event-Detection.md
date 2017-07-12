@@ -128,6 +128,29 @@ for i in range(int(howManyChunks)):
         if rms>(2*longtermAvgRms):
         print(' Audio Event Detected ')
 ```
+### Example Car Detection
+
+During the summer of 2017 we went to get audio data from Decatur multiple times. Most of this audio was just ambient noise while waiting for a train. However, due to our proximity to the road, it provided reasonable data for car audio analysis. Here is an overview of a [15 minute segment](https://github.gatech.edu/llerner3/vip/wiki/doc/general_design/trainDocsAndAudio/6-9-17.wav) that we gathered on 6/9/17:
+
+<p>
+ <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/6-9-17_overview.jpg">
+</p>
+
+Most of the spikes that you see are cars passing by, with there being around 4 events that are marta trains. To check the validity of the audio event detection method we are using, I decided to use a small segment of this data that contained 7 cars to see if it detected them. Here is an overview of this segment. Here is the [audio](https://github.gatech.edu/llerner3/vip/wiki/doc/general_design/trainDocsAndAudio/cars.wav)
+
+<p>
+ <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/cars.jpg">
+</p>
+
+You can see that there are around 7 dominant peaks. Just eyeballing the data it appears to me that an average car event lasts for around one second. Therefore, I changed the window size of the code to be 1 second and tried different values for the RMS multiplier, with 1.75x detecting 7 audio events. Here is where I heard the audio (circles) vs where the code recognized an event (shaded squares) above the threshold, the graph of the events from the code, and the output of the program:
+
+<p>
+ <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/analysis.jpg">
+ <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/CarDetection.png">
+ <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/outputEvents.jpg">
+</p>
+
+This is just a preliminary analysis. Running the same code over a different chunk containing 7 cars only results in 4 cars being detected. Instead of looking just at segments in time, we should apply a window to the data to allow for events that overlap boundaries. It will also require additional tweaking of the parameters. 
 
 ### Peak Frequency Detection
 
