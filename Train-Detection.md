@@ -70,24 +70,24 @@ sudo arecord -f dat -D plughw:0,0 -d $1 ./record/${FILENAME}.wav
 ```
 In order not the generate large files, there is a cronjob to run the script every hour. To setup a cronjob (in this case hourly), create a .txt file with the syntax:
 
-```
+```bash
 0 * * * * ~/record_audio.sh 3559
 ```
 
 Save this in a location as crontab.txt. To schedule the job use:
 
-```
+```bash
 crontab crontab.txt
 ```
 This command should give you no feedback if successful. To check the schedule run:
-```
+```bash
 crontab -l
 
 #pi@raspberrypi:~/record $ crontab -l
 #0 * * * * ~/record_audio.sh 3559
 ```
 To remove a job:
-```
+```bash
 crontab -r
 ```
 Each file is around 650,000 KB or .675 GB. With the SD card having 19.4 GB free, this should give us approximately 29-30 hours of recording.  
@@ -137,44 +137,44 @@ All of the scripts, libraries, and security certificates are located in /usr/. F
 
 Upon boot there is a cronjob to start the [TrainSensors.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) script. To set this up as a cronjob, make a textfile called cronjob.txt.
 
-```
+```bash
 sudo nano cronjob.txt
 
-and enter...
+# and enter...
 
 @reboot sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 ```
 This tells the PI that upon boot it should wait 1 minute and then run the command 
-```
+```bash
 sudo python3 TrainSensors.py >> log.txt 2>&1
 ```
 
 The first part runs the Train sensor control script. The second logs all messages and errors to a file called log.txt that is located in /usr/train. Please note the use of absolute file paths. If there are any relative file paths in the cronjob it will cause an error. The files to run also have to be places in /usr/ or some other permanent location. Putting them in /home/pi will cause an error as it has not been mounted at boot. 
 
-To actually get the cronjob to run, type the following:
+To actually get the cronjob to run (**Note for sudo cronjob use instructions at end of this section**), type the following:
 
-```
+```bash
 crontab cronjob.txt
 ``` 
 If everything is correct, there should be no message as output. To check that you have a cronjob scheduled:
 
-```
+```bash
 crontab -l
 ```
 To remove a cronjob:
-```
+```bash
 crontab -r
 ```
 After the pi reboots, if you want to check if the script has been run correctly you can navigate to the log.txt file and cat the output to the terminal or use:
-```
+```bash
 pgrep -af python
 ```
 If the task is scheduled you will see
-```
+```bash
 pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 
-if running you will see...
+# if running you will see...
 
 pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
@@ -185,7 +185,7 @@ To get a cronjob to run as sudo (needed to save wav files in /usr/train/wav) you
 ```bash
 sudo crontab -e
 
-#then...
+# then...
 
 @reboot sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 ```
@@ -662,12 +662,12 @@ For more information regarding this link please refer to [Wireless Communication
 
 For some background on the server read [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Accessing-Server-Data) and [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Node-to-Server-Communication). Some of this data is out of date. The mongoDb server is located at techcities.vip.gatech.edu. To get the node to communicate with the server you need the required security certificates. Information on how to generate new ones can be found [here](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts), but note that all nodes are currently using the same certificates to enable remote software updates.
 
-The security certificates that allow us to communicate with the server are located in /usr/security/ for the train node. For a fresh build you need to ask Jude or Jay for a copy of these. You can then use winSCP to transfer the files to the PI and extract the tar file. They should be located one directory above SSLClient.py. Please note that in order to get the cronjob to execute correctly, you can NOT use relative directory references. For example:
+The security certificates that allow us to communicate with the server are located in /usr/security/ for the train node. For a fresh build you need to ask Jude or Jay for a copy of these. You can then use winSCP to transfer the files to the PI and extract the tar file. They should be located one directory above SSLClient.py. Please note that in order to get the cronjob to execute correctly, you can NOT use relative directory references in SSLClient.py. For example:
 
-```
+```python
 ca_certs="../security/cacert.crt",   #This will break things
 
-instead use...
+# instead use...
 
 ca_certs="/usr/security/cacert.crt",
 ```
@@ -686,10 +686,10 @@ after that use putty and connect via
 ```
 Note that to access the data, you have to have sudo privileges. After login type:
 
-```
+```bash
 su <username>
 
-after successful login...
+# after successful login...
 
 cd /home/mongodb/
 ./start_mongo_logged_in_as_python_ssl_server.sh
@@ -705,7 +705,7 @@ db.incoming_sensor_data.find({ "Identity" : "Train Node!").sort({ "_id" : -1}).l
 ```
 If the server has crashed (right now happens very frequently), you can tell if there are no updates, exit mongoDB and refresh the server.
 
-```
+```bash
 exit
 
 cd cronnScripts/
@@ -715,7 +715,7 @@ This should restart the server and allow new data to be entered in.
 
 If you would like to watch the server fail in real time, a script has been added for your convenience! Simply run:
 
-```
+```bash
 sudo ./start_mongostat.sh
 ``` 
 When the insert numbers all start becoming *0, then your server has froze and needs to be restarted per above instructions.
