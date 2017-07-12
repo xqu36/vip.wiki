@@ -180,6 +180,17 @@ pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 884 /usr/bin/python3 /usr/train/TrainSensors.py
 ```
+To get a cronjob to run as sudo (needed to save wav files in /usr/train/wav) you need to enter:
+
+```bash
+sudo crontab -e
+
+#then...
+
+@reboot sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
+```
+Note that there are multiple crontabs with multiple permissions. To check the sudo crontab or remove a job you have to put sudo in front of all the commands, otherwise you are interacting with your user crontab. 
+
 Here is a poster produced for the work that was done in the summer of 2017.
 
 > [Train Poster](https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/Train_Poster_edited.pptx)
