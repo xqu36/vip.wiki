@@ -94,8 +94,13 @@ Each file is around 650,000 KB or .675 GB. With the SD card having 19.4 GB free,
 
 # Beta Prototype
 <p align="center">
+  <hr>
   <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/blockDiagram.jpg">
+  <hr>
   <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170608_153601.jpg">
+  <hr>
+  <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/diagram.png">
+  <hr>
 </p>
 
 Continuing train node development in summer 2017, we have decided to build a new prototype. The alpha box never got deployed and instead is a backup if needed. 
@@ -112,8 +117,6 @@ The Beta Box™ contains:
 * AM2315 Temperature and Humidity sensor (internal)
 * MMA8451Q Accelerometer 
 * Waterproof mic + USB hookup
-
-[[images/trainDetection/diagram.png]]
 
 **Please note that the following table is not complete.**
 
@@ -151,6 +154,7 @@ sudo python3 TrainSensors.py >> log.txt 2>&1
 
 The first part runs the Train sensor control script. The second logs all messages and errors to a file called log.txt that is located in /usr/train. Please note the use of absolute file paths. If there are any relative file paths in the cronjob it will cause an error. The files to run also have to be places in /usr/ or some other permanent location. Putting them in /home/pi will cause an error as it has not been mounted at boot. 
 
+#### Cronjob
 To actually get the cronjob to run (**Note for sudo cronjob use instructions at end of this section**), type the following:
 
 ```bash
@@ -180,6 +184,8 @@ pi@raspberrypi:~$ pgrep -af python3
 583 /bin/sh -c sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 884 /usr/bin/python3 /usr/train/TrainSensors.py
 ```
+#### Sudo Cronjob
+
 To get a cronjob to run as sudo (needed to save wav files in /usr/train/wav) you need to enter:
 
 ```bash
@@ -190,6 +196,8 @@ sudo crontab -e
 @reboot sleep 60 && /usr/bin/python3 /usr/train/TrainSensors.py >> /usr/train/log.txt 2>&1
 ```
 Note that there are multiple crontabs with multiple permissions. To check the sudo crontab or remove a job you have to put sudo in front of all the commands, otherwise you are interacting with your user crontab. 
+
+#### Beta Box Poster
 
 Here is a poster produced for the work that was done in the summer of 2017.
 
@@ -204,7 +212,7 @@ For information on general construction of a node, please refer to the following
 * [Current Node](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Deployment-Enclosure)
 * [Power Circuit](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Power-Circuit-and-Arduino-Controls)
 
-After reading the previous documents, there is not too much to add in the case of the main train node. Things mounted/connected to the outside are: 1 PSU, 5 cable glands, 1 Ethernet connector, and one vent. The only thing different from previous builds is the connection to the aux box. Items specific for this connection are:
+After reading the previous documents, there is not too much to add in the case of the main train node. Things mounted/connected to the outside are: 1 PSU, 5 cable glands, 1 waterproof Ethernet connector, 1 waterproof USB connector, and one vent. The only thing different from previous builds is the connection to the aux box. Items specific for this connection are:
 
 * 2 x [Waterproof Cables](https://www.adafruit.com/product/744) 
 * 1 x [C Bracket Set](http://www.robotshop.com/en/lynxmotion-servo-bracket-asb-09.html)
@@ -214,16 +222,20 @@ After reading the previous documents, there is not too much to add in the case o
 For the aux box mounting, drill and connect a regular NEMA cable gland per the instructions above, and either 2 more cable glands for the waterproof cables or a waterproof Ethernet connector. Put a washer on a longish bolt and place it through the cable gland. Then put the C-bracket on the bolt from the outside and attach it with another washer and a bolt. Pictures of this connection are below. 
 
 <p align="center">
+  <hr>
   <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/20170615_123101.jpg">
+  <hr>
   <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/bracket.jpg">
+  <hr>
   <img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/bracket1.jpg">
+  <hr>
 </p>
 
 To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
 
 ## Logging and Graphing the Data
 
-Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called turn_log_data_on. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. [Here](https://www.raspberrypi.org/learning/astro-pi-flight-data-analysis/graphing/) is a very similar example of what we are doing. Here is an example output
+Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called TURN_DATA_LOG_ON. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. [Here](https://www.raspberrypi.org/learning/astro-pi-flight-data-analysis/graphing/) is a very similar example of what we are doing. Here is an example output
 
 ```
 # Timestamp,<sensor>_flag,<sensor reading> ... 
@@ -239,13 +251,14 @@ Using these outputted logs should allow you to easily graph the output data. In 
 
 
 [[/images/trainDetection/decibels.png]]
+
 # Setting up PI
 
-The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. 
+The RPI is running off of a raspbian image that can be found [here](https://www.raspberrypi.org/downloads/raspbian/). The official raspberry pi page has instructions on how to set-up the SD card as well. Future iterations should focus on using raspian lite.
 
 When getting a new RPI to work with it is important that you do not forget to enable i2c, serial, ssh, etc. Also it is important to put the pi operating in headless mode. All of this can be done under:
 
-```
+```bash
 sudo raspi-config
 ``` 
 Please note that the current hardware and control script only work with python3. 
@@ -292,7 +305,7 @@ For more information on the FONA, visit [this](https://github.gatech.edu/llerner
 
 The linked library on github no longer works to disable the serial connection on the PI. This can now be done using:
 
-```
+```bash
 sudo raspi-config
 ```
 
@@ -304,20 +317,20 @@ For this you need to stop the serial service to the kernel so the FONA can use t
 
 The only difference here is the commands that you will type in to stop the serial service.
 
-```
-sudo systemctl stop serial-getty@ttyS0     //This stops the serial service from running right now
-sudo systemctl disable serial-getty@ttyS0  //Stops the serial service from coming on at boot
+```bash
+sudo systemctl stop serial-getty@ttyS0     # This stops the serial service from running right now
+sudo systemctl disable serial-getty@ttyS0  # Stops the serial service from coming on at boot
 ```
 
 This change is because the serial is mapped to the bluetooth on the RPI3 which is a different device.
 
 You should now be able to connect to the FONA using minicom and send it AT commands. 
-```
+```bash
 minicom -D /dev/ttyS0
 ```
 When issuing the commands 
 
-```
+```bash
 sudo -i
 cd /etc/ppp/peers/
 wget https://raw.githubusercontent.com/adafruit/FONA_PPP/master/fona
@@ -325,14 +338,16 @@ nano fona
 ```
 When editing the fona file, instead of uncommenting just the raspi line, change:
 
-```
-/dev/ttyAMA0     //old
+```bash
+/dev/ttyAMA0     # old
 ``` 
 To
-```
-/dev/ttyS0       //new direct connection
-or
-/dev/fona        //If udev rule has been made with serial cable
+```bash
+/dev/ttyS0       # new direct connection
+
+#or
+
+/dev/fona        # If udev rule has been made with serial cable
 ``` 
 You can now follow the tutorial from the Rasperry PI 2 section. 
 
@@ -342,22 +357,22 @@ You can now follow the tutorial from the Rasperry PI 2 section.
 
 For this you need to stop the serial service to the kernel so the FONA can use the connection. Thus:
 
-```
-sudo systemctl stop serial-getty@ttyAMA0.service     //This stops the serial service from running right now
-sudo systemctl disable serial-getty@ttyAMA0.service  //Stops the serial service from coming on at boot
+```bash
+sudo systemctl stop serial-getty@ttyAMA0.service     # This stops the serial service from running right now
+sudo systemctl disable serial-getty@ttyAMA0.service  # Stops the serial service from coming on at boot
 ```
 
 You should now be able to connect to the FONA using minicom and send it AT commands.
 
-```
+```bash
 minicom -D /dev/ttyAMA0
 ```
 
 After this is done follow the tutorial through to completion using the ppp chat script. Change the APN to "wholesale". After you run the commands
 
-```
-sudo pon fona      //to set up the connection
-sudo ifconfig      //to check that it has been initialized properly
+```bash
+sudo pon fona      # to set up the connection
+sudo ifconfig      # to check that it has been initialized properly
 ```
 You should see a connection established like this:
 
@@ -367,7 +382,7 @@ If you are still getting errors, check the linked tutorial for troubleshooting t
 
 To check that you can get data through it use:
 
-```
+```bash
 sudo route add default gw <ip address from ifconfig> ppp0
 ```
 
@@ -375,7 +390,7 @@ Make sure to remove it as the default connection after testing.
 
 To speed test the connection you can use:
 
-```
+```bash
 wget -O /dev/null http://speedtest.wdc01.softlayer.com/downloads/test10.zip
 ```
 This will give you a rough approximation of what kind of speeds to expect. 
@@ -383,6 +398,17 @@ This will give you a rough approximation of what kind of speeds to expect.
 Finish the tutorial to set up the ppp script to initialize on boot and you are done. 
 
 The next step for this part of the project is to get the GPS working with the PPP connection. This involves turning the PPP on and off, while checking the GPS data in between. [This code](https://github.com/initialstate/fona-pi-zero/blob/master/fonagps.py) is a good place to start working on this issue. 
+
+Here is the wiring connection for the FONA to the USB-Serial converter and raspberry pi. 
+
+|  FONA  |  USB-Serial  |  RPI  |
+|--------|--------------|-------|
+|  GND   |     GND      |  GND  |
+|  VIO   |     +5v      |  VCC  |
+|  RX    |     RXD      |       |
+|  TX    |     TXD      |       |
+|  Key   |              |  GND  |
+| Reset  |              |GPIO-23|
 
 # Setting up the ADC
 
@@ -394,18 +420,18 @@ Using the ADC in comparator mode should be investigated for future work on the n
 
 Also useful for working with the ADC is i2c tools. You can install them via:
 
-```
+```bash
 sudo apt install i2c-tools
 ```
 
 To locate what i2c devices you have connected, run:
 
-```
+```bash
 i2cdetect -y -r 1
 ```
 You can then take the address given by the previous command and dump the contents to the terminal with:
 
-```
+```bash
 i2cdump -y 1 <address of device (eg 0x48) b
 ```
 
@@ -425,7 +451,7 @@ The internal box temperature/humidity in the train box is monitored by an [Am231
 
 [[images/trainDetection/finding_aosong_id.PNG]]
 
-```
+```bash
 sudo i2cdetect -y 1
 ```
 You must call it 2 times in at least 2 seconds to wake the device up. It spends most of its time in sleep mode and only wakes up upon request. This is to keep the circuitry from interfering with the humidity detection. 
@@ -554,10 +580,10 @@ Here is a page outlining the basics of [audio event detection](https://github.ga
 
 To find what device you are using you can type
 
-```
+```bash
 lsusb
 
-or
+# or
 
 cat /proc/asound/cards
 ```
@@ -565,15 +591,15 @@ This will give you a list of the audio devices that you have plugged in. The dev
 
 When you first use PyAudio there will be a bunch of warning messages and errors about the audio connection. These can be removed by placing "defaults." in front of every line that is generating an error. For example change:
 
-```
+```bash
 pcm.device 0
 
-to
+# to
 
 defaults.pcm.device 0
 ```
 the file to change is located here:
-```
+```bash
 /usr/share/alsa/alsa.conf
 ```
 This should get rid of the Alsa error messages when you attempt to open the audio connection. 
