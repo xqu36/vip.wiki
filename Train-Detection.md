@@ -212,7 +212,7 @@ For information on general construction of a node, please refer to the following
 * [Current Node](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Deployment-Enclosure)
 * [Power Circuit](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Power-Circuit-and-Arduino-Controls)
 
-After reading the previous documents, there is not too much to add in the case of the main train node. Things mounted/connected to the outside are: 1 PSU, 5 cable glands, 1 waterproof Ethernet connector, 1 waterproof USB connector, and one vent. The only thing different from previous builds is the connection to the aux box. Items specific for this connection are:
+After reading the previous documents, there is not too much to add in the case of the main train node. The power circuit is the same as in all of the previous builds, with the exception of a .1uF, 1uF, and 10uF capacitors to try and filter the incoming +12v power to the microphone. Hopefully, this will provide a better quality of recording. Things mounted/connected to the outside are: 1 PSU, 5 cable glands, 1 waterproof Ethernet connector, 1 waterproof USB connector, and one vent. The only thing different from previous builds is the connection to the aux box. Items specific for this connection are:
 
 * 2 x [Waterproof Cables](https://www.adafruit.com/product/744) 
 * 1 x [C Bracket Set](http://www.robotshop.com/en/lynxmotion-servo-bracket-asb-09.html)
@@ -234,6 +234,8 @@ For the aux box mounting, drill and connect a regular NEMA cable gland per the i
 To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
 
 The LIDAR is mounted to the inside of the box via a Velcro strip. A protoboard is used to bring power, GND, and a control pin out to the RGB led, which is secured in place with a small piece of electrical tape. Almost all connections use solder-less connectors to ensure a modular design and ability to add or take away components. 
+
+Although the LIDAR is mounted on the inside of the box, the clear cover should not interfere with the measurement readings. The wavelength of the LIDAR unit is 905nm and Acrylic should transmit wavelengths up to 2,800nm. 
  
 ## Logging and Graphing the Data
 
@@ -690,7 +692,9 @@ For more information regarding this link please refer to [Wireless Communication
 
 # Communication With the Server
 
-For some background on the server read [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Accessing-Server-Data) and [this](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Node-to-Server-Communication). Some of this data is out of date. The mongoDb server is located at techcities.vip.gatech.edu. To get the node to communicate with the server you need the required security certificates. Information on how to generate new ones can be found [here](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts), but note that all nodes are currently using the same certificates to enable remote software updates.
+For some background on the server read [Accessing Server Data](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Accessing-Server-Data) and [Node to Server Communication](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Node-to-Server-Communication). Note that some of this data is out of date. The script used in the node to server communication is an updated version of the old script and can be found in the code repo under the train detection folder. 
+
+The mongoDb server is located at techcities.vip.gatech.edu. To get the node to communicate with the server you need the required security certificates. Information on how to generate new ones can be found [here](https://github.gatech.edu/llerner3/vip/wiki/Creating-SSL-TLS-Certificates-for-New-Hosts), but note that all nodes are currently using the same certificates to enable remote software updates.
 
 The security certificates that allow us to communicate with the server are located in /usr/security/ for the train node. For a fresh build you need to ask Jude or Jay for a copy of these. You can then use winSCP to transfer the files to the PI and extract the tar file. They should be located one directory above SSLClient.py. Please note that in order to get the cronjob to execute correctly, you can NOT use relative directory references in SSLClient.py. For example:
 
