@@ -233,9 +233,11 @@ For the aux box mounting, drill and connect a regular NEMA cable gland per the i
 
 To construct the AUX box, we are using a Bud industries 4x, 12, 13 box that is ~3.5" x 4.5" x 2.5". Drill 2 cable glands into the back of the box approximately 1 inch from each side, apply the silicone sealant, and attach the cable glands. Attach the L-bracket to the lip of the box with an appropriately sized bolt and nut. Now take the cover of the case and drill a hole for the ultrasonic sensor ~1" in diameter, apply a generous amount of sealant, and allow it to dry overnight.
 
+The LIDAR is mounted to the inside of the box via a Velcro strip. A protoboard is used to bring power, GND, and a control pin out to the RGB led, which is secured in place with a small piece of electrical tape. Almost all connections use solder-less connectors to ensure a modular design and ability to add or take away components. 
+ 
 ## Logging and Graphing the Data
 
-Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called TURN_DATA_LOG_ON. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /home/pi. [Here](https://www.raspberrypi.org/learning/astro-pi-flight-data-analysis/graphing/) is a very similar example of what we are doing. Here is an example output
+Normally, we would only report data via the connection with the server. However for the Beta prototype we needed more information in a different format. In the main [train control script](https://github.gatech.edu/llerner3/vip/blob/VIP_Spring2017/TrainDetecton/TrainSensors.py) there is a variable called TURN_DATA_LOG_ON. Setting this value to true, will output the individual sensor data (ultrasonic, lidar, temperature, accelerometer, and mic) in CSV format to /usr/logs. [Here](https://www.raspberrypi.org/learning/astro-pi-flight-data-analysis/graphing/) is a very similar example of what we are doing. Here is an example output
 
 ```
 # Timestamp,<sensor>_flag,<sensor reading> ... 
@@ -280,6 +282,8 @@ In our python control script, that means that they can be accessed via:
 /dev/airquality
 ```
 But, this also means that we are assigning aliases directly to the ports that these devices are being plugged into. Thus when assembling these nodes, care has to be taken during assembly. The following picture shows you the correct places to plug in the USB devices.
+
+** Note that the FONA port is only used if you are using the USB to Serial converter. **
 
 [[images/trainDetection/pi3-usb_520.png]]
 
@@ -467,9 +471,9 @@ Wiring the sensor is fairly straightforward. **Note that SDA and SCL requires 10
 |  Black  |   GND  |
 |  Red    |   +5v  |
 
-After that you need to install [this](https://github.com/roder/aosong). 
+After that you need to install [this](https://github.com/roder/aosong) library. 
 
-This should now allow you to query the sensor in the control script. There is currently an issue with the way that we are polling this sensor that means it is not always returning a value (6/2/2017). 
+This should now allow you to query the sensor in the control script. There is currently an issue with the way that we are polling this sensor that means it is not always returning a value (7/19/2017). 
 
 # Accelerometer
 
@@ -492,7 +496,7 @@ After we have recorded what effect a train has on this sensor we will have a bet
 
 # Vibration Sensors
 
-[Here](https://www.adafruit.com/product/1766), [here](https://www.adafruit.com/product/2384) and [here](https://www.adafruit.com/product/1767) are the vibration sensors that we are using. The idea is that the train's vibration will displace the spring inside the sensors as it passes thus giving us another idea of when the train passes. These sensors act as a normally open switch, causing a connection when vibration has displaced the spring inside of them. By using the RPI's interrupt system, we can capture when the springs make a connection. [Here](http://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio-part-3) is a tutorial for working with interrupts on the RPI. 
+[Here](https://www.adafruit.com/product/1766), [here](https://www.adafruit.com/product/2384) and [here](https://www.adafruit.com/product/1767) are the vibration sensors that we are using. The idea is that the train's vibration will displace the spring inside the sensors, thus giving us another indication of when the train passes by the node. These sensors act as a normally open switch, causing a connection when vibration has connected the spring with the post. By using the RPI's interrupt system, we can capture when the springs make a connection. [Here](http://raspi.tv/2013/how-to-use-interrupts-with-python-on-the-raspberry-pi-and-rpi-gpio-part-3) is a tutorial for working with interrupts on the RPI. 
 
 These sensors are inside the NEMA box, and thus may not be impacted by the passage of the train. We decided to put all three inside to test and see which level of spring stiffness is correct. When putting the springs in your design, it is ideal to solder wires to the end of them and then use heat shrink tubing to support the sensor + wire as shown in this [tutorial](https://learn.adafruit.com/gemma-led-sneakers/solder-gemma-and-sensor). Unfortunately, these sensors are extremely delicate, so take your time and be careful. They also look the same, so it is necessary to pay careful attention to the color of tubing you give them. In the beta box design, its:
 
@@ -576,7 +580,7 @@ finally:
 
 Here is a page outlining the basics of [audio event detection](https://github.gatech.edu/llerner3/vip/wiki/Audio-Event-Detection). The train detection event has not been completely determined yet, but the latest code can be found [here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton).
 
-[Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) and [Here](https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor) are the links to the previous work on the microphone for this class. Please note that the connection in the first link diagram is incorrect. 
+[Here](https://github.gatech.edu/llerner3/vip/wiki/%5Bv1.0%5D-Microphone) and [Here](https://github.gatech.edu/llerner3/vip/wiki/Audio-sensor) are the links to the previous work on the microphone for this class. 
 
 To find what device you are using you can type
 
@@ -613,7 +617,7 @@ Wiring the MIC is as follows:
 |Black    |   GND Wire                 |   GND   |
 |Yellow   |   Red and Black            |         |
 
-The microphone jack converter is then plugged into the purple port on the USB adapter, which is in turn plugged into a USB port on the RPI. Please refer to the picture under the UDEV rules for where to plug it into. 
+The microphone jack converter is then plugged into the purple port on the USB adapter, which is in turn plugged into a USB port on the RPI. It is then plugged into the USB port extender that sits inside the node.
 
 ## Audio Privacy
 
