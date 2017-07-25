@@ -1,3 +1,18 @@
+# Table of Contents
+
+1. [Overview](#overview)   
+2. [Getting Started](#getting-started)
+    1. [Background Reading on Event Detection](#background-reading-on-event-detection)
+3. [Manipulating Audio Data In Python](#manipulating-audio-data-in-python)
+    1. [Turning Wav files into Samples](#turning-wav-files-into-samples)
+    2. [Breaking Samples into Windows](#breaking-samples-into-windows)
+    3. [Peak Frequency Detection](#peak-frequency-detection)
+    4. [RMS/dB Analysis](#rms/db-analysis)
+    5. [Example Car Detection](#example-car-detection)
+4. [Recording and Analyzing Live Data](#recording-and-analyzing-live-data)
+5. [Future Audio Analysis](#future-audio-analysis)
+6. [Building an Audio Classifier](#building-an-audio-classifier)
+
 # Overview
 
 This wiki page will go over various methods of detecting audio events and links to helpful references. For previous work with the microphone and audio event detection, please refer to the following pages
@@ -94,6 +109,23 @@ for i in range(int(howManyChunks)):
 ```
 The above code will segment a wav file into chunks of 5 seconds each. This will now allow us to look at the parameters we care about. In this case, we will be looking at the volume in two different ways: RMS and decibels. 
 
+### Peak Frequency Detection
+
+There are a variety of ways that we can analyze audio data. Another method is to look at the frequency components. In this case we will be analyzing the peak frequency of a window. Some events can be directly associated with a specific frequency or frequency range, such as a whistle blowing. If this frequency is unique in the environment that the node is in, it will be an indicator of the event. To perform this analysis, we use the following function:
+
+```python
+from scipy.fftpack import fft, fftfreq
+
+def getPeak(frames, rate=44100):
+    # Find the peak in the coefficients
+    signalFFT = fft(frames)
+    freqs = fftfreq(len(signalFFT))
+    idx = np.argmax(np.abs(signalFFT))
+    freq = freqs[idx]
+    peakFreqInHertz = abs(freq * rate)
+    return peakFreqInHertz
+```
+
 ### RMS/dB Analysis
 
 In the above code sample, when we called getDB and getRms, we are finding the average decibel and RMS values over the entire length of the audio. Note that these are the same quantities expressed in different ways. If we had a 10 minute audio file, this would be the average values over all 10 minutes. The functions to find the decibels and RMS are:
@@ -152,24 +184,8 @@ You can see that there are around 7 dominant peaks. Just eyeballing the data it 
 
 This is just a preliminary analysis. Running the same code over a different chunk containing 7 cars only results in 4 cars being detected. Instead of looking just at segments in time, we should apply a window to the data to allow for events that overlap boundaries. It will also require additional tweaking of the parameters. 
 
-### Peak Frequency Detection
 
-There are a variety of ways that we can analyze audio data. Another method is to look at the frequency components. In this case we will be analyzing the peak frequency of a window. Some events can be directly associated with a specific frequency or frequency range, such as a whistle blowing. If this frequency is unique in the environment that the node is in, it will be an indicator of the event. To perform this analysis, we use the following function:
-
-```python
-from scipy.fftpack import fft, fftfreq
-
-def getPeak(frames, rate=44100):
-    # Find the peak in the coefficients
-    signalFFT = fft(frames)
-    freqs = fftfreq(len(signalFFT))
-    idx = np.argmax(np.abs(signalFFT))
-    freq = freqs[idx]
-    peakFreqInHertz = abs(freq * rate)
-    return peakFreqInHertz
-```
-
-# Recording and Analyzing Data
+# Recording and Analyzing Live Data
 
 The next step is to now get data live from the microphone and perform an analysis on it. In python, this necessitates the use of [pyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/). The basic template to get data from the microphone is as follows:
 
@@ -215,3 +231,9 @@ def getAudio():
 In the future, using the [pyAudioAnalysis](https://github.com/tyiannak/pyAudioAnalysis) library would be a good choice. It already implements many of the detection features that we are looking into and adds additional capacity. 
 
 Read the [wiki](https://github.com/tyiannak/pyAudioAnalysis/wiki) for the full list of features. 
+
+# Building an Audio Classifier
+
+The next step in audio detection is to build a machine learning classifier that will build a model of a car's audio sample. Here are some resources for this kind of work.
+
+>  
