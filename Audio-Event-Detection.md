@@ -335,15 +335,15 @@ def getAudio():
 
 # Building an Audio Classifier
 
-In the previous section, our best results were only accurate ~59% of the time. A next step in making a more effective audio detection system is to train a machine learning classifier to build a model of a car's audio sample. There are various types of Machine Learning problems such as classification, regression, and clustering. We are interesting in classification algorithms, as we wish to distinguish one class (cars) from any other class of audio data. Within classification, there are multiple algorithms that one can use such as [logistic regression](http://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), [Support Vector Machines](http://scikit-learn.org/stable/modules/svm.html), [K Nearest Neighbors](http://scikit-learn.org/stable/modules/neighbors.html), or [Decision Trees](http://scikit-learn.org/stable/modules/tree.html), among others. Understanding each particular algorithm would help, but is not as critical as understanding the process in which we use them. 
+In the previous section, our best results were only accurate ~59% of the time. A next step in making a more effective audio detection system is to train a machine learning classifier to build a model of a car's audio characteristics. There are various groups of general Machine Learning problems such as classification, regression, and clustering. We are interested in classification algorithms, as we wish to distinguish one class (cars) from any other class of audio data. Within classification, there are multiple algorithms that one can use such as [logistic regression](http://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), [Support Vector Machines](http://scikit-learn.org/stable/modules/svm.html), [K Nearest Neighbors](http://scikit-learn.org/stable/modules/neighbors.html), or [Decision Trees](http://scikit-learn.org/stable/modules/tree.html), among others. Understanding each particular algorithm would help, but is not as critical as understanding the process in which we use them. 
 
-Each algorithm (in the SKlearn library) takes in a numpy array of samples with their respective features: X, of size (n_samples, n_features) and a numpy array of class labels: y, of size (n_samples). Our goal is to extract samples of class "car" and samples of class "not car" from the audio data we have recorded. We will then extract the features of this audio that will (hopefully) be allow the classifier to distinguish between the two classes. We will then train the algorithm(s) based on the data we have extracted using the .fit function of that algorithm. After the algorithm fits a model to the data, this should allow it to take in new data and decide if it belongs to the class "car" or "not car". Read the [following tutorial](http://scikit-learn.org/stable/tutorial/basic/tutorial.html#machine-learning-the-problem-setting) for a overview of machine learning. 
+Each algorithm (in the SKlearn library) takes in a numpy array of samples with their respective features: X, of size (n_samples, n_features) and a numpy array of class labels: y, of size (n_samples). Our goal is to extract samples of class "car" and samples of class "not car" from the audio data we have recorded. We will then extract the features of this audio that will (hopefully) be allow the classifier to distinguish between the two classes. We will then train the algorithm(s) based on the data we have extracted using the .fit function of that algorithm. After the algorithm fits a model to the data, this should allow it to take in new data and decide if it belongs to the class "car" or "not car". Read the [following tutorial](http://scikit-learn.org/stable/tutorial/basic/tutorial.html#machine-learning-the-problem-setting) for a brief overview of machine learning. 
 
-This wiki page just goes over the details pertaining to the specific classifier that we have implemented. This leaves a lot of background information out of the picture that will be necessary for understanding the process. Here are some resources for this kind of work that are the basis for understanding the approach we took:
+This wiki page just goes over the details pertaining to the specific classifier that we have implemented. This leaves a lot of background information out of the picture that will be necessary for understanding the process. Here are some resources that are the basis for understanding the approach we took:
 
->  http://scikit-learn.org/stable/documentation.html - The ML library we are using
+>  http://scikit-learn.org/stable/documentation.html - The Machine Learning library we are using
 
-> http://airccse.org/journal/ijsc/papers/4213ijsc03.pdf - Paper detailing using a audio classifier to detect and label cars
+> http://airccse.org/journal/ijsc/papers/4213ijsc03.pdf - Paper detailing the use of an audio classifier to detect and label types of cars
 
 > http://ijssst.info/Vol-15/No-5/data/5198a100.pdf - Paper detailing the most effective features for classification
 
@@ -396,7 +396,7 @@ We now have a set of data that is n_samples (204 in this case) long. The next st
 
 ### Feature Extraction
 
-Feature extraction is the most confusing part of training a classifier. This is especially true in the case of audio data. It is unlike images or other types of data, where the actual samples make up (or are part of) the feature vector. In the digits tutorial linked above, the actual pixels that made up the digits were the feature that the model was fit upon. However, in our case of audio data, there are a multitude of potential features for any given segment. We could choose to look at the RMS of a segment as a feature or the peak frequency of the segment (as shown above). This would give us a data vector of size (204, 2). Using the RMS of each sample was attempted with this data set, however it was not effective in training a classifier. Finding the optimal feature set for any given problem is a huge area of research in machine learning and some work has been done to help us out. Here is a [paper of optimal features](http://ijssst.info/Vol-15/No-5/data/5198a100.pdf) for audio data and here is an example of [feature extraction](https://github.com/VikParuchuri/simpsons-scripts/blob/master/tasks/audio.py#L214) being used for an audio classifier. In the second example, he is calculating a feature vector of 23 different attributes for any given sample. Since it is conveniently coded for us, we will use it to extract features from our audio. Note that we should go back in the future to find the most relevant features to save computation time. To do so requires some modified code:
+Feature extraction is the most confusing part of training a classifier. This is especially true in the case of audio data. It is unlike images or other types of data, where the actual samples make up (or are part of) the feature vector. In the digits tutorial linked above, the actual pixels that made up the digits were the feature that the model was fit upon. However, in our case of audio data, there is the additional step of extracting the characteristics. There can be a multitude of potential features for any given segment. We could choose to look at the RMS of a segment as a feature or the peak frequency of the segment (as shown above). This would give us a data vector of size (204, 2). Using the RMS of each sample was attempted with this data set, however it was not effective in training a classifier. Finding the optimal feature set for any given problem is a huge area of research in machine learning and some work has been done to help us out. Here is a [paper of optimal features](http://ijssst.info/Vol-15/No-5/data/5198a100.pdf) for audio data and here is an example of [feature extraction](https://github.com/VikParuchuri/simpsons-scripts/blob/master/tasks/audio.py#L214) being used for an audio classifier. In the second example, he is calculating a feature vector of 23 different attributes for any given sample. Since it needs just a bit of modification, we will use it to extract features from our audio. Note that we should go back in the future to find the most relevant features to save computation time. 
 
 ```python
 def determineFeatures(className):
@@ -406,7 +406,7 @@ def determineFeatures(className):
     try:
         for fileName in os.listdir(classifyPath+className):
             frames, fs = mic.getRecordedFrames(classifyPath+className+"\\"+fileName)
-            feature = extract_features(frames,fs)
+            feature = calc_features(frames,fs)
 
             print('Working on file: "%s"' % fileName)
             X.append(feature)
@@ -484,10 +484,6 @@ def calc_features(vec,freq):
     mavss = np.mean(avss)
 
     return [m,sf,mx,mi,sdev,amin,smin,stmin,apeak,speak,stpeak,acep,scep,stcep,aacep,sscep,stsscep,zcc,zccn,spread,skewness,savss,mavss]
-
-def extract_features(sample,freq):
-    features = calc_features(sample,freq)
-    return features
 ```
 
 Call the function determineFeatures with the class/folder name and let it run for quite some time. After it is done, you will have two python files: carFeatures.py and junkFeatures.py. Combine the X and y arrays and save it into one file called carAndJunkFeatures.py or download it [here](https://github.gatech.edu/llerner3/vip/wiki/images/general_design/AudioEventDetection/carAndJunkFeatures.py). If saving variable information to a python file is something new, read [this for reference](https://automatetheboringstuff.com/chapter8/).
@@ -506,7 +502,7 @@ Now load the feature data that we had previously extracted, split it into their 
 ```python
 import carAndJunkFeatures
 
-X = np.array(carAndJunkFeatures.X
+X = np.array(carAndJunkFeatures.X)
 y = np.array(carAndJunkFeatures.y)
 
 testSize = .3
@@ -522,7 +518,7 @@ You can [read about the different SVM kernels](http://scikit-learn.org/stable/au
 ```python
 clf0.fit(X_train,y_train)
 ``` 
-This gives the feature data with the corresponding correct label to the algorithm. This is what allows it to build the model fitting the data to the correct class. This particular algorithm can take in classes that have strings as their names, but note that for some you have to convert the class labels to ints. After the model has been constructed, we can test its accuracy by testing it on data without telling it the class information for the data and comparing its predictions to the actual class. 
+This gives the feature data with the corresponding correct label to the algorithm. This is what allows it to build the model, by fitting the characteristics of the feature data to the correctly labeled class. This particular algorithm can take in classes that have strings as their names, but note that for some you have to convert the class labels to ints. After the model has been constructed, we can test its accuracy by testing it on data without telling it the class information for the data and comparing its predictions to the actual class. 
 
 ```python
 pprint.pprint('linear SVM')
@@ -539,6 +535,19 @@ print('Accuracy is: "%s"' % (numTrue/numCases*100))
 print('Number True: "%s", Number False: "%s"\n\n' % (numTrue,numFalse))
 ```
 
-This will output the following:
+This is the output of y_test on the classifier:
 
 [[images/general_design/AudioEventDetection/linearPred.png]]
+
+We can now try the same system using different algorithms. Here are the following results:
+
+Note that with a different kernel, the algorithm was not able to separate the boundaries of the two classes. 
+
+[[images/general_design/AudioEventDetection/svmRBFOutput.png]]
+
+[[images/general_design/AudioEventDetection/kneightborsOutput.png]]
+
+[[images/general_design/AudioEventDetection/decisionTreeOutput.png]]
+
+This is using the a weighted sum of the probabilities of the three previous outputs to determine the class. 
+[[images/general_design/AudioEventDetection/votingOutput.png]]
