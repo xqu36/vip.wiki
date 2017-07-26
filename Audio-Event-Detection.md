@@ -15,7 +15,7 @@
 5. [Building an Audio Classifier](#building-an-audio-classifier)
     1. [Labeling the Data](#labeling-the-data)
     2. [Feature Extraction](#feature-extraction)
-    3. [Training the Classifier)(#training-the-classifier)
+    3. [Training the Classifier](#training-the-classifier)
 
 # Overview
 
