@@ -17,9 +17,10 @@
     1.  [Audio Privacy](#audio-privacy)
 9. [Distance Sensors](#distance-sensors)
 10. [RGB LED](#rgb-led)
-11. [Connection to AQ Node](#connection-to-aq-node)
-12. [Communication With the Server](#communication-with-the-server)
-13. [Relevant Issues](#relevant-issues)
+11. [Real Time Clock](#real-time-clock)
+12. [Connection to AQ Node](#connection-to-aq-node)
+13. [Communication With the Server](#communication-with-the-server)
+14. [Relevant Issues](#relevant-issues)
 
 # Overview
 <p align="center">
@@ -702,6 +703,17 @@ For more information regarding this link please refer to [Wireless Communication
 |   GPIO9    |      MISO        | 
 |            |      IRQ         |
 
+# Real Time Clock
+
+The RPI normally pulls the date and time from an NTP server automatically with it's internet connection. However, for the times that the node does not have an active internet connection, we have included an RTC. This is [the RTC](https://www.adafruit.com/product/3013) that we are using, with the [breakout board](https://www.adafruit.com/product/1870) for the coin cell, because we do not have the right size for the onboard battery holder that comes with the RTC. Follow [this tutorial](https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi?view=all) to enable the RTC with the RPI. Here is the wiring table.
+
+| DS3231 RTC | Coin Cell Holder | RPI |
+|------------|------------------|-----|
+|   GND      |        GND       | GND |
+|   Vin      |                  | +3.3|
+|   Bat      |        3V        |     |
+|   SDA      |                  | SDA |
+|   SCL      |                  | SCL |
 
 # Communication With the Server
 
