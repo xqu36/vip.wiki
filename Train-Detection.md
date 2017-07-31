@@ -247,7 +247,8 @@ At the end of the Summer, we got approval from the city of Decatur to test the B
   <img src = "https://github.gatech.edu/llerner3/vip/wiki/images/general_design/trainDetection/train_setup.jpg">
 </p>
 
-You can find the sensor logs of the test available [on the wiki](https://github.gatech.edu/llerner3/vip.wiki/doc/general_design/trainDocsAndAudio/48hrtest.zip). The audio data captured from the test is located in /usr/train on the test node. 
+You can find the sensor logs of the test available by cloning the wiki and looking at 
+ /vip.wiki/doc/general_design/trainDocsAndAudio/48hrtest.zip. The audio data captured from the test is located in /usr/train on the test node. 
 
 From the test we have determined a variety changes that should be made in future iterations. First, the audio detection code was changed to make it a windowed moving average capturing the last 25 audio RMS values. The accelerometer proved to be the best sensor at detection of a train event and correspondingly, the parameters of detection were updated based on the test results. Every spike in the below graph, with the exception of the very first, was a train event. 
 
