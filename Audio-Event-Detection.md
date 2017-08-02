@@ -551,3 +551,5 @@ Note that with a different kernel, the algorithm was not able to separate the bo
 
 This is using the a weighted sum of the probabilities of the three previous outputs to determine the class. 
 [[images/general_design/AudioEventDetection/votingOutput.png]]
+
+For the full code implementing all the classifiers, please [look here](https://github.gatech.edu/llerner3/vip/tree/VIP_Spring2017/TrainDetecton/sensorScripts). This also includes a random forest to find the most relevant features that is not working 100% yet.
