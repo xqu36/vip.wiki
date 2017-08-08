@@ -6,7 +6,7 @@ This page is dedicated to the research and development of speech obfuscation in 
 
 ## Overview
 
-Extensive research in speech recognition already exists in which signals are filtered to remove background noise and are focused on extracting prosodic information for various applications (i.e. encoding/decoding for telecommunications, voice assistants, voice recognition for security, etc.). We, however, are essentially doing the opposite: “filter out” the speech and keep background/environmental sounds. To do so, the signal first needs to be analyzed for its vocal tract information (sounds produced by the throat, lips, and tongue). A pre-recorded vowel sound is then used to replace the vowels in the identified syllables. The modified signal is synthesized and the result should have unintelligible speech with minimally-distorted environment sounds. 
+Extensive research in speech recognition already exists in which signals are filtered to remove background noise and are focused on extracting prosodic information for various applications (e.g. encoding/decoding for telecommunications, voice assistants, voice recognition for security, etc.). We, however, are essentially doing the opposite: “filter out” the speech and keep background/environmental sounds. To do so, the signal first needs to be analyzed for its vocal tract information (sounds produced by the throat, lips, and tongue). A pre-recorded vowel sound is then used to replace the vowels in the identified syllables. The modified signal is synthesized and the result should have unintelligible speech with minimally-distorted environment sounds. 
 
 NOTE: All programming was done in MATLAB and the code has been written out for easier reading.  
 
@@ -14,7 +14,7 @@ NOTE: All programming was done in MATLAB and the code has been written out for e
 
 Human speech production can be modeled by linear source-filter model consisting of the voice source, the vocal tract, and lip radiation.
 
-The voice source is created when our vocal folds (a.k.a. vocal cords) interact with the airflow produced from the lungs. The opening and closing of the vocal folds per second is known as the fundamental period, T, and its inverse, 1/T, is the fundamental frequency we commonly refer to as “pitch.” Voice detectors are used in applications to determine if a region in a signal is voiced or unvoiced and using this information they can apply algorithms to achieve certain effects. Knowing the pitch, an impulse wave generator can be used to estimate the source. 
+The voice source is created when our vocal folds (i.e. vocal cords) interact with the airflow produced from the lungs. The opening and closing of the vocal folds per second is known as the fundamental period, T, and its inverse, 1/T, is the fundamental frequency we commonly refer to as “pitch.” Voice detectors are used in applications to determine if a region in a signal is voiced or unvoiced and using this information they can apply algorithms to achieve certain effects. Knowing the pitch period T, an impulse wave generator can be used to estimate the source. Modern research investigates more complex methods to achieve more accurate estimates of the source (e.g. glottis pulse model). As we will see later, the residual signal (derived from the LPC function) is an example source model that will be used. 
 
 The vocal tract can be thought of as a filter that air passes through to produce sound. The tongue, teeth, nasal cavities, palate, and lips all interact with one another to create distinct sounds like the vowel /uw/ in “good” or the /s/ consonant in “snake.” 
 
@@ -23,7 +23,7 @@ Processing on speech signals usually occurs on windowed regions of the signal at
 ```
 [input, fs] = audioread('sentence1.wav'); % Read audio file
 L = round(30*fs/1000); % 30ms frames
-R = round(15*fs/1000); % 15ms frames
+R = round(15*fs/1000); % 15ms overlaps
 n = 1;
 
 while (n+L-1 <= length(input)) % Looping through signal
@@ -41,6 +41,8 @@ end
 In a simple voice detector, if the region contains a pitch that can be produced by the human vocal folds, then it is considered voiced. The human pitch can range from 80-200 Hz for an adult male and 150-350 Hz for an adult female, with children being able to reach up to a pitch of 500 Hz. So, when analyzing a region or frame, if the calculated pitch falls between 80-500 Hz, it can be categorized as voiced. However, there will sometimes be sounds that fall in this range that don’t belong to people speaking. We can also check for the energy of a frame to determine if there are people speaking, as voiced frames of a signal tend to have higher energy content than unvoiced regions. Looking at energy content can also add a third classification: silent regions. 
 
 ## Voiced, Unvoiced, or Silent (VUS)?
+
+Voiced sounds are those produced by the vibration of the vocal chords. These include all the vowels since they are periodic in time. Unvoiced sounds are generated without the vocal chords' vibrations; examples include fricatives (/f/), plosives (/p/), and nasals (/m/) -- so basically consonants. Silence can be thought of as White Gaussian Noise. 
 
 ### Short-Time Energy 
 The first step in categorizing a frame is to look at its energy content. Generally, unvoiced segments have lower amplitudes than voiced segments, and silent segments have even lower amplitudes. As such, looking at the short-time energy of the frames can help differentiate between the three categories. A common method for analyzing the short-time energy of a frame is to calculate its RMS (Root-Mean-Square) value. If the RMS value is less than a certain threshold, then the frame is categorized as silent and no processing is done on that frame. 
@@ -98,7 +100,7 @@ end
 % R0 = max(xcorr(xwClipped));
 ```
 
-Combining all the conditions together, if the short-time energy was less than a threshold, then the frame is categorized as silent. If Rmax is greater than a predetermined threshold (R0 times a voicing ratio -- typically chosen to be between 0.2-0.4), then the frame is labeled as voiced, otherwise it's unvoiced.
+Combining all the conditions together, if the short-time energy was less than a threshold, then the frame is categorized as silent. If Rmax is greater than a predetermined threshold (R0 multiplied by a voicing ratio -- typically chosen to be between 0.2-0.4), then the frame is labeled as voiced, otherwise it's unvoiced.
 
 ```
 if rms(x) > 0.07
@@ -118,7 +120,7 @@ Apart from the VUS discrimination, its important to determine syllables within a
 
 ```
 % Outside while loop
-syllable = 0; % Boolean - Is the voiced region a syllable?
+syllable = 0; % Boolean - Is the region a syllable?
 syllableCount = 0;
 vowelSwitch = 0; % 0 for vowel1, 1 for vowel2
 
@@ -136,3 +138,34 @@ elseif v == 0 && syllable == 1
 end
 ```
 
+# Linear Predictive Coding (LPC)
+
+## Background 
+
+Linear predictive coding algorithms are a popular choice in speech recognition applications for analysis and synthesis because it can closely estimate the vocal tract of a frame. Remember that the vocal tract is essentially a filter our mouth, tongue, lips, and teeth create to produce different distinct sounds. LPC functions attempt to estimate the filter by finding the resonances or formants in a signal by predicting the next point as a linear combination of previous values. Formants can be transcribed as poles in digital signal processing that make up the filter.
+
+When a signal is analyzed, the LPC function returns a set of polynomial coefficients that predicts the characteristic of the signal. Using these coefficients, we can model the vocal tract as a transfer function (an all zero-filter) and apply it to the signal to derive a residual signal (analysis). Using the LPC coefficients and the residual signal, we can recreate the original signal through an all-pole filter (synthesis). 
+
+Fun fact! LPC is commonly used by phone companies for voice compression. Since LPCs linearly estimate the vocal tract, it reduces the redundancy in a signal, making it a great candidate to encode/decode signals on either end of a transmission. 
+
+### Autocorrelated LPC Polynomial Coefficients
+
+The LPC coefficients can either be calculated through an autocorrelation method or covariance method. The coefficients can also represented as log area ratios (LAR), line spectral pairs (LSP), and reflection coefficients, which are all more stable than the polynomial coefficients. At the time of writing, the autocorrelation method with the basic polynomial coefficients was the only one researched. Further research can be used to investigate the other advanced representations of the LPC coefficients. 
+
+Anyhoo, MATLAB is super nice and already has an LPC function that uses the autocorrelation method and returns the polynomial coefficients. Additionally, it returns the gain G of the frame. It is called using the following function:
+
+`[a,g] = lpc(xw, order);`
+
+where 'a' is an array holding the coefficients, 'g' is the gain, 'xw' is the windowed frame (not the clipped!), and 'order' is the order of the polynomial. Generally the order should be the sampling frequency plus two or four. So, for instance, if Fs = 16kHz, then order = 20. The order needs to large enough to account for all the formants in the frame, but small enough to not overestimate and include harmonic frequencies. 
+
+Having the coefficients, the residual signal can be calculated by first solving for the predicted signal using an all-zero filter and then subtracting the predicted signal from the original. 
+
+```
+% Signal Analysis
+xp = filter([0 a(2:end)],1,xw); % Transfer function with all zeros
+en = xw - xp; % Residual signal
+```
+
+The residual signal is the source model for the frame. Remember that speech = voice source + vocal tract + lip radiation. The LPC function can derive both the vocal tract and voice source, hence its beauty. To get back to the original signal, apply an all-pole filter to the residual signal with the coefficients:
+
+`sout = filter(g,a,en); % Signal Synthesis`
