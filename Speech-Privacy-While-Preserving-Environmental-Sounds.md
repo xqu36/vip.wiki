@@ -1,8 +1,20 @@
 # Table of Contents
 
-1. [Introduction] (#introduction)
-2. [Vocalic Syllable Detector] (#vocalic-syllable-detector)
-3. [Linear Predictive Coding] (#linear-predictive-coding)
+1. [Introduction](#introduction)
+    1. [Motivation](#motivation)
+    2. [Overview](#overview)
+    3. [How Can We Model Human Speech?](#how-can-we-model-human-speech)
+2. [Vocalic Syllable Detector](#vocalic-syllable-detector)
+    1. [Background](#background)
+    2. [Voiced, Unvoiced, or Silence (VUS)?](#voiced-unvoiced-or-silence-vus)
+        1. [Short-Time Energy](#short-time-energy)
+        2. [Pitch Detector](#pitch-detector)
+        3. [VUS Determination](#vus-determination)
+    3. [Syllable Detector](#syllable-detector)
+3. [Linear Predictive Coding](#linear-predictive-coding)
+    1. [LPC Background](#lpc-background)
+    2. [Autocorrelated LPC Polynomial Coefficients](#autocorrelated-lpc-polynomial-coefficients)
+    3. [Replacing the LPC Coefficients](#replacing-the-lpc-coefficients)
 
 # Introduction
 
@@ -46,7 +58,7 @@ end
 
 In a simple voice detector, if the region contains a pitch that can be produced by the human vocal folds, then it is considered voiced. The human pitch can range from 80-200 Hz for an adult male and 150-350 Hz for an adult female, with children being able to reach up to a pitch of 500 Hz. So, when analyzing a region or frame, if the calculated pitch falls between 80-500 Hz, it can be categorized as voiced. However, there will sometimes be sounds that fall in this range that don’t belong to people speaking. We can also check for the energy of a frame to determine if there are people speaking, as voiced frames of a signal tend to have higher energy content than unvoiced regions. Looking at energy content can also add a third classification: silent regions. 
 
-## Voiced, Unvoiced, or Silent (VUS)?
+## Voiced, Unvoiced, or Silence (VUS)?
 
 Voiced sounds are those produced by the vibration of the vocal chords. These include all the vowels since they are periodic in time. Unvoiced sounds are generated without the vocal chords' vibrations or any other sound that is not a vowel; examples of human-produced unvoiced sounds include fricatives (/f/), plosives (/p/), and nasals (/m/) -- so basically consonants. Silence is...well silence. In speech analysis it is usually depicted as White Gaussian Noise with a small amplitude.
 
@@ -146,7 +158,7 @@ end
 
 # Linear Predictive Coding
 
-## Background 
+## LPC Background 
 
 Linear predictive coding (LPC) algorithms are a popular choice in speech recognition applications for analysis and synthesis because it can closely estimate the vocal tract of a frame. Remember that the vocal tract is essentially a filter our mouth, tongue, lips, and teeth create to produce different distinct sounds. LPC functions attempt to estimate the filter by finding the resonances or formants in a signal. They predict the next point as a linear combination of previous values. Formants can be transcribed as poles in digital signal processing that make up the filter.
 
@@ -200,4 +212,3 @@ Going back to our LPC synthesis, we can produce the masked sound with the follow
 `sout = filter(g, vowel1LPCs(1,:), en);`
 
 Notice how we keep the original signal's gain and source. 
-
