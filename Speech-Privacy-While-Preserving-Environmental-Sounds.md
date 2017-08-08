@@ -20,11 +20,11 @@
 
 ## Motivation
 
-This page is dedicated to the research and development of speech obfuscation in recorded audio signals that may contain human voice. The goal is to protect the privacy of those being recorded by making speech unintelligible but keeping the intonation of the user and any background sounds. For example, by preserving the prosodic or intonation information of the signal, a listener can determine if someone is distressed or in need of help. Sounds of gunshots, someone yelling, or sirens are preserved and can indicate emergency events. 
+This page is dedicated to the research and development of speech obfuscation in recorded audio signals. The goal is to protect the privacy of those being recorded by making speech unintelligible but keeping the intonation of the user and any background sounds. For example, by preserving the prosodic or intonation information of the signal, a listener can determine if someone is distressed or in need of help. Sounds of gunshots, someone yelling, or sirens are preserved and can indicate emergency events. 
 
 ## Overview
 
-Extensive research in speech recognition already exists in which signals are filtered to remove background noise and are focused on extracting prosodic information for various applications (e.g. encoding/decoding for telecommunications, voice assistants, voice recognition for security, etc.). We, however, are essentially doing the opposite: “filter out” the speech and keep background/environmental sounds. To do so, the signal first needs to be analyzed for its vocal tract information (sounds produced by the throat, lips, and tongue). A pre-recorded vowel sound is then used to replace the vowels in the identified syllables. The modified signal is synthesized and the result should have unintelligible speech with minimally-distorted environment sounds. 
+Extensive research in speech recognition already exists in which signals are filtered to remove background noise and are focused on extracting prosodic information for various applications (e.g. encoding/decoding for telecommunications, voice assistants, voice recognition for security, etc.). We, however, are doing the opposite: “filter out” the speech and keep the background/environmental sounds. To do so, the signal first needs to be analyzed for its vocal tract information (sounds produced by the throat, lips, and tongue). A pre-recorded vowel sound is then used to replace the vowels in the identified syllables. The modified signal is synthesized and the result should have unintelligible speech with minimally-distorted environment sounds. 
 
 NOTE: All programming was done in MATLAB and the code has been written out for easier reading. Most of the processing happens in the time-domain.  
 
@@ -131,6 +131,8 @@ else
     v = 0; % Silent
 end
 ```
+
+Voiced regions of a signal will be processed with an LPC function (shown later) to reduce speech intelligibility. Unvoiced and silence regions will go unprocessed so that any environmental sounds can be preserved. 
 
 ## Syllable Detector
 
