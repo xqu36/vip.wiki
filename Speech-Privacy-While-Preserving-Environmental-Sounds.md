@@ -261,7 +261,7 @@ Now let's take a look at the spectrogram for `sentence1.wav` after it has had it
 
 ![Spec-All](images/SpeechPrivacy/spectrograms_all.png)
 
-The first (top) spectrogram shows the original sentence. Notice how the consonants, especially the fricatives, have a higher spectral frequency. The second (mid) spectrogram is the result of replacing the LPC coefficients with only the /uw/ LPCs. The original vowels in the sentence took the shape of the /uw/ vowel (look at the UW spectrogram). Again, notice here how the unvoiced regions are generally untouched. The last (bottom) spectrogram is after the signal has been analyzed and synthesized with the LPC coefficients of sounds /uw/ and /eh/. The graph shows a more "confused" spectral frequency content.  
+The first (top) spectrogram shows the original sentence. The second (mid) spectrogram is the result of replacing the LPC coefficients with only the /uw/ LPCs. The original vowels in the sentence took the shape of the /uw/ vowel (look at the UW spectrogram). Notice how the unvoiced regions are generally untouched. The last (bottom) spectrogram is after the signal has been analyzed and synthesized with the LPC coefficients of sounds /uw/ and /eh/. The graph shows a more "confused" spectral frequency content.  
 
 # Conclusion 
 
