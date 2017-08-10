@@ -188,13 +188,13 @@ The red plot shows the voiced and unvoiced sections of the signal. The higher am
 
 Linear predictive coding (LPC) algorithms are a popular choice in speech recognition applications for analysis and synthesis because it can closely estimate the vocal tract of a frame. Remember that the vocal tract is essentially a filter our mouth, tongue, lips, and teeth create to produce different distinct sounds. LPC functions attempt to estimate the filter by finding the resonances or formants in a signal. They predict the next point as a linear combination of previous values. Formants can be transcribed as poles in digital signal processing that make up the vocal tract filter.
 
-When a signal is analyzed, the LPC function returns a set of polynomial coefficients that predicts the characteristic of the signal. Using these coefficients, we can model the vocal tract as a transfer function (an all zero-filter) and apply it to the signal to derive a residual signal. Using the LPC coefficients and the residual signal, we can recreate the original signal through an all-pole filter. 
+During the analysis step, the LPC function returns a set of polynomial coefficients that predicts the characteristic of the signal. Using these coefficients, we can model the vocal tract as a transfer function (an all zero-filter) and apply it to the signal to derive a residual signal. During the synthesis step, we can use the LPC coefficients and the residual signal to recreate the original signal through an all-pole filter. 
 
 Fun fact! LPC is commonly used by phone companies for voice compression. Since LPCs linearly estimate the vocal tract, it reduces the redundancy in a signal, making it a great candidate to encode/decode signals on either end of a transmission. 
 
 ## Autocorrelated LPC Polynomial Coefficients
 
-The LPC coefficients can either be calculated through an autocorrelation method or covariance method. The coefficients can also be represented as log area ratios (LAR), line spectral pairs (LSP), and reflection coefficients, which are all more stable than the polynomial coefficients. At the time of writing, the autocorrelation method with the basic polynomial coefficients were the ones researched. Further research can be done to investigate the other advanced representations of the LPC coefficients. 
+The LPC coefficients can either be calculated through the autocorrelation method or covariance method. The coefficients can also be represented as log area ratios (LAR), line spectral pairs (LSP), and reflection coefficients, which are all more stable than the polynomial coefficients. At the time of writing, the autocorrelation method with the basic polynomial coefficients was the chosen method to be researched. Further research can be done to investigate the other advanced representations of the LPC coefficients. 
 
 Anyhoo, MATLAB is super nice and already has an LPC function that uses the autocorrelation method and returns the polynomial coefficients. Additionally, it returns the gain G of the frame. It is called using the following function:
 
