@@ -15,6 +15,7 @@
     1. [LPC Background](#lpc-background)
     2. [Autocorrelated LPC Polynomial Coefficients](#autocorrelated-lpc-polynomial-coefficients)
     3. [Replacing the LPC Coefficients](#replacing-the-lpc-coefficients)
+4. [Conclusion](#conclusion)
 
 # Introduction
 
@@ -258,4 +259,10 @@ Observe the spectrograms for each vowel sound:
 
 Now let's take a look at the spectrogram for `sentence1.wav` after it has had its LPC coefficients replaced with that of `uw.wav` and `eh.wav`:
 
-![Spec-All](images/SpeechPrivacy/spectrogram_all.png)
+![Spec-All](images/SpeechPrivacy/spectrograms_all.png)
+
+The first (top) spectrogram shows the original sentence. Notice how the consonants, especially the fricatives, have a higher spectral frequency. The second (mid) spectrogram is the result of replacing the LPC coefficients with only the /uw/ LPCs. The original vowels in the sentence took the shape of the /uw/ vowel (look at the UW spectrogram). Again, notice here how the unvoiced regions are generally untouched. The last (bottom) spectrogram is after the signal has been analyzed and synthesized with the LPC coefficients of sounds /uw/ and /eh/. The graph shows a more "confused" spectral frequency content.  
+
+# Conclusion 
+
+The algorithm works only in cases where one, maybe two people, person is talking. The reason for that is the chosen pitch detector (autocorrelation method) is not suitable for detecting the multiple pitches. If another more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for <each> person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
