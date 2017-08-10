@@ -265,4 +265,4 @@ The first (top) spectrogram shows the original sentence. Notice how the consonan
 
 # Conclusion 
 
-The algorithm works only in cases where one, maybe two people, person is talking. The reason for that is the chosen pitch detector (autocorrelation method) is not suitable for detecting the multiple pitches. If another more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for <each> person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
+The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
