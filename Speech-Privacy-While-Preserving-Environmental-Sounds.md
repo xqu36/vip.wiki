@@ -240,6 +240,8 @@ Here's a frequency response graph of the LPC coefficients for the vowel /uw/:
 
 ![Freqz-UW](images/SpeechPrivacy/freqz_uw_lpc.png)
 
+The peak values of the plot represent the resonances or formants of the vocal tract. They represent the phonemes of the signal, so we aim to extract these from the /uw/ signal and use them to mask the original signal that is to be obfuscated. 
+
 Going back to our LPC synthesis, we can produce the masked sound with the following:
 
 `sout = filter(g, vowel1LPCs(1,:), en);`
