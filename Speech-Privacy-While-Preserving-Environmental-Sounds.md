@@ -16,6 +16,8 @@
     2. [Autocorrelated LPC Polynomial Coefficients](#autocorrelated-lpc-polynomial-coefficients)
     3. [Replacing the LPC Coefficients](#replacing-the-lpc-coefficients)
 4. [Conclusion](#conclusion)
+    1. [Future Work](#future-work)
+5. [References](#references)
 
 # Introduction
 
@@ -240,26 +242,26 @@ Here's a frequency response graph of the LPC coefficients for the vowel /uw/:
 
 ![Freqz-UW](images/SpeechPrivacy/freqz_uw_lpc.png)
 
-The peak values of the plot represent the resonances or formants of the vocal tract. They represent the phonemes of the signal, so we aim to extract these from the /uw/ signal and use them to mask the original signal that is to be obfuscated. 
+The peak values of the plot represent the resonances or formants of the vocal tract. They represent the phonemes of the signal, so we aim to extract these from the /uw/ signal and use them to mask the original signal.
 
-Going back to our LPC synthesis, we can produce the masked sound with the following:
+Going back to our LPC synthesis, we can produce the obfuscated signal with the following:
 
 `sout = filter(g, vowel1LPCs(1,:), en);`
 
-Notice how we keep the original signal's gain and source when applying the transfer function.
+Notice how we keep the original signal's gain and source when applying the transfer function. This keeps the prosody of the speaker but makes the actual speech unintelligible since the formants of the /uw/ sound are being used. 
 
 The following shows the end result after `sentence1.wav` has been analyzed and synthesized with the LPC coefficients of an /uw/ signal.
 
 ![Result-with-UW](images/SpeechPrivacy/original_result_uw.png)
 
-To create more ambiguity in the resulting signal and thus make it harder to decipher what someone is saying, we used two different prerecorded vowels as replacements for the vowels in a signal. We found that using just the vowel /uw/ was not enough to reduce intelligibility. After testing the combination of five vowel sounds (the five Spanish vowel sounds), it was concluded that /uw/ and /eh/ sounds created the best masking. 
+To create more ambiguity in the resulting signal and thus make it harder to decipher what someone is saying, two different prerecorded vowels were used as replacements for the detected syllables. Using just the vowel /uw/ was not enough to reduce intelligibility. After testing the combination of five different vowel sounds (the five Spanish vowel sounds), it was concluded that /uw/ and /eh/ sounds created the best masking. 
 
 Observe the spectrograms for each vowel sound:
 
 ![Spec-UW](images/SpeechPrivacy/spectrogram_uw.png)
 ![Spec-EH](images/SpeechPrivacy/spectrogram_eh.png)
 
-Now let's take a look at the spectrogram for `sentence1.wav` after it has had its LPC coefficients replaced with that of `uw.wav` and `eh.wav`:
+The following shows the spectrogram for `sentence1.wav` after it has had its LPC coefficients replaced with those of `uw.wav` and `eh.wav`:
 
 ![Spec-All](images/SpeechPrivacy/spectrograms_all.png)
 
@@ -267,6 +269,9 @@ The first (top) spectrogram shows the original sentence. The second (mid) spectr
 
 # Conclusion 
 
+The purpose of this project was to reduce speech intelligibility of a recorded signal in an automatic way. The algorithm uses a pitch detector and VUS discriminator to determine if the signal contains speech. By using the LPC coefficients of some prerecorded vowels, the recorded signal can be masked while preserving the intonation of the speaker. 
+
+## Future Work
 The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
 
 # References
