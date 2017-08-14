@@ -266,3 +266,23 @@ The first (top) spectrogram shows the original sentence. The second (mid) spectr
 # Conclusion 
 
 The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
+
+# References
+
+https://www.fxpal.com/publications/audio-privacy-reducing-speech-intelligibility-while-preserving-environmental-sounds.pdf
+http://eecs.oregonstate.edu/education/docs/ece352/CompleteManual.pdf
+http://www.utdallas.edu/~assmann/hcs7367/lab4.pdf
+http://web.uvic.ca/~tyoon/resource/auditorytoolbox/auditorytoolbox/proclpc.html
+http://my.fit.edu/~vkepuska/ece5525/Projects/Fall2010/Mohamed%20M.%20Eljhani/LPC%20Methods%20Final%20Report.doc
+http://home.agh.edu.pl/~turcza/telco/gsm6.10/lpc.pdf
+https://github.com/krylenko/LPCsynthesis
+(http://www.ece.ucsb.edu/Faculty/Rabiner/ece259/Reprints/110_autocorrelation%20pitch.pdf)
+http://www.ece.ucsb.edu/Faculty/Rabiner/ece259/digital%20speech%20processing%20course/lectures_new/Lecture%2013_winter_2012_6tp.pdf
+http://www.seas.ucla.edu/~ingrid/ee213a/speech/vlad_present.pdf
+https://www.mathworks.com/help/dsp/examples/lpc-analysis-and-synthesis-of-speech.html
+http://kom.aau.dk/group/04gr742/pdf/pitch_worksheet.pdf
+https://www.ee.columbia.edu/~dpwe/e4896/lectures/E4896-L06.pdf
+http://sail.usc.edu/~lgoldste/Ling582old/Week%2010/auto.pdf
+http://www.phonetics.ucla.edu/voiceproject/Publications/shue_dissertation.pdf
+http://research.cs.tamu.edu/prism/lectures/sp/l8.pdf
+http://www.cs.columbia.edu/speech/PaperFiles/2016/levitan_prosody16.pdf
