@@ -24,5 +24,5 @@
 * [September 20, 2016](notes_9_20_2016)
 * [October 4, 2016](notes_10_4_2016)
  
-### Presentations (2017)
+### Presentations (Fall 2017)
 * [Week 1](https://docs.google.com/presentation/d/1nsC_XaUfYixCMnRIc19Pd-IHl-3A8eb4LQUatZ-eLGc/edit?usp=sharing)
