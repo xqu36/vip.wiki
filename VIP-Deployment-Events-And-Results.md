@@ -12,3 +12,5 @@ Contains the data collected from two deployments performed in Decatur using the 
 - temperatureAndHumidityLog.txt
 - ultrasonicLog.txt
 - vibrationLog.txt
+
+Run [this code](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/TrainDetecton/sensorScripts/graphLogsPi.py) for graphs of the data or use excel. 
