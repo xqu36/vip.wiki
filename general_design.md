@@ -1,4 +1,4 @@
-### Team Information ###
+### Team Information
 
 * [General Design Team Contact Information](general_design_contact_info) : Updated for Spring 2017.
 * See the [latest up-to-date version](!-Version-1) for accurate information.
@@ -8,7 +8,7 @@
 
 ---
 
-### General Design Pages ###
+### General Design Pages
 Wiki pages created by GD subteam members:
 
 > [ADC Tutorial](ADC-Tutorial)
@@ -75,8 +75,11 @@ Setup instructions for FONA unit with Linux.
 
 ---
 
+### General Design Deployment Results
 
-### Other Useful and Related Pages ###
+>[VIP Deployment Events And Results](VIP-Deployment-Events-And-Results)
+
+### Other Useful and Related Pages 
 
 > __Getting Started pages:__
 
