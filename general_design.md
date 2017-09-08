@@ -37,6 +37,8 @@ Initial implementation of microphone for vehicle detection.
 
 > [Deployment Script]([v1.1]-Deployment-Script)
 
+> [Deployment Events](VIP-Deployment-Events-And-Results)
+
 > [Distance Sensors](Distance-Sensors)
 
 > [Feedback System](Feedback-System) Currently unused.
