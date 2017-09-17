@@ -65,6 +65,8 @@ V1.0 Microphone installation guide.
 
 > [Sensor Integration]([v1.0]-I2C-Sensors)
 
+> [Speech Privacy While Preserving Environmental Sounds](Speech-Privacy-While-Preserving-Environmental-Sounds)
+
 > [Startup and Maintenance]([v1.0]-Startup-and-Maintenance)
 
 > [Train Detection](Train-Detection)
