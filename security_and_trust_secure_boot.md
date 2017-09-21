@@ -6,10 +6,14 @@ Note: Key generation is automated using the project's build script. In a termina
 
 Xilinx device keys are programmed using files of the .nky format. The general layout of such a file is  
 
-```Device xc7z020;  
+```
+Device xc7z020;  
 Key 0 12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA12345678ABCDDCBA;  
 Key StartCBC 7115e9aa80085ea3ed65d26d3a8ab608;  
-Key HMAC d293d51c6058430262b05521f8f67279c9abce27d5fcafcf839bbe1af46713cc;```  
+Key HMAC d293d51c6058430262b05521f8f67279c9abce27d5fcafcf839bbe1af46713cc;
+```  
+
+
 
 A [script](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/keygen/xilinx_keyfile_generator.sh) is provided that uses OpenSSL to generate the AES keys. The script creates a .nky file in the directory from which it is run. This file can then be used by BootGen to encrypt the boot files and by the Hardware Manager to program the battery-backed RAM on the Zedboard.
 
