@@ -14,7 +14,7 @@
 ## Security and Trust
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Security_And_Trust.pdf)
 
-[Week 5](doc/presentations/2017_fall/2017_Fall_Week_5_Security_And_Trust.pdf)
+[Week 5](doc/presentations/2017_fall/2017_Fall_Week_5_Security_and_Trust.pdf)
 
 ## Software Development
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Application_Software.pdf)
