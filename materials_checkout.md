@@ -1,5 +1,6 @@
 | Item                            | Date Out     | Person Responsible | 
 |---------------------------------|--------------|--------------------|
+| 1x ZedBoard                     |Fall 2017     | Peter Drum         |
 | 1x ZedBoard                     |Fall 2015?    | Unknown            |
 | 1x Arty Board                   |              | Thomas Hardt       |
 | 1x arduinio nano and USB Cable  |              | Justin Fricks      |
