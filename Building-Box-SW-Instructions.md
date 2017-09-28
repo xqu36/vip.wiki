@@ -2,7 +2,7 @@
 
 1) Format a clean SD card to have two partitions: BOOT and rootfs. We will not be using BOOT for booting, however. Mount the SD card on a linux machine in which you have root access. Note the mount point.
 
-2) Retrieve the base ubuntu.tar.gz used for building the filesystem. This is the Ubuntu 14.04.3 tarball. Place the tarball in the root location of the rootfs partition on your SD card.
+2) Retrieve the base ubuntu.tar.gz used for building the filesystem. This is the Ubuntu 14.04.3 tarball. Located in ```configlabserver:/shares/configlab/VIP/Ubuntu_Binary/ubuntu-core-14.04.3-core-armhf.tar.gz```. Place the tarball in the root location of the rootfs partition on your SD card.
 
 3) On the linux machine (in which you have root permissions), run ```sudo ./build_rootfs.sh``` in ```fpga/sw```, with the appropriate arguments. The argument ```-t``` refers to the mount location of the SD card.
 
