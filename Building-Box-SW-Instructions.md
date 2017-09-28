@@ -6,11 +6,11 @@
 
 3) On the linux machine (in which you have root permissions), run ```sudo ./build_rootfs.sh``` in ```fpga/sw```, with the appropriate arguments. The argument ```-t``` refers to the mount location of the SD card.
 
-4) Build the BOOT.bin binary, using the ```fpga/build/build.sh``` script. Run this on a linux computer with Vivado and Petalinux properly installed. This script will build the HW and SW design and package it into a BOOT.bin. If you already have access to a pre-made BOOT.bin, note the file location. Building the binary is better explained in [[v1.1] Firmware Updates](firmware_updates). You will need access to a file called ```keys.mem```. /u/jashmore6 is the current holder of this file. Follow all instructions in the above link.
+4) Build the BOOT.bin binary, using the ```fpga/build/build.sh``` script. Run this on a linux computer with Vivado and Petalinux properly installed. This script will build the HW and SW design and package it into a BOOT.bin. If you already have access to a pre-made BOOT.bin, note the file location. Building the binary is better explained in [[v1.1] Firmware Updates]([v1.1]-Firmware-Updates). You will need access to a file called ```keys.mem```. /u/jashmore6 is the current holder of this file. Follow all instructions in the above link.
 
 4a) Note that this BOOT.bin is not put onto the SD card, but rather will be programmed into the QSPI Flash of your Zedboard.
 
-5) With a build BOOT.bin, plug your Zedboard into the selfsame linux machine with Vivado installed. Open the Xilinx SDK (command line: ```xsdk &```). Locate your BOOT.bin, and program the flash of the Zedboard (also detailed in [[v1.1] Firmware Updates](firmware_updates).
+5) With a build BOOT.bin, plug your Zedboard into the selfsame linux machine with Vivado installed. Open the Xilinx SDK (command line: ```xsdk &```). Locate your BOOT.bin, and program the flash of the Zedboard (also detailed in [[v1.1] Firmware Updates]([v1.1]-Firmware-Updates).
 
 6) After the BOOT.bin is programmed into the flash, there is a final step for making sure your box will boot. Move the AES key (aes_256_ascii.txt) into the BOOT partition of your SD card. This should be the only file there! Plug this SD card into the Zedboard. Connect your box to serial (PuTTY, Minicom, etc), and power the box on. Immediately hold the keys SHIFT+V+I+P to cancel autoboot. You will now be in a Uboot command prompt. Enter the following commands:
 Boot move this into QSPI once autoboot is not interruptible. This key can only be obtained through Dr. Lerner or Mike. Place the key onto the fat partition SD card and then load the key with the following commands:
