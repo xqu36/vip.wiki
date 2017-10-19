@@ -6,12 +6,14 @@
 
 [Week 5](doc/presentations/2017_fall/2017_Fall_Week_5_Embedded_Vision.pdf)
 
-## General Design
+## Sensors and Platforms
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Sensors_And_Platforms.pdf)
 
 [Week 5](doc/presentations/2017_fall/2017_Fall_Week_5_Sensors_And_Platforms.pdf)
 
 [Week 7](doc/presentations/2017_fall/2017_Fall_Week_7_Sensors_And_Platforms.pdf)
+
+[Week 9](doc/presentations/2017_fall/2017_Fall_Week_9_Sensors_And_Platforms.pdf)
 
 ## Security and Trust
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Security_And_Trust.pdf)
