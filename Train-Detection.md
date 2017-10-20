@@ -10,17 +10,18 @@
     1. [Device Assignment](#device-assignment)
 3. [Enabling the FONA](#enabling-the-fona)
 4. [Setting up the ADC](#setting-up-the-adc)
-5. [Temperature/Humidity](#temperature-and-humidity)
-6. [Accelerometer](#accelerometer)
-7. [Vibration Sensors](#vibration-sensors)
-8. [Microphone](#microphone)
+5. [Camera](#camera)
+6. [Temperature/Humidity](#temperature-and-humidity)
+7. [Accelerometer](#accelerometer)
+8. [Vibration Sensors](#vibration-sensors)
+9. [Microphone](#microphone)
     1.  [Audio Privacy](#audio-privacy)
-9. [Distance Sensors](#distance-sensors)
-10. [RGB LED](#rgb-led)
-11. [Real Time Clock](#real-time-clock)
-12. [Connection to AQ Node](#connection-to-aq-node)
-13. [Communication With the Server](#communication-with-the-server)
-14. [Relevant Issues](#relevant-issues)
+10. [Distance Sensors](#distance-sensors)
+11. [RGB LED](#rgb-led)
+12. [Real Time Clock](#real-time-clock)
+13. [Connection to AQ Node](#connection-to-aq-node)
+14. [Communication With the Server](#communication-with-the-server)
+15. [Relevant Issues](#relevant-issues)
 
 # Overview
 <p align="center">
@@ -464,6 +465,10 @@ Here is a wiring table for the ADC
 |GND   |  GND  |   GND      |    GND        |
 |VDD   |       |   V+       |    5v Out     |
 |A0    |       |   3        |               |
+
+# Camera
+
+Work in progress!
 
 # Temperature and Humidity
 
