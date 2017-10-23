@@ -1,12 +1,14 @@
 ### How to Get a Box Up and Running (and look good doing it)
 
+**Before you begin, make sure to source xilinx and petalinux in your bash rc file. Commands [here](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script)**
+
 1) Format a clean SD card to have two partitions: BOOT and rootfs. We will not be using BOOT for booting, however. Mount the SD card on a linux machine in which you have root access. Note the mount point.
 
 2) Retrieve the base ubuntu.tar.gz used for building the filesystem. This is the Ubuntu 14.04.3 tarball. Located in ```configlabserver:/shares/configlab/VIP/Ubuntu_Binary/ubuntu-core-14.04.3-core-armhf.tar.gz```. Place the tarball in the root location of the rootfs partition on your SD card.
 
 3) On the linux machine (in which you have root permissions), run ```sudo ./build_rootfs.sh``` in ```fpga/sw```, with the appropriate arguments. The argument ```-t``` refers to the mount location of the SD card.
 
-4) Build the BOOT.bin binary, using the ```fpga/build/build.sh``` script. Run this on a linux computer with Vivado and Petalinux properly installed. This script will build the HW and SW design and package it into a BOOT.bin. If you already have access to a pre-made BOOT.bin, note the file location. Building the binary is better explained in [[v1.1] Firmware Updates]([v1.1]-Firmware-Updates). You will need access to a file called ```keys.mem```. /u/jashmore6 is the current holder of this file. Follow all instructions in the above link.
+4) Build the BOOT.bin binary, using the ```fpga/build/build.sh``` script. Run this on a linux computer with Vivado and Petalinux properly installed. **Do not run this script as sudo or with the -s flag.** This script will build the HW and SW design and package it into a BOOT.bin. If you already have access to a pre-made BOOT.bin, note the file location. Building the binary is better explained in [[v1.1] Firmware Updates]([v1.1]-Firmware-Updates). You will need access to a file called ```keys.mem```. /u/jashmore6 is the current holder of this file. Follow all instructions in the above link. If there is a problem with this step, check the file permissions. Nothing should be owned by root.
 
 4a) Note that this BOOT.bin is not put onto the SD card, but rather will be programmed into the QSPI Flash of your Zedboard.
 
