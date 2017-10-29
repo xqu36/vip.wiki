@@ -65,7 +65,6 @@ Currently, this Bash script is not in the board's build, but it does successfull
 START=1107296256
 END=1107300351
 STATE_FLAG=0 #  0=pending, 1=OK, 2=fail
-
 whitelist_checker () {
 
   HEX_INDEX1=0
