@@ -58,7 +58,7 @@ However, it still has a few issues: it does not correctly get the whitelist IDs 
      fi
 
 ## Current Implementation (Update 10/29/17)
-Currently, this Bash script is not in the board's build, but it does successfully compare the values in the whitelist to the booting node's Device DNA. Currently, this script is not a standalone script, but a method included in the [setidentity.sh] (https://github.gatech.edu/llerner3/vip/blob/2d66bfd8973a3d58154f2c707184f9c94305884c/fpga/sw/apps/setup/setidentity.sh) script located in /etc/init.d . In order to run the whitelist method, setidentity.sh was modified to call the method below between lines 37 and 38. The last thing to be done with this script is to make it be able to action on the result it returns, as in it currently echoes a result but doesn't take action.
+Currently, this Bash script is not in the board's build, but it does successfully compare the values in the whitelist to the booting node's Device DNA. Currently, this script is not a standalone script, but a method included in the [setidentity.sh](https://github.gatech.edu/llerner3/vip/blob/2d66bfd8973a3d58154f2c707184f9c94305884c/fpga/sw/apps/setup/setidentity.sh) script located in /etc/init.d . In order to run the whitelist method, setidentity.sh was modified to call the method below between lines 37 and 38. The last thing to be done with this script is to make it be able to action on the result it returns, as in it currently echoes a result but doesn't take action.
 
 
 
