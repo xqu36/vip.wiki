@@ -63,6 +63,7 @@ Currently, this Bash script is not in the board's build, but it does successfull
 	START=1107296256
 	END=1107300351
 	STATE_FLAG=0 #  0=pending, 1=OK, 2=fail
+
 	whitelist_checker () {
 		HEX_INDEX1=0
 		HEX_WORD1=""
@@ -70,6 +71,7 @@ Currently, this Bash script is not in the board's build, but it does successfull
 		HEX_WORD2=""
 		WHITELIST_ENTRY=""
 		echo "$DEVICE_DNA_FOR_WHITELIST" > $OUTPUT_FILE2
+
 		for ((i=$START; i<=$END; i=${i}+8))
 		do
 			#Part A on flowchart
@@ -78,27 +80,33 @@ Currently, this Bash script is not in the board's build, but it does successfull
 			printf -v HEX_INDEX1 '%x' "$HEX_INDEX1"
 			printf -v HEX_INDEX2 '%x' "$HEX_INDEX2"
 			#echo "$HEX_INDEX1 $HEX_INDEX2"
+
 			#Part B on flowchart
 			HEX_WORD1="$(/etc/init.d/peek 0x${HEX_INDEX1})"
 			HEX_WORD2="$(/etc/init.d/peek 0x${HEX_INDEX2})"
 			#echo "$HEX_WORD1 $HEX_WORD2"
+
 			#Part "Cond" on whitelist
 			if [[ "$HEX_WORD1" == "0x00000000" && "$HEX_WORD2" == "0x00000000" ]]; then
 				echo "no more whitelist positions!"
 				STATE_FLAG=2
 				break
 			fi
+
 			#Part C on flowchart
 			HEX_WORD1=${HEX_WORD1:2:10}
 			HEX_WORD2=${HEX_WORD2:2:10}
 			#echo "$HEX_WORD1 $HEX_WORD2"
+
 			#Part D on flowchart
 			HEX_WORD1="$(echo ${HEX_WORD1:6:2}${HEX_WORD1:4:2}${HEX_WORD1:2:2}${HEX_WORD1:0:2})"
 			HEX_WORD2="$(echo ${HEX_WORD2:6:2}${HEX_WORD2:4:2}${HEX_WORD2:2:2}${HEX_WORD2:0:2})"
 			#echo "$HEX_WORD1 $HEX_WORD2"
+
 			#Part E on flowchart
 			WHITELIST_ENTRY="$HEX_WORD1$HEX_WORD2"
 			echo "$WHITELIST_ENTRY"
+
 			#Part F on flowchart (WHITELIST_ENTRY == DEVICE_DNA_FOR_WHITELIST)
 			if [ "$WHITELIST_ENTRY" == "$DEVICE_DNA_FOR_WHITELIST" ]; then
 				echo "Device DNA match!"
@@ -107,9 +115,11 @@ Currently, this Bash script is not in the board's build, but it does successfull
 			else
 				echo "No match, onto the next entry"
 			fi
+
 			#NOTE: Part H&I on the flowchart are done by the for loop itself
 			#(See the second/third statement of the loop)
 			done
+
 		if [ STATE_FLAG == 0 ]; then
 			STATE_FLAG = 2
 		fi
