@@ -125,6 +125,7 @@ Note: This code follows a flowchart and references phases of the flow chart. It 
 		if [ STATE_FLAG == 0 ]; then
 			STATE_FLAG = 2
 		fi
+
 		echo "finished with state flag $STATE_FLAG"
 	}
 
