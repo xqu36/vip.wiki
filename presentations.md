@@ -35,6 +35,8 @@
 
 [Week 7](doc/presentations/2017_fall/2017_Fall_Week_7_Application_Software.pdf)
 
+[Week 11] (doc/presentations/2017_fall/2017_Fall_Week_11_Application_Software.pdf)
+
 ## Previous Semesters
 [Spring 2017](2017_spring_presentations)
 
