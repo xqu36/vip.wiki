@@ -1,4 +1,4 @@
-## A DOCUMENTATION ON HOW TO USE SUPERSETS TO CREATE GRAPH WIDGETS
+## A DOCUMENTATION ON HOW CREATE GRAPH WIDGETS USING SUPERSETS
 ___________________________________________________________________________
 
 ### 1)	Download 40k_export_with_id.csv from github
