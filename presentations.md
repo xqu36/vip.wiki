@@ -15,6 +15,8 @@
 
 [Week 9](doc/presentations/2017_fall/2017_Fall_Week_9_Sensors_And_Platforms.pdf)
 
+[Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Sensors_And_Platforms.pdf)
+
 ## Security and Trust
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Security_And_Trust.pdf)
 
