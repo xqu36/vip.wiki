@@ -140,11 +140,13 @@ Move into the correct spot in the repo
      cd vip/fpga/build
 
 Export licenses and source software (locations of sourcing may not be accurate) **[Change Here if this changes](https://github.gatech.edu/llerner3/vip/wiki/getting_started_vivado)**
-
+**Edit your bashrc file - sudo nano ~./bashrc - and include this: **
      export XILINXD_LICENSE_FILE='2100@configlab.vip.gatech.edu'
      export LM_LICENSE_FILE='2100@configlab.vip.gatech.edu'
      source /opt/Xilinx/Vivado/2015.4/settings64.sh
-     source /opt/Xilinx/petalinux/petalinux-v2015.4-final/settings.sh
+     source /opt/Xilinx/petalinux-v2015.4-final/settings.sh\
+
+     alias sudo="sudo env PATH=$PATH"
 
 Run the build - there are many options to enable check [line 34 here](https://github.gatech.edu/llerner3/vip/blob/master/fpga/build/build.sh)
 
