@@ -30,6 +30,8 @@
 
 [Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Security_And_Trust.pdf)
 
+[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Security_And_Trust.pdf)
+
 ## Software Development
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Application_Software.pdf)
 
