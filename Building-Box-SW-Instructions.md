@@ -25,7 +25,7 @@ Boot move this into QSPI once autoboot is not interruptible. This key can only b
 ```
 This will write your AES key into the box's memory, and will enable your BOOT.bin to be bootable. Delete the key's txt file. 
 
-7) Time to test if the box is working! Power on, still connected to serial, and observe that the scripts set_identity, software_setup, and setmac are mentioned in the startup text during boot. If they aren't, chances are they haven't been set to be executable, so if you see them fail to run, navigate to init.d and set the scripts to be executable with ```chmod```.
+7) Time to test if the box is working! Power on, still connected to serial, and observe that the scripts set_identity, software_setup, and setmac are mentioned in the startup text during boot. If they aren't, chances are they haven't been set to be executable, so if you see them fail to run, navigate to init.d and set the scripts to be executable with ```chmod +x```.
 
 8) Ping 8.8.8.8 to make sure the internet works. Oh, and if you want to check the internet, connect an Ethernet cord to this bad boy.
 
