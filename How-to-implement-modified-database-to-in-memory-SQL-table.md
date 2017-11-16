@@ -9,24 +9,20 @@
 
 * ### Uncomment
 
-     **ALTER DATABASE vip_1 ADD FILEGROUP vip_1 CONTAINS MEMORY_OPTIMIZED_DATA**
-     **ALTER DATABASE vip_1 ADD FILE (name='vip_1_mod1'**
-     **filename='C:\Program Files\Microsoft SQL Server\MSSQL13.SQLEXPRESS\MSSQL\DATA\vip_1_mod1') TO FILEGROUP vip_1**
+      **ALTER DATABASE vip_1 ADD FILEGROUP vip_1 CONTAINS MEMORY_OPTIMIZED_DATA**
+      **ALTER DATABASE vip_1 ADD FILE (name='vip_1_mod1'**
+      **filename='C:\Program Files\Microsoft SQL Server\MSSQL13.SQLEXPRESS\MSSQL\DATA\vip_1_mod1') TO FILEGROUP vip_1**
 
       Change filename in those comment out line. You can find the path in your own computer.
 
 * ### Choose uncomment three lines and execute it
 
-* ### After setup in-memory SQL table, we need to import modified_3.csv database now
+* ### After setup in-memory SQL table, we need to import modified_3.csv database
 
-* ### Go to side bar and find database. Right click database, choose tasks, choose import data… from the side menu
+* ### Go to side bar and find database. Right click database, choose tasks, choose import data. 
+      *Click Next button
+      *Click the Next > button
+      *For data source, use the Browse button to choose modified_3.csv to import.
+      *Click Next button
+      *Click the Finish button to execute, then you can successfully import our modified database in in-memory sql table
 
-* ### Choose a data source for the data you want to import from the drop down
-
-* ### Define the formatting of your data source. You can use this window to experiment with the formatting. Where the table looks correct click Next
-
-* ### Enter the details of your MSSQL database, if you run in local, you only need to click next
-
-* ### Select the tables you wish to import(vip_1), then click Next
-
-* ### Click execute, you can successfully import our modified database
