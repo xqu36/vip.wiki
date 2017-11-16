@@ -2,7 +2,7 @@
 
 ## [To modify database](https://github.gatech.edu/llerner3/vip/wiki/How-to-get-modified-database(csv)%3F)
 
-## To implement modified database to in-memory SQL table
+## [To implement modified database to in-memory SQL table](https://github.gatech.edu/llerner3/vip/wiki/How-to-implement-modified-database-to-in-memory-SQL-table)
     1, download all files in SQL_Server_Scripts from vip github
     2, make sure you have SSMS(SQL Server management studio) 2017 version
     3, import In-Memory Database in query and execute it
