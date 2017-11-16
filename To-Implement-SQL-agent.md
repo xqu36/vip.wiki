@@ -1,3 +1,5 @@
-1, change all service to automatic
-2, search sql agnet and open it
-3, right click sql agent and choose job 
+* ### In the main page, change SSMS agent to automatic
+
+* ### Open SSMS agent(This is a build in services when you install SSMS)
+
+* ### Go to side bar and right click sql agent, choose job.
