@@ -17,7 +17,7 @@
 
 [Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Sensors_And_Platforms.pdf)
 
-[Week 13](https://github.gatech.edu/llerner3/vip/files/226/2017_Fall_Week_13_Sensors_And_Platforms.pdf)
+[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Sensors_And_Platforms.pdf)
 
 ## Security and Trust
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Security_And_Trust.pdf)
