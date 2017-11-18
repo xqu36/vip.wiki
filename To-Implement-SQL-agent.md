@@ -17,8 +17,8 @@
 	       DELETE
 	       FROM dbo.nodes_data
 	       WHERE Time_Stamp BETWEEN '2017-03-04 07:57:57.000' AND '2017-03-04 08:24:45.000';
-               (you can change the delete method or change time interval, this is only use for test in-memory
-                sql table works or not)
+              (you can change the delete method or change time interval, this is only use for
+               test in-memory sql table works or not)
            GO
       * Clike Ok, you are successful create a new job
       
