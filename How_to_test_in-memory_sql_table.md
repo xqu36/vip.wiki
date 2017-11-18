@@ -1,6 +1,6 @@
 # How to test in-memory sql table
 
-## [To modify database](https://github.gatech.edu/llerner3/vip/wiki/How-to-get-modified-database(csv)%3F)
+## [To modify database]()
 
 ## [To implement modified database to in-memory SQL table](https://github.gatech.edu/llerner3/vip/wiki/How-to-implement-modified-database-to-in-memory-SQL-table)
     
