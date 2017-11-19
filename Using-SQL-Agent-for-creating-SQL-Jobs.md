@@ -38,8 +38,9 @@
       
 
 * Click on **Schedule** to create a new schedule
-      * Change type to recurring
-      * Change time interval to what you want
-      * You also can choose the finish time
-      * Click Ok, you are successful create a new schedule
-* Click ok, and you are successful create a automatic job for delete data in certain time interval
+    * Change type to recurring
+    * Change time interval to what you want
+    * You also can choose the finish time
+    * Click OK, you are successful create a new schedule
+
+* Click OK, and you are successful create a automatic job for delete data in certain time interval
