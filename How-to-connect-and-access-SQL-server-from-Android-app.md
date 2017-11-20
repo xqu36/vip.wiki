@@ -1,0 +1,4 @@
+* ### You need to download JDBC driver library for SQL server
+* ### Import the jar file into your android app
+* ### Download the file android_sql_connection.java from server->dash_board->expressproject
+* ### Change the parameter you want in your android studio files.
