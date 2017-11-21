@@ -1,0 +1,73 @@
+This is a guide for the installation of OpenCV 3.2.0 onto a raspberry pi 3 for python3. The download and installation process will require a few hours. I have assumed that you have downloaded and installed Raspbian and the RPI is running and functioning perfectly.
+
+## Step 1
+Update Raspberry PI with newest software
+```
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo reboot now
+```
+
+## Step 2
+```
+$ sudo apt-get install build-essential cmake pkg-config
+```
+## Step 3
+```
+$ sudo apt-get install libjpeg-dev libtiff5-dev libjasper-dev libpng12-dev
+```
+## Step 4
+```
+$ sudo apt-get install libgtk2.0-dev libgstreamer0.10-0-dbg libgstreamer0.10-0 libgstreamer0.10-dev libv4l-0 libv4l-dev
+```
+## Step 5
+```
+$ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+$ sudo apt-get install libxvidcore-dev libx264-dev
+```
+## Step 6
+```
+$ sudo apt-get install libatlas-base-dev gfortran
+$ sudo apt-get install python-numpy python-scipy python-matplotlib
+$ sudo apt-get install default-jdk ant
+$ sudo apt-get install libgtkglext1-dev
+$ sudo apt-get install v4l-utils
+```
+## Step 7
+Install pip for python 3
+```
+$ sudo apt-get install python3-pip
+```
+## Step 8
+```
+$ sudo pip3 install numpy
+```
+## Step 9
+Download OpenCV 3.2.0 and Unpack it
+```
+$ cd ~
+$ wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.2.0.zip
+$ unzip opencv.zip
+```
+## Step 10
+```
+$ cd ~/opencv-3.2.0/
+$ mkdir build
+$ cd build
+$ cmake -D CMAKE_BUILD_TYPE=RELEASE \
+	-D CMAKE_INSTALL_PREFIX=/usr/local \
+	-D INSTALL_C_EXAMPLES=OFF \
+	-D INSTALL_PYTHON_EXAMPLES=ON \
+	-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.2.0/modules \
+	-D BUILD_EXAMPLES=ON \
+	-D ENABLE_NEON=ON ..
+```
+## Step 11
+This process will take 3-4 hours based off number of cores used.
+```
+$ sudo make -j4 (I prefer -j4, because it doesn't use all the cores so it keeps the RasPi cool enough)
+# If any errors occurs and the process fails to continue, execute
+$ sudo make clean
+# Sometimes using multicores can cause problems, so if you face any problems just execute $ sudo make , but keep in mind that it will take much longer so be patient as much as you can and grab your cup of tea.
+```
+## Step 12
