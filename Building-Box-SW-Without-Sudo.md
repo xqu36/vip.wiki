@@ -54,6 +54,7 @@ wmic diskdrive list brief
 You'll get a list of devices that looks something like this:
 
 `
+
     Caption           DeviceID            Model             Partitions  Size
 
     LITEON CV3-CE256  \\.\PHYSICALDRIVE0  LITEON CV3-CE256  3           256052966400
