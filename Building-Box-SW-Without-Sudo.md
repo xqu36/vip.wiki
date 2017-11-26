@@ -21,7 +21,7 @@ Then copy and paste this at the bottom (The file should have a lot of stuff alre
 
      alias sudo="sudo env PATH=$PATH"
 
-(this is taken from here (https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script))
+(this is taken from here https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script)
 
 4. Now that the license is sourced, close and open the terminal. To see if the sourcing worked, you'll see the following message at the top of the terminal:
 
