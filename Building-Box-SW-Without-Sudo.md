@@ -53,9 +53,13 @@ wmic diskdrive list brief
 
 You'll get a list of devices that looks something like this:
 
+`
 Caption           DeviceID            Model             Partitions  Size
+
 LITEON CV3-CE256  \\.\PHYSICALDRIVE0  LITEON CV3-CE256  3           256052966400
+
 SDHC Card         \\.\PHYSICALDRIVE1  SDHC Card         2           3972810240
+`
 
 Look for something that looks like an SD card. Here its located at \\.\PHYSICALDRIVE1, but it could be different. Also, don't worry about the amount of partitions yet. Next, type the following command to create a file that can be used to link the connection into the VM (make sure you've created the "Hard Disks" folder in the "C:" drive or this command won't work. Also make sure you use the same "PHYSICALDRIVE" that the past command says has the SD card):
 
@@ -72,4 +76,4 @@ These instructions were taken from here (http://rizwanansari.net/access-sd-card-
 
 10. Once the root file system is on the SD card, you have got past the part that requires sudo access, and now can switch over to configlab2 for the rest of the steps! I recommend doing this because VirtualBox has a tendency to crash and at the time of writing this the license (that we sourced in step 3) has some issues so the second build script won't work in VirtualBox. If this ever changes though, it would probably be more convenient to just do it from VirtualBox.
 
-11. Power down the VM and remove the SD card, putting it into the Zedboard, and head back over here (https://github.gatech.edu/llerner3/vip/wiki/Building-Box-SW-Instructions) for the rest of the steps.
+11. Power down the VM and remove the SD card, putting it into the Zedboard, and head back over here (https://github.gatech.edu/llerner3/vip/wiki/Building-Box-SW-Instructions) for the rest of the steps (steps 4 onward).
