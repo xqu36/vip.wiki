@@ -26,12 +26,19 @@ Then copy and paste this at the bottom (The file should have a lot of stuff alre
 4. Now that the license is sourced, close and open the terminal. To see if the sourcing worked, you'll see the following message at the top of the terminal:
 
 
+
     PetaLinux environment set to '/opt/Xilinx/petalinux-v2015.4-final'
+
     INFO: Checking free disk space
+
     INFO: Checking installed tools
+
     INFO: Checking installed development libraries
+
     INFO: Checking network and other services
+
     WARNING: No tftp server found - please refer to "PetaLinux SDK Installation Guide" for its impact and solution
+
 
 
 If you don't see this message, then you'll still be able to continue with the first part of the build process but you'll need to switch to configlab2 for the second part (which I had to do anyways since the licensing was broken on my VM).
