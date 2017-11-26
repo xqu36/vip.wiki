@@ -60,7 +60,7 @@ You'll get a list of devices that looks something like this:
 
     SDHC Card         \\.\PHYSICALDRIVE1  SDHC Card         2           3972810240
 
-Look for something that looks like an SD card. Here its located at \\.\PHYSICALDRIVE1, but it could be different. Also, don't worry about the amount of partitions yet. Next, type the following command to create a file that can be used to link the connection into the VM (make sure you've created the "Hard Disks" folder in the "C:" drive or this command won't work. Also make sure you use the same "PHYSICALDRIVE" that the past command says has the SD card):
+Look for something that looks like an SD card. Here its located at \\\.\PHYSICALDRIVE1, but it could be different. Also, don't worry about the amount of partitions yet. Next, type the following command to create a file that can be used to link the connection into the VM (make sure you've created the "Hard Disks" folder in the "C:" drive or this command won't work. Also make sure you use the same "PHYSICALDRIVE" that the past command says has the SD card):
 
 "C:\Program Files\Oracle\VirtualBox\VBoxManage" internalcommands createrawvmdk -filename "c:/Hard Disks/sdcard.vmdk" -rawdisk "\\.\PHYSICALDRIVE1"
 
