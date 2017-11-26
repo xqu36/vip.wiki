@@ -4,7 +4,7 @@ Building the Zedboard without sudo access
 
 The purpose of this tutorial is to be able to build the Zedboard if you don't have sudo access on the configlab machine at GTRI or configlab2 in the VIP room. If you can get sudo access on one of these machines, then it would be much easier to just follow the steps [here] (https://github.gatech.edu/llerner3/vip/wiki/Building-Box-SW-Instructions). As these are what I used to create this tutorial in the first place (with some modifications to make it work without sudo). You will need configlab2, but you won't need sudo, just a regular account.
 
-1. Get the VIP virtual machine and VirtualBox, which will be able to start the virtual machine file. Instructions for that are [here] (https://github.gatech.edu/llerner3/vip/wiki/getting_started_vm). Make sure that if you're trying to move the VM somewhere (for example from a linux VM where you ssh'd into configlab to get the VM to your host machine where you have VirtualBox installed) that is isn't locked (to unlock a file use chown)
+1. Get the VIP virtual machine and VirtualBox, which will be able to start the virtual machine file. Instructions for that are (here) [https://github.gatech.edu/llerner3/vip/wiki/getting_started_vm]. Make sure that if you're trying to move the VM somewhere (for example from a linux VM where you ssh'd into configlab to get the VM to your host machine where you have VirtualBox installed) that is isn't locked (to unlock a file use chown)
 
 2. Once the virtual machine is up and running, its time to pull the git repository into the VM. Do this as you usually would (make sure you create an SSH key for the virtual machine). Also make sure the SSH key is in the default directory, or it won't work.
 
@@ -21,7 +21,7 @@ Then copy and paste this at the bottom (The file should have a lot of stuff alre
 
      alias sudo="sudo env PATH=$PATH"
 
-(this is taken from [here] (https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script))
+(this is taken from (here) [https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script])
 
 4. Now that the license is sourced, close and open the terminal. To see if the sourcing worked, you'll see the following message at the top of the terminal:
 
