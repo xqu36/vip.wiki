@@ -1,5 +1,7 @@
 # Techcities Android app
 
+![Welcome Screen](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/mobileApp/Techcities%20Official%20Screenshots/Welcome%20Screen%201.png =100x20)
+
 ## How to load project onto Android Studio
 
 Be sure that you have the latest working copy via `git pull`.  
