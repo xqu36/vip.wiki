@@ -1,4 +1,4 @@
-# Techcities Android app
+# Techcities Android app [(#278)](https://github.gatech.edu/llerner3/vip/issues/278)
 
 <img src="https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/mobileApp/Techcities%20Official%20Screenshots/Welcome%20Screen%201.png" width="250">
 
