@@ -1,5 +1,7 @@
 ### How to Get a Box Up and Running (and look good doing it)
 
+**Note:** Secure boot is currently broken in the build process! Therefore you can skip step 6 (since you will be building the box without secure boot).
+
 **Before you begin, make sure to source xilinx and petalinux in your bash rc file. Commands [here](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#using-the-build-script)**
 
 1) Format a clean SD card to have two partitions: BOOT and rootfs. We will not be using BOOT for booting, however. Mount the SD card on a linux machine in which you have root access. Note the mount point.
