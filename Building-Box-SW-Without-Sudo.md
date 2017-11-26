@@ -27,10 +27,15 @@ Then copy and paste this at the bottom (The file should have a lot of stuff alre
 
 `
     PetaLinux environment set to '/opt/Xilinx/petalinux-v2015.4-final'
+
     INFO: Checking free disk space
+
     INFO: Checking installed tools
+
     INFO: Checking installed development libraries
+
     INFO: Checking network and other services
+
     WARNING: No tftp server found - please refer to "PetaLinux SDK Installation Guide" for its impact and solution
 `
 
