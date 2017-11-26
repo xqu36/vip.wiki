@@ -2,6 +2,8 @@ Building the Zedboard without sudo access
 
 **DISCLAIMER:** These are probably not the most optimal steps you can take to build the box, but these steps did get the box up and running for me. You will also need a Windows host machine for one of the commands (in step 5), unless you can find a Mac alternative.
 
+If anything is unclear, create an issue and tag me (pdrum3) and I'll clarify.
+
 The purpose of this tutorial is to be able to build the Zedboard if you don't have sudo access on the configlab machine at GTRI or configlab2 in the VIP room. If you can get sudo access on one of these machines, then it would be much easier to just follow the steps [here](https://github.gatech.edu/llerner3/vip/wiki/Building-Box-SW-Instructions). As these are what I used to create this tutorial in the first place (with some modifications to make it work without sudo). You will need configlab2, but you won't need sudo, just a regular account.
 
 1. Get the VIP virtual machine and VirtualBox, which will be able to start the virtual machine file. Instructions for that are here (https://github.gatech.edu/llerner3/vip/wiki/getting_started_vm). Make sure that if you're trying to move the VM somewhere (for example from a linux VM where you ssh'd into configlab to get the VM to your host machine where you have VirtualBox installed) that is isn't locked (to unlock a file use chown)
