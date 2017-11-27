@@ -10,8 +10,8 @@
 
 * Code was added for **Temperature**, **Pressure**, and **COaverage**, but were unable to test it.
 
-* ### We collaborate with security and trust group. They want to add one more column about flag.
-      This flag has 7 bits which stand for 7 sensors. It can test which sensor send data is empty.
-      If it empty, it will send 0. If not, it will send 1. We add extra column in modified_3.csv 
-      file and data type is string. If this idea work, it will help our database build a lot. But
-      we still cannot test it now.
+* Security and Trust group requested to add a new column to the table for error detection. A flag column. 
+    * The flag has 7 bits - 7 sensors.
+    * Empty sensor data will raise this flag. (0 for empty, 1 for not empty)
+    * modified_3.csv file has been edited for this issue.
+    * Recently closed issue: [Issue #301: Adding Good/Bad Flag to DB for Data Points](https://github.gatech.edu/llerner3/vip/issues/301)
