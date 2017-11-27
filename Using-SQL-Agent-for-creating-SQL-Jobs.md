@@ -1,5 +1,10 @@
 * Search on your laptop for **SQL Server Configuration Manager**
 
+* Click on SQL Server Network Configuration -> Protocols for MSSQLSERVER
+    * Right click on TCP/IP.
+    * Click on Enable.
+    * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/6.PNG)
+
 * Click on SQL Server Services:
     * Right click on SQL Server Agent
     * Select **Properties**
