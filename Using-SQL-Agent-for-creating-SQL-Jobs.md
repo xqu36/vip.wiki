@@ -6,6 +6,8 @@
     * Click on **Service** tab 
     * Set **Start Mode** to Automatic.
     * Click **Apply** and then **OK**.
+    * Do the same for SQL Server Browser.
+    * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/5.PNG)
 
 * Then do the following:
     * Right click on **SQL Server**
@@ -15,13 +17,16 @@
     * Expand that option.
     * Click on **Job**.
     * Right click and choose **Properties**.
+    * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/1.PNG)
 
 * In the window that opens:
     * Click on the **Steps** option.
     * Click on the **New** button. 
 
 * In New job page:
+    * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/3.PNG)
     * Type a job step name like vip_1 or something else
+    * Change the **Database** to the database that you want to use.
     * Copy Stored Procedure.sql code:
            USE vip_1
            GO
@@ -34,13 +39,16 @@
               (you can change the delete method or change time interval, this is only use for
                test in-memory sql table works or not)
            GO
+    * Click on the **Parse** button. You should not receive any error.
     * Click OK, you are successful create a new job
       
 
 * Click on **Schedule** to create a new schedule
-    * Change type to recurring
-    * Change time interval to what you want
-    * You also can choose the finish time
+    * Change **Schedule Type** to - Recurring.
+    * In the **Frequency** settings, set the interval to how often you want the job to run.
+    * In the **Daily Frequency** settings, set the time and how often do you want it to run in a day.
+    * You also can set the **Start Date** and **End Date**.
     * Click OK, you are successful create a new schedule
+    * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/4.PNG)
 
 * Click OK, and you are successful create a automatic job for delete data in certain time interval
