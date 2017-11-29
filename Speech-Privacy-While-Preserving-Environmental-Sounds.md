@@ -15,9 +15,10 @@
     1. [LPC Background](#lpc-background)
     2. [Autocorrelated LPC Polynomial Coefficients](#autocorrelated-lpc-polynomial-coefficients)
     3. [Replacing the LPC Coefficients](#replacing-the-lpc-coefficients)
-4. [Conclusion](#conclusion)
+4. [Translating the code to Python and Optimization](#translating-the-code-to-python-and-optimization)
+5. [Conclusion](#conclusion)
     1. [Future Work](#future-work)
-5. [References](#references)
+6. [References](#references)
 
 # Introduction
 
@@ -266,6 +267,35 @@ The following shows the spectrogram for `sentence1.wav` after it has had its LPC
 ![Spec-All](images/SpeechPrivacy/spectrograms_all.png)
 
 The first (top) spectrogram shows the original sentence. The second (mid) spectrogram is the result of replacing the LPC coefficients with only the /uw/ LPCs. The original vowels in the sentence took the shape of the /uw/ vowel (look at the UW spectrogram). Notice how the unvoiced regions are generally untouched. The last (bottom) spectrogram is after the signal has been analyzed and synthesized with the LPC coefficients of sounds /uw/ and /eh/. The graph shows a more "confused" spectral frequency content.  
+
+# Translating the code to Python and Optimization
+
+To get this algorithm running on our embedded platform, we needed to translate the code to a different language, as well as optimize the program bottlenecks to get the run time down. Python was chosen, as the numpy library has many similarities with Matlab and would involve a simpler translation process.
+
+Translation of a program from Matlab to Python should be a simple exercise in theory, however presented many unexpected challenges. To start on this process, we needed to setup a similar environment to that of Matlab. For this we chose to use [spyder](https://pypi.python.org/pypi/spyder). The interface, as seen below, is very similar to that of Matlab and the program provides some additional useful features via [ipython magic](http://ipython.readthedocs.io/en/stable/interactive/magics.html).
+
+![spyder](images/SpeechPrivacy/spyder.png)
+
+Some of the ipython magic features that we are interested in are %prun and %timeit. You can also use cProfile to check your script, but it was not as simple as the ipython magic commands. Here is an example of using these commands in the spyder ipython notebook:
+
+```python
+#%prun -l <# lines to show> <function>
+%prun -l 25 obfuscate('sentence1.wav', 0)
+
+%timeit for x in range(10000): funcToTest(x)
+``` 
+Using prun will let us know what functions in our script are running the slowest, for example when we ran it on the original obfuscation script, it returned this output:
+
+![unoptimized-output](images/SpeechPrivacy/unoptimized.png)
+
+Looking at this, it is clear that the only things we should be working to optimize is the VUS function as it spent 190 out of 192 seconds in this function. There is a command to go line by line in the function to find the bottlenecks, however it was not needed in this case as the slow areas were apparent. This is where the %timeit feature becomes useful. For example, we can see the difference between the following two functions.
+
+![functions](images/SpeechPrivacy/exTimeit.png)
+![functions-output](images/SpeechPrivacy/faster.png)
+
+Repeating this process in all of the bottlenecks significantly reduced the speed of the program to where the largest delay is in the library that we are using. 
+
+![improved-replace](images/SpeechPrivacy/improvedReplace.png) 
 
 # Conclusion 
 
