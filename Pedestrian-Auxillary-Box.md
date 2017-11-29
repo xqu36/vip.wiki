@@ -6,11 +6,11 @@ The Pedestrian Aux Box makes use of Sonar and IR sensors to pick up distance inf
 
 ## Components:
 
-Arduino Nano
-Sonar Sensor: HRXL - MaxSonar - WR ([datasheet](https://www.maxbotix.com/documents/HRXL-MaxSonar-WR_Datasheet.pdf))
-IR Sensor: Sharp GP2Y0A710K0F ([datasheet](https://cdn-shop.adafruit.com/datasheets/gp2y0a710k.pdf))
-NRF24L01
-Battery Pack (6.6V)
+Arduino Nano  
+Sonar Sensor: HRXL - MaxSonar - WR ([datasheet](https://www.maxbotix.com/documents/HRXL-MaxSonar-WR_Datasheet.pdf))  
+IR Sensor: Sharp GP2Y0A710K0F ([datasheet](https://cdn-shop.adafruit.com/datasheets/gp2y0a710k.pdf))  
+NRF24L01  
+Battery Pack (6.6V)  
 
 ## Assembly
 
@@ -18,7 +18,10 @@ The physical box was constructed using a plastic case with a clear plastic cover
 
 ## Wiring
 
-![Pinout Diagram](https://i.imgur.com/aj9wfCd.png?1)
+![Pinout Diagram](https://i.imgur.com/aj9wfCd.png?1)  
+[Pinout Diagram Link](https://i.imgur.com/aj9wfCd.png?1)
+
+# Arduino Code
 
 
 The code for using the NRF's for transmission and recieving was based off of the code found on the Wireless Communication page found here.
