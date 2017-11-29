@@ -47,7 +47,7 @@ If you don't see this message, then you'll still be able to continue with the fi
 
 ---
 
-Now for the tricky part: getting the VM to recognize your SD card. The computer I did this process on had an SD card slot, so the process may be slightly different if you're connecting it using a USB dongle, but it shouldn't be too different. Also, I did this on a Windows host so I don't know how it would be done on OSX.
+Now for the tricky part: getting the VM to recognize your SD card. The computer I did this process on had an SD card slot, so the process may be slightly different if you're connecting it using a USB dongle, but it shouldn't be too different. Also, I did this on a Windows host so I don't know how it would be done on OSX, but a good start would be looking how to generate a .vmdk file from VirtualBox.
 
 5. Before beginning this process, completely format the SD card you are using. If it has some correct paritions **do not be tempted to use it, since it will lead to the VM crashing a lot** (it will probably crash for you anyways at least a little). **Also make sure the VM is closed.**
 
