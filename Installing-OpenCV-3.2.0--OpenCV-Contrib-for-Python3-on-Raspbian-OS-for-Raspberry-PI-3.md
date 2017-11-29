@@ -71,3 +71,45 @@ $ sudo make clean
 # Sometimes using multicores can cause problems, so if you face any problems just execute $ sudo make , but keep in mind that it will take much longer so be patient as much as you can and grab your cup of tea.
 ```
 ## Step 12
+```
+$ sudo make install
+$ sudo ldconfig
+```
+## Step 13
+```
+$ sudo nano /etc/ld.so.conf.d/opencv.conf
+```
+opencv.conf will be blank, add the following line, then save and exit nano:
+```
+/usr/local/lib          # enter this in opencv.conf, NOT at the command line
+			(leave a blank line at the end of opencv.conf)
+```
+save opencv.conf by pressing ctrl+o get back again to the command line by pressing ctrl+x
+```
+$ sudo ldconfig
+```
+```
+$ sudo nano /etc/bash.bashrc
+```
+add the following lines at the bottom of bash.bashrc
+```
+PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig       
+export PKG_CONFIG_PATH
+```
+(leave a blank line at the end of bash.bashrc) save bash.bashrc changes (ctrl+o), then back at the command line (ctrl+x)
+## Step 14
+Reboot Raspberry PI
+```
+$ sudo reboot now
+```
+## Step 15
+Verify Install
+```
+$ python3
+>>> import cv2
+>>> cv2.__version__
+'3.2.0'
+```
+
+## Conclusion
+If all this works, you should be able to load opencv onto python3.
