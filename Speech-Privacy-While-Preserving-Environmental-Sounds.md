@@ -16,6 +16,8 @@
     2. [Autocorrelated LPC Polynomial Coefficients](#autocorrelated-lpc-polynomial-coefficients)
     3. [Replacing the LPC Coefficients](#replacing-the-lpc-coefficients)
 4. [Translating the code to Python and Optimization](#translating-the-code-to-python-and-optimization)
+    1. [Translation](#translation)
+    2. [Optimization](#optimization)
 5. [Conclusion](#conclusion)
     1. [Future Work](#future-work)
 6. [References](#references)
@@ -270,11 +272,35 @@ The first (top) spectrogram shows the original sentence. The second (mid) spectr
 
 # Translating the code to Python and Optimization
 
-To get this algorithm running on our embedded platform, we needed to translate the code to a different language, as well as optimize the program bottlenecks to get the run time down. Python was chosen, as the numpy library has many similarities with Matlab and would involve a simpler translation process.
+## Translation
 
-Translation of a program from Matlab to Python should be a simple exercise in theory, however presented many unexpected challenges. To start on this process, we needed to setup a similar environment to that of Matlab. For this we chose to use [spyder](https://pypi.python.org/pypi/spyder). The interface, as seen below, is very similar to that of Matlab and the program provides some additional useful features via [ipython magic](http://ipython.readthedocs.io/en/stable/interactive/magics.html).
+To get this algorithm running on our embedded platform, we needed to translate the code to a different language, as well as optimize the program bottlenecks to get the run time down. Python was chosen, as the numpy library has many similarities with Matlab and would involve a simpler translation process, so the script was manually translated.
+
+Translation of a program from Matlab to Python should be a simple exercise in theory, however presented many unexpected challenges. Automated translation programs were investigated, but most are for Python2 or no longer maintained. None of the programs tested satisfied the constraints of this project. 
+
+To start on this process, we needed to setup a similar environment to that of Matlab. For this we chose to use [spyder](https://pypi.python.org/pypi/spyder). The interface, as seen below, is very similar to that of Matlab and the program provides some additional useful features via [ipython magic](http://ipython.readthedocs.io/en/stable/interactive/magics.html).
 
 ![spyder](images/SpeechPrivacy/spyder.png)
+
+There are a couple of differences between Python and Matlab that will need to be kept in mind. 
+
+| Action | Python | Matlab |
+|-----------------|--------|--------|
+|Array Access      | Starts from 0            | Starts from 1     |
+|Slice operations  | Are views into the array | Are copied arrays |
+|Basic Data Element| A vector array           | Linear Algebra Matrix |
+|Element-wise Operations | Default for Numpy  | Requires .*       |
+
+To get operations to perform in similar fashions from Numpy to Matlab, we will need to specify that the axis to perform operations on is =0. For example:
+
+```python
+ maxVal = np.amax(xw, axis=0)
+```
+For translation of built in Matlab functions to Python, there are several helpful guides [here](http://mathesaurus.sourceforge.net/matlab-python-xref.pdf) and [here](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html).
+
+However, the main issue is the fact that Matlab has a built in LPC function, whereas Python does not. There are several libraries that have lpc functions, such as [this](https://pypi.python.org/pypi/audiolazy/0.04) and [this](https://github.com/cournape/talkbox), but the former has a unique setup and the latter is only for python2. To work around this, we used only the python implementations of the levinson and lpc functions from the second link and fixed any python2 to python3 issues in the code. However, this is a bit of a hack as we are calling the levinson function only to get the gain of the frame and the lpc_ref does not use this method unlike the Matlab function. There is potential to speed up the process if these issues are fixed in the future. For the latest code, please check the Speech Privacy folder in the code.
+
+## Optimization
 
 Some of the ipython magic features that we are interested in are %prun and %timeit. You can also use cProfile to check your script, but it was not as simple as the ipython magic commands. Here is an example of using these commands in the spyder ipython notebook:
 
@@ -299,10 +325,12 @@ Repeating this process in all of the bottlenecks significantly reduced the speed
 
 # Conclusion 
 
-The purpose of this project was to reduce speech intelligibility of a recorded signal in an automatic way. The algorithm uses a pitch detector and VUS discriminator to determine if the signal contains speech. By using the LPC coefficients of some prerecorded vowels, the recorded signal can be masked while preserving the intonation of the speaker. 
+The purpose of this project was to reduce speech intelligibility of a recorded signal in an automatic way. The algorithm uses a pitch detector and VUS discriminator to determine if the signal contains speech. By using the LPC coefficients of some prerecorded vowels, the recorded signal can be masked while preserving the intonation of the speaker. The code needs to be tested and placed onto our embedded platform to ensure real time privacy protection for users.
 
 ## Future Work
 The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
+
+Although we have gotten the function to run significantly faster, there are still more optimizations that could be performed. The LPC/Levinson functions could be called from their C code implementations, we could take out more redundant function calls, and most importantly pre compute more vowels for obfuscation and save their coefficients on the platform.
 
 # References
 
