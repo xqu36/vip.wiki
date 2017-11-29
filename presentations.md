@@ -17,7 +17,7 @@
 
 [Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Sensors_And_Platforms.pdf)
 
-[Week 13](https://github.gatech.edu/llerner3/vip/files/226/2017_Fall_Week_13_Sensors_And_Platforms.pdf)
+[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Sensors_And_Platforms.pdf)
 
 ## Security and Trust
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Security_And_Trust.pdf)
@@ -30,6 +30,8 @@
 
 [Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Security_And_Trust.pdf)
 
+[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Security_And_Trust.pdf)
+
 ## Software Development
 [Week 3](doc/presentations/2017_fall/2017_Fall_Week_3_Application_Software.pdf)
 
@@ -39,7 +41,7 @@
 
 [Week 11](doc/presentations/2017_fall/2017_Fall_Week_11_Application_Software.pdf)
 
-[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Application_Software.pdf)
+[Week 13](doc/presentations/2017_fall/2017_Fall_Week_13_Application_Software.pptx.pdf)
 
 ## Previous Semesters
 [Spring 2017](2017_spring_presentations)

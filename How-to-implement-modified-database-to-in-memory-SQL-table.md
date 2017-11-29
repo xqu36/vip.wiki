@@ -1,3 +1,4 @@
+# How to implement modified database to in memory SQL table
 * ### Go to [https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2017](https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2017), and make sure you are in branch VIP_Fall2017
 * ### Go to folder server -> dash_board -> expressproject -> SQL_Server_Scripts and download all files in it
 
