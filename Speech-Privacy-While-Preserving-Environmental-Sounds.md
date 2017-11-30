@@ -332,7 +332,7 @@ The code has been placed onto our train detection platform to ensure real time p
 ## Future Work
 The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
 
-Although we have gotten the function to run significantly faster and it currently operates on the train detection code, there are still more optimizations that could be performed. The LPC/Levinson functions could be called from their C code implementations, we could take out more redundant function calls, and most importantly pre compute more vowels than the two we have for obfuscation.
+Although we have gotten the function to run significantly faster and it currently operates on the train detection code, there are still more optimizations that could be performed. The LPC/Levinson functions could be called from their C code implementations, we could take out more redundant function calls, and most importantly pre compute more vowels than the two we have for obfuscation. One main issue that needs to be addressed, is that the system over identifies sections to replace, even during recordings of just noise
 
 # References
 
