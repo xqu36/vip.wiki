@@ -57,3 +57,5 @@
     * ![](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/server/dash_board/expressproject/Screenshots/4.PNG)
 
 * Click OK, and you are successful create a automatic job for delete data in certain time interval
+
+* We test it in local, and it works
