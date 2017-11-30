@@ -1,5 +1,7 @@
 This is a guide for the installation of OpenCV 3.2.0 onto a raspberry pi 3 for python3. The download and installation process will require a few hours. I have assumed that you have downloaded and installed Raspbian and the RPI is running and functioning perfectly.
 
+For future improvement and ease of install, a build script should be written. 
+
 ## Step 1
 Update Raspberry PI with newest software
 ```bash
