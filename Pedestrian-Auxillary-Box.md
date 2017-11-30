@@ -96,8 +96,6 @@ void sendToNano() {
   radio.write(&outstr, sizeof(outstr));
   Serial.println(outstr);
   count=0;
-
-
 }
 ```
 This takes outstr (to which we will later assign values) and sends it to the NRF to transmit. A serial print line is included for debugging. The count is also reset to 0, so every time we send data, the pedestrian count goes down to 0.
@@ -180,4 +178,4 @@ void loop() {
 }}
 ```
 
-Many of the same radio initializations are made, similar to the transmission code. The loop polls the radio, and if data is received, will serial print this text. This code will just help you check, using another Arduino, that your transmitter is sending correctly. Code to save the data to file is included in the train node python script, TrainSensors.py.
+Many of the same radio initializations are made, similar to the transmission code. The loop polls the radio, and if data is received, will write the data to a string and serial print it. This code will just help you check, using another Arduino, that your transmitter is sending correctly. Code to save the data to file is included in the train node python script, TrainSensors.py.
