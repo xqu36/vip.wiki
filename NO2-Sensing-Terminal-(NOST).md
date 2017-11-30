@@ -278,3 +278,6 @@ After analyzing the data I have come to the conclusion that I have run the node 
 * Custom PCB design or FPGA implementation.
 * Implementation of humidity and temperature sensors with offset correcting algorithms. 
 
+# Work on low Power supply/consumption
+
+
