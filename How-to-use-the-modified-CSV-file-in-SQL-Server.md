@@ -5,7 +5,7 @@
     * In-Memory Database.sql
     * Stored Procedure.sql
 
-* Got to [https://www.microsoft.com/en-us/sql-server/sql-server-downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) and download the **SQL Server Developer Edition**
+* Got to [https://www.microsoft.com/en-us/sql-server/sql-server-downloads](https://www.microsoft.com/en-us/sql-server/sql-server-downloads) and download the **SQL Server Developer Edition** (Only work for Windows, not for Mac)
 
 * Open SSMS (SQL Server Management Studio), connect it to your local server.
     * Usually when you open SSMS, it will connect to SQL Server using your windows authentication.
