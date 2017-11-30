@@ -53,7 +53,7 @@ ___________________________________________________________________________
 
 ## ISSUES & WHAT ACTUALLY WORKED
 
-### So as you can see in the issue # 276, there were a few issues. 
+### So as you can see in the issue [#276](https://github.gatech.edu/llerner3/vip/issues/276), there were a few issues. 
 
      Issue #1: After I made the graph, I saw that the entire data for PCM was not existent. Turns out that the “40k_export_with_id.csv” didn’t have all the data we need. So I had to download 600MB big csv file with an advisor’s permission. If you can log in to techcities, export the ‘all.csv’  using the scripts on the website. If you can’t get it to work, then just honestly ask the advisors for help.
 
