@@ -3,7 +3,9 @@
 * Jake - Speech Privacy While Preserving Environmental Sounds
     * **Midterm** - Get Matlab code ported to Python - **Done**
     * **Final** - Get it operational on the train detection node - **Done**
-* 
+* Richard - Pedestrian Auxiliary Box
+    * **Midterm** - Aux Box communication to the main node - **Done**
+    * **Final** - Develop Mesh Network - **Not Attempted**
 * 
 * 
 * 
@@ -11,6 +13,8 @@
 ## Semester Progress
 ### [Speech Privacy While Preserving Environmental Sounds](https://github.gatech.edu/llerner3/vip/wiki/Speech-Privacy-While-Preserving-Environmental-Sounds)
 [Issue #274: Speech Obfuscation](https://github.gatech.edu/llerner3/vip/issues/274)
+### [Pedestrian Auxiliary Box](https://github.gatech.edu/llerner3/vip/wiki/Pedestrian-Auxiliary-Box)
+[Issue #176: Wireless Communication](https://github.gatech.edu/llerner3/vip/issues/178)
 
 
 
