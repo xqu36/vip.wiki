@@ -488,8 +488,13 @@ After some movement, the camera can become out of focus on the box and it will b
 5. Connect camera back to RPI and place plastic dome on top of camera
 
 #### Running Scripts
-The code is currently run on the **RerunCamera.py** and **camera.py**. The sentinel script **RerunCamera.py** currently supervises the **camera.py** because of [issue 299](https://github.gatech.edu/llerner3/vip/issues/299). The script needs to be improved such that the error does not occur. Additionally, the sentinel script can be moved into **TrainSensors.py**. Current attempted solutions and arising problems located on issue page.
-
+The code is currently run on the **RerunCamera.py** and **camera.py**. The sentinel script **RerunCamera.py** currently supervises the **camera.py** because of [issue 299](https://github.gatech.edu/llerner3/vip/issues/299). The script needs to be improved such that the error does not occur. Additionally, the sentinel script can be moved into **TrainSensors.py**. Current attempted solutions and arising problems located on issue page. In order to run the script, either run 
+```bash
+$ python3 camera.py
+# OR
+$ python3 RerunCamera.py
+```
+For more info on the specifics of how to run the sentinel script along with the camera script, look at the specific files for documentation on how to run.
 # Temperature and Humidity
 
 The internal box temperature/humidity in the train box is monitored by an [Am2315](https://www.adafruit.com/product/1293). This sensor has a few problems with it that you need to be aware of. The datasheet has the incorrect i2c device id listed. The correct one is 0x5c. This can be found by quickly calling the following command twice:
