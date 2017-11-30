@@ -98,6 +98,11 @@ Although the current algorithm cannot identify the four points, and thus has not
 
 Below is an image of the final output of the HL algorithm using the sample train track shown above.
 
+# Future Work
+In addition to finishing up the implementation of the steps outlined above, there are some conceptual ideas on how to make the code more adaptive for difference orientations of train tracks and different scenes.
+
+One way way is to develop an iterative process of manipulating HL parameters based on the number of lines outputted. For example, if 1000 lines were outputted, the parameters would effectively increase the threshold, and decrease the number of lines. The program would continue this process until an ideal number of lines was found.
+
 # Sources
 IPM images: http://ieeexplore.ieee.org/document/1414393/?reload=true
 HL images: https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html
