@@ -306,14 +306,14 @@ After taking power measurements, it is clear that with the exception of the SD c
 
 A couple of pumps were requested (before power measurements were taken) and the 3V micro blood was shipped and provided. The rated specifications were as follows:
 
-Current: 160 milliAmps
-Voltage: ~3V
-Power: 0.5 W
-Air pressure: 230 mmHg (max)
-Flow rate: 0.28 L/MIN
+Current: 160 milliAmps   
+Voltage: ~3V    
+Power: 0.5 W    
+Air pressure: 230 mmHg (max)   
+Flow rate: 0.28 L/MIN   
 
 Testing results:
-Arduino + NO2 sensor + ADC – 22.98mA   
+Arduino + NO2 sensor + ADC -- 22.98mA   
 Arduino + NO2 sensor + ADC + old pump -- ~78.85mA    
 Arduino + NO2 sensor + ADC + new pump (connected to 3v3 port) -- ~106.28mA     
 Arduino + NO2 sensor + ADC + new pump (connected to 5V port) -- ~242.56mA    
