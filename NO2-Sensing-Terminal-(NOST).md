@@ -280,4 +280,61 @@ After analyzing the data I have come to the conclusion that I have run the node 
 
 # Work on low Power supply/consumption
 
+Low Power Options for Sensing Boxes 
+Work on Low Power Supply/Consumption
 
+Power measurements were taken with the current air quality box with the all the components to see what devices consume a lot of power. The SD card reader being used consumed the most power among all the peripheral devices (all except for the NANO Arduino). However, an SD card reader will not be used during deployment because we are making use of the Raspberry Pi to collect and store data. There is the breakdown:
+
+ 
+
+I employed two methods to take power measurements.
+
+Procedure for first method:
+Plug in a banana plug from DC power supply to Digital Multimeter 3A RMS “I” port.
+Plug in a banana plug to alligator clip from “LO” in the Digital Multimeter to the Vin of the NANO Arduino.
+Plug the ground of the Arduino to the ground of the DC Power Supply
+So, now the connection between the DC power supply, air quality box and Digital Multimeter is in series.
+7V was supplied by the DC supply and the current flowing through the entire circuit is recorded.
+Then, each component is removed from the circuit (one at a time) and then the current through the entire circuit is recorded for each removal. The current consumed by each component is calculated by subtracting this value from the first value of current recorded prior to removals. 
+Power calculation is done by multiplying this different by the voltage supplied by the Arduino to that individual component. All components are connected to 5V ports of the Arduino except for the pump which is connected to 3v3 port. After measuring, the 5V ports actually supply ~4.25V and the 3v3 port supplies ~2.82V. 
+
+
+Procedure for the second method:
+A USB 3.0 port was used as the main source of power for the circuit. USB 3.0 ports generally supply 4.45V-5.25V to a load. Practically, the voltage supplied was about 4.84 V. Power consumption for each component was also measured by, firstly, obtaining the current flow. An ammeter was placed in series with the port of each device through which power is supplied and current was measured. Expectedly, since the voltage supply to the entire circuit was lower, there was less power consumption. However, since USB will not be used for long term deployment, this procedure was just used to gauge how power in the circuit changes with voltage supply and port.
+
+After taking power measurements, it is clear that with the exception of the SD card and the air pump, every other peripheral device comes very low power. The NANO Arduino consumes ~0.68W power (which is not too much given its functionality) and the microcontroller being used preferred.
+
+A couple of pumps were requested (before power measurements were taken) and the 3V micro blood was shipped and provided. The rated specifications were as follows:
+
+Current: 160 milliAmps
+Voltage: ~3V
+Power: 0.5 W
+Air pressure: 230 mmHg (max)
+Flow rate: 0.28 L/MIN
+
+Testing results:
+Arduino + NO2 sensor + ADC – 22.98mA
+Arduino + NO2 sensor + ADC + old pump -- ~78.85mA
+Arduino + NO2 sensor + ADC + new pump (connected to 3v3 port) -- ~106.28mA
+Arduino + NO2 sensor + ADC + new pump (connected to 5V port) -- ~242.56mA
+
+New pump does not power on when connected to the 3v3 pin of the Arduino NANO. There was no vibration although it was consuming power (observed because there is a spike in total current through the circuit). However, when connected to the 5V pin, it powers on.
+
+New pump pumped in air at about the same flow rate as the current pump so the much higher power consumed is just as a result of inefficiency of the device.
+
+
+Looking into Power supply components:
+-	Use of Solar panels to charge Lead-acid deep cycle battery.
+-	Use of charge controller to regulate the amount of voltage that the solar panel passes into the battery.
+-	Use of Lead-acid deep cycle battery with minimum of 20 Ahr. 
+
+The solar panel (with minimum of the following specifications:
+
+
+Should be connected in parallel with the Lead-acid batter so if the charging source can deliver more current than the load requires, then the excess current will be used to charge the battery. If the charging source delivers less current than the load required, then the battery will supply the extra current needed. This switching between charging and discharging will happen automatically as the charging source and load vary. Typically, the solar panel will supply at least 20% more voltage than the battery. Therefore, the 6V desired battery will be charged by minimum of 8V due to internal resistance in the battery. The solar panel will also need to supply more current than the battery so that, while charging and discharging simultaneously, there is a net charge to the battery.
+
+Parts required for Solar panel with specifications:
+https://atbatt.com/power-sonic-ps-6200-6v-20ah-sealed-lead-acid-battery/?gclid=CjwKCAiA9f7QBRBpEiwApLGUitAVZrNCL69s53K_6MDxQx1clJkb-EcJbRe1Dk0pqEqbfBXxCI-5SBoCf28QAvD_BwE
+
+Preferred battery with specifications: 
+https://www.backcountry.com/goal-zero-nomad-7m?CMP_SKU=GZR000B&MER=0406&skid=GZR000B-CM-ONESIZ&mr:trackingCode=A675BF2E-9DE4-E611-80FE-005056944E17&mr:referralID=NA&mr:device=c&mr:adType=plaonline&CMP_ID=PLA_GOc001&utm_source=Google&utm_medium=PLA&k_clickid=52b45929-a892-47be-b631-935bbeb0442b&rmatt=tsid:1042790%7Ccid:213417397%7Cagid:13362830317%7Ctid:pla-284035548869%7Ccrid:92885919757%7Cnw:g%7Crnd:6529740445987211793%7Cdvc:c%7Cadp:1o3%7Cmt:%7Cloc:9010932&gclid=CjwKCAiA9f7QBRBpEiwApLGUim-1aTs4E_53_U8dlV71KkshSijf5Iz_Jkfq1qzDgWWCt9pfgjVR2xoCT5gQAvD_BwE
