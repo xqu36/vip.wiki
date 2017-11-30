@@ -133,7 +133,7 @@ These codes first read the values from the sensors and store them in sonarValue 
 
 ### Needed Improvements
 
-The numeric thresholds were only set by guessing and checking the output values. More work needs to go into translating the Analog values from these sensors into actual units of distance, and setting less arbitrary thresholds. 
+The numeric thresholds were only set by guessing and checking the output values. More work needs to go into translating the Analog values from these sensors into actual units of distance, and setting less arbitrary thresholds. Also consider exploring the use of the other signal pins on the sonar. The datasheets should help you calculate the actual distances from the values coming out of the sensors.
 
 Checking every .5 seconds for a pedestrian is somewhat of a duct tape fix to the problem at hand. In the future, a better algorithm should be used. It should be able to tell if someone is standing in front of the box as opposed to multiple people walking by. Consider setting a flag if the distance value decreases by a certain amount, and then increasing count when the distance goes back to normal. Another option would be to use a moving average algorithm.
 
