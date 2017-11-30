@@ -2,60 +2,60 @@ This is a guide for the installation of OpenCV 3.2.0 onto a raspberry pi 3 for p
 
 ## Step 1
 Update Raspberry PI with newest software
-```
-$ sudo apt-get update
-$ sudo apt-get upgrade
-$ sudo reboot now
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+sudo reboot now
 ```
 
 ## Step 2
-```
-$ sudo apt-get install build-essential cmake pkg-config
+```bash
+sudo apt-get install build-essential cmake pkg-config
 ```
 ## Step 3
-```
-$ sudo apt-get install libjpeg-dev libtiff5-dev libjasper-dev libpng12-dev
+```bash
+sudo apt-get install libjpeg-dev libtiff5-dev libjasper-dev libpng12-dev
 ```
 ## Step 4
-```
-$ sudo apt-get install libgtk2.0-dev libgstreamer0.10-0-dbg libgstreamer0.10-0 libgstreamer0.10-dev libv4l-0 libv4l-dev
+```bash
+sudo apt-get install libgtk2.0-dev libgstreamer0.10-0-dbg libgstreamer0.10-0 libgstreamer0.10-dev libv4l-0 libv4l-dev
 ```
 ## Step 5
-```
-$ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
-$ sudo apt-get install libxvidcore-dev libx264-dev
+```bash
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libv4l-dev
+sudo apt-get install libxvidcore-dev libx264-dev
 ```
 ## Step 6
-```
-$ sudo apt-get install libatlas-base-dev gfortran
-$ sudo apt-get install python-numpy python-scipy python-matplotlib
-$ sudo apt-get install default-jdk ant
-$ sudo apt-get install libgtkglext1-dev
-$ sudo apt-get install v4l-utils
+```bash
+sudo apt-get install libatlas-base-dev gfortran
+sudo apt-get install python-numpy python-scipy python-matplotlib
+sudo apt-get install default-jdk ant
+sudo apt-get install libgtkglext1-dev
+sudo apt-get install v4l-utils
 ```
 ## Step 7
 Install pip for python 3
-```
-$ sudo apt-get install python3-pip
+```bash
+sudo apt-get install python3-pip
 ```
 ## Step 8
-```
-$ sudo pip3 install numpy
+```bash
+sudo pip3 install numpy
 ```
 ## Step 9
 Download OpenCV 3.2.0 and Unpack it
-```
-$ cd ~
-$ wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.2.0.zip
-$ unzip opencv.zip
+```bash
+cd ~
+wget -O opencv.zip https://github.com/Itseez/opencv/archive/3.2.0.zip
+unzip opencv.zip
 ```
 ## Step 10
-```
-$ cd ~/opencv-3.2.0/
-$ mkdir build
-$ cd build
-$ cmake -D CMAKE_BUILD_TYPE=RELEASE \
-	-D CMAKE_INSTALL_PREFIX=/usr/local \
+```bash
+cd ~/opencv-3.2.0/
+mkdir build
+cd build
+cmake   -D CMAKE_BUILD_TYPE=RELEASE \
+        -D CMAKE_INSTALL_PREFIX=/usr/local \
 	-D INSTALL_C_EXAMPLES=OFF \
 	-D INSTALL_PYTHON_EXAMPLES=ON \
 	-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib-3.2.0/modules \
@@ -64,20 +64,20 @@ $ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 ```
 ## Step 11
 This process will take 3-4 hours based off number of cores used.
-```
-$ sudo make -j4 (I prefer -j4, because it doesn't use all the cores so it keeps the RasPi cool enough)
+```bash
+sudo make -j4 (I prefer -j4, because it doesn't use all the cores so it keeps the RasPi cool enough)
 # If any errors occurs and the process fails to continue, execute
-$ sudo make clean
+sudo make clean
 # Sometimes using multicores can cause problems, so if you face any problems just execute $ sudo make , but keep in mind that it will take much longer so be patient as much as you can and grab your cup of tea.
 ```
 ## Step 12
-```
-$ sudo make install
-$ sudo ldconfig
+```bash
+sudo make install
+sudo ldconfig
 ```
 ## Step 13
-```
-$ sudo nano /etc/ld.so.conf.d/opencv.conf
+```bash
+sudo nano /etc/ld.so.conf.d/opencv.conf
 ```
 opencv.conf will be blank, add the following line, then save and exit nano:
 ```
@@ -85,11 +85,11 @@ opencv.conf will be blank, add the following line, then save and exit nano:
 			(leave a blank line at the end of opencv.conf)
 ```
 save opencv.conf by pressing ctrl+o get back again to the command line by pressing ctrl+x
+```bash
+sudo ldconfig
 ```
-$ sudo ldconfig
-```
-```
-$ sudo nano /etc/bash.bashrc
+```bash
+sudo nano /etc/bash.bashrc
 ```
 add the following lines at the bottom of bash.bashrc
 ```
@@ -99,15 +99,17 @@ export PKG_CONFIG_PATH
 (leave a blank line at the end of bash.bashrc) save bash.bashrc changes (ctrl+o), then back at the command line (ctrl+x)
 ## Step 14
 Reboot Raspberry PI
-```
-$ sudo reboot now
+```bash
+sudo reboot now
 ```
 ## Step 15
-Verify Install
+Verify Install by Opening and Python3 and Checking for opencv
+```bash
+python3
 ```
-$ python3
->>> import cv2
->>> cv2.__version__
+```python
+import cv2
+cv2.__version__
 '3.2.0'
 ```
 
