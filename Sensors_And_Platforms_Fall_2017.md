@@ -1,5 +1,7 @@
 # Sensors & Platforms Fall 2017
+![deployment2](https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/td2.jpg)
 ## Semester Goals
+* All - Deploy Node 3 Times - **2/3 Completed**
 * Jake - Speech Privacy While Preserving Environmental Sounds
     * **Midterm** - Get Matlab code ported to Python - **Done**
     * **Final** - Get it operational on the train detection node - **Done**
