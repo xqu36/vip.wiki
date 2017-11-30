@@ -18,7 +18,7 @@ Rapid illumination change depicted in Ford 1 dataset provided by Ryan Bales
 
 
 
-** Big Background Modelling Technique and Parameters**
+**** Big Background Modelling Technique and Parameters****
 
 Two main data structures implemented:
  
