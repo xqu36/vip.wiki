@@ -104,7 +104,7 @@ $ sudo reboot now
 ```
 ## Step 15
 Verify Install by Opening and Python3 and Checking for opencv
-```
+```python
 $ python3
 >>> import cv2
 >>> cv2.__version__
