@@ -31,7 +31,10 @@ $ sudo mount /dev/sda1 /mnt/PIHDD
 ```
 
 ## Mount Automatically
-1. Mount the HDD from the location of the partition to the mount point you created
+1. Create a target folder to be the mount point of the HDD. The mount point name used in this case is `PIHDD`. You can specify a name of your choice. Run the following command
+```bash
+$ sudo mkdir /mnt/PIHDD
+```
 2. Get the UUID of the disk partition. Run the following command:
 ```bash
 $ sudo blkid
