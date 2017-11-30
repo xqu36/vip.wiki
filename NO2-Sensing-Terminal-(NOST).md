@@ -356,3 +356,10 @@ https://atbatt.com/power-sonic-ps-6200-6v-20ah-sealed-lead-acid-battery/?gclid=C
 
 Preferred battery with specifications: 
 https://www.backcountry.com/goal-zero-nomad-7m?CMP_SKU=GZR000B&MER=0406&skid=GZR000B-CM-ONESIZ&mr:trackingCode=A675BF2E-9DE4-E611-80FE-005056944E17&mr:referralID=NA&mr:device=c&mr:adType=plaonline&CMP_ID=PLA_GOc001&utm_source=Google&utm_medium=PLA&k_clickid=52b45929-a892-47be-b631-935bbeb0442b&rmatt=tsid:1042790%7Ccid:213417397%7Cagid:13362830317%7Ctid:pla-284035548869%7Ccrid:92885919757%7Cnw:g%7Crnd:6529740445987211793%7Cdvc:c%7Cadp:1o3%7Cmt:%7Cloc:9010932&gclid=CjwKCAiA9f7QBRBpEiwApLGUim-1aTs4E_53_U8dlV71KkshSijf5Iz_Jkfq1qzDgWWCt9pfgjVR2xoCT5gQAvD_BwE   
+  
+  
+  
+# Future Work:  
+Design an improved exhaust system for the box  
+Implementing the Solar charger/Deep cycle Battery power system  
+Design an even lower power unit  
