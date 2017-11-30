@@ -468,7 +468,9 @@ Here is a wiring table for the ADC
 
 # Camera
 
-Work in progress!
+The camera is a USB camera [ELP 3.6mm Omnivision](http://www.elpcctv.com/720p-usb-camera-module-usb20-omnivision-ov9712-color-sensor-support-yuy-and-mjpeg-with-36mm-lens-p-194.html). The camera is implemented onto the Beta Box through the FONA port directly on the Raspberry PI. However, it can also be connected directly through the powered USB hub. 
+
+To access the camera from the Raspberry PI, we use OpenCV from python3. The installation guide for opencv for python3 on the raspberry pi can be found [Here](
 
 # Temperature and Humidity
 
