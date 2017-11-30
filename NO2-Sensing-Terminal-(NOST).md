@@ -285,7 +285,7 @@ Work on Low Power Supply/Consumption
 
 Power measurements were taken with the current air quality box with the all the components to see what devices consume a lot of power. The SD card reader being used consumed the most power among all the peripheral devices (all except for the NANO Arduino). However, an SD card reader will not be used during deployment because we are making use of the Raspberry Pi to collect and store data. There is the breakdown:
 
- 
+![](https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/c1.jpg)
 
 I employed two methods to take power measurements.
 
@@ -323,15 +323,20 @@ New pump does not power on when connected to the 3v3 pin of the Arduino NANO. Th
 New pump pumped in air at about the same flow rate as the current pump so the much higher power consumed is just as a result of inefficiency of the device.
 
 
-Looking into Power supply components:
+#Looking into Power supply components:
 -	Use of Solar panels to charge Lead-acid deep cycle battery.   
 -	Use of charge controller to regulate the amount of voltage that the solar panel passes into the battery.   
 -	Use of Lead-acid deep cycle battery with minimum of 20 Ahr.     
 
-The solar panel (with minimum of the following specifications:   
+The desired solar panel:  
+Monocrystalline silicon solar panel  
+8V nominal voltage  
+4W power  
+Note: Solar panels could be used in series/parallel to match these required Voltage/Power specifications.    
 
-   
 Should be connected in parallel with the Lead-acid batter so if the charging source can deliver more current than the load requires, then the excess current will be used to charge the battery. If the charging source delivers less current than the load required, then the battery will supply the extra current needed. This switching between charging and discharging will happen automatically as the charging source and load vary. Typically, the solar panel will supply at least 20% more voltage than the battery. Therefore, the 6V desired battery will be charged by minimum of 8V due to internal resistance in the battery. The solar panel will also need to supply more current than the battery so that, while charging and discharging simultaneously, there is a net charge to the battery.    
+  
+Charge controller is very important for voltage regulation especially with solar panel battery charges. The main issue with solar panel is that in times of high temperature, cloudy skies or just low sun brightness, it might not convert solar to enough electrical energy to charge the battery. It is also for this reason that solar panels are not an option for primary power source. During these times, the deep cycle battery will be discharging to its load (our box). When there is enough solar energy, the battery will be charging. On the other hand, during times of relatively low temperature and high brightness, they voltage will be regulated by the charge controller. 
 
 Parts required for Solar panel with specifications:
 https://atbatt.com/power-sonic-ps-6200-6v-20ah-sealed-lead-acid-battery/?gclid=CjwKCAiA9f7QBRBpEiwApLGUitAVZrNCL69s53K_6MDxQx1clJkb-EcJbRe1Dk0pqEqbfBXxCI-5SBoCf28QAvD_BwE  
