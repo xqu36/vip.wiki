@@ -479,7 +479,7 @@ To access the camera from the Raspberry PI, we use OpenCV from python3. The inst
 The camera was installed on the outer edge of the box and has a plastic cover on************ top of it connected to the box via screws and water-sealed with silicon. 
 [[image]]
 
-### ### Focusing Camera
+### Focusing Camera
 After some movement, the camera can become out of focus on the box and it will be necessary to reconfigure box. In order to refocus the camera on the box, follow the following instructions. *Note: You will need another computer that has access to another computer with OpenCV installed*
 1. Remove screws holding the plastic dome to expose the camera
 2. Disconnect the camera from the RPI and connect to your computer
