@@ -1,4 +1,4 @@
-**Shadow detection in cases of rapid illumination change within a scene****
+**Shadow detection in cases of rapid illumination change within a scene**
 
 Rapid illumination change within scenes has proven to be a huge problem that affects the creation of background models. Algorithms are often tricked into thinking that parts of the foreground account for the background due to the sharp and sudden changes in pixel intensity.  This makes it harder the shadow detection and removal processes and also for pedestrian tracking to be accurate if at all possible.
 
