@@ -40,7 +40,9 @@ Now, the main focus identify train tracks is to identify the four input points t
 HL is an algorithm that identifies straight lines within an image. The general algorithm works as follows:
 1. Identify a point in an image
 2. Convert a Cartesian point to a Polar point, by identifying the corresponding radius and angle values
+
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_0.jpg)
+
 (the image shows how the values are calculated based on a point on the red line)
 3. Plot the Cartesian Point on a Polar coordinate system (each point in the Cartesian plane represents a sinusoid based on the formula:
 ![](https://docs.opencv.org/2.4/_images/math/5737d1f1e2399ff0b7a7fead452cca3e51d6f13c.png)
@@ -49,6 +51,7 @@ HL is an algorithm that identifies straight lines within an image. The general a
 
 This is the sinusoid represented by the point identified in step 1
 4. Repeat these steps for all the points in an image
+
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_2.jpg)
 
 5. Find the intersections int he Polar plane. These represent lines in the Cartesian plane.
