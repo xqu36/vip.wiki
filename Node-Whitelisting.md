@@ -81,7 +81,7 @@ Note: This code follows a flowchart and references phases of the flow chart. It 
 		echo "finished with state flag $STATE_FLAG"
 	}
 
-https://drive.google.com/file/d/0B7oXg2Jq0ZfiWVVCVUcweWJUbGc/view?usp=sharing
+![](images/security_images/whitelist/WhitelistFlowchart.jpg)
 
 ## Next Steps
 
