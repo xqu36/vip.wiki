@@ -11,7 +11,9 @@
 * Chuka - Air Quality Box
     * **Midterm** - Research and implements ways to develop a Low power unit - **Done**
     * **Final** - Design an improved exhaust system for the box - **Unsuccessful**
-* Kamran
+* Kamran - Train Node
+    * **Midterm** - Add and Reconfigure Current Sensors on Train Node - **Done**
+    * **Final** - Design architecture for collection and analysis of sensor data - **Not Attempted**
 ## Semester Progress
 ### [Speech Privacy While Preserving Environmental Sounds](https://github.gatech.edu/llerner3/vip/wiki/Speech-Privacy-While-Preserving-Environmental-Sounds)
 [Issue #274: Speech Obfuscation](https://github.gatech.edu/llerner3/vip/issues/274)
@@ -19,4 +21,5 @@
 [Issue #176: Wireless Communication](https://github.gatech.edu/llerner3/vip/issues/178)
 ### Chuka's wiki page
 [Issue #293: Alternative Air Pumps #293](https://github.gatech.edu/llerner3/vip/issues/293)
-
+### [Train Detection](https://github.gatech.edu/llerner3/vip/wiki/Train-Detection)
+[Issue #299: Camera Interface with Raspberry PI](https://github.gatech.edu/llerner3/vip/issues/299)
