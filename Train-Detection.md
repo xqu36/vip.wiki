@@ -476,7 +476,9 @@ To access the camera from the Raspberry PI, we use OpenCV from python3. The inst
 >>> cap = cv2.VideoCapture(0) # cap gives access to the camera
 ```
 
+The camera was installed on the outer edge of the box and has a plastic cover on top of it connected to the box via screws and water-sealed with silicon. 
 
+The code is currently run on the **RerunCamera.py** and **camera.py**
 
 # Temperature and Humidity
 
