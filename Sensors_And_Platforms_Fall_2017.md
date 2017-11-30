@@ -20,7 +20,7 @@
 ### [Pedestrian Auxiliary Box](https://github.gatech.edu/llerner3/vip/wiki/Pedestrian-Auxiliary-Box)
 [Issue #176: Wireless Communication](https://github.gatech.edu/llerner3/vip/issues/178)
 ### [NO2 Sensing Terminal (NOST)](https://github.gatech.edu/llerner3/vip/wiki/NO2-Sensing-Terminal-(NOST))
-[Issue #293: Alternative Air Pumps #293](https://github.gatech.edu/llerner3/vip/issues/293)
+[Issue #293: Alternative Air Pumps #293](https://github.gatech.edu/llerner3/vip/issues/293)   
 [Issue #288: Low Power Options for Sensing Boxes #288](https://github.gatech.edu/llerner3/vip/issues/288)
 ### [Train Detection](https://github.gatech.edu/llerner3/vip/wiki/Train-Detection)
 [Installing OpenCV for Python3](https://github.gatech.edu/llerner3/vip/wiki/Installing-OpenCV-3.2.0--OpenCV-Contrib-for-Python3-on-Raspbian-OS-for-Raspberry-PI-3)
