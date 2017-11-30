@@ -22,6 +22,7 @@ However, since we want to make this adaptive, we should not have to worry about 
 
 ## Implementation
 Luckily, the OpenCV implementation of IPM, called warpPerspective, takes in four input points and maps it to four output points to generate a non-perspective image. The image below shows this working on a Sudoku problem.
+
 ![](https://docs.opencv.org/3.1.0/perspective.jpg)
 
 Looking at the above image, we see how the four green points map to the edges of the frame in the second part of the image, and we see how all the lines are perpendicular to each other, without any perspective deformation. We want to see similar results when working on train track frames.
@@ -42,8 +43,8 @@ HL is an algorithm that identifies straight lines within an image. The general a
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_0.jpg)
 (the image shows how the values are calculated based on a point on the red line)
 3. Plot the Cartesian Point on a Polar coordinate system (each point in the Cartesian plane represents a sinusoid based on the formula:
-
 ![](https://docs.opencv.org/2.4/_images/math/5737d1f1e2399ff0b7a7fead452cca3e51d6f13c.png)
+
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_1.jpg)
 
 This is the sinusoid represented by the point identified in step 1
@@ -79,6 +80,7 @@ To solve this issue, the parameters of the HL function need to be altered. By se
 
 ## Lines Did Not Reach End of Frame (in Progress)
 Since we knew the tracks were going to go across the length of the image (Something like the image below), we knew that we could find the intersection of the lines and the edge of the frame to identify the 4 points. However not all the lines reached the ends.
+
 ![](https://upload.wikimedia.org/wikipedia/commons/8/8b/Toyohashi_Station_001.JPG)
 
 ### Solutions
