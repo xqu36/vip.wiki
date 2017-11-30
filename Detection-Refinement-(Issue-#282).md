@@ -18,9 +18,10 @@ Rapid illumination change depicted in Ford 1 dataset provided by Ryan Bales
 
 
 
-**Big Background Modelling Technique and Parameters **
+** Big Background Modelling Technique and Parameters**
 
-Two main data structures implemented: 
+Two main data structures implemented:
+ 
 1.)	**Co** – This is the reduced color palette. It consists of a list of RGB colors, which all represent a region in the BigBackground. The palette is made of the most frequently occurring colors that satisfy a spatial density constraint.
 
 2.)	**Map** – This represents an entry for each pixel. It consists of elements which are indices into the reduced color palette list.  When a pixel in an image matches one of the reduced color palette colors, the pixel’s entry in the map points to the corresponding color palette entry, and the pixel is declared to be in the BigBackground region! This is the process of branding. 
