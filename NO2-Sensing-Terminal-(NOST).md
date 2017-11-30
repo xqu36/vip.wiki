@@ -286,7 +286,10 @@ Work on Low Power Supply/Consumption
 Power measurements were taken with the current air quality box with the all the components to see what devices consume a lot of power. The SD card reader being used consumed the most power among all the peripheral devices (all except for the NANO Arduino). However, an SD card reader will not be used during deployment because we are making use of the Raspberry Pi to collect and store data. There is the breakdown:
 
 ![c1](https://github.gatech.edu/llerner3/vip/wiki/images/general_design/AirQuality/c1.png)  
-
+  
+  
+# Procedures for taking power readings  
+  
 I employed two methods to take power measurements.
 
 Procedure for first method:
