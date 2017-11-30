@@ -333,6 +333,12 @@ Monocrystalline silicon solar panel
 8V nominal voltage  
 4W power  
 Note: Solar panels could be used in series/parallel to match these required Voltage/Power specifications.    
+   
+Desired power source:   
+Lead-acid Deep cycle battery
+6V voltage supply   
+20 Amp-Hour   
+
 
 Should be connected in parallel with the Lead-acid batter so if the charging source can deliver more current than the load requires, then the excess current will be used to charge the battery. If the charging source delivers less current than the load required, then the battery will supply the extra current needed. This switching between charging and discharging will happen automatically as the charging source and load vary. Typically, the solar panel will supply at least 20% more voltage than the battery. Therefore, the 6V desired battery will be charged by minimum of 8V due to internal resistance in the battery. The solar panel will also need to supply more current than the battery so that, while charging and discharging simultaneously, there is a net charge to the battery.    
   
