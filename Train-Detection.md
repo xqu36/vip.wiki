@@ -476,7 +476,18 @@ To access the camera from the Raspberry PI, we use OpenCV from python3. The inst
 >>> cap = cv2.VideoCapture(0) # cap gives access to the camera
 ```
 
-The camera was installed on the outer edge of the box and has a plastic cover on top of it connected to the box via screws and water-sealed with silicon. 
+The camera was installed on the outer edge of the box and has a plastic cover on************ top of it connected to the box via screws and water-sealed with silicon. 
+[[image]]
+
+### ### Focusing Camera
+After some movement, the camera can become out of focus on the box and it will be necessary to reconfigure box. In order to refocus the camera on the box, follow the following instructions. *Note: You will need another computer that has access to another computer with OpenCV installed*
+1. Remove screws holding the plastic dome to expose the camera
+2. Disconnect the camera from the RPI and connect to your computer
+3. Run the following script [refocus_camera.py](https://github.gatech.edu/llerner3/vip/blob/VIP_Fall2017/TrainDetecton/refocus_camera.py) on your computer
+4. Adjust camera until appears in focus on computer monitor
+5. Connect camera back to RPI and place plastic dome on top of camera
+
+
 
 The code is currently run on the **RerunCamera.py** and **camera.py**
 
