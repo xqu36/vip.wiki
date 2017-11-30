@@ -325,12 +325,14 @@ Repeating this process in all of the bottlenecks significantly reduced the speed
 
 # Conclusion 
 
-The purpose of this project was to reduce speech intelligibility of a recorded signal in an automatic way. The algorithm uses a pitch detector and VUS discriminator to determine if the signal contains speech. By using the LPC coefficients of some prerecorded vowels, the recorded signal can be masked while preserving the intonation of the speaker. The code needs to be tested and placed onto our embedded platform to ensure real time privacy protection for users.
+The purpose of this project was to reduce speech intelligibility of a recorded signal in an automatic way. The algorithm uses a pitch detector and VUS discriminator to determine if the signal contains speech. By using the LPC coefficients of some prerecorded vowels, the recorded signal can be masked while preserving the intonation of the speaker. 
+
+The code has been placed onto our train detection platform to ensure real time privacy protection for users, but needs to be tested thoroughly to ensure it functions as intended. 
 
 ## Future Work
 The algorithm works only in cases where one person, maybe two people, is talking. The reason for that is the current pitch detector (autocorrelation method) is not suitable for detecting multiple pitches. If a more advanced pitch detector was used, then perhaps the LPC coefficients could be replaced for _each_ person that was recorded talking. However, preliminary tests of the program show that it can mask some vowels when there are two people talking. 
 
-Although we have gotten the function to run significantly faster, there are still more optimizations that could be performed. The LPC/Levinson functions could be called from their C code implementations, we could take out more redundant function calls, and most importantly pre compute more vowels for obfuscation and save their coefficients on the platform.
+Although we have gotten the function to run significantly faster and it currently operates on the train detection code, there are still more optimizations that could be performed. The LPC/Levinson functions could be called from their C code implementations, we could take out more redundant function calls, and most importantly pre compute more vowels than the two we have for obfuscation.
 
 # References
 
