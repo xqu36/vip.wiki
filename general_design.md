@@ -57,6 +57,8 @@ V1.0 Microphone installation guide.
 
 > [PCB Design for v1.1](PCB-Design)
 
+> [Pedestrian Detection Auxiliary Box](Pedestrian-Auxiliary-Box)
+
 > [Power Circuit and Arduino Controls]([v1.0]-Power-Circuit-and-Arduino-Controls)
 
 > [Raspberry Pi Pin-out](Raspberry-Pi-Pin-Diagrams)
