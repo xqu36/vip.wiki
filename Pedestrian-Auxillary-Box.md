@@ -132,3 +132,52 @@ void loop() {
 }
 ```
 These codes first read the values from the sensors and store them in sonarValue and IRValue, respectively. I then use thresholds which are approximately within pedestrian range. If they are hit, the check variables should be set to 1 which will trigger the pedestrian count to increase by one. There is then a delay of .5 seconds (This determines how often we check for pedestrians. Then, t.update() is called to keep track of if it's time to send the count or not.
+
+### Needed Improvements
+
+The numeric thresholds were only set by guessing and checking the output values. More work needs to go into translating the Analog values from these sensors into actual units of distance, and setting less arbitrary thresholds. 
+
+Checking every .5 seconds for a pedestrian is somewhat of a duct tape fix to the problem at hand. In the future, a better algorithm should be used. It should be able to tell if someone is standing in front of the box as opposed to multiple people walking by. Consider setting a flag if the distance value decreases by a certain amount, and then increasing count when the distance goes back to normal. Another option would be to use a moving average algorithm.
+
+Still, certain thresholds are hard to determine unless you actually take the box outside and find them experimentally. With access to the testing site, we could even determine the distance of a pedestrian on the sidewalk vs a car on the street and count both cars and people.
+
+## Receiver Code
+```c++
+#include <nRF24L01.h>
+#include <printf.h>
+#include <RF24.h>
+#include <RF24_config.h>
+
+//ce, csn pins
+RF24 radio(9,10);
+
+const uint64_t pipes[2]={0xE8E8F0F0E1LL, 0xF0F0F0F0E1LL};
+
+static char outstr[32];
+
+void setup() {
+  Serial.begin(9600);
+  radio.begin();
+  printf_begin();
+  radio.setDataRate(RF24_1MBPS);
+  radio.setPALevel(RF24_PA_MIN);
+  radio.setChannel(0x76);
+  radio.openReadingPipe(0,pipes[1]);
+  radio.enableDynamicPayloads();
+  radio.powerUp();
+  radio.printDetails();
+  radio.startListening();
+  //Serial.print("setup");
+  //.
+  //.
+  //. More code here
+}
+void loop() {
+    if (radio.available()){
+      char text[32] ="";
+      radio.read(&text, sizeof(text));
+      Serial.print(text);
+}}
+```
+
+Many of the same radio initializations are made, similar to the transmission code. The loop polls the radio, and if data is received, will serial print this text. This code will just help you check, using another Arduino, that your transmitter is sending correctly. Code to save the data to file is included in the train node python script, TrainSensors.py.
