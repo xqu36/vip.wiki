@@ -7,7 +7,7 @@
     * **Midterm** - Aux Box communication to the main node - **Done**
     * **Final** - Develop Mesh Network - **Not Attempted**
 * Chuka - Air Quality Box
-    * **Midterm** - Research and Develop ways to improve power efficiency of box - **Done**
+    * **Midterm** - Research and implements ways to develop a Low power unit - **Done**
     * **Final** - Design an improved exhaust system for the box - **Unsuccessful**
 * 
 * 
