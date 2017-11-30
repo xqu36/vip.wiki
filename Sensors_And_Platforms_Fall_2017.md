@@ -1,4 +1,4 @@
-# Embedded Vision Spring 2017
+# Sensors & Platforms Fall 2017
 ## Semester Goals
 * Jake - Speech Privacy While Preserving Environmental Sounds
     * **Midterm** - Get Matlab code ported to Python - **Done**
