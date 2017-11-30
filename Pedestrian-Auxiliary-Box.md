@@ -13,8 +13,7 @@ NRF24L01
 Battery Pack (6.6V)  
 
 ## Assembly
-
-![Front]([img]https://i.imgur.com/MmhPqOD.png[/img])
+![Back](https://imgur.com/a/jDZEZ.jpg?1)
 The physical box was constructed using a plastic case with a clear plastic cover. Holes were drilled in the front for the sonar, and in the back to attach the mounting brace. These were plugged with silicone to prevent water leakage. The base plate was cut from clear plastic and holes were drilled in order to attach it to the inside of the casing. Velcro was used to attach the breadboard and IR sensor to the base plate, and the sonar is screwed into the hole in the front cover. The IR was positioned vertically using pieces of foam and velcro, as is suggested in the datasheet. 
 
 ## Wiring
