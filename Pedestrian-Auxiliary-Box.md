@@ -137,7 +137,7 @@ The numeric thresholds were only set by guessing and checking the output values.
 
 Checking every .5 seconds for a pedestrian is somewhat of a duct tape fix to the problem at hand. In the future, a better algorithm should be used. It should be able to tell if someone is standing in front of the box as opposed to multiple people walking by. Consider setting a flag if the distance value decreases by a certain amount, and then increasing count when the distance goes back to normal. Another option would be to use a moving average algorithm.
 
-Still, certain thresholds are hard to determine unless you actually take the box outside and find them experimentally. With access to the testing site, we could even determine the distance of a pedestrian on the sidewalk vs a car on the street and count both cars and people.
+Still, certain thresholds are hard to determine unless you actually take the box outside and find them experimentally. With access to the testing site, we could even determine the distance of a pedestrian on the sidewalk versus a car on the street and have separate counts for cars and people.
 
 ## Receiver Code
 ```c++
