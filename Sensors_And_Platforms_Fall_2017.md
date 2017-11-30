@@ -2,7 +2,7 @@
 ## Semester Goals
 * Jake - Speech Privacy While Preserving Environmental Sounds
     * **Midterm** - Get Matlab code ported to Python - **Done**
-    * **Final** - Get it operational on the train detection node - **In Progress**
+    * **Final** - Get it operational on the train detection node - **Done**
 * 
 * 
 * 
