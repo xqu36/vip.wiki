@@ -2,7 +2,7 @@
  
 * ### Go to [https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2017](https://github.gatech.edu/llerner3/vip/tree/VIP_Fall2017). 
 
-* ### Navigate to server -> dash_board -> expressproject.
+* ### Navigate to server -> dash_board -> expressproject -> PythonScript.
       Download 40k_export_with_id.csv, DateConvert_new.py, Improved_Database.py, and sql_convert.py on your machine.
 
 * ### Make sure you have python version 3.5 or higher. If not, go to [https://www.python.org/downloads/](https://www.python.org/downloads/) and download one.
