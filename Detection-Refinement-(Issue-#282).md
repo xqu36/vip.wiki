@@ -56,8 +56,7 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 The parameters Rsize and Rth are observed to have very small and unpredictable effects on the BigBackground coverage and stability. These parameters  usually don not change the coverage and stability of the BigBackground by more than two percent. However, the parameter chages depend almost entirely on the scene. Rsize increases coverage in some sequences, while decreasing coverage in others. This allows Rsize and Rth to be chosen to maximize computing performance.
 For instance, increasing Rsize from 5 to 19 reduces the overhead of processing each tile, and increasing Rth from 10 to 32 places more stringent requirements color density within each tile, thereby reducing the number of colors to be sorted and searched through in the global list. The main tradeoff to consider when tuning BB parameters is BB coverage versus BB stability. Additional pixels identified as BB tend to be less stable than those pixels previously identified. Color palette sizes (Cnum) of 15 to 20 are generally observed to capture the most significant background structures without capturing unnecessarily small features.
 
-
-**Future Work **
+**Future Work**
 Future work should involve performing shadow detection techniques on the optimized BigBackground models. This align with the initial goal of my research—to improve shadow detection and subsequent removal under rapid illumination change cases. 
 
 
