@@ -487,7 +487,8 @@ After some movement, the camera can become out of focus on the box and it will b
 4. Adjust camera until appears in focus on computer monitor
 5. Connect camera back to RPI and place plastic dome on top of camera
 
-The code is currently run on the **RerunCamera.py** and **camera.py**. The sentinel script **RerunCamera.py** currently supervises the **camera.py** because of [issue 299](https://github.gatech.edu/llerner3/vip/issues/299). The script needs to be improved such that the error does not occur. Additionally, the sentinel script can be moved into **TrainSensors.py**.  
+
+The code is currently run on the **RerunCamera.py** and **camera.py**. The sentinel script **RerunCamera.py** currently supervises the **camera.py** because of [issue 299](https://github.gatech.edu/llerner3/vip/issues/299). The script needs to be improved such that the error does not occur. Additionally, the sentinel script can be moved into **TrainSensors.py**. Current attempted solutions and arising problems located on issue page.
 
 # Temperature and Humidity
 
