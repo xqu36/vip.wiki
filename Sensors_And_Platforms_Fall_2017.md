@@ -19,7 +19,7 @@
 [Issue #274: Speech Obfuscation](https://github.gatech.edu/llerner3/vip/issues/274)
 ### [Pedestrian Auxiliary Box](https://github.gatech.edu/llerner3/vip/wiki/Pedestrian-Auxiliary-Box)
 [Issue #176: Wireless Communication](https://github.gatech.edu/llerner3/vip/issues/178)
-### [NO2 Sensing Terminal (NOST)](https://github.gatech.edu/llerner3/vip/wiki/NO2-Sensing-Terminal-(NOST)
+### [NO2 Sensing Terminal (NOST)](https://github.gatech.edu/llerner3/vip/wiki/NO2-Sensing-Terminal-(NOST))
 [Issue #293: Alternative Air Pumps #293](https://github.gatech.edu/llerner3/vip/issues/293)
 [Issue #288: Low Power Options for Sensing Boxes #288](https://github.gatech.edu/llerner3/vip/issues/288)
 ### [Train Detection](https://github.gatech.edu/llerner3/vip/wiki/Train-Detection)
