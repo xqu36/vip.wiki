@@ -6,7 +6,9 @@
 * Richard - Pedestrian Auxiliary Box
     * **Midterm** - Aux Box communication to the main node - **Done**
     * **Final** - Develop Mesh Network - **Not Attempted**
-* 
+* Chuka - Air Quality Box
+    * **Midterm** - Research and Develop ways to improve power efficiency of box - **Done**
+    * **Final** - Design an improved exhaust system for the box - **Unsuccessful**
 * 
 * 
 * 
