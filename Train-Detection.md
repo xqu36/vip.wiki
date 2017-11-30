@@ -477,7 +477,7 @@ To access the camera from the Raspberry PI, we use OpenCV from python3. The inst
 ```
 
 The camera was installed on the outer edge of the box and has a plastic cover on************ top of it connected to the box via screws and water-sealed with silicon. 
-[[image]]
+<img src="https://github.gatech.edu/llerner3/vip/wiki/images/trainDetection/camera_on_box.jpeg">
 
 #### Focusing Camera
 After some movement, the camera can become out of focus on the box and it will be necessary to reconfigure box. In order to refocus the camera on the box, follow the following instructions. **Note: You will need another computer that has access to another computer with OpenCV installed**
