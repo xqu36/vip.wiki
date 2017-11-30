@@ -9,15 +9,12 @@
 * Chuka - Air Quality Box
     * **Midterm** - Research and implements ways to develop a Low power unit - **Done**
     * **Final** - Design an improved exhaust system for the box - **Unsuccessful**
-* 
-* 
-* 
+* Kamran
 ## Semester Progress
 ### [Speech Privacy While Preserving Environmental Sounds](https://github.gatech.edu/llerner3/vip/wiki/Speech-Privacy-While-Preserving-Environmental-Sounds)
 [Issue #274: Speech Obfuscation](https://github.gatech.edu/llerner3/vip/issues/274)
 ### [Pedestrian Auxiliary Box](https://github.gatech.edu/llerner3/vip/wiki/Pedestrian-Auxiliary-Box)
 [Issue #176: Wireless Communication](https://github.gatech.edu/llerner3/vip/issues/178)
-
-
-
+### Chuka's wiki page
+[Issue #293: Alternative Air Pumps #293](https://github.gatech.edu/llerner3/vip/issues/293)
 
