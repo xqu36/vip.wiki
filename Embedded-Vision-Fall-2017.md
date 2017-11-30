@@ -5,4 +5,4 @@ Initial Semester Goals
 * Detection Refinement
 
 Semester Progress
-[Train Track Detection](Train Track Detection)
+[Train Track Detection](Train-Track-Detection)
