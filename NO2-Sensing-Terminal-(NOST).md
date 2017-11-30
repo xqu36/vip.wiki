@@ -323,7 +323,7 @@ New pump does not power on when connected to the 3v3 pin of the Arduino NANO. Th
 New pump pumped in air at about the same flow rate as the current pump so the much higher power consumed is just as a result of inefficiency of the device.
 
 
-#Looking into Power supply components:
+# Looking into Power supply components:
 -	Use of Solar panels to charge Lead-acid deep cycle battery.   
 -	Use of charge controller to regulate the amount of voltage that the solar panel passes into the battery.   
 -	Use of Lead-acid deep cycle battery with minimum of 20 Ahr.     
