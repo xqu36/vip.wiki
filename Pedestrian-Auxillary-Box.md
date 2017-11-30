@@ -21,8 +21,114 @@ The physical box was constructed using a plastic case with a clear plastic cover
 ![Pinout Diagram](https://i.imgur.com/aj9wfCd.png?1)  
 [Pinout Diagram Link](https://i.imgur.com/aj9wfCd.png?1)
 
+### Notes:
+The IR Sensor has 2 ground pins and 2 Vcc pins, only one of each has to be used.  
+The Sonar needs 5V, not 3.3V.  
+Use the guide on the Wireless Communications Wiki Page for more detailed information on wiring the NRF24L01.
+
 # Arduino Code
 
+The code for using the NRF's for transmission and reception was based off of the code found on the [Wireless Communication page](https://github.gatech.edu/llerner3/vip/wiki/Wireless-Communication).
 
-The code for using the NRF's for transmission and recieving was based off of the code found on the Wireless Communication page found here.
+## Transmission Code
 
+You will need to download this library and import it into your arduino IDE:
+
+> https://github.com/nRF24/RF24
+
+Begin with including these libraries and making initializations:  
+
+```c++
+#include <nRF24L01.h>
+#include <printf.h>
+#include <RF24.h>
+#include <RF24_config.h>
+#include <Timer.h>
+
+//ce, csn pins
+RF24 radio(9,10);
+//analog in pin
+int sonarPin = A1;
+double sonarValue = 0;
+int IRPin = A2;
+int IRValue = 0;
+double count = 0;
+int sonarcheck = 0;
+int ircheck = 0;
+Timer t;
+```
+
+After including the libraries, the following line sets the radio pins to communicate with the NRF. The analog pins for the sonar and IR are also defined, and variables initialized. Lastly, we initialize the timer called t.
+
+```c++
+const uint64_t pipes[2]={0xE8E8F0F0E1LL, 0xF0F0F0F0E1LL};
+
+static char outstr[32];
+```
+
+Here we set up the radio pipes, which specify the channel that the NRF is sending information. There are actually 2 pipes here in case you want to send and recieve data with the NRF, but for this case we will only be using one pipe. The pipe you recieve data with has to be the same as the sending one.
+
+From Wireless Communication: 
+>It is important to note that the pipes have an additional "LL" at the end of them. This is to indicate [type long long](https://arduino.stackexchange.com/questions/2946/nrf24l01-pipe-question). It will be dropped after converting, but it is important that everything before it match the pipes you input to the RPI receiving program.
+
+Now we will set up the radio parameters and also choose how often to call the timer, which will determine how often we send data.
+
+```c++
+void setup() {
+  Serial.begin(9600);
+  radio.begin();
+  printf_begin();
+  radio.setDataRate(RF24_1MBPS);
+  radio.setPALevel(RF24_PA_MAX);
+  radio.setChannel(0x76);
+  radio.openWritingPipe(pipes[1]);
+  radio.enableDynamicPayloads();
+  radio.powerUp();
+  radio.printDetails();
+  t.every(10000, sendToNano);
+}
+```
+The radio channel, pipe, and enabling of dynamic payloads must match that of the receiver.  
+Next, we will write the actual code that sends the data. 
+
+```c++
+void sendToNano() {
+  radio.write(&outstr, sizeof(outstr));
+  Serial.println(outstr);
+  count=0;
+
+
+}
+```
+This takes outstr (to which we will later assign values) and sends it to the NRF to transmit. A serial print line is included for debugging. The count is also reset to 0, so every time we send data, the pedestrian count goes down to 0.
+
+Next, in the loop, we will actually read the values from the sensors and use this data to determine if a pedestrian has passed our field of view.
+
+```c++
+void loop() {
+
+  sonarValue = analogRead(sonarPin);
+  Serial.println(sonarValue);
+  sonarcheck = 0;
+  if (sonarValue < 200 && sonarValue>10){
+    sonarcheck=1;
+  }
+  
+  IRValue = analogRead(IRPin);
+  Serial.println(IRValue);
+  ircheck = 0;
+  if (IRValue < 400 && IRValue > 20){
+    ircheck = 1;
+  }
+  
+  if (sonarcheck || ircheck){
+    count++;
+  }
+
+  dtostrf(count,3,0,outstr);
+  delay(500);
+  t.update();
+  
+}
+```
+These codes first read the values from the sensors and store them in sonarValue and IRValue, respectively. I then use thresholds which are approximately within pedestrian range. If they are hit, the check variables should be set to 1 which will trigger the pedestrian count to increase by one. There is then a delay of .5 seconds (This determines how often we check for pedestrians. Then, t.update() is called to keep track of if it's time to send the count or not.
