@@ -288,7 +288,7 @@ Power measurements were taken with the current air quality box with the all the 
 ![c1](https://github.gatech.edu/llerner3/vip/wiki/images/general_design/AirQuality/c1.png)  
   
   
-# Procedures for taking power readings  
+# Methods of taking power readings  
   
 I employed two methods to take power measurements.
 
