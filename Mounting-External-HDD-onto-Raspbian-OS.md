@@ -14,11 +14,13 @@ $ sudo apt-get install exfat-fuse
 $ sudo lskld
 ```
 You should be able to see the name of the HDD within that list.
+
 3. Run the following command to get the location of the disk partition.
 ```bash
 $ sudo blkid
 ```
 For example, your result is `/dev/sda1`
+
 4. Create a target folder to be the mount point of the HDD. The mount point name used in this case is `PIHDD`. You can specify a name of your choice. Run the following command
 ```bash
 $ sudo mkdir /mnt/PIHDD
