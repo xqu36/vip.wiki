@@ -1,6 +1,6 @@
-These are step-by-step instructions for the automatic mounting of an external HDD.
+These are step-by-step instructions for the automatic mounting of an external HDD onto Raspbian OS.
 
-## Step 1
+## Prerequisites
 Find the format of the HDD. If the HDD is formatted using FATS, you need to install additional package otherwise it should be supported. If using unsupported format, search for how to get it online.
 ```bash
 $ sudo apt-get update
