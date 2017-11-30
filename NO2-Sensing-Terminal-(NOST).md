@@ -317,7 +317,7 @@ Power: 0.5 W
 Air pressure: 230 mmHg (max)   
 Flow rate: 0.28 L/MIN   
 
-Testing results:
+Testing results with old and new pumps:   
 Arduino + NO2 sensor + ADC -- 22.98mA   
 Arduino + NO2 sensor + ADC + old pump -- ~78.85mA    
 Arduino + NO2 sensor + ADC + new pump (connected to 3v3 port) -- ~106.28mA     
