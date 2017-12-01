@@ -1,10 +1,9 @@
-**Shadow detection in cases of rapid illumination change within a scene**
+![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-11-30%20at%2013.18.13.png?token=AABGMxUZEw_TUml1QinNee9le2luG02Qks5aKt5TwA%3D%3D)**Shadow detection in cases of rapid illumination change within a scene**
 
 Rapid illumination change within scenes has proven to be a huge problem that affects the creation of background models. Algorithms are often tricked into thinking that parts of the foreground account for the background due to the sharp and sudden changes in pixel intensity.  This makes it harder the shadow detection and removal processes and also for pedestrian tracking to be accurate if at all possible.
 
 I spent approximately 3 weeks of research looking into various kinds of compensation algorithms. I considered the Edge Detection and Image Segmentation System (EDISON) and also the Efficient Graph Based Image Segmentation (EGBIS). I decided that the BigBackground algorithm will be most suitable for our cause. Compared to other algorithms, Big Background algorithm was found to be the most effective algorithm because in terms of classification accuracy, tracking accuracy, runtime and quality of object appearance. In terms of speed of execution, it ran at almost the same rate as the simplest compensation techniques. The dominant chromatically self-similar regions of the scene usually account for about 50% of the scene. 
 
-![](http://e2.365dm.com/17/07/16-9/20/skysports-romelu-lukaku-manchester-united-football-pre-season-pre-season_4003760.jpg?20170717111351)
 
 
 
