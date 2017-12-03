@@ -27,8 +27,7 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 
 
 
-
-**Parameters used in generating the BB model **
+**Parameters used in generating the BB model**
 
 1.)	Cnum – Number of colors allowed in the color palette 
 
