@@ -37,7 +37,12 @@ to improve correlation and thereby shadow removal.
 environmental properties, we construct an adaptive model capable of calculating
 a new value for the algorithm parameter that improves shadow removal. This
 model is independent of dataset, and is calculated per frame, rather than applied to
-every frame in a dataset. Methodology for building this model is found in section 
+every frame in a dataset. 
+
+![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-11-30%20at%2010.54.21.png?token=AABGM7n_VO3sPDqHEf01_1GsBHTygS5Vks5aLjdswA%3D%3D)
+
+Left: Multimodal mean predominant image from Ford1 dataset. Center: Color palettes Right: Big Background maps 
+Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 
 **Big Background Modelling Technique and Parameters**
 
@@ -73,7 +78,8 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 
 2.)	BB Stability – percentage of BB’s pixels that continue to match their predominant pixel values
 
-**Illumination compensation Approach **
+
+**Illumination compensation Approach** 
 
 The scene radiance is proportional to the product of the reflectance R of the scene surface and the irradiance E striking the scene. 
 
