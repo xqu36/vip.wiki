@@ -9,6 +9,8 @@ I spent approximately 3 weeks of research looking into various kinds of compensa
 
 This was the plan I laid out for the correct usage and implementation of the BigBackground algorithm. Firstly, teh three main parameters of physical shadow detection had to be assessed for sensitivity. The three main parameters of had to be assessed for sensitivity. These parameters have to be incorporated into an adaptive model as a way of correlating the environmental properties of an algorithm's parameter and also automatically calibrating the algorithm for optimized shadow removal. This can be done in five steps as suggested by Jay Danner in his thesis "Adaptive Shadow Removal for Variable Environmental Conditions" (Georgia Tech, May 2017) 
 
+https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-10-19%20at%2005.47.05.png?token=AABGM1eYYAqYetrZNbYSgpqkYxB00N5Rks5aLjHYwA%3D%3D
+
 **1.** **Determine optimal value of parameter (per frame):** In accordance with our sensitivity
 analysis, each frame of a dataset has an optimal value for the selected parameter, i.e., there is                 an optimal value for which shadow removal is maximized. 
 
