@@ -1,4 +1,4 @@
-![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-10-19%20at%2005.47.05.png?token=AABGM1eYYAqYetrZNbYSgpqkYxB00N5Rks5aLjHYwA%3D%3D)**Shadow detection in cases of rapid illumination change within a scene**
+**Shadow detection in cases of rapid illumination change within a scene**
 
 Rapid illumination change within scenes has proven to be a huge problem that affects the creation of background models. Algorithms are often tricked into thinking that parts of the foreground account for the background due to the sharp and sudden changes in pixel intensity.  This makes it harder the shadow detection and removal processes and also for pedestrian tracking to be accurate if at all possible.
 
@@ -7,7 +7,35 @@ I spent approximately 3 weeks of research looking into various kinds of compensa
 
 ![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-11-30%20at%2013.18.13.png?token=AABGMxUZEw_TUml1QinNee9le2luG02Qks5aKt5TwA%3D%3D)
 
-This was the plan I laid out for
+This was the plan I laid out for the correct usage and implementation of the BigBackground algorithm. Firstly, teh three main parameters of physical shadow detection had to be assessed for sensitivity. The three main parameters of had to be assessed for sensitivity. These parameters have to be incorporated into an adaptive model as a way of correlating the environmental properties of an algorithm's parameter and also automatically calibrating the algorithm for optimized shadow removal. This can be done in five steps as suggested by Jay Danner in his thesis "Adaptive Shadow Removal for Variable Environmental Conditions" (Georgia Tech, May 2017) 
+
+**1.** **Determine optimal value of parameter (per frame):** In accordance with our sensitivity
+analysis, each frame of a dataset has an optimal value for the selected parameter, i.e., there is                 an optimal value for which shadow removal is maximized. 
+
+**2. Quantify environmental properties:** Observed environmental properties are the most
+influential factor for creating an adaptive model. 
+
+**3. Correlate optimal parameter value and environmental properties:** For each dataset, optimal
+parameter values and environmental properties are recorded for each frame. By
+analyzing the correlation between the two sets, we receive a quantitative understanding
+of how well that environmental parameter would serve as the basis for an adaptive
+model. For example, if our optimal parameter value increases by x% from frame 1
+to frame 2, and our environmental property also increases by x% from frame 1 to
+frame 2, that environmental property may be used to predict an appropriate value of
+our algorithm parameter. Consistent correlations are sought across each dataset to
+eliminate false positives.
+
+**4. Improve/evaluate correlations:** Many environmental properties exist that may not
+display direct correlation with a parameter’s optimal value. We instead utilize these
+indirect properties as modulators to improve correlation observed with a primary environmental
+property. Multiple contributing environmental properties are combined
+to improve correlation and thereby shadow removal. 
+
+**5. Create general model for selected parameter:** Incorporating direct and indirect correlative
+environmental properties, we construct an adaptive model capable of calculating
+a new value for the algorithm parameter that improves shadow removal. This
+model is independent of dataset, and is calculated per frame, rather than applied to
+every frame in a dataset. Methodology for building this model is found in section 
 
 **Big Background Modelling Technique and Parameters**
 
