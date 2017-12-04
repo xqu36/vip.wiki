@@ -7,6 +7,8 @@ I spent approximately 3 weeks of research looking into various kinds of compensa
 
 ![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-11-30%20at%2013.18.13.png?token=AABGMxUZEw_TUml1QinNee9le2luG02Qks5aKt5TwA%3D%3D)
 
+This was the plan I laid out for
+
 **Big Background Modelling Technique and Parameters**
 
 Two main data structures implemented:
@@ -41,14 +43,35 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 
 2.)	BB Stability – percentage of BB’s pixels that continue to match their predominant pixel values
 
+**Illumination compensation Approach **
+
+The scene radiance is proportional to the product of the reflectance R of the scene surface and the irradiance E striking the scene. 
+				F(x,y) = E(x,y).R(x,y) 
+The functions depend on the specific (x,y) point being considered in the scene and on the relative angles between light source, surface and observer. The general change in the appearance of a scene F due to a change in illumination is described as functions of changes in intensity (I), spectrum (w) or the incident and the observed azimuth (θi,θo) and elevation (φo,φi) with respect to the scene. 
+                             ΔF(x,y,θo,φo) = ΔE(I,ω,θi,φi). R(x,y)    
+Due to the fact that we are only concerned with the internal illumination changes, we can assume that light sources are also stationary. Either that or it is moving sufficiently slowly enough to be approximated as stationary. This necessitates the removal of the dependence of the scene changes on changes in the relative positions of the source and observer. Therefore changes in S (observed scene) are due to the changes in illumination intensity and spectrum applied to the reflectance of the scene.
+                            ΔF(x,y) = ΔE(I,ω). R(x,y) 
+The compensation methods that rely on local pixel statistics usually base a pixel's compensation based on the average change of nearby pixels within a window. This specific approach will approximate all surfaces as responding equally to illumination changes as mathematically represented in (1) or (2) if the model has separate parameters for each color channel to accommodate spectrum changes.
+                           ΔF(x,y) = ΔE(I)       (1)
+                           ΔF(x,y) = ΔE(I,w)     (2)
+
+
+
+
+
+
+
+
+
 **Key Observations**
 
 The parameters Rsize and Rth are observed to have very small and unpredictable effects on the BigBackground coverage and stability. These parameters  usually don not change the coverage and stability of the BigBackground by more than two percent. However, the parameter chages depend almost entirely on the scene. Rsize increases coverage in some sequences, while decreasing coverage in others. This allows Rsize and Rth to be chosen to maximize computing performance.
 For instance, increasing Rsize from 5 to 19 reduces the overhead of processing each tile, and increasing Rth from 10 to 32 places more stringent requirements color density within each tile, thereby reducing the number of colors to be sorted and searched through in the global list. The main tradeoff to consider when tuning BB parameters is BB coverage versus BB stability. Additional pixels identified as BB tend to be less stable than those pixels previously identified. Color palette sizes (Cnum) of 15 to 20 are generally observed to capture the most significant background structures without capturing unnecessarily small features.
 
 **Future Work**
-Future work should involve performing shadow detection techniques on the optimized BigBackground models. This align with the initial goal of my research—to improve shadow detection and subsequent removal under rapid illumination change cases. 
 
+Future work should involve performing shadow detection techniques on the optimized BigBackground models. This aligns with the initial goal of my research—to improve shadow detection and subsequent removal under rapid illumination change cases. Performing of shadow removal on the outputs of BigBackground  However, exploration of other compensation techniques should not be ruled out as other techniques may prove to be more useful in some cases.
+Other than that, future work should focus on illumination compensation in terms of object tracking. Object tracking is the most important aspect of the many computer vision processes that our Embedded Vision team is focused on. Research activity in this area would focus more on separating foreground (changing regions of interest) from background (stationary regions of uninteresting motion). The background models are usually subtracted from the image while foreground pixels are aggregated together to form "blobs" or objects. 
 
 **Main source**: A Dissertation by Michael Ryan Bales. “Illumination Compensation in Video Surveillance Analysis.” Georgia Institute of Technology, May 2011.
 
