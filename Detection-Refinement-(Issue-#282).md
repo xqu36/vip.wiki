@@ -1,4 +1,4 @@
-**Shadow detection in cases of rapid illumination change within a scene**
+![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-10-19%20at%2005.47.05.png?token=AABGM1eYYAqYetrZNbYSgpqkYxB00N5Rks5aLjHYwA%3D%3D)**Shadow detection in cases of rapid illumination change within a scene**
 
 Rapid illumination change within scenes has proven to be a huge problem that affects the creation of background models. Algorithms are often tricked into thinking that parts of the foreground account for the background due to the sharp and sudden changes in pixel intensity.  This makes it harder the shadow detection and removal processes and also for pedestrian tracking to be accurate if at all possible.
 
@@ -46,12 +46,19 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 **Illumination compensation Approach **
 
 The scene radiance is proportional to the product of the reflectance R of the scene surface and the irradiance E striking the scene. 
+
 				F(x,y) = E(x,y).R(x,y) 
+
 The functions depend on the specific (x,y) point being considered in the scene and on the relative angles between light source, surface and observer. The general change in the appearance of a scene F due to a change in illumination is described as functions of changes in intensity (I), spectrum (w) or the incident and the observed azimuth (θi,θo) and elevation (φo,φi) with respect to the scene. 
+
                              ΔF(x,y,θo,φo) = ΔE(I,ω,θi,φi). R(x,y)    
+
 Due to the fact that we are only concerned with the internal illumination changes, we can assume that light sources are also stationary. Either that or it is moving sufficiently slowly enough to be approximated as stationary. This necessitates the removal of the dependence of the scene changes on changes in the relative positions of the source and observer. Therefore changes in S (observed scene) are due to the changes in illumination intensity and spectrum applied to the reflectance of the scene.
+
                             ΔF(x,y) = ΔE(I,ω). R(x,y) 
+
 The compensation methods that rely on local pixel statistics usually base a pixel's compensation based on the average change of nearby pixels within a window. This specific approach will approximate all surfaces as responding equally to illumination changes as mathematically represented in (1) or (2) if the model has separate parameters for each color channel to accommodate spectrum changes.
+
                            ΔF(x,y) = ΔE(I)       (1)
                            ΔF(x,y) = ΔE(I,w)     (2)
 
