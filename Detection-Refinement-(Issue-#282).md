@@ -79,6 +79,12 @@ Parameter assignments: Cnum = 15, Rth =20 and Rsize =16
 2.)	BB Stability – percentage of BB’s pixels that continue to match their predominant pixel values
 
 
+![](https://github.gatech.edu/raw/llerner3/vip/VIP_Fall2017/fpga/sw/apps/ev/samples/Screen%20Shot%202017-11-30%20at%2016.54.08.png?token=AABGM2-YMRddGzyMZUdarxiZdss6O3Keks5aLjf0wA%3D%3D)
+
+Effect of CNum on BB Coverage. We can see that coverage is gradually increasing approximately linerally with parameter CNum
+
+
+
 **Illumination compensation Approach** 
 
 The scene radiance is proportional to the product of the reflectance R of the scene surface and the irradiance E striking the scene. 
