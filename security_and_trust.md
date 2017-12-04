@@ -15,6 +15,7 @@
 * [[Health Monitoring and Status Updates]]
 * [[ARTY Health Monitor and Power Control]]
 * [[Node Whitelisting]]
+* [[AXI SPI Communication between S&T and S&P boards]]
 
 ### General Meeting Notes
 * [September 29, 2016](meeting_notes_9_29)
