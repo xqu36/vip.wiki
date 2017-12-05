@@ -9,12 +9,12 @@ Although not fully adaptive at the moment, the goal of the algorithm is to ensur
 # Inverse Perspective Transform (IPM)
 ## Theory
 IPM is, simply, a geometric transformation that removes the perspective effect of viewing a 3D object and maps the pixels to a 2D plane. The image below shows how remapping a perspective image of a road (where the parallel lines converge in the horizon) results in an image that depicts a rectangular road (where the parallel lines are truly parallel in the resulting image).
-![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-5-small.gif)
+![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-5-large.gif)
 
 This can be used for any set of parallel lines.
 
 For most of the research on IPM, the physical properties of the camera, such as the position relative to parallel perspective lines and the angle at which it is facing, need to be known before an IPM can take place. The image below shows the different properties of the orientation of the camera that need to be taken into account.
-![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-4-small.gif)
+![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-4-large.gif)
 
 (a) shows the top view, while (b) shows the side view.
 
@@ -44,12 +44,14 @@ HL is an algorithm that identifies straight lines within an image. The general a
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_0.jpg)
 
 (the image shows how the values are calculated based on a point on the red line)
+
 3. Plot the Cartesian Point on a Polar coordinate system (each point in the Cartesian plane represents a sinusoid based on the formula:
 ![](https://docs.opencv.org/2.4/_images/math/5737d1f1e2399ff0b7a7fead452cca3e51d6f13c.png)
 
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_1.jpg)
 
 This is the sinusoid represented by the point identified in step 1
+
 4. Repeat these steps for all the points in an image
 
 ![](https://docs.opencv.org/2.4/_images/Hough_Lines_Tutorial_Theory_2.jpg)
@@ -105,5 +107,7 @@ One way way is to develop an iterative process of manipulating HL parameters bas
 
 # Sources
 IPM images: http://ieeexplore.ieee.org/document/1414393/?reload=true
+
 HL images: https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html
+
 Various formulas: OpenCV
