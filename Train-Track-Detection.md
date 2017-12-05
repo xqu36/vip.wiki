@@ -93,6 +93,8 @@ Since we knew the tracks were going to go across the length of the image (Someth
 
 ![](https://github.gatech.edu/storage/user/6204/files/d805b042-d935-11e7-9bfd-a8a4e6839dd4)
 
+(Top) original image used to test algorithm, and (bottom) output image showing how the single line does not fully extend to the right edge of the frame.
+
 ### Solutions
 One solution to this, assuming one set of intersection points could be determined (set means one point on the top and the bottom lines), is to extrapolate the other two points based on the slope of the top and bottom line. However, getting one point on a line proved to be difficult. The other method, that has yet to be implemented, is, essentially, narrowing the frame and finding the intersection like that.
 
