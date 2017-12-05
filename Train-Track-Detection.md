@@ -9,12 +9,12 @@ Although not fully adaptive at the moment, the goal of the algorithm is to ensur
 # Inverse Perspective Transform (IPM)
 ## Theory
 IPM is, simply, a geometric transformation that removes the perspective effect of viewing a 3D object and maps the pixels to a 2D plane. The image below shows how remapping a perspective image of a road (where the parallel lines converge in the horizon) results in an image that depicts a rectangular road (where the parallel lines are truly parallel in the resulting image).
-![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-5-large.gif)
+![](https://github.gatech.edu/storage/user/6204/files/6035187c-d936-11e7-9800-5e2aa17ca251)
 
 This can be used for any set of parallel lines.
 
 For most of the research on IPM, the physical properties of the camera, such as the position relative to parallel perspective lines and the angle at which it is facing, need to be known before an IPM can take place. The image below shows the different properties of the orientation of the camera that need to be taken into account.
-![](http://ieeexplore.ieee.org/mediastore/IEEE/content/media/9709/30646/1414393/1414393-fig-4-large.gif)
+![](https://github.gatech.edu/storage/user/6204/files/7ea74456-d936-11e7-908e-4655bf89d594)
 
 (a) shows the top view, while (b) shows the side view.
 
@@ -80,6 +80,9 @@ The overall process would go something like this:
 # Issues
 ## Too Much Noise for Hough Lines
 When running HL on high-quality or noisy images, several hundred, and even thousands, of lines were identified. This proved to be unusable for generating the four points.
+
+![](https://github.gatech.edu/storage/user/6204/files/e0b5c66e-d935-11e7-96aa-29e49a8de9ce)
+
 ### Solution
 To solve this issue, the parameters of the HL function need to be altered. By setting higher thresholds, such as having a line only be drawn if the line length is equal to 3/4 of the image length, helped bring the number of lines down to less than 10, which was much more manageable in terms of the next steps.
 
@@ -87,6 +90,8 @@ To solve this issue, the parameters of the HL function need to be altered. By se
 Since we knew the tracks were going to go across the length of the image (Something like the image below), we knew that we could find the intersection of the lines and the edge of the frame to identify the 4 points. However not all the lines reached the ends.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/8/8b/Toyohashi_Station_001.JPG)
+
+![](https://github.gatech.edu/storage/user/6204/files/d805b042-d935-11e7-9bfd-a8a4e6839dd4)
 
 ### Solutions
 One solution to this, assuming one set of intersection points could be determined (set means one point on the top and the bottom lines), is to extrapolate the other two points based on the slope of the top and bottom line. However, getting one point on a line proved to be difficult. The other method, that has yet to be implemented, is, essentially, narrowing the frame and finding the intersection like that.
@@ -99,6 +104,7 @@ As a result, a more crafty way has to be devised to figure out a solution to thi
 Although the current algorithm cannot identify the four points, and thus has not completed the first step, it has made significant strides in getting a clearer HL output. Accurate implementation of HL will help both step one and three, and will ensure the completion of this task.
 
 Below is an image of the final output of the HL algorithm using the sample train track shown above.
+![](https://github.gatech.edu/storage/user/6204/files/d1546590-d935-11e7-8a1f-25366c0613e0)
 
 # Future Work
 In addition to finishing up the implementation of the steps outlined above, there are some conceptual ideas on how to make the code more adaptive for difference orientations of train tracks and different scenes.
