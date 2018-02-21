@@ -42,7 +42,7 @@ To setup your serial port configuration for Minicom, enter `sudo minicom -s` in 
 Make the following configuration changes:
 *  Type **A** and set **Serial Device** to **/dev/ttyUSB1** 
 *  Type **F** to toggle **Hardware Flow Control** to **No** 
-*  Ensuresure that **E - Bps/Par/Bits** is set to **115200 8N1**, then accept these changes by pressing enter
+*  Ensure that **E - Bps/Par/Bits** is set to **115200 8N1**, then accept these changes by pressing enter
 *  Finally, scroll down to **Save setup as dfl** and hit enter. 
 
 Selecting the **Exit** menu option should return you to the main Minicom window. Press enter once or twice and you should see the terminal's hostname displayed as: 
@@ -194,7 +194,7 @@ to create our new script. Switch to INSERT mode in Vim (press i) and enter the f
         if btns[0].read() or btns[1].read() or btns[2].read() or btns[3].read():
             break
 
-Press `ESC` and type `:wq` to save and exit the file. You can now run the command `python3 pollscript.py` to execute the program (or reveal any typos you may have made) and see what all it does.
+Press `ESC` and enter `:wq` to save and exit the file. You can now run the command `python3 pollscript.py` to execute the program (or reveal any typos you may have made) and see what all it does.
 
 While running, flipping the switches SW0 and SW1 on and off separately will perform different variations of a PYNQ light show, and flipping both of them off will make all LEDs go dark. However the program is still running in this state and the 3 light show subroutines can be activated again at any time by the flip of a switch, and you'll notice that the command line is unavailable due to the `while True:` infinite loop. Pressing any of the 4 push buttons will terminate the running script, disabling any peripheral responses from triggering LED manipulation.
 
@@ -202,7 +202,7 @@ Polling for user inputs or process callbacks like this is very simple, but it wo
 A) requiring manual execution via `python3 pollscript.py`, and
 B) rendering our command line useless.
 
-So how can we resolve these limitations? Configure our script to execute during the board's boot process, of course!
+So how can we resolve these limitations? Configure our script to execute at boot time, of course!
 
 ***
 
@@ -230,18 +230,21 @@ To test the boot-time execution of your script, enter the command `reboot` in th
 
 Additional calls to scripts can be added into your startup Bash script in `/etc/init.d` for different purposes down the road, and logging features can be easily implemented as well.
 
-TODO:
-### Logging Startup Activity
-Make one final addition to your `startup.sh` code to demonstrate a logging feature that may prove very helpful for real-world applications. Open the file in Vim for editing and append the following:
-
-***
 
 TODO:
 ## File Transfer
-
+If writing code outside of the Linux kernel running on the board, there are two options for moving that file onto the board (or pulling files from the board): serial file transfer or Ethernet file transfer. Both of these methods have their own particular obstacles to overcome thanks to the Georgia Tech OSI's stringent network security. Either way, setting up your board for file transfers will require a trip to the lab or access to a private network (or, if you get lucky, you may find a cooperative Ethernet jack on a wall in one of the older buildings on campus).
 
 ### Serial File Transfer
+The primary reason I directed this tutorial to use Minicom as our terminal emulator rather than Xterm or Screen or Picocom is due to its integrated capability for X/Y/ZModem file transfer protocols, particularly for ZModem. Transferring files with Minicom can be done offline, making it more convenient for on-campus, out-of-lab work than using an Ethernet connection to your board (requires ****Internet Sharing**** to have your PC act as a bridge to Wifi, which isn't possible on GTwifi due to its 802.1X protection -- _however_ Internet Sharing can be implemented on the GTRI wifi network). 
 
+Unfortunately, though, you will still need to get your board hooked up with an Internet connection at least once to install a serial file receiving client (Minicom) on the PYNQ itself for any file transfers to occur. If you have the credentials to access GTRI wifi or any private wifi network (maybe at a friend's or your parents' house...possibly even McDonalds?), then you can follow [this Internet Sharing walkthrough](https://superuser.com/questions/1121264/share-wireless-internet-connection-from-mac-os-x-to-linux-computer-via-unmanaged?rq=1) for providing your PYNQ with an Internet connection (works with a Thunderbolt-Ethernet dongle if laptop has no Ethernet port). Else, make your way over to the VIP lab in Van Leer and follow these steps:
+
+* 
 
 ### Secure Copy Protocol (SCP)
 SCP uses Secure Shell (SSH) for data transfers between hosts on a network
+
+Connecting to a Network: + setting static IP
+
+A third option may exist by connecting a flash drive containing your files to the board's USB port.
