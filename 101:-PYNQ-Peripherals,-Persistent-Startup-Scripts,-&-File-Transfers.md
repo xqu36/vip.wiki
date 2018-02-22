@@ -249,13 +249,13 @@ SCP uses Secure Shell (SSH) for data transfers between hosts on a network
 
 To get file from board -> PC:  
 
-    scp <hostname>@<remote host>:<file name> <some local directory>
-    scp xilinx@192.168.2.99:/home/xilinx/scripts/myTestScript.py ~/Desktop
+    syntax:   scp <hostname>@<remote host>:<file name> <some local directory>
+    example:  scp xilinx@192.168.2.99:/home/xilinx/scripts/myTestScript.py ~/Desktop
 
 To send file from PC -> board:  
 
-    scp <local path/file name> <host>@<remote>:<remote directory>
-    scp myTestScript.py xilinx@192.168.2.99:/home/xilinx/scripts
+    syntax:   scp <local path/file name> <host>@<remote>:<remote directory>
+    example:  scp myTestScript.py xilinx@192.168.2.99:/home/xilinx/scripts
 
 
 A third option may exist by connecting a flash drive containing your files to the board's USB port.
