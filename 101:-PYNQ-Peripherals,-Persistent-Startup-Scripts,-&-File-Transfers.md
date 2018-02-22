@@ -247,12 +247,14 @@ Connecting to a Network: + setting static IP
 ### Secure Copy Protocol (SCP)
 SCP uses Secure Shell (SSH) for data transfers between hosts on a network
 
-To get file from board -> PC:  scp <hostname>@<remote host>:<file name> <some local directory>
+To get file from board -> PC:  
 
+    scp <hostname>@<remote host>:<file name> <some local directory>
     scp xilinx@192.168.2.99:/home/xilinx/scripts/myTestScript.py ~/Desktop
 
-To send file from PC -> board:  scp <local path/file name> <host>@<remote>:<remote directory>
+To send file from PC -> board:  
 
+    scp <local path/file name> <host>@<remote>:<remote directory>
     scp myTestScript.py xilinx@192.168.2.99:/home/xilinx/scripts
 
 
