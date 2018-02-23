@@ -1,3 +1,6 @@
+
+***
+
 # Python Scripting for the PYNQ-Z1 board
 
 ***
@@ -43,12 +46,16 @@ Make the following configuration changes:
 *  Type **A** and set **Serial Device** to **/dev/ttyUSB1** 
 *  Type **F** to toggle **Hardware Flow Control** to **No** 
 *  Ensure that **E - Bps/Par/Bits** is set to **115200 8N1**, then accept these changes by pressing enter
-*  Next, navigate to **Modem & Dialog settings** and set every option (from item **A** to **I-connectstring**) to nothing so that Minicom does not regard our board as an ordinary modem device; hit enter to accept changes
+![](https://image.ibb.co/n14gJH/Screen_Shot_2018_02_22_at_8_44_29_PM.png)
+*  Next, navigate to **Modem and dialing settings** and set every option (from item **A - Init String** to **I - Connect String**) to nothing so that Minicom does not regard our board as an ordinary modem device; hit enter to accept changes
+![](https://image.ibb.co/cO8mkx/Screen_Shot_2018_02_22_at_8_46_21_PM.png)
 *  Finally, scroll down to **Save setup as dfl** and hit enter. 
 
 Selecting the **Exit** menu option should return you to the main Minicom window. Press enter once or twice and you should see the terminal's hostname displayed as: 
 
     xilinx@pynq:~$
+
+![](https://image.ibb.co/mLFXQx/Screen_Shot_2018_02_22_at_8_50_28_PM.png)
 
 You are now inside the board! From now on, accessing your board when connected can be achieved from the terminal by simply typing `sudo minicom` and providing your root password. Calling `pwd` should confirm that you are currently in the directory `/home/xilinx`. If you are unfamiliar with using the Linux command line, be sure to check out these pages on [some fundamental commands](https://www.davidbaumgold.com/tutorials/command-line/#basic-utilities) and [helpful shortcuts](https://lifehacker.com/5743814/become-a-command-line-ninja-with-these-time-saving-shortcuts).
 
@@ -57,6 +64,8 @@ You are now inside the board! From now on, accessing your board when connected c
 _Note: If for some reason you're unable to install Minicom, the Screen utility can be used to navigate your board just the same by entering this command in your terminal:_
  
     sudo screen /dev/ttyUSB1 115200,cs8
+
+![](https://image.ibb.co/gUaXQx/Screen_Shot_2018_02_22_at_8_49_09_PM.png)
 
 ***
 
@@ -72,6 +81,8 @@ Super user/root permission is required for most board peripheral values to be ch
     root@pynq:/home/xilinx# 
 
 as the displayed terminal user.
+
+![](https://image.ibb.co/bBTmkx/Screen_Shot_2018_02_22_at_8_50_28_PM_copy.png)
 
 _Note: While it typically is okay to operate as the root user, be aware that the password-prompting security measures regarding `su` and `sudo` commands exist for a reason. As root, it can be easy to accidentally cause some damage to your PYNQ, so always be cautious of your actions as root and use the `exit` command to return to normal user when root permissions are unnecessary._
 
@@ -281,10 +292,14 @@ If ever able to successfully get Minicom installed on your board, you will be ab
     - Tag the file with `SPACE`
     - Send tagged file with `ENTER`
 
+![](https://image.ibb.co/fVcAdH/minicom_send.png)
+
 **Receiving file from PYNQ -> PC:**
 
     - CTRL+A R
     - Select `zmodem`
+
+![](https://image.ibb.co/jhfJXc/minicom_receive.png)
 
 ### SSH File Transfer: SCP (Secure Copy Protocol)
 SCP uses Secure Shell (SSH) for data transfers between hosts on a network.
@@ -302,12 +317,14 @@ A successful connection should be met with a prompt for the Xilinx password, whi
 **SCP to get file from PYNQ -> PC:**
 
     syntax:   scp <hostname>@<remote host>:<file name> <some local directory>
-    example:  scp xilinx@pynq:/home/xilinx/scripts/myTestScript.py ~/Desktop
+
+![](https://image.ibb.co/dbADyH/Screen_Shot_2018_02_22_at_8_57_36_PM.png)
 
 **SCP to send file from PC -> PYNQ:**
 
     syntax:   scp <local path/file name> <host>@<remote>:<remote directory>
-    example:  scp ~/Desktop/myTestScript.py xilinx@pynq:/home/xilinx/scripts
+
+![](https://image.ibb.co/kxkP5x/Screen_Shot_2018_02_22_at_8_58_52_PM.png)
 
 _Reminder: if xilinx@pynq ever fails to be recognized, interchange it with xilinx@192.168.2.99_
 
