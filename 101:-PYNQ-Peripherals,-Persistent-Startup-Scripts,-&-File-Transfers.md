@@ -10,19 +10,19 @@ This wiki is intended to serve as a tutorial for getting acquainted with the fol
 *  Designing startup scripts with persistent polling functions (execute on boot, continuously poll for inputs)
 *  File transfer & SSH connectivity between the board and your machine
 
-Essential materials:
+Prerequisites:
 *  Linux OS or VM
 *  Internet connection
 *  Minicom terminal emulator or equivalent: Screen, Picocom, etc.
 *  Vim screen editor or equivalent: Nano, Emacs, etc.
 *  Attention span
-*  All items in the image below
+*  All items in the image below (plus one additional Ethernet cable for the File Transfer section)
 
 ***
 
 ![](https://allofyourbases.files.wordpress.com/2017/07/img_2036.jpg?w=1206&h=904)
 
-## Navigating the PYNQ Board
+## Connecting to the PYNQ Board with a Terminal
 ### Board Setup
 To gain access to the Xilinx Linux kernel running on your board, first ensure proper configuration:
 ![ Board Setup ](https://allofyourbases.files.wordpress.com/2017/07/diagram.png)
@@ -43,6 +43,7 @@ Make the following configuration changes:
 *  Type **A** and set **Serial Device** to **/dev/ttyUSB1** 
 *  Type **F** to toggle **Hardware Flow Control** to **No** 
 *  Ensure that **E - Bps/Par/Bits** is set to **115200 8N1**, then accept these changes by pressing enter
+*  Next, navigate to **Modem & Dialog settings** and set every option (from item **A** to **I-connectstring**) to nothing so that Minicom does not regard our board as an ordinary modem device; hit enter to accept changes
 *  Finally, scroll down to **Save setup as dfl** and hit enter. 
 
 Selecting the **Exit** menu option should return you to the main Minicom window. Press enter once or twice and you should see the terminal's hostname displayed as: 
@@ -145,14 +146,14 @@ There is a particularly useful functionality that can be taken from this program
 ### Vim
 Obviously, these command line interpreters are quite limiting for writing effective programs, so let's move on to a bonafide text editor that has withstood the test of time: [Vim](https://coderwall.com/p/adv71w/basic-vim-commands-for-getting-started) (a.k.a. Vi-iMproved).
 
-`_Note: If preferable, any other screen editor programs similar to Vi (i.e.[Nano](https://wiki.gentoo.org/wiki/Nano/Basics_Guide), [Emacs](https://www.cs.colostate.edu/helpdocs/emacs.html)) can be used instead. This wiki is not designed to teach you how to use any of these editors, so if unsure of the utility commands for a program just click the link that its name is attached to above._`
+_Note: If preferable, any other screen editor programs similar to Vi (i.e. [Nano](https://wiki.gentoo.org/wiki/Nano/Basics_Guide), [Emacs](https://www.cs.colostate.edu/helpdocs/emacs.html)) can be used instead. This wiki is not designed to teach you how to use any of these editors, so if unsure of the utility commands for a program just click the link that its name is attached to above._
 
 Vim does not have many of the conveniences that are included with most text editors (i.e. Sublime) and IDEs (i.e. IntelliJ), most frustratingly would be the inability to click for moving your cursor to another line. After all, it's best for the editor to be as minimalistic as possible when working on a constrained embedded system as we are. However, once successful with the File Transfer section at the bottom of this wiki, feel free to use any programming environment of your choice!
 
 Until then, let's design a script to continuously poll for peripheral feedback as this is will undoubtedly be a very necessary characteristic when developing your project's embedded software.
 
 ### Polling Script
-`cd` to the `/home/xilinx/scripts' directory and (as root@pynq) input the command
+`cd` to the `/home/xilinx/scripts` directory and (as root@pynq) input the command
 
 `vim pollscript.py`
 
@@ -202,7 +203,7 @@ Polling for user inputs or process callbacks like this is very simple, but it wo
 A) requiring manual execution via `python3 pollscript.py`, and
 B) rendering our command line useless.
 
-So how can we resolve these limitations? Configure our script to execute at boot time, of course!
+So how can we resolve these limitations? Configure our script to launch at boot time, of course!
 
 ***
 
@@ -214,11 +215,13 @@ Now that we have our target Python script finished, we'll need to craft a Bash s
 2. Enter `vim startup.sh` on the command line (can be a .sh or .py extension, does not matter)
 3. Within Vim, fill your startup script with the following lines of commands:
     
-    #!/bin/bash
-    #/etc/init.d/startup
+    `#!/bin/bash`
 
-    echo "Welcome to the PYNQ-Z1! Enjoy your visit."
-    python3 /home/xilinx/scripts/pollscript.py
+    `#/etc/init.d/startup`
+
+    `echo "Welcome to the PYNQ-Z1! Enjoy your visit."`
+
+    `python3 /home/xilinx/scripts/pollscript.py`
 
 4. Save file and exit Vim
 5. Set script as executable: `chmod u+x /etc/init.d/startup.sh`
@@ -231,31 +234,76 @@ To test the boot-time execution of your script, enter the command `reboot` in th
 Additional calls to scripts can be added into your startup Bash script in `/etc/init.d` for different purposes down the road, and logging features can be easily implemented as well.
 
 
-TODO:
 ## File Transfer
-If writing code outside of the Linux kernel running on the board, there are two options for moving that file onto the board (or pulling files from the board): serial file transfer or Ethernet file transfer. Both of these methods have their own particular obstacles to overcome thanks to the Georgia Tech OSI's stringent network security. Either way, setting up your board for file transfers will require a trip to the lab or access to a private network (or, if you get lucky, you may find a cooperative Ethernet jack on a wall in one of the older buildings on campus).
+If writing code outside of the Linux kernel running on the board, there are two options for moving that file onto the board (or pulling files from the board): serial file transfer or Ethernet file transfer. Both of these methods have their own particular obstacles to overcome thanks to the Georgia Tech OIT's stringent network security. Either way, setting up your board for file transfers will require a trip to the lab or access to a private network (or, if you get lucky, you may find a cooperative Ethernet jack on a wall in one of the older buildings on campus).
 
-### Serial File Transfer
+### Preparation Steps
 The primary reason I directed this tutorial to use Minicom as our terminal emulator rather than Xterm or Screen or Picocom is due to its integrated capability for X/Y/ZModem file transfer protocols, particularly for ZModem. Transferring files with Minicom can be done offline, making it more convenient for on-campus, out-of-lab work than using an Ethernet connection to your board (requires ****Internet Sharing**** to have your PC act as a bridge to Wifi, which isn't possible on GTwifi due to its 802.1X protection -- _however_ Internet Sharing can be implemented on the GTRI wifi network). 
 
-Unfortunately, though, you will still need to get your board hooked up with an Internet connection at least once to install a serial file receiving client (Minicom) on the PYNQ itself for any file transfers to occur. If you have the credentials to access GTRI wifi or any private wifi network (maybe at a friend's or your parents' house...possibly even McDonalds?), then you can follow [this Internet Sharing walkthrough](https://superuser.com/questions/1121264/share-wireless-internet-connection-from-mac-os-x-to-linux-computer-via-unmanaged?rq=1) for providing your PYNQ with an Internet connection (works with a Thunderbolt-Ethernet dongle if laptop has no Ethernet port). Else, make your way over to the VIP lab in Van Leer and follow these steps:
+Unfortunately, though, you will still need to get your board hooked up with an Internet connection at least once to install a serial file receiving client (Minicom) on the PYNQ itself for any file transfers to occur. If you have the credentials to access GTRI wifi or any private wifi network (maybe at a friend's or your parents' house...possibly even McDonalds?), then you can follow [this Internet Sharing walkthrough](https://superuser.com/questions/1121264/share-wireless-internet-connection-from-mac-os-x-to-linux-computer-via-unmanaged?rq=1) for providing your PYNQ with an Internet connection (works with a Thunderbolt-Ethernet dongle if laptop has no Ethernet port). Else, make your way over to the VIP lab in Van Leer and follow the steps detailed below.
 
-* 
+1. Configure your computer with a static IP address ([follow this brief tutorial](https://pynq.readthedocs.io/en/v1.4/appendix.html#assign-your-laptop-pc-a-static-ip-address))
+2. In your Ubuntu Desktop / VM's console, create a Xilinx host alias for easier remote access in the future:
+* Create a user SSH config file
+~insert image~
+* Add this to the config file, then save and exit
+~insert image~
+* If in the lab or somewhere with functional Ethernet ports: (not guaranteed to work)
+    i) Use an Ethernet cable to directly connect your computer to the wall-mounted Ethernet hub (or NetGear gigabit switch)
+    ii) Connect another Ethernet cable to the same wall-mounted hub or switch, plugging the other end into your board
+* Else if somewhere with access to a private wifi network: (guaranteed to work)
+    i) Directly connect your PYNQ to an Ethernet port (or dongle) on your computer
+    ii) Ensure Internet Sharing has been enabled as detailed above in this section if in a VM
+* Power the board on and after it finishes booting up, test its connection to the network with either `ping pynq` or `ping 192.186.2.99`. No errors or packets losses will indicate that network connection was successful; otherwise, this will require some troubleshooting, but ought to work if environment configured properly (test your own connection with `ping 8.8.8.8`, the Google IP address, to help determine on which end the error lies)
 
-Connecting to a Network: + setting static IP
+The following sections will require a working network connection.
 
-### Secure Copy Protocol (SCP)
-SCP uses Secure Shell (SSH) for data transfers between hosts on a network
+### Serial File Transfer
+As previously mentioned, transferring files back and forth between your computer and PYNQ board can be done without an Internet connection, but will require the previous steps to have been executed succesfully for an initial, one-time connection necessary for installing Minicom on your board to serve as our file receiver & transmitter client within the Xilinx Linux kernel.
 
-To get file from board -> PC:  
+Connect to your board using Minicom or SSH (latter is explained in the next section) and run the command `sudo apt-get install minicom`. On-campus network may prohibit your access to "ports.ubuntu" for accessing the remotely hosted install files, though, in which case this will need to be done on a private wifi network (with a direct Ethernet connection between your laptop and PYNQ board). As I said, many school network obstacles make this a laborious process.
+
+If ever able to successfully get Minicom installed on your board, you will be able to write all project code files in any IDE of your choosing on your native machine and send them over to the board at whim via Minicom using these commands (while Minicom is running and acting as `xilinx@pynq:~$`):
+
+**Sending file from PC -> PYNQ:**
+
+    - CTRL+A S
+    - Select `zmodem`
+    - Search directories for target file
+    - Tag the file with `SPACE`
+    - Send tagged file with `ENTER`
+
+**Receiving file from PYNQ -> PC:**
+
+    - CTRL+A R
+    - Select `zmodem`
+
+### SSH File Transfer: SCP (Secure Copy Protocol)
+SCP uses Secure Shell (SSH) for data transfers between hosts on a network.
+
+If successfully connected to the network and the `.ssh/config` file that you created earlier is functioning as it should be, you can connect to the board by simply running
+
+    ssh xilinx@pynq
+
+else, this is the equivalent command for accomplishing the same task:
+
+    ssh xilinx@192.168.2.99
+
+A successful connection should be met with a prompt for the Xilinx password, which is also `xilinx`. This will enable the same capabilities for navigating and scripting within your board as we achieved using Minicom, although Ethernet connections will always be required for this.
+
+**SCP to get file from PYNQ -> PC:**
 
     syntax:   scp <hostname>@<remote host>:<file name> <some local directory>
-    example:  scp xilinx@192.168.2.99:/home/xilinx/scripts/myTestScript.py ~/Desktop
+    example:  scp xilinx@pynq:/home/xilinx/scripts/myTestScript.py ~/Desktop
 
-To send file from PC -> board:  
+**SCP to send file from PC -> PYNQ:**
 
     syntax:   scp <local path/file name> <host>@<remote>:<remote directory>
-    example:  scp myTestScript.py xilinx@192.168.2.99:/home/xilinx/scripts
+    example:  scp ~/Desktop/myTestScript.py xilinx@pynq:/home/xilinx/scripts
+
+_Reminder: if xilinx@pynq ever fails to be recognized, interchange it with xilinx@192.168.2.99_
 
 
-A third option may exist by connecting a flash drive containing your files to the board's USB port.
+***
+
+_A third option may exist by connecting a flash drive containing your files to the board's USB port and accessing them internally, or possibly even connecting a wifi or bluetooth component to the board for communications and file transfers, but none of these options have been explored as of yet._
