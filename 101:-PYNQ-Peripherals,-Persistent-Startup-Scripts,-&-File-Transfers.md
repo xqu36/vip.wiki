@@ -93,6 +93,7 @@ Input the following code, one line at a time and using 4 spaces for indentations
     ...        sleep(1)
     ...        rgb0.off()
     ...
+![](https://image.ibb.co/gZ4j5x/Screen_Shot_2018_02_19_at_7_51_41_PM_2.png)
 
 Now if you flip the onboard switch labeled SW0 to its on position, the red-green-blue LED directly above it will cycle through all 8 of its color codes. Turning the switch to its off position before the program has ended will simply pause the color counter until turned on again. After terminating the loop, another `>>>` will appear on the next line. Type `exit()` to quit the Python3 interpreter.
 
@@ -223,6 +224,8 @@ Now that we have our target Python script finished, we'll need to craft a Bash s
 
     `python3 /home/xilinx/scripts/pollscript.py`
 
+![](https://image.ibb.co/eMOcQx/startup_shell_script.png)
+
 4. Save file and exit Vim
 5. Set script as executable: `chmod u+x /etc/init.d/startup.sh`
 5. Set to execute at system boot: `update-rc.d startup.sh defaults 100`
@@ -244,17 +247,22 @@ Unfortunately, though, you will still need to get your board hooked up with an I
 
 1. Configure your computer with a static IP address ([follow this brief tutorial](https://pynq.readthedocs.io/en/v1.4/appendix.html#assign-your-laptop-pc-a-static-ip-address))
 2. In your Ubuntu Desktop / VM's console, create a Xilinx host alias for easier remote access in the future:
-* Create a user SSH config file
-~insert image~
-* Add this to the config file, then save and exit
-~insert image~
-* If in the lab or somewhere with functional Ethernet ports: (not guaranteed to work)
-    i) Use an Ethernet cable to directly connect your computer to the wall-mounted Ethernet hub (or NetGear gigabit switch)
-    ii) Connect another Ethernet cable to the same wall-mounted hub or switch, plugging the other end into your board
-* Else if somewhere with access to a private wifi network: (guaranteed to work)
-    i) Directly connect your PYNQ to an Ethernet port (or dongle) on your computer
-    ii) Ensure Internet Sharing has been enabled as detailed above in this section if in a VM
-* Power the board on and after it finishes booting up, test its connection to the network with either `ping pynq` or `ping 192.186.2.99`. No errors or packets losses will indicate that network connection was successful; otherwise, this will require some troubleshooting, but ought to work if environment configured properly (test your own connection with `ping 8.8.8.8`, the Google IP address, to help determine on which end the error lies)
+    * Create a user SSH config file as such  ![](https://image.ibb.co/cvMaCc/ssh_config.png)
+    * Add this to the config file, then save and exit         
+![](https://image.ibb.co/gobmJH/host_alias.png)
+    * If in the lab or somewhere with functional Ethernet ports: (not guaranteed to work)
+
+        i) Use an Ethernet cable to directly connect your computer to the wall-mounted Ethernet hub (or NetGear gigabit switch)
+
+        ii) Connect another Ethernet cable to the same wall-mounted hub or switch, plugging the other end into your board
+
+    * Else if somewhere with access to a private wifi network: (guaranteed to work)
+
+        i) Directly connect your PYNQ to an Ethernet port (or dongle) on your computer
+
+        ii) Ensure Internet Sharing has been enabled as detailed above in this section if in a VM
+
+3. Power the board on and after it finishes booting up, test its connection to the network with either `ping pynq` or `ping 192.186.2.99`. No errors or packets losses will indicate that network connection was successful; otherwise, this will require some troubleshooting, but ought to work if environment configured properly (test your own connection with `ping 8.8.8.8`, the Google IP address, to help determine on which end the error lies)
 
 The following sections will require a working network connection.
 
