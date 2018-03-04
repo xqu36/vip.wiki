@@ -70,11 +70,11 @@ _Note: If for some reason you're unable to install Minicom, the Screen utility c
 ***
 
 ## Simple Peripheral Manipulation
-Now that you have gained access to the board's Linux kernel, let's check out how to use some of the [Pynq package](https://pynq.readthedocs.io/en/v1.4/modules.html)'s libraries and modules for controlling onboard peripherals. Although several packages already exist for implementing control over external peripherals (i.e. HDMI), this wiki will focus on controlling the following peripherals within the [pynq.board package](https://pynq.readthedocs.io/en/v1.4/pynq.board.html) specifically:
-*  4 LEDs ([source](https://pynq.readthedocs.io/en/v1.4/_modules/pynq/board/led.html#LED))
-*  4 push Buttons ([source](https://pynq.readthedocs.io/en/v1.4/_modules/pynq/board/button.html#Button))
-*  2 RGBLEDs ([source](https://pynq.readthedocs.io/en/v1.4/_modules/pynq/board/rgbled.html#RGBLED))
-*  2 Switches ([source](https://pynq.readthedocs.io/en/v1.4/_modules/pynq/board/switch.html#Switch))
+Now that you have gained access to the board's Linux kernel, let's check out how to use some of the [Pynq package](https://pynq.readthedocs.io/en/v2.1/pynq_package.html)'s libraries and modules for controlling onboard peripherals. Although several packages already exist for implementing control over external peripherals (i.e. HDMI), this wiki will focus on controlling the following peripherals within the [pynq.lib package](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib.html) specifically:
+*  4 LEDs ([source](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib/pynq.lib.led.html))
+*  4 push Buttons ([source](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib/pynq.lib.button.html))
+*  2 RGBLEDs ([source](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib/pynq.lib.rgbled.html))
+*  2 Switches ([source](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib/pynq.lib.switch.html))
 
 Super user/root permission is required for most board peripheral values to be changed, so often scripting in this environment will need the `su` command to be executed first (to avoid having to preface every other command with sudo). **The root password for xilinx@pynq is** `xilinx`, and you should now see 
 
@@ -87,12 +87,12 @@ as the displayed terminal user.
 _Note: While it typically is okay to operate as the root user, be aware that the password-prompting security measures regarding `su` and `sudo` commands exist for a reason. As root, it can be easy to accidentally cause some damage to your PYNQ, so always be cautious of your actions as root and use the `exit` command to return to normal user when root permissions are unnecessary._
 
 
-### Python3 Command Line Interpreter
-Let's get started with some line-by-line, real-time interpreted programming. Simply enter `python3` in the command line to start the Python3.4.3 interface. Each line will either display a `>>>` for a single line command or `...` for block statements, such as conditionals and loops. 
+### Python3.6 Command Line Interpreter
+Let's get started with some line-by-line, real-time interpreted programming. Simply enter `python3.6` in the command line (prepend `sudo` if not root@pynq) to start the Python3.6 interface. Each line will either display a `>>>` for a single line command or `...` for block statements, such as conditionals and loops. 
 
 Input the following code, one line at a time and using 4 spaces for indentations, as a demo:
 
-    >>> from pynq.board import RGBLED, Switch
+    >>> from pynq.lib import RGBLED, Switch
     >>> from time import sleep
     >>> rgb0 = RGBLED(4)
     >>> sw0 = Switch(0)
@@ -108,16 +108,16 @@ Input the following code, one line at a time and using 4 spaces for indentations
 
 Now if you flip the onboard switch labeled SW0 to its on position, the red-green-blue LED directly above it will cycle through all 8 of its color codes. Turning the switch to its off position before the program has ended will simply pause the color counter until turned on again. After terminating the loop, another `>>>` will appear on the next line. Type `exit()` to quit the Python3 interpreter.
 
-Using `python3 yourScriptName.py` is a fine method for quickly checking for any syntax and runtime errors in a .py file, as well as testing for functionality.
+Using `python3.6 yourScriptName.py` is a fine method for quickly checking for any syntax and runtime errors in a .py file, as well as testing for functionality.
 
 
 
 ### IPython Shell
-As opposed to using the Python interpreter, the PYNQ-Z1 also gives the option of using its embedded IPython shell for the same purpose. Personally, I think the IPython interface is much friendlier for editing and fixing lines or blocks of code than the raw Python3 interpreter (which can be extremely tedious). 
+As opposed to using the Python interpreter, the PYNQ-Z1 also gives the option of using its embedded IPython shell for the same purpose. Personally, I think the IPython interface is much friendlier for editing and fixing lines or blocks of code than the raw Python3.6 interpreter (which can be extremely tedious). 
 
-Let's try out another, more advanced LED toggling exercise. Enter `ipython` in the terminal and give it a few seconds to initialize the interactive Python interpreter. Input code lines/blocks are represented with `In []:` and program output values as `Out []:`, and next lines for functions and loops will automatically indent for you. Here's the next demo code to input:
+Let's try out another, more advanced LED toggling exercise. Enter `ipython` in the terminal (prepend `sudo` if not root@pynq) and give it a few seconds to initialize the interactive Python interpreter. Input code lines/blocks are represented with `In []:` and program output values as `Out []:`, and next lines for functions and loops will automatically indent for you. Here's the next demo code to input:
 
-    In [1]: from pynq.board import LED, Button, Switch
+    In [1]: from pynq.lib import LED, Button, Switch
     In [2]: from time import sleep
     In [3]: leds = [LED(i) for i in range(4)]
     In [4]: btns = [Button(i) for i in range(4)]
@@ -165,14 +165,14 @@ Vim does not have many of the conveniences that are included with most text edit
 Until then, let's design a script to continuously poll for peripheral feedback as this is will undoubtedly be a very necessary characteristic when developing your project's embedded software.
 
 ### Polling Script
-`cd` to the `/home/xilinx/scripts` directory and (as root@pynq) input the command
+First off, let's make a directory to hold our scripts. At `/home/xilinx`, input `mkdir scripts` and then `cd scripts` to move into the new directory. Now (as root@pynq, or prepend `sudo`) input the command
 
 `vim pollscript.py`
 
 to create our new script. Switch to INSERT mode in Vim (press i) and enter the following code:
 
     import time
-    from pynq.board import LED, RGBLED, Button, Switch
+    from pynq.lib import LED, RGBLED, Button, Switch
     
     rgbs = [RGBLED(i) for i in range(4,6)]
     leds = [LED(i) for i in range(4)]
@@ -207,12 +207,12 @@ to create our new script. Switch to INSERT mode in Vim (press i) and enter the f
         if btns[0].read() or btns[1].read() or btns[2].read() or btns[3].read():
             break
 
-Press `ESC` and enter `:wq` to save and exit the file. You can now run the command `python3 pollscript.py` to execute the program (or reveal any typos you may have made) and see what all it does.
+Press `ESC` and enter `:wq` to save and exit the file. You can now run the command `python3.6 pollscript.py` to execute the program (or reveal any typos you may have made) and see what all it does.
 
 While running, flipping the switches SW0 and SW1 on and off separately will perform different variations of a PYNQ light show, and flipping both of them off will make all LEDs go dark. However the program is still running in this state and the 3 light show subroutines can be activated again at any time by the flip of a switch, and you'll notice that the command line is unavailable due to the `while True:` infinite loop. Pressing any of the 4 push buttons will terminate the running script, disabling any peripheral responses from triggering LED manipulation.
 
 Polling for user inputs or process callbacks like this is very simple, but it would be a lot more useful to have a script poll for feedback without
-A) requiring manual execution via `python3 pollscript.py`, and
+A) requiring manual execution via `python3.6 pollscript.py`, and
 B) rendering our command line useless.
 
 So how can we resolve these limitations? Configure our script to launch at boot time, of course!
@@ -233,15 +233,15 @@ Now that we have our target Python script finished, we'll need to craft a Bash s
 
     `echo "Welcome to the PYNQ-Z1! Enjoy your visit."`
 
-    `python3 /home/xilinx/scripts/pollscript.py`
+    `/opt/python3.6/bin/python3.6 /home/xilinx/scripts/pollscript.py`
 
 ![](https://image.ibb.co/eMOcQx/startup_shell_script.png)
 
 4. Save file and exit Vim
-5. Set script as executable: `chmod u+x /etc/init.d/startup.sh`
+5. Set script as executable: `chmod +x /etc/init.d/startup.sh`
 5. Set to execute at system boot: `update-rc.d startup.sh defaults 100`
 
-Now you can test your new shell script using `./startup.sh`, which should print the "Welcome to the PYNQ-Z1!" message to the terminal and execute the same polling light show program that was run in the previous section.
+Now you can test your new shell script using `bash startup.sh`, which should print the "Welcome to the PYNQ-Z1!" message to the terminal and execute the same polling light show program that was run in the previous section.
 
 To test the boot-time execution of your script, enter the command `reboot` in the terminal to simulate a board reboot. After the PYNQ finishes booting back up, flipping either switch at any time (prior to any of the board's button being pushed) should cue the light show. Notice that your terminal's command line is now also free to use while `pollscript.py` is still running.
 
@@ -259,8 +259,11 @@ Unfortunately, though, you will still need to get your board hooked up with an I
 1. Configure your computer with a static IP address ([follow this brief tutorial](https://pynq.readthedocs.io/en/v1.4/appendix.html#assign-your-laptop-pc-a-static-ip-address))
 2. In your Ubuntu Desktop / VM's console, create a Xilinx host alias for easier remote access in the future:
     * Create a user SSH config file as such  ![](https://image.ibb.co/cvMaCc/ssh_config.png)
-    * Add this to the config file, then save and exit         
-![](https://image.ibb.co/gobmJH/host_alias.png)
+    * Add the following to the config file, then save and exit        
+
+    ![](https://image.ibb.co/gobmJH/host_alias.png)
+    
+    * Finally, with the command `sudo vim /etc/hosts`, add a new line under the first two lines (which describe localhost and your machine's hostname, likely your username) and input `192.168.2.99     pynq` in the same format as the two lines above it. Assure there is an empty line between <your IP> <your hostname> and the pynq IP line.
     * If in the lab or somewhere with functional Ethernet ports: (not guaranteed to work)
 
         i) Use an Ethernet cable to directly connect your computer to the wall-mounted Ethernet hub (or NetGear gigabit switch)
