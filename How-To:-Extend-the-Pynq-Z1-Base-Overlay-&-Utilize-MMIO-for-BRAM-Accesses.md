@@ -20,20 +20,25 @@ _See my [101: PYNQ Peripherals, Persistent Startup Scripts, & File Transfers](ht
 ### Project Setup
 
 1. From the [PYNQ GitHub repository](https://github.com/Xilinx/PYNQ), select "Clone or download" to obtain a copy of the current base overlay for us to modify. Download the ZIP and extract the unzipped PYNQ folder to your Desktop.
-2. Open a Terminal and navigate to the PYNQ's base directory with `cd ~/Desktop/PYNQ/boards/Pynq-Z1/base`, then open Vivado with the command `vivado`.
+2. Open a Terminal and navigate to the PYNQ's base directory (`cd ~/Desktop/PYNQ/boards/Pynq-Z1/base`), then open Vivado with the command `vivado`.
+
 3. Once the application opens to its home screen, input the following commands one at a time in the Tcl Console at the bottom of the window:
 
-    `source ./build_base_ip.tcl`
+`source ./build_base_ip.tcl`
 
 ![](https://image.ibb.co/mkR5n7/tcl_cnsole_build_ip.png)
 
-    `source base.tcl`
+`source base.tcl`
 
 ![](https://image.ibb.co/hrk1un/tcl_cnsole_source_base.png)
 
 These will take a while to complete, and will build a new `base` subdirectory containing the project file for the base overlay (**base.xpr**). 
 
-This built project can now be opened at any time with the Terminal command `vivado ~/Desktop/PYNQ/boards/Pynq-Z1/base/base/base.xpr`.
+This built project can now be opened at any time with the Terminal command 
+
+`vivado ~/Desktop/PYNQ/boards/Pynq-Z1/base/base/base.xpr`
+
+![](https://image.ibb.co/b9u0n7/open_vivado_xpr.png)
 
 4. When the project finally finishes loading in Vivado, click “Open Block Design” in the left-hand Project Manager pane.
 
