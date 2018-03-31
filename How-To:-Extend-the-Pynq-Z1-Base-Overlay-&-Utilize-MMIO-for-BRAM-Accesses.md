@@ -53,16 +53,14 @@ Now for this tutorial, we will add a new Block RAM IP to the overlay:
 
 2. Click the + icon in the toolbar or right-click the diagram to Add New IP.
     
-    a. Add a "Block Memory Generator" and place it wherever you like (preferably close to the AXI Interconnect block); use the wrench icon again to configure these settings:
+2a. Add a "Block Memory Generator" and place it wherever you like (preferably close to the AXI Interconnect block); use the wrench icon again to configure these settings:
        
-        * Mode: BRAM Controller
-
-        * Memory Type: Single Port RAM
+    Mode: BRAM Controller  
+    Memory Type: Single Port RAM
 
 ![](https://image.ibb.co/fTBKfS/block_mem_generator.png)
 
-
-    b. Add an "AXI BRAM Controller" and configure it to have only one port ("Number of BRAM Interfaces"). The default name of this generated block should display as _axi_bram_ctrl_0_.
+2b. Add an "AXI BRAM Controller" and configure it to have only one port ("Number of BRAM Interfaces"). The default name of this generated block should display as _axi_bram_ctrl_0_.
 
 ![](https://image.ibb.co/citnZn/bram_controller.png)
 
@@ -140,7 +138,7 @@ pynq.Overlay module: [Documentation](http://pynq.readthedocs.io/en/v2.1/pynq_pac
 
 `ol.is_loaded()`  <- Verify the bistream is loaded
 
-`ol.ip_dict`  <- Displays all addressable IPs for PS7, and is only called here to verify that our _axi_bram_ctrl_0 _exists in this overlay and has the correct physical address (shown in decimal).
+`ol.ip_dict`  <- Displays all addressable IPs for PS7, and is only called here to verify that our _axi_bram_ctrl_0_ exists in this overlay and has the correct physical address (shown in decimal).
 
 
 ![](https://image.ibb.co/b4pEfS/pynq_overlay_demo.png)
