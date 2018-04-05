@@ -5,14 +5,15 @@ This wiki explains how to write python scripts to interface with the PMOD and Ar
 Note: Be sure to read [101: PYNQ Peripherals, Persistent Startup Scripts, & File Transfers wiki](https://github.gatech.edu/llerner3/vip/wiki/101:-PYNQ-Peripherals,-Persistent-Startup-Scripts,-&-File-Transfers) to learn how to transfer files and run scripts from the board before using this guide
 
 ## Getting Started
-The PYNQ documentation page goes into full detail about the [PMOD peripherals] (https://pynq.readthedocs.io/en/v2.1/pynq_libraries/pmod.html) and [Arduino peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/arduino.html). 
+The PYNQ documentation page goes into full detail about the [PMOD peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/pmod.html) and [Arduino peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/arduino.html). 
 In a short summary. 
 PYNQ has a PMOD A and PMOD B with pins organized:  
- 
+![PMOD Header](https://ibb.co/bu45wc) 
 
 The Arduino Pins are with pins organized in these two sections: 
+![Arduino Shield](https://ibb.co/drapNH) 
 
-Pin numbers 0 - 13 are on the lower row that correspond D0 - D13  labelled on the board. Pin numbers 14 - 19 are on the upper row that correspond to A0 - A5 labelled on the board.
+Arduino pin numbers 0 - 13 are on the lower row that correspond D0 - D13  labelled on the board. Pin numbers 14 - 19 are on the upper row that correspond to A0 - A5 labelled on the board.
 
 ## Xilinx/PYNQ Github and PYNQ Package
 The Xilinx/PYNQ GitHub contains all of source code for the files located in the PYNQ library. By navigating to PYNQ/pynq/lib located [here](https://github.com/Xilinx/PYNQ/tree/master/pynq/lib), the PMOD and ARDUINO subdirectories contain the respective packages that are in the base overlay. This wiki explains how to implement [pmod_io.py](https://github.com/Xilinx/PYNQ/blob/master/pynq/lib/pmod/pmod_io.py) and [arduino_io.py](https://github.com/Xilinx/PYNQ/blob/master/pynq/lib/arduino/arduino_io.py) located in each package. The drivers that control the peripherals for PMOD and Arduino can also be found under the pynq Package tab in the pynq.lib subsection on the documentation page [here](https://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.lib.html) 
@@ -31,10 +32,9 @@ With these imports and assignments, base will be used to create the Microblaze i
 
 ### Assigning pins
 Using the constructor methods for pmod_io.py and arduino_io.py, the pins can be initialized. First the PMOD_IO or Arduino_IO must be imported.
-The import statement for PMOD_IO and Arduino_IO are below:
-`from pynq.lib import Pmod_IO`
+The import statement for PMOD_IO and Arduino_IO are below:   
+`from pynq.lib import Pmod_IO`.  
 `from pynq.lib.arduino import Arduino_IO`
-
 
 The IO constructor takes in three parameters: Microblaze instance, index of pin, and direction of signal.
 The code below will control PMODA's pin 0 as and output.  
@@ -44,9 +44,12 @@ The code below will control Arduino's D0 as and output.
 
 ### IO Functions
 The pmod_io.py and arduino_io.py has three functions: write() , read(), and _state().   
-write() takes in a 0 or 1 to represent sending a low or high value to the off board device. It only works when pin is initialized to the out direction. 
-read() returns the data sent to the pin. It only works when the pin is initialized to the in direction. 
-_state() returns the state of the pin during either writing or reading. 
+**write()** takes in a 0 or 1 to represent sending a low or high value to the off board device. It only works when pin is initialized to the out direction.  
+`pin0.write(1)'. 
+**read()** returns the data sent to the pin. It only works when the pin is initialized to the in direction.  
+`pin0.read()`. 
+**_state()** returns the state of the pin during either writing or reading. 
+`pin0._state()`. 
 Full documentation and source code can be found on the Github mentioned above
 
 ## Example
