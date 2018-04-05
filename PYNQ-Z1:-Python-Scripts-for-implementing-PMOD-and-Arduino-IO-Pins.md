@@ -8,10 +8,10 @@ Note: Be sure to read [101: PYNQ Peripherals, Persistent Startup Scripts, & File
 The PYNQ documentation page goes into full detail about the [PMOD peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/pmod.html) and [Arduino peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/arduino.html). 
 In a short summary. 
 PYNQ has a PMOD A and PMOD B with pins organized:  
-![PMOD Header](https://ibb.co/bu45wc) 
+![PMOD Header](https://drive.google.com/file/d/1IB-5tqYwEktjQoc0LjfByR-6irAO6qOg/view?usp=sharing) 
 
 The Arduino Pins are with pins organized in these two sections: 
-![Arduino Shield](https://ibb.co/drapNH) 
+![Arduino Shield](https://drive.google.com/file/d/1IwL11Au_s1J8gT4jIGIqlaQjI7xmhibi/view?usp=sharing) 
 
 Arduino pin numbers 0 - 13 are on the lower row that correspond D0 - D13  labelled on the board. Pin numbers 14 - 19 are on the upper row that correspond to A0 - A5 labelled on the board.
 
@@ -45,7 +45,7 @@ The code below will control Arduino's D0 as and output.
 ### IO Functions
 The pmod_io.py and arduino_io.py has three functions: write() , read(), and _state().   
 **write()** takes in a 0 or 1 to represent sending a low or high value to the off board device. It only works when pin is initialized to the out direction.  
-`pin0.write(1)'. 
+`pin0.write(1)`. 
 **read()** returns the data sent to the pin. It only works when the pin is initialized to the in direction.  
 `pin0.read()`. 
 **_state()** returns the state of the pin during either writing or reading. 
