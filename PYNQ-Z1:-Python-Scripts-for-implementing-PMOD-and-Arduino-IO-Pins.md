@@ -8,10 +8,10 @@ Note: Be sure to read [101: PYNQ Peripherals, Persistent Startup Scripts, & File
 The PYNQ documentation page goes into full detail about the [PMOD peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/pmod.html) and [Arduino peripherals](https://pynq.readthedocs.io/en/v2.1/pynq_libraries/arduino.html). 
 In a short summary. 
 PYNQ has a PMOD A and PMOD B with pins organized:  
-![PMOD Header](https://drive.google.com/file/d/1IB-5tqYwEktjQoc0LjfByR-6irAO6qOg/view?usp=sharing) 
+[[images/PynqIO/Screen Shot 2018-04-04 at 10.20.06 PM.png]] 
 
 The Arduino Pins are with pins organized in these two sections: 
-![Arduino Shield](https://drive.google.com/file/d/1IwL11Au_s1J8gT4jIGIqlaQjI7xmhibi/view?usp=sharing) 
+[[images/PynqIO/Screen Shot 2018-04-04 at 10.23.09 PM.png]]
 
 Arduino pin numbers 0 - 13 are on the lower row that correspond D0 - D13  labelled on the board. Pin numbers 14 - 19 are on the upper row that correspond to A0 - A5 labelled on the board.
 
