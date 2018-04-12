@@ -144,6 +144,8 @@ pynq.Overlay module: [Documentation](http://pynq.readthedocs.io/en/v2.1/pynq_pac
 ![](https://image.ibb.co/b4pEfS/pynq_overlay_demo.png)
 
 
+_It is worth noting that the memory-mapped address of the new IP component can be solely derived from the Overlay module's `ip_dict` without needing to open the bitstream's project file (.xpr) in Vivado SDK and search the Address Editor_
+
 #### BRAM Reading/Writing
 pynq.MMIO module: [Documentation](http://pynq.readthedocs.io/en/v2.1/pynq_package/pynq.mmio.html#pynq.mmio.MMIO), [Source code](http://pynq.readthedocs.io/en/v2.1/_modules/pynq/mmio.html)
 
