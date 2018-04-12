@@ -222,6 +222,8 @@ So how can we resolve these limitations? Configure our script to launch at boot 
 ## Configuring a Script to Execute on Startup
 It is likely that most routines you write for controlling your embedded system will need to implemented as startup scripts, so let's get right to it.
 
+**(To Run Script Directly After Board's Boot Process)**
+
 Now that we have our target Python script finished, we'll need to craft a Bash script to launch it: 
 1. Navigate (still as root@pynq) to `/etc/init.d`
 2. Enter `vim startup.sh` on the command line (can be a .sh or .py extension, does not matter)
@@ -247,6 +249,16 @@ To test the boot-time execution of your script, enter the command `reboot` in th
 
 Additional calls to scripts can be added into your startup Bash script in `/etc/init.d` for different purposes down the road, and logging features can be easily implemented as well.
 
+
+**(To Run Script Concurrently With Kernel Initialization)**
+
+For situations where you need certain configurations made before the board is "set up" and ready to be used, or if you need a process to run ASAP after flipping on the power switch and display outputs at the same time as the typical list of extensive Pynq initialization print statements, then use the following method rather than `init.d`:
+1. As root user, make your pollscript.py file executable if not already (`chmod +x /home/xilinx/scripts/pollscript.py`)
+2. Open the file `/etc/rc.local` for editing and add this line of code right above the `exit 0`:
+    
+    `/opt/python3.6/bin/python3.6 /home/xilinx/scripts/pollscript.py`
+
+If you'd like a demonstration of exactly when your script will run during the startup process, simply insert any sort of print statement into pollscript.py. Upon issuing the `reboot` command in the terminal, watch the terminal display and wait to see your message string render once /etc/rc.local compatibility has started. This method ensures your script process will execute on a background thread sooner than it would if using the first method detailed above.
 
 ## File Transfer
 If writing code outside of the Linux kernel running on the board, there are two options for moving that file onto the board (or pulling files from the board): serial file transfer or Ethernet file transfer. Both of these methods have their own particular obstacles to overcome thanks to the Georgia Tech OIT's stringent network security. Either way, setting up your board for file transfers will require a trip to the lab or access to a private network (or, if you get lucky, you may find a cooperative Ethernet jack on a wall in one of the older buildings on campus).
