@@ -256,7 +256,9 @@ The primary reason I directed this tutorial to use Minicom as our terminal emula
 
 Unfortunately, though, you will still need to get your board hooked up with an Internet connection at least once to install a serial file receiving client (Minicom) on the PYNQ itself for any file transfers to occur. If you have the credentials to access GTRI wifi or any private wifi network (maybe at a friend's or your parents' house...possibly even McDonalds?), then you can follow [this Internet Sharing walkthrough](https://superuser.com/questions/1121264/share-wireless-internet-connection-from-mac-os-x-to-linux-computer-via-unmanaged?rq=1) for providing your PYNQ with an Internet connection (works with a Thunderbolt-Ethernet dongle if laptop has no Ethernet port). Else, make your way over to the VIP lab in Van Leer and follow the steps detailed below.
 
-1. Configure your computer with a static IP address ([follow this brief tutorial](https://pynq.readthedocs.io/en/v1.4/appendix.html#assign-your-laptop-pc-a-static-ip-address))
+_Note: there is another method for installing Minicom directly on your SD card via `chroot` [covered in this small walkthrough on chrooting](https://github.gatech.edu/llerner3/vip/wiki/Shell-Scripts#chroot), but it may require some assistance from an instructor_
+
+1. Configure your computer with a static IP address ([follow this brief tutorial](http://pynq.readthedocs.io/en/latest/appendix.html#assign-your-computer-a-static-ip))
 2. In your Ubuntu Desktop / VM's console, create a Xilinx host alias for easier remote access in the future:
     * Create a user SSH config file as such  ![](https://image.ibb.co/cvMaCc/ssh_config.png)
     * Add the following to the config file, then save and exit        
