@@ -26,7 +26,7 @@
   * [General Design](general_design)
   * [Security and Trust](security_and_trust)
   * [Software Development](software_development)
-  * [PYNQ Brewery Controls](brewery_pynq_overlay)
+  * [PYNQ Brewery Controls](PYNQ Brewery Controls)
 
 ### Member Notes Pages:
 
