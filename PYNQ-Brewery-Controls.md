@@ -7,4 +7,4 @@ To get started check out the [Brewing and System Overview Page](brewing_page)! T
 ## Spring 2018 Progress
 Below are links to individual pages for progress made over Spring 2018 semester:
 * Austin Condict
-    * [[How To: Extend the Pynq Z1 Base Overlay & Utilize MMIO for BRAM Accesses]]
+    * [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
