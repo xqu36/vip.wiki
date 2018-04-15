@@ -9,3 +9,6 @@ Below are links to individual pages for progress made over Spring 2018 semester:
 * Austin Condict
     * [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
 * Brian Mull
+
+* Sanjay John
+    * [[How to: Write Python Scripts for interfacing with PYNQ Z1 PMOD and Arduino IO Pins]]
