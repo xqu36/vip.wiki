@@ -12,3 +12,4 @@ Below are links to individual pages for progress made over Spring 2018 semester:
 
 * Sanjay John
     * [[How to: Write Python Scripts for interfacing with PYNQ Z1 PMOD and Arduino IO Pins]]
+    * [[Routines for Brewery]]
