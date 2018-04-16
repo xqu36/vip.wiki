@@ -92,7 +92,7 @@ The example code below initializes pin0 on the PMOD B peripheral. The code will 
 
 Note: To implement the Arduino_IO all that needs to be changed is the import statement `from pynq.lib.arduino import Arduino_IO` for Arduino_IO and creating a Microblaze instance for arduino using `pin0 = Arduino_IO(base.ARDUINO, 0, 'out')` instead.
 
-##Implementation of PMOD PWM
+## Implementation of PMOD PWM
 The PYNQ base overlay has a PMOD PWM class [pmod_pwm.py](https://github.com/Xilinx/PYNQ/blob/master/pynq/lib/pmod/pmod_pwm.py) that uses the PWM of the PMOD IO Pins.
 
 ### Creating a Microblaze instance for PWM
