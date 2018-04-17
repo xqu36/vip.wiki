@@ -27,6 +27,7 @@
   * [Security and Trust](security_and_trust)
   * [Software Development](software_development)
   * [[PYNQ Brewery Controls]]
+  * [SmartCities](smart_cities)
 
 ### Member Notes Pages:
 
