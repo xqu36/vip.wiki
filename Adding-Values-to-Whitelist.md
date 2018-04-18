@@ -80,4 +80,4 @@ Step 11: Generate the bitstream. Now you should receive no error and successfull
 
 ![](images/security_images/whitelist/addingToWhitelist2/step11.png)
 
-Step 12: For me on getting the bitstream loaded on a PYNQ board, see this wiki: [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
+Step 12: For more on getting the bitstream loaded on a PYNQ board, see this wiki: [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
