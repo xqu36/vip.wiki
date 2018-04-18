@@ -36,3 +36,27 @@ Step 9: Paste your binary number into your whitelist file, replacing any one of 
 Now that we have your Device DNA, we want to rebuild the base overlay with it included so your PYNQ board will pass the whitelist test!
 
 ## Part 2: Reconfiguring the Base Overlay ##
+
+Step 1: Get the base overlay from GitHub. Don't get it from another source since it won't include the whitelist IP if you don't get it from here.
+
+Step 2: Open Vivado and open the base overlay project.
+
+Step 3: Open the project settings and clear the IP cache in the IP section of the settings.
+
+Step 4: Go into your file system and locate the project folder. It should be in a folder called "base" and look like this:
+
+Step 5: Open base.runs, and locate the "synth" folder for the whitelist checker. It will be something along the lines of "system_whitelistChecker_0_1_synth_1". Delete this folder.
+
+Step 6: Delete the whitelist source file, so we can replace it with ours. Navigate from the project directory to base.srcs/sources_1/bd/system/ipshared.
+
+Step 7: Go to this folder in your terminal and there should be a lot of hex-named folders. Find the whitelist files by running the command (find . -name "whitelist*"), and delete just the .mem files.
+
+Step 8: With those files removed, attempt to synthesize the project. It should fail.
+
+Step 9: Open the messages of the run (green box) to see the error. Look for one that refers to whitelist.mem and open the link (blue box). Look where the yellow box is, and this is where to put the new .mem file.
+
+Step 10: Put whitelist.mem in this directory.
+
+Step 11: Generate the bitstream. Now you should receive no error and successfully create a bitstream with your device DNA in the whitelist!
+
+Step 12: For me on getting the bitstream loaded on a PYNQ board, see (this wiki)[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]
