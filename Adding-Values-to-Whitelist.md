@@ -1,6 +1,6 @@
 ## Part 1: Getting your device DNA ##
 
-Step 1: Open Vivado by typing ""
+Step 1: Open Vivado by typing "vivado" in the console. If this does not work, Vivado is not installed correctly and needs to be re-sourced or re-installed. Look at [this](https://github.gatech.edu/llerner3/vip/blob/master/tutorials/FPGA%20Tutorial%201.pdf) for Vivado setup instructions.
 
 ![](images/security_images/whitelist/addingToWhitelist/step1.png)
 
