@@ -41,6 +41,8 @@ Step 1: Get the base overlay from GitHub. Don't get it from another source since
 
 Step 2: Open Vivado and open the base overlay project.
 
+![](images/security_images/whitelist/addingToWhitelist/step2.png)
+
 Step 3: Open the project settings and clear the IP cache in the IP section of the settings.
 
 Step 4: Go into your file system and locate the project folder. It should be in a folder called "base" and look like this:
