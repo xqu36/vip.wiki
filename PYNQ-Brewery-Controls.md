@@ -1,6 +1,6 @@
 Welcome to the PYNQ Brewery Controls home page.
 
-To get started check out the [Brewing and System Overview Page](brewing_page)! There you'll find a primer on the brewing process and the various controls the team will be developing. Below is a diagram of the general layout that the team will be developing.
+To get started check out the [Brewing and System Overview Page](brewing_page)! There you'll find a primer on the brewing process and the various controls the team will be developing. Below is a diagram of the general layout that the team will be using in the development process.
 
 ![mash_step](https://github.gatech.edu/sbainbridge3/vip/blob/master/wiki/images/brew_system_mash.png)
 
