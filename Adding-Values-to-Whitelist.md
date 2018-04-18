@@ -68,7 +68,7 @@ Step 8: With those files removed, attempt to synthesize the project. It should f
 
 ![](images/security_images/whitelist/addingToWhitelist2/step8.png)
 
-Step 9: Open the messages of the run (green box) to see the error. Look for one that refers to whitelist.mem and open the link (blue box). Look where the yellow box is, and this is where to put the new .mem file.
+Step 9: Open the messages of the run (green box) to see the error. Look for one that refers to whitelist.mem and open the link (yellow box). The path boxed in yellow is where to put the new whitelist.mem file.
 
 ![](images/security_images/whitelist/addingToWhitelist2/step82.png)
 
