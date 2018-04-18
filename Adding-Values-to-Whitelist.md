@@ -8,7 +8,7 @@ Step 2: Open any project you already have, or create a new RTL one (it doesn't m
 
 ![](images/security_images/whitelist/addingToWhitelist/step2.png)
 
-Step 3: Plug in your board and turn it on
+Step 3: Plug in your PYNQ board and turn it on.
 
 Step 4: In the flow navigator (the column on the left), go all the way to the bottom and open the "PROGRAM AND DEBUG" tab. Then click "Open Hardware Manager" and you should see something like this:
 
