@@ -1,4 +1,4 @@
-##Part 1: Getting your device DNA
+##Part 1: Getting your device DNA##
 
 Step 1: Open Vivado
 
@@ -20,4 +20,4 @@ Step 9: Paste your binary number into your whitelist file, replacing any one of 
 
 Now that we have your Device DNA, we want to rebuild the base overlay with it included so your PYNQ board will pass the whitelist test!
 
-##Part 2: Reconfiguring the Base Overlay
+##Part 2: Reconfiguring the Base Overlay##
