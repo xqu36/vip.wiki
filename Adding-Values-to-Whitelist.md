@@ -2,7 +2,7 @@
 
 Step 1: Open Vivado
 
-[image](https://github.gatech.edu/sbainbridge3/vip/blob/master/wiki/images/brew_system_mash.png)
+(https://github.gatech.edu/sbainbridge3/vip/blob/master/wiki/images/brew_system_mash.png)
 
 Step 2: Open any project you already have, or create a new RTL one (it doesn't matter, as long as you can access and open the Hardware Manager in the project)
 
