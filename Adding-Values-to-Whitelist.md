@@ -1,4 +1,4 @@
-##Part 1: Getting your device DNA##
+## Part 1: Getting your device DNA ##
 
 Step 1: Open Vivado
 
