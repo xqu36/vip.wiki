@@ -10,7 +10,7 @@ Below are links to individual pages for progress made over Spring 2018 semester:
     * [PYNQ 101: Peripherals, Persistent Startup Scripts, & File Transfers](https://github.gatech.edu/llerner3/vip/wiki/101:-PYNQ-Peripherals,-Persistent-Startup-Scripts,-&-File-Transfers)
     * [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
 * Brian Mull
-
+    * [[One Wire Temperature Sensor]]
 * Sanjay John
     * [[Routines for Brewery]]
     * [[How to: Write Python Scripts for interfacing with PYNQ Z1 PMOD and Arduino IO Pins]]
