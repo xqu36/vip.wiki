@@ -9,4 +9,4 @@ The goal of this semester was to integrate a hardware module into the base overl
 
 ## Next Steps
 * Continue with ILA testing with test block design
-* Research was happens to pynq python library functionality when io pins are disconnected in base overlay
+* Determine what is not needed in Brewery base overlay and remove to simplify block design and reduce build time
