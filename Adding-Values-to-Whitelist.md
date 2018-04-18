@@ -45,6 +45,9 @@ Step 2: Open Vivado and open the base overlay project.
 
 Step 3: Open the project settings and clear the IP cache in the IP section of the settings.
 
+![](images/security_images/whitelist/addingToWhitelist2/step3.png)
+![](images/security_images/whitelist/addingToWhitelist2/step32.png)
+
 Step 4: Go into your file system and locate the project folder. It should be in a folder called "base" and look like this:
 
 Step 5: Open base.runs, and locate the "synth" folder for the whitelist checker. It will be something along the lines of "system_whitelistChecker_0_1_synth_1". Delete this folder.
