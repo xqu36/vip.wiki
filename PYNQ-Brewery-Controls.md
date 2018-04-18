@@ -23,6 +23,7 @@ Below are links to individual pages for progress made over Spring 2018 semester:
         * [1-Wire filesystem man page](http://owfs.org/index.php?page=ds18b20)
 * Nikhil Dhanda
 * Peter Drum
+    * [[Adding Values to Whitelist]]
 * Sanjay John
     * [[Routines for Brewery]]
     * [[How to: Write Python Scripts for interfacing with PYNQ Z1 PMOD and Arduino IO Pins]]
