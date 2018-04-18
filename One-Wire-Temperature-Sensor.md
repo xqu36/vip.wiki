@@ -5,5 +5,5 @@ The 1-wire is a serial protocol that allows communication over a single data lin
 In this project, the [DS18B20 Digital Thermometer](https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf) is used for collecting temperature data from the various tanks in the brewing process. For our purposes, the parasitic power functionality will not be used. The end design goal is to create a hardware module for the PYNQ that handles all of the timing and controls of this 1-wire temperature sensor.
 
 ## Spring 2018 Progress
-
+The goal of this semester was to integrate a hardware module into the base overlay of the PYNQ build. A [hardware IP module]() was developed by Phil Toms in v2015.1 of Vivado. An attempt was made over the course of much of the semester to port his IP into v2017.4 with little success. Strategies tried included: automated Vivado upgrade, rebuilding the IP using AXI IP Integrator, and manually copying and pasting code over. In mid-semester, some headway was made, and a test block diagram was built using what was assumed to be a working IP. A bit-stream was generated and exported to SDK, where a bare-metal helloworld file provided by Phil was used to test the By the end of the semester, it was determined that a potential cause of failed communication could be a change in how Vivado handles building AXI IP.
 ## Next Steps
