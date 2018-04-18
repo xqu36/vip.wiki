@@ -1,5 +1,4 @@
-# Region of Interest Determination
-## Objective
+# Objective
 The main objective of this semester was develop a simple method of identifying the train tracks and determining a region of interest to narrow down the scope of any additional train detection and characterization algorithms. This is building on previous work by Rishab Mokkapati on the train detection algorithm, linked below:
 
 [Rishab's Train Detection](https://github.gatech.edu/llerner3/vip/wiki/Train-Track-Detection)
@@ -8,8 +7,8 @@ This semester focused on identifying the four points needed to run warpPerspecti
 
 Below, I will discuss the different approaches I came up with, with the guidance of Andrew and Dr. Wills, I discuss the advantages and disadvantages of each. To conclude, I will provide my choice, with some design considerations I made, as well as a few demo images.
 
-## Approaches
+# Approaches
 I worked on 4 main approaches for this semester: Convex Hull, Grouped Line, Inter-Line Slopes, and Longest Line. Each had some advantages, which is what drew me to they idea, but eventually, the disadvantages of the first three made me move on to another idea. Below, I will detail the ideas behind it, and discuss the pros and cons of the ideas.
 
-### Convex Hull
+## Convex Hull
 This was an idea that I had approached 
