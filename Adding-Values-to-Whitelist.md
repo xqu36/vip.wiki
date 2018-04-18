@@ -45,23 +45,39 @@ Step 2: Open Vivado and open the base overlay project.
 
 Step 3: Open the project settings and clear the IP cache in the IP section of the settings.
 
-![](images/security_images/whitelist/addingToWhitelist2/step3.png)
+![](images/security_images/whitelist/addingToWhitelist2/step32.png)
 ![](images/security_images/whitelist/addingToWhitelist2/step32.png)
 
 Step 4: Go into your file system and locate the project folder. It should be in a folder called "base" and look like this:
 
+![](images/security_images/whitelist/addingToWhitelist2/step4.png)
+
 Step 5: Open base.runs, and locate the "synth" folder for the whitelist checker. It will be something along the lines of "system_whitelistChecker_0_1_synth_1". Delete this folder.
+
+![](images/security_images/whitelist/addingToWhitelist2/step5.png)
 
 Step 6: Delete the whitelist source file, so we can replace it with ours. Navigate from the project directory to base.srcs/sources_1/bd/system/ipshared.
 
+![](images/security_images/whitelist/addingToWhitelist2/step6.png)
+
 Step 7: Go to this folder in your terminal and there should be a lot of hex-named folders. Find the whitelist files by running the command (find . -name "whitelist*"), and delete just the .mem files.
+
+![](images/security_images/whitelist/addingToWhitelist2/step7.png)
 
 Step 8: With those files removed, attempt to synthesize the project. It should fail.
 
+![](images/security_images/whitelist/addingToWhitelist2/step8.png)
+
 Step 9: Open the messages of the run (green box) to see the error. Look for one that refers to whitelist.mem and open the link (blue box). Look where the yellow box is, and this is where to put the new .mem file.
+
+![](images/security_images/whitelist/addingToWhitelist2/step82.png)
 
 Step 10: Put whitelist.mem in this directory.
 
+![](images/security_images/whitelist/addingToWhitelist2/step10.png)
+
 Step 11: Generate the bitstream. Now you should receive no error and successfully create a bitstream with your device DNA in the whitelist!
+
+![](images/security_images/whitelist/addingToWhitelist2/step11.png)
 
 Step 12: For me on getting the bitstream loaded on a PYNQ board, see this wiki: [[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
