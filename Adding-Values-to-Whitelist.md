@@ -1,7 +1,7 @@
 ## Part 1: Getting your device DNA ##
 
 Step 1: Open Vivado
-![test](https://github.gatech.edu/sbainbridge3/vip/blob/master/wiki/images/brew_system_mash.png)
+![step1](https://github.gatech.edu/sbainbridge3/vip/blob/master/wiki/images/security_images/whitelist/addingToWhitelist/step1.png)
 
 Step 2: Open any project you already have, or create a new RTL one (it doesn't matter, as long as you can access and open the Hardware Manager in the project)
 
