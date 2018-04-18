@@ -59,4 +59,4 @@ Step 10: Put whitelist.mem in this directory.
 
 Step 11: Generate the bitstream. Now you should receive no error and successfully create a bitstream with your device DNA in the whitelist!
 
-Step 12: For me on getting the bitstream loaded on a PYNQ board, see (this wiki)[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]
+Step 12: For me on getting the bitstream loaded on a PYNQ board, see (this wiki)[[How To: Extend the Pynq Z1 Base Overlay and Utilize MMIO for BRAM Accesses]]
