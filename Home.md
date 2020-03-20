@@ -34,4 +34,3 @@
 
   * [Michael Capone](notes_michael_capone)
   * [Jude Nifong](notes_jude_nifong)
-
