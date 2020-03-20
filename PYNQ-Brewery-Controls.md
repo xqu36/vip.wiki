@@ -22,11 +22,23 @@ Below are links to individual pages for progress made over Spring 2018 semester:
         * [owpython library](http://owfs.sourceforge.net/owpython.html)
         * [1-Wire filesystem man page](http://owfs.org/index.php?page=ds18b20)
 * Nikhil Dhanda
+    * [[Microbrewery Web based GUI]]
 * Peter Drum
+    * [[PYNQ Board Whitelisting]]
     * [[Adding Values to Whitelist]]
 * Sanjay John
     * [[Routines for Brewery]]
     * [[How to: Write Python Scripts for interfacing with PYNQ Z1 PMOD and Arduino IO Pins]]
 * Jason Koo
+    * [[Microbrewery Web based GUI]]
 * Brian Mull
     * [[One Wire Temperature Sensor]]
+
+### Remaining Tasks 
+* Work related to Austin and Sanjay's brew process APIs:
+    1. Optimize and expand on code for sensor and valve classes to guarantee correctness of intent and full functionality coverage
+    2. Assimilate all control modules into segmented subroutine scripts and a comprehensive `ControlEverythingRoutine.py` that should make use of the subroutine calls 
+    3. Construct a fully-automated, event-driven brew process routine simulator and Python simulations for component subroutines (to be called via GUI inputs) that will use the interface modules we have built
+    4. Fabricate dummy data sets for each simulation to test boundary conditions and ensure code is ready for use with real peripherals
+    5. A master-controller class will need to be designed for communications between the GUI and back-end, providing realtime event triggers (this may be for Nikhil or delegated to someone else)
+    6. Perform integration tests once DS18B20 Python API can be successfully implemented with Shawn and Brian's IP module

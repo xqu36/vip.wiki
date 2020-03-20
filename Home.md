@@ -19,6 +19,7 @@
 * [Petalinux](getting_started_petalinux)
 * [MongoDB](getting_started_mongodb)
 * [Testing Sensors](getting_started_testing_sensors)
+* [The PYNQ-Z1 APSoC](https://github.gatech.edu/llerner3/vip/wiki/Walkthroughs-for-using-the-PYNQ-board)
 
 ### Sub-team Pages:
 

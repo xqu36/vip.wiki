@@ -137,3 +137,15 @@ The Arduino then enters a waiting loop for 900 cycles, each cycle one second lon
 
 Should the loop iterate through all 900 cycles, the power is cycles by setting the ‘relayControl’ value low, and the script then resets back to default states for all variables.
 
+The second if statement performs the forced shutdown routine. The statement runs once a day, and starts by sending a high signal to the FPGA through the ‘forceDown’ pin. When the FPGA receives the signal, it will perform a ‘power off’ command, and wait for the Arduino to cycle the power. Once the signal has been sent, the Arduino waits for two minutes to allow the shutdown process to occur, and then cycles the power, and returns all pins to the default states.  Not shown in the above code snippet is a line of code that additionally trips the power relay and hard resets the PYNQ board.
+## Programming and Setup (RTC)
+Programming the Arduino must be done with the RTC connected to the controller.  If the RTC is not attached when the ‘setTime( )’ function is called the time will be set to 0:00. This will result in the board initiating a reset immediately after being powered off. The RTC setup instruction can be found on the Power Circuit and Arduino Controls wiki page.
+
+Once the circuit is setup, the board must be programmed twice for the system to work properly. First, enable the ‘setTime( )’ function in the ‘setup( )’ section of the script, and program the device. Before disconnecting the power from the board, comment out the ‘setTime()’ function, and immediately program the board again. This will ensure that the correct time has been programmed to the board, and that the system isn't resetting back to the original time with each power cycle.
+
+Also note, that because of the way the Arduino draws power, the programming should occur with the RTC attached, but without being placed into the full power circuit. If the Arduino attempts to draw power from the USB connection while installed in the full power circuit it can lead to possible shorts on the micro-controller.
+## Future Work
+The dead man switch implementation in its current state has room for improvements in the following areas:
+* A RTC has not yet been physically implemented.  The code infrastructure for a RTC to work is included in DeadMan.ino and SetTime.ino, so this should be relatively easy to implement.
+* The current implementation uses a simple 1-bit handshake between the Arduino and the PYNQ.  Future implementations might make use of a state machine to test PYNQ responsiveness.
+* Currently, only a hard reset has been implemented using a power relay.  Future implementations could add a soft reset option by utilizing the corresponding pin in DeadMan.ino.

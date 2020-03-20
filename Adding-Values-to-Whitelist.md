@@ -28,7 +28,7 @@ Step 8: Convert the DNA_PORT from hex to binary. I use [this tool](https://www.r
 
 ![](images/security_images/whitelist/addingToWhitelist/step8.png)
 
-Step 9: Paste your binary number into your whitelist file, replacing any one of the all 0's rows except the top one. Pad it with 0s at the left until it is the same length as the rest of the entries.
+Step 9: Paste your binary number into your whitelist file, replacing any one of the all 0's rows except the top one (which should stay all 0s). Pad it with 0s at the left until it is the same length as the rest of the entries.
 
 ![](images/security_images/whitelist/addingToWhitelist/step9.png)
 ![](images/security_images/whitelist/addingToWhitelist/step92.png)
